@@ -1,25 +1,13 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLdScript from "@/components/JsonLd";
-import { client } from "@/sanity/lib/client";
-import { papersQuery } from "@/sanity/lib/queries";
 import { absoluteUrl } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structuredData";
+import SubscribeButton from "@/components/SubscribeDialog";
 import PapersBrowser from "./PapersBrowser";
-import { buildPapers, type Paper, type SanityPaperPost } from "./papersData";
+import { loadPapers } from "./loadPapers";
 import { periodHref, periodKey, periodTitle, type Period } from "./papersDates";
 import styles from "./papers.module.css";
-
-export async function loadPapers(): Promise<Paper[]> {
-  let sanityPosts: SanityPaperPost[] = [];
-  try {
-    sanityPosts = (await client.fetch<SanityPaperPost[]>(papersQuery)) ?? [];
-  } catch (error) {
-    // Local posts still render if Sanity is unreachable
-    console.error("Failed to fetch posts from Sanity for /papers", error);
-  }
-  return buildPapers(sanityPosts);
-}
 
 /**
  * Daily Papers for one day, ISO week or month. `key` is the period key
@@ -74,6 +62,15 @@ export default async function PapersView({ period, periodKeyValue }: { period: P
       <JsonLdScript data={jsonLd} />
       <Header />
       <main className={styles.pageWrapper}>
+        {/* Newsletter strip under the nav, as on huggingface.co/papers */}
+        <div className={styles.subscribeBar}>
+          <span className={styles.subscribeBadge}>NEW</span>
+          <span className={styles.subscribeText}>
+            <span className={styles.subscribeTextLong}>Get new papers in your email inbox</span>
+            <span className={styles.subscribeTextShort}>New papers by email</span>
+          </span>
+          <SubscribeButton className={styles.subscribeBtn} />
+        </div>
         <div className={styles.container}>
           <PapersBrowser
             papers={papers}

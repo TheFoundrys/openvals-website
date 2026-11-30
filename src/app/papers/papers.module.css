@@ -21,14 +21,82 @@
   width: 100%;
   max-width: var(--layout-max-width);
   margin: 0 auto;
-  padding: 64px var(--container-padding) 80px;
+  padding: 32px var(--container-padding) 80px;
   box-sizing: border-box;
 }
 
 @media (min-width: 768px) {
   .container {
-    padding-top: 88px;
+    padding-top: 56px;
   }
+}
+
+/* ── SUBSCRIBE STRIP (directly under the fixed site header) ── */
+.subscribeBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 8px var(--container-padding);
+  border-bottom: 1px solid var(--border);
+  background: var(--secondary-bg);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.subscribeBadge {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent-light) 14%, var(--card-bg));
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-light);
+}
+
+.subscribeText {
+  color: var(--text-main);
+}
+
+.subscribeTextShort {
+  display: none;
+}
+
+/* Phones: shorter text so badge, text and button stay on one line */
+@media (max-width: 479px) {
+  .subscribeBar {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .subscribeTextLong {
+    display: none;
+  }
+
+  .subscribeTextShort {
+    display: inline;
+    white-space: nowrap;
+  }
+}
+
+.subscribeBtn {
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.subscribeBtn:hover {
+  border-color: var(--accent-light);
+  color: var(--accent-light);
 }
 
 /* ── HEADER ROW ───────────────────────────────────────────────────────

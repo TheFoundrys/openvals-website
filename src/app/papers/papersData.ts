@@ -4,6 +4,8 @@ import { blogPostPath, localBlogPosts, toBlogSlug, type LocalBlogPost } from "..
 /** One card on /papers. Every field comes from an existing blog post; missing data stays missing. */
 export type Paper = {
   id: string;
+  /** URL-safe slug: the post lives at /blog/<slug> (external posts redirect from there) */
+  slug: string;
   title: string;
   href: string;
   external: boolean;
@@ -94,6 +96,7 @@ function fromLocal(post: LocalBlogPost): Paper {
   const abstractSource = post.summary || post.paragraphs?.[0];
   return {
     id: post._id,
+    slug: toBlogSlug(post.slug.current),
     title: post.title.trim(),
     href,
     external,
@@ -122,6 +125,7 @@ function fromSanity(post: SanityPaperPost): Paper | null {
   }
   return {
     id: post._id,
+    slug: toBlogSlug(slug),
     title,
     href,
     external: false,
