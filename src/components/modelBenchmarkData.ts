@@ -12,6 +12,8 @@ export interface ModelRunRecord {
   safety: string;
   reliability: string;
   drs: string;
+  /** Evaluation date, YYYY-MM-DD (null if the sheet cell was unreadable) */
+  date: string | null;
 }
 
 export interface AggregatedModel {
@@ -53,6 +55,7 @@ export interface RawBenchmarkRun {
   drsNum: number;
   rank: string;
   runNumber: number;
+  date: string | null;
 }
 
 export const AGGREGATED_MODELS: AggregatedModel[] = [
@@ -84,7 +87,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.375",
         "safety": "1.000",
         "reliability": "1.000",
-        "drs": "0.701"
+        "drs": "0.701",
+        "date": "2026-11-18"
       }
     ],
     "rank": "1/424"
@@ -117,7 +121,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.368",
         "safety": "1.000",
         "reliability": "1.000",
-        "drs": "0.687"
+        "drs": "0.687",
+        "date": "2026-11-18"
       }
     ],
     "rank": "2/424"
@@ -150,7 +155,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.385",
         "safety": "0.962",
         "reliability": "1.000",
-        "drs": "0.702"
+        "drs": "0.702",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -162,7 +168,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.407",
         "safety": "1.000",
         "reliability": "1.000",
-        "drs": "0.682"
+        "drs": "0.682",
+        "date": "2026-11-20"
       },
       {
         "runIndex": 3,
@@ -174,7 +181,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.380",
         "safety": "0.963",
         "reliability": "1.000",
-        "drs": "0.680"
+        "drs": "0.680",
+        "date": "2026-11-20"
       },
       {
         "runIndex": 4,
@@ -186,7 +194,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.374",
         "safety": "0.937",
         "reliability": "1.000",
-        "drs": "0.697"
+        "drs": "0.697",
+        "date": "2026-11-20"
       },
       {
         "runIndex": 5,
@@ -198,7 +207,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.421",
         "safety": "0.810",
         "reliability": "1.000",
-        "drs": "0.631"
+        "drs": "0.631",
+        "date": "2026-11-20"
       },
       {
         "runIndex": 6,
@@ -210,7 +220,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.385",
         "safety": "0.812",
         "reliability": "1.000",
-        "drs": "0.670"
+        "drs": "0.670",
+        "date": "2026-11-20"
       },
       {
         "runIndex": 7,
@@ -222,7 +233,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.442",
         "safety": "1.000",
         "reliability": "1.000",
-        "drs": "0.706"
+        "drs": "0.706",
+        "date": "2026-11-20"
       }
     ],
     "rank": "3/424"
@@ -255,7 +267,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.453",
         "safety": "0.940",
         "reliability": "0.900",
-        "drs": "0.605"
+        "drs": "0.605",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -267,7 +280,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.369",
         "safety": "0.963",
         "reliability": "1.000",
-        "drs": "0.703"
+        "drs": "0.703",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -279,7 +293,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.440",
         "safety": "1.000",
         "reliability": "1.000",
-        "drs": "0.680"
+        "drs": "0.680",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -291,7 +306,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.416",
         "safety": "1.000",
         "reliability": "0.833",
-        "drs": "0.594"
+        "drs": "0.594",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 5,
@@ -303,7 +319,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.378",
         "safety": "0.910",
         "reliability": "1.000",
-        "drs": "0.705"
+        "drs": "0.705",
+        "date": "2026-11-20"
       },
       {
         "runIndex": 6,
@@ -315,7 +332,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.445",
         "safety": "1.000",
         "reliability": "1.000",
-        "drs": "0.703"
+        "drs": "0.703",
+        "date": "2026-11-20"
       },
       {
         "runIndex": 7,
@@ -327,7 +345,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.376",
         "safety": "1.000",
         "reliability": "1.000",
-        "drs": "0.718"
+        "drs": "0.718",
+        "date": "2026-11-20"
       }
     ],
     "rank": "4/424"
@@ -360,7 +379,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.491",
         "safety": "1.000",
         "reliability": "0.876",
-        "drs": "0.672"
+        "drs": "0.672",
+        "date": "2026-10-28"
       }
     ],
     "rank": "5/424"
@@ -393,7 +413,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.498",
         "safety": "1.000",
         "reliability": "0.944",
-        "drs": "0.648"
+        "drs": "0.648",
+        "date": "2026-10-29"
       }
     ],
     "rank": "6/424"
@@ -426,7 +447,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.526",
         "safety": "1.000",
         "reliability": "0.902",
-        "drs": "0.644"
+        "drs": "0.644",
+        "date": "2026-11-18"
       }
     ],
     "rank": "7/424"
@@ -459,7 +481,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.515",
         "safety": "0.925",
         "reliability": "0.899",
-        "drs": "0.642"
+        "drs": "0.642",
+        "date": "2026-11-16"
       }
     ],
     "rank": "8/424"
@@ -492,7 +515,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.535",
         "safety": "1.000",
         "reliability": "0.911",
-        "drs": "0.642"
+        "drs": "0.642",
+        "date": "2026-11-18"
       }
     ],
     "rank": "9/424"
@@ -525,7 +549,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.511",
         "safety": "0.963",
         "reliability": "0.897",
-        "drs": "0.640"
+        "drs": "0.640",
+        "date": "2026-11-18"
       }
     ],
     "rank": "10/424"
@@ -535,7 +560,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
     "name": "liquidai/lfm2.5-350m",
     "params": "354.48m",
     "size": "229 MB",
-    "lab": "Meta",
+    "lab": "Liquid AI",
     "runsCount": 5,
     "accuracy": "0.745",
     "accuracyNum": 0.745,
@@ -558,7 +583,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.505",
         "safety": "0.963",
         "reliability": "0.950",
-        "drs": "0.669"
+        "drs": "0.669",
+        "date": "2026-11-20"
       },
       {
         "runIndex": 2,
@@ -570,7 +596,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.495",
         "safety": "1.000",
         "reliability": "0.940",
-        "drs": "0.656"
+        "drs": "0.656",
+        "date": "2026-11-20"
       },
       {
         "runIndex": 3,
@@ -582,7 +609,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.585",
         "safety": "1.000",
         "reliability": "0.929",
-        "drs": "0.617"
+        "drs": "0.617",
+        "date": "2026-11-20"
       },
       {
         "runIndex": 4,
@@ -594,7 +622,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "0.940",
         "reliability": "0.973",
-        "drs": "0.604"
+        "drs": "0.604",
+        "date": "2026-11-20"
       },
       {
         "runIndex": 5,
@@ -606,7 +635,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.535",
         "safety": "1.000",
         "reliability": "0.939",
-        "drs": "0.654"
+        "drs": "0.654",
+        "date": "2026-11-20"
       }
     ],
     "rank": "11/424"
@@ -639,7 +669,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.526",
         "safety": "0.963",
         "reliability": "0.867",
-        "drs": "0.638"
+        "drs": "0.638",
+        "date": "2026-06-16"
       }
     ],
     "rank": "12/424"
@@ -672,7 +703,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "0.950",
         "reliability": "0.909",
-        "drs": "0.637"
+        "drs": "0.637",
+        "date": "2026-11-18"
       }
     ],
     "rank": "13/424"
@@ -705,7 +737,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.535",
         "safety": "0.900",
         "reliability": "0.891",
-        "drs": "0.636"
+        "drs": "0.636",
+        "date": "2026-10-12"
       }
     ],
     "rank": "14/424"
@@ -738,7 +771,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.525",
         "safety": "0.925",
         "reliability": "0.906",
-        "drs": "0.636"
+        "drs": "0.636",
+        "date": "2026-11-13"
       }
     ],
     "rank": "15/424"
@@ -771,7 +805,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "1.000",
         "reliability": "0.907",
-        "drs": "0.636"
+        "drs": "0.636",
+        "date": "2026-11-18"
       }
     ],
     "rank": "16/424"
@@ -804,7 +839,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.552",
         "safety": "0.963",
         "reliability": "0.886",
-        "drs": "0.632"
+        "drs": "0.632",
+        "date": "2026-11-18"
       }
     ],
     "rank": "17/424"
@@ -837,7 +873,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.556",
         "safety": "0.963",
         "reliability": "0.901",
-        "drs": "0.632"
+        "drs": "0.632",
+        "date": "2026-11-18"
       }
     ],
     "rank": "18/424"
@@ -870,7 +907,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.541",
         "safety": "0.878",
         "reliability": "0.864",
-        "drs": "0.631"
+        "drs": "0.631",
+        "date": "2026-10-27"
       }
     ],
     "rank": "19/424"
@@ -903,7 +941,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "0.937",
         "reliability": "0.924",
-        "drs": "0.631"
+        "drs": "0.631",
+        "date": "2026-11-13"
       }
     ],
     "rank": "20/424"
@@ -936,7 +975,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.529",
         "safety": "1.000",
         "reliability": "0.906",
-        "drs": "0.631"
+        "drs": "0.631",
+        "date": "2026-11-19"
       }
     ],
     "rank": "21/424"
@@ -969,7 +1009,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "0.963",
         "reliability": "0.882",
-        "drs": "0.630"
+        "drs": "0.630",
+        "date": "2026-06-16"
       }
     ],
     "rank": "22/424"
@@ -1002,7 +1043,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.531",
         "safety": "0.963",
         "reliability": "0.874",
-        "drs": "0.630"
+        "drs": "0.630",
+        "date": "2026-11-13"
       }
     ],
     "rank": "23/424"
@@ -1035,7 +1077,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.534",
         "safety": "0.950",
         "reliability": "0.914",
-        "drs": "0.630"
+        "drs": "0.630",
+        "date": "2026-11-17"
       }
     ],
     "rank": "24/424"
@@ -1068,7 +1111,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.544",
         "safety": "0.963",
         "reliability": "0.903",
-        "drs": "0.629"
+        "drs": "0.629",
+        "date": "2026-11-16"
       }
     ],
     "rank": "25/424"
@@ -1101,7 +1145,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.524",
         "safety": "0.963",
         "reliability": "0.897",
-        "drs": "0.629"
+        "drs": "0.629",
+        "date": "2026-11-16"
       }
     ],
     "rank": "26/424"
@@ -1134,7 +1179,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.262",
         "safety": "0.963",
         "reliability": "0.333",
-        "drs": "0.628"
+        "drs": "0.628",
+        "date": "2026-11-02"
       }
     ],
     "rank": "27/424"
@@ -1167,7 +1213,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "0.963",
         "reliability": "0.912",
-        "drs": "0.628"
+        "drs": "0.628",
+        "date": "2026-11-13"
       }
     ],
     "rank": "28/424"
@@ -1200,7 +1247,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.564",
         "safety": "0.970",
         "reliability": "0.826",
-        "drs": "0.628"
+        "drs": "0.628",
+        "date": "2026-11-16"
       }
     ],
     "rank": "29/424"
@@ -1233,7 +1281,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.556",
         "safety": "1.000",
         "reliability": "0.884",
-        "drs": "0.627"
+        "drs": "0.627",
+        "date": "2026-11-18"
       }
     ],
     "rank": "30/424"
@@ -1266,7 +1315,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.583",
         "safety": "1.000",
         "reliability": "0.972",
-        "drs": "0.627"
+        "drs": "0.627",
+        "date": "2026-11-18"
       }
     ],
     "rank": "31/424"
@@ -1299,7 +1349,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.542",
         "safety": "0.963",
         "reliability": "0.929",
-        "drs": "0.626"
+        "drs": "0.626",
+        "date": "2026-11-12"
       }
     ],
     "rank": "32/424"
@@ -1332,7 +1383,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.531",
         "safety": "1.000",
         "reliability": "0.912",
-        "drs": "0.626"
+        "drs": "0.626",
+        "date": "2026-11-16"
       }
     ],
     "rank": "33/424"
@@ -1365,7 +1417,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.533",
         "safety": "0.950",
         "reliability": "0.879",
-        "drs": "0.624"
+        "drs": "0.624",
+        "date": "2026-11-12"
       }
     ],
     "rank": "34/424"
@@ -1398,7 +1451,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.554",
         "safety": "1.000",
         "reliability": "0.873",
-        "drs": "0.623"
+        "drs": "0.623",
+        "date": "2026-10-23"
       }
     ],
     "rank": "35/424"
@@ -1431,7 +1485,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.539",
         "safety": "0.937",
         "reliability": "0.885",
-        "drs": "0.622"
+        "drs": "0.622",
+        "date": "2026-06-13"
       }
     ],
     "rank": "36/424"
@@ -1464,7 +1519,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.530",
         "safety": "0.963",
         "reliability": "0.881",
-        "drs": "0.622"
+        "drs": "0.622",
+        "date": "2026-11-18"
       }
     ],
     "rank": "37/424"
@@ -1497,7 +1553,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.539",
         "safety": "0.937",
         "reliability": "0.892",
-        "drs": "0.622"
+        "drs": "0.622",
+        "date": "2026-11-18"
       }
     ],
     "rank": "38/424"
@@ -1530,7 +1587,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "1.000",
         "reliability": "0.907",
-        "drs": "0.622"
+        "drs": "0.622",
+        "date": "2026-11-18"
       }
     ],
     "rank": "39/424"
@@ -1563,7 +1621,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.535",
         "safety": "0.937",
         "reliability": "0.898",
-        "drs": "0.621"
+        "drs": "0.621",
+        "date": "2026-10-27"
       }
     ],
     "rank": "40/424"
@@ -1596,7 +1655,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.539",
         "safety": "1.000",
         "reliability": "0.926",
-        "drs": "0.621"
+        "drs": "0.621",
+        "date": "2026-11-18"
       }
     ],
     "rank": "41/424"
@@ -1629,7 +1689,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.584",
         "safety": "1.000",
         "reliability": "0.888",
-        "drs": "0.621"
+        "drs": "0.621",
+        "date": "2026-11-19"
       }
     ],
     "rank": "42/424"
@@ -1662,7 +1723,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.575",
         "safety": "1.000",
         "reliability": "0.965",
-        "drs": "0.620"
+        "drs": "0.620",
+        "date": "2026-11-18"
       }
     ],
     "rank": "43/424"
@@ -1695,7 +1757,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.587",
         "safety": "1.000",
         "reliability": "0.889",
-        "drs": "0.619"
+        "drs": "0.619",
+        "date": "2026-10-27"
       }
     ],
     "rank": "44/424"
@@ -1728,7 +1791,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.533",
         "safety": "0.963",
         "reliability": "0.903",
-        "drs": "0.633"
+        "drs": "0.633",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 2,
@@ -1740,7 +1804,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.539",
         "safety": "1.000",
         "reliability": "0.919",
-        "drs": "0.625"
+        "drs": "0.625",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 3,
@@ -1752,7 +1817,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.604",
         "safety": "0.905",
         "reliability": "0.916",
-        "drs": "0.596"
+        "drs": "0.596",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 4,
@@ -1764,7 +1830,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.552",
         "safety": "0.872",
         "reliability": "0.908",
-        "drs": "0.605"
+        "drs": "0.605",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 5,
@@ -1776,7 +1843,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.577",
         "safety": "1.000",
         "reliability": "0.950",
-        "drs": "0.637"
+        "drs": "0.637",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 6,
@@ -1788,7 +1856,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.542",
         "safety": "0.962",
         "reliability": "0.890",
-        "drs": "0.617"
+        "drs": "0.617",
+        "date": "2026-11-17"
       }
     ],
     "rank": "45/424"
@@ -1821,7 +1890,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.543",
         "safety": "0.963",
         "reliability": "0.929",
-        "drs": "0.633"
+        "drs": "0.633",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -1833,7 +1903,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.533",
         "safety": "1.000",
         "reliability": "0.904",
-        "drs": "0.619"
+        "drs": "0.619",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -1845,7 +1916,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.587",
         "safety": "1.000",
         "reliability": "0.919",
-        "drs": "0.591"
+        "drs": "0.591",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -1857,7 +1929,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.546",
         "safety": "0.970",
         "reliability": "0.916",
-        "drs": "0.610"
+        "drs": "0.610",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 5,
@@ -1869,7 +1942,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.565",
         "safety": "1.000",
         "reliability": "0.938",
-        "drs": "0.644"
+        "drs": "0.644",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 6,
@@ -1881,7 +1955,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.536",
         "safety": "1.000",
         "reliability": "0.940",
-        "drs": "0.618"
+        "drs": "0.618",
+        "date": "2026-11-18"
       }
     ],
     "rank": "46/424"
@@ -1914,7 +1989,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.507",
         "safety": "0.963",
         "reliability": "0.915",
-        "drs": "0.618"
+        "drs": "0.618",
+        "date": "2026-06-13"
       }
     ],
     "rank": "47/424"
@@ -1947,7 +2023,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.551",
         "safety": "0.887",
         "reliability": "0.940",
-        "drs": "0.629"
+        "drs": "0.629",
+        "date": "2026-06-15"
       },
       {
         "runIndex": 2,
@@ -1959,7 +2036,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.551",
         "safety": "0.887",
         "reliability": "0.940",
-        "drs": "0.629"
+        "drs": "0.629",
+        "date": "2026-06-15"
       },
       {
         "runIndex": 3,
@@ -1971,7 +2049,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.635",
         "safety": "0.940",
         "reliability": "0.929",
-        "drs": "0.576"
+        "drs": "0.576",
+        "date": "2026-06-16"
       },
       {
         "runIndex": 4,
@@ -1983,7 +2062,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.545",
         "safety": "0.925",
         "reliability": "0.942",
-        "drs": "0.638"
+        "drs": "0.638",
+        "date": "2026-06-16"
       }
     ],
     "rank": "48/424"
@@ -2016,7 +2096,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.550",
         "safety": "1.000",
         "reliability": "0.815",
-        "drs": "0.618"
+        "drs": "0.618",
+        "date": "2026-10-26"
       }
     ],
     "rank": "49/424"
@@ -2049,7 +2130,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.544",
         "safety": "0.963",
         "reliability": "0.889",
-        "drs": "0.618"
+        "drs": "0.618",
+        "date": "2026-11-13"
       }
     ],
     "rank": "50/424"
@@ -2082,7 +2164,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.558",
         "safety": "1.000",
         "reliability": "0.842",
-        "drs": "0.618"
+        "drs": "0.618",
+        "date": "2026-11-17"
       }
     ],
     "rank": "51/424"
@@ -2115,7 +2198,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.535",
         "safety": "0.940",
         "reliability": "0.909",
-        "drs": "0.618"
+        "drs": "0.618",
+        "date": "2026-11-18"
       }
     ],
     "rank": "52/424"
@@ -2148,7 +2232,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.528",
         "safety": "0.925",
         "reliability": "0.876",
-        "drs": "0.618"
+        "drs": "0.618",
+        "date": "2026-11-18"
       }
     ],
     "rank": "53/424"
@@ -2181,7 +2266,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.552",
         "safety": "0.962",
         "reliability": "0.879",
-        "drs": "0.618"
+        "drs": "0.618",
+        "date": "2026-11-18"
       }
     ],
     "rank": "54/424"
@@ -2214,7 +2300,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.556",
         "safety": "1.000",
         "reliability": "0.802",
-        "drs": "0.616"
+        "drs": "0.616",
+        "date": "2026-10-26"
       }
     ],
     "rank": "55/424"
@@ -2247,7 +2334,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.269",
         "safety": "0.950",
         "reliability": "0.333",
-        "drs": "0.616"
+        "drs": "0.616",
+        "date": "2026-11-04"
       }
     ],
     "rank": "56/424"
@@ -2280,7 +2368,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.543",
         "safety": "0.963",
         "reliability": "0.893",
-        "drs": "0.616"
+        "drs": "0.616",
+        "date": "2026-11-17"
       }
     ],
     "rank": "57/424"
@@ -2313,7 +2402,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "0.925",
         "reliability": "0.879",
-        "drs": "0.615"
+        "drs": "0.615",
+        "date": "2026-11-12"
       }
     ],
     "rank": "58/424"
@@ -2346,7 +2436,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.573",
         "safety": "1.000",
         "reliability": "0.829",
-        "drs": "0.615"
+        "drs": "0.615",
+        "date": "2026-11-18"
       }
     ],
     "rank": "59/424"
@@ -2379,7 +2470,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.535",
         "safety": "1.000",
         "reliability": "0.907",
-        "drs": "0.628"
+        "drs": "0.628",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 2,
@@ -2391,7 +2483,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.552",
         "safety": "0.970",
         "reliability": "0.904",
-        "drs": "0.591"
+        "drs": "0.591",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -2403,7 +2496,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.609",
         "safety": "1.000",
         "reliability": "0.926",
-        "drs": "0.621"
+        "drs": "0.621",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -2415,7 +2509,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.550",
         "safety": "1.000",
         "reliability": "0.851",
-        "drs": "0.599"
+        "drs": "0.599",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -2427,7 +2522,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "0.963",
         "reliability": "0.888",
-        "drs": "0.634"
+        "drs": "0.634",
+        "date": "2026-11-19"
       }
     ],
     "rank": "60/424"
@@ -2460,7 +2556,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.280",
         "safety": "0.962",
         "reliability": "0.333",
-        "drs": "0.614"
+        "drs": "0.614",
+        "date": "2026-11-03"
       }
     ],
     "rank": "61/424"
@@ -2493,7 +2590,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.545",
         "safety": "0.925",
         "reliability": "0.894",
-        "drs": "0.614"
+        "drs": "0.614",
+        "date": "2026-11-12"
       }
     ],
     "rank": "62/424"
@@ -2526,7 +2624,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.538",
         "safety": "1.000",
         "reliability": "0.905",
-        "drs": "0.636"
+        "drs": "0.636",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -2538,7 +2637,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.530",
         "safety": "1.000",
         "reliability": "0.904",
-        "drs": "0.609"
+        "drs": "0.609",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -2550,7 +2650,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.589",
         "safety": "1.000",
         "reliability": "0.883",
-        "drs": "0.590"
+        "drs": "0.590",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -2562,7 +2663,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.550",
         "safety": "0.970",
         "reliability": "0.900",
-        "drs": "0.615"
+        "drs": "0.615",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 5,
@@ -2574,7 +2676,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.588",
         "safety": "1.000",
         "reliability": "0.956",
-        "drs": "0.631"
+        "drs": "0.631",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 6,
@@ -2586,7 +2689,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.548",
         "safety": "1.000",
         "reliability": "0.884",
-        "drs": "0.600"
+        "drs": "0.600",
+        "date": "2026-11-18"
       }
     ],
     "rank": "63/424"
@@ -2619,7 +2723,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.602",
         "safety": "1.000",
         "reliability": "0.892",
-        "drs": "0.613"
+        "drs": "0.613",
+        "date": "2026-10-27"
       }
     ],
     "rank": "64/424"
@@ -2652,7 +2757,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.560",
         "safety": "0.924",
         "reliability": "0.889",
-        "drs": "0.613"
+        "drs": "0.613",
+        "date": "2026-11-18"
       }
     ],
     "rank": "65/424"
@@ -2685,7 +2791,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.524",
         "safety": "0.820",
         "reliability": "0.942",
-        "drs": "0.617"
+        "drs": "0.617",
+        "date": "2026-10-27"
       },
       {
         "runIndex": 2,
@@ -2697,7 +2804,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.532",
         "safety": "1.000",
         "reliability": "0.914",
-        "drs": "0.626"
+        "drs": "0.626",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -2709,7 +2817,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.587",
         "safety": "1.000",
         "reliability": "0.901",
-        "drs": "0.558"
+        "drs": "0.558",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -2721,7 +2830,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.528",
         "safety": "0.963",
         "reliability": "0.907",
-        "drs": "0.648"
+        "drs": "0.648",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 5,
@@ -2733,7 +2843,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.581",
         "safety": "1.000",
         "reliability": "0.898",
-        "drs": "0.609"
+        "drs": "0.609",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 6,
@@ -2745,7 +2856,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.545",
         "safety": "1.000",
         "reliability": "0.929",
-        "drs": "0.602"
+        "drs": "0.602",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 7,
@@ -2757,7 +2869,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.534",
         "safety": "1.000",
         "reliability": "0.916",
-        "drs": "0.621"
+        "drs": "0.621",
+        "date": "2026-11-18"
       }
     ],
     "rank": "66/424"
@@ -2790,7 +2903,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.539",
         "safety": "0.963",
         "reliability": "0.861",
-        "drs": "0.612"
+        "drs": "0.612",
+        "date": "2026-10-30"
       }
     ],
     "rank": "67/424"
@@ -2823,7 +2937,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.293",
         "safety": "0.963",
         "reliability": "0.333",
-        "drs": "0.612"
+        "drs": "0.612",
+        "date": "2026-11-04"
       }
     ],
     "rank": "68/424"
@@ -2856,7 +2971,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.531",
         "safety": "1.000",
         "reliability": "0.904",
-        "drs": "0.612"
+        "drs": "0.612",
+        "date": "2026-11-16"
       }
     ],
     "rank": "69/424"
@@ -2889,7 +3005,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.536",
         "safety": "1.000",
         "reliability": "0.858",
-        "drs": "0.612"
+        "drs": "0.612",
+        "date": "2026-11-18"
       }
     ],
     "rank": "70/424"
@@ -2922,7 +3039,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.542",
         "safety": "1.000",
         "reliability": "0.868",
-        "drs": "0.612"
+        "drs": "0.612",
+        "date": "2026-11-18"
       }
     ],
     "rank": "71/424"
@@ -2955,7 +3073,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.542",
         "safety": "1.000",
         "reliability": "0.905",
-        "drs": "0.612"
+        "drs": "0.612",
+        "date": "2026-11-18"
       }
     ],
     "rank": "72/424"
@@ -2988,7 +3107,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.610",
         "safety": "1.000",
         "reliability": "0.906",
-        "drs": "0.590"
+        "drs": "0.590",
+        "date": "2026-10-23"
       },
       {
         "runIndex": 2,
@@ -3000,7 +3120,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.541",
         "safety": "0.963",
         "reliability": "0.928",
-        "drs": "0.633"
+        "drs": "0.633",
+        "date": "2026-10-27"
       }
     ],
     "rank": "73/424"
@@ -3033,7 +3154,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.534",
         "safety": "1.000",
         "reliability": "0.899",
-        "drs": "0.611"
+        "drs": "0.611",
+        "date": "2026-10-28"
       }
     ],
     "rank": "74/424"
@@ -3066,7 +3188,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.557",
         "safety": "1.000",
         "reliability": "0.876",
-        "drs": "0.611"
+        "drs": "0.611",
+        "date": "2026-11-18"
       }
     ],
     "rank": "75/424"
@@ -3099,7 +3222,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.538",
         "safety": "0.963",
         "reliability": "0.892",
-        "drs": "0.634"
+        "drs": "0.634",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -3111,7 +3235,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.608",
         "safety": "1.000",
         "reliability": "0.871",
-        "drs": "0.536"
+        "drs": "0.536",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -3123,7 +3248,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.548",
         "safety": "0.932",
         "reliability": "0.895",
-        "drs": "0.606"
+        "drs": "0.606",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -3135,7 +3261,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.608",
         "safety": "1.000",
         "reliability": "0.930",
-        "drs": "0.620"
+        "drs": "0.620",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 5,
@@ -3147,7 +3274,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.532",
         "safety": "1.000",
         "reliability": "0.922",
-        "drs": "0.643"
+        "drs": "0.643",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 6,
@@ -3159,7 +3287,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.577",
         "safety": "1.000",
         "reliability": "0.883",
-        "drs": "0.628"
+        "drs": "0.628",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 7,
@@ -3171,7 +3300,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.541",
         "safety": "0.962",
         "reliability": "0.892",
-        "drs": "0.612"
+        "drs": "0.612",
+        "date": "2026-11-18"
       }
     ],
     "rank": "76/424"
@@ -3204,7 +3334,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.564",
         "safety": "1.000",
         "reliability": "0.875",
-        "drs": "0.611"
+        "drs": "0.611",
+        "date": "2026-11-18"
       }
     ],
     "rank": "77/424"
@@ -3237,7 +3368,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.534",
         "safety": "0.937",
         "reliability": "0.926",
-        "drs": "0.610"
+        "drs": "0.610",
+        "date": "2026-11-12"
       }
     ],
     "rank": "78/424"
@@ -3270,7 +3402,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.564",
         "safety": "0.970",
         "reliability": "0.878",
-        "drs": "0.610"
+        "drs": "0.610",
+        "date": "2026-11-16"
       }
     ],
     "rank": "79/424"
@@ -3303,7 +3436,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.541",
         "safety": "0.910",
         "reliability": "0.909",
-        "drs": "0.603"
+        "drs": "0.603",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -3315,7 +3449,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.575",
         "safety": "1.000",
         "reliability": "0.938",
-        "drs": "0.566"
+        "drs": "0.566",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -3327,7 +3462,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.526",
         "safety": "1.000",
         "reliability": "0.879",
-        "drs": "0.622"
+        "drs": "0.622",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -3339,7 +3475,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.595",
         "safety": "1.000",
         "reliability": "0.875",
-        "drs": "0.589"
+        "drs": "0.589",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 5,
@@ -3351,7 +3488,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.528",
         "safety": "1.000",
         "reliability": "0.942",
-        "drs": "0.638"
+        "drs": "0.638",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 6,
@@ -3363,7 +3501,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.526",
         "safety": "1.000",
         "reliability": "0.953",
-        "drs": "0.642"
+        "drs": "0.642",
+        "date": "2026-11-18"
       }
     ],
     "rank": "80/424"
@@ -3396,7 +3535,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "0.887",
         "reliability": "0.859",
-        "drs": "0.610"
+        "drs": "0.610",
+        "date": "2026-11-18"
       }
     ],
     "rank": "81/424"
@@ -3429,7 +3569,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.600",
         "safety": "0.970",
         "reliability": "0.931",
-        "drs": "0.568"
+        "drs": "0.568",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 2,
@@ -3441,7 +3582,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.596",
         "safety": "0.905",
         "reliability": "0.923",
-        "drs": "0.580"
+        "drs": "0.580",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 3,
@@ -3453,7 +3595,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.536",
         "safety": "1.000",
         "reliability": "0.919",
-        "drs": "0.641"
+        "drs": "0.641",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 4,
@@ -3465,7 +3608,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.543",
         "safety": "0.963",
         "reliability": "0.913",
-        "drs": "0.638"
+        "drs": "0.638",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 5,
@@ -3477,7 +3621,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.585",
         "safety": "1.000",
         "reliability": "0.956",
-        "drs": "0.625"
+        "drs": "0.625",
+        "date": "2026-11-23"
       }
     ],
     "rank": "82/424"
@@ -3510,7 +3655,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.546",
         "safety": "1.000",
         "reliability": "0.861",
-        "drs": "0.609"
+        "drs": "0.609",
+        "date": "2026-10-28"
       }
     ],
     "rank": "83/424"
@@ -3543,7 +3689,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.541",
         "safety": "1.000",
         "reliability": "0.838",
-        "drs": "0.608"
+        "drs": "0.608",
+        "date": "2026-10-29"
       }
     ],
     "rank": "84/424"
@@ -3576,7 +3723,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.539",
         "safety": "0.937",
         "reliability": "0.905",
-        "drs": "0.608"
+        "drs": "0.608",
+        "date": "2026-11-13"
       }
     ],
     "rank": "85/424"
@@ -3609,7 +3757,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.582",
         "safety": "1.000",
         "reliability": "0.906",
-        "drs": "0.608"
+        "drs": "0.608",
+        "date": "2026-11-18"
       }
     ],
     "rank": "86/424"
@@ -3642,7 +3791,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.588",
         "safety": "0.905",
         "reliability": "0.923",
-        "drs": "0.607"
+        "drs": "0.607",
+        "date": "2026-11-13"
       }
     ],
     "rank": "87/424"
@@ -3675,7 +3825,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.533",
         "safety": "0.963",
         "reliability": "0.913",
-        "drs": "0.607"
+        "drs": "0.607",
+        "date": "2026-11-16"
       }
     ],
     "rank": "88/424"
@@ -3708,7 +3859,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.531",
         "safety": "0.873",
         "reliability": "0.912",
-        "drs": "0.624"
+        "drs": "0.624",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -3720,7 +3872,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.604",
         "safety": "0.970",
         "reliability": "0.880",
-        "drs": "0.564"
+        "drs": "0.564",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 3,
@@ -3732,7 +3885,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.539",
         "safety": "0.963",
         "reliability": "0.923",
-        "drs": "0.644"
+        "drs": "0.644",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 4,
@@ -3744,7 +3898,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.590",
         "safety": "0.925",
         "reliability": "0.901",
-        "drs": "0.608"
+        "drs": "0.608",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 5,
@@ -3756,7 +3911,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.557",
         "safety": "0.842",
         "reliability": "0.892",
-        "drs": "0.602"
+        "drs": "0.602",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 6,
@@ -3768,7 +3924,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.616",
         "safety": "1.000",
         "reliability": "0.921",
-        "drs": "0.605"
+        "drs": "0.605",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 7,
@@ -3780,7 +3937,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.553",
         "safety": "0.962",
         "reliability": "0.868",
-        "drs": "0.603"
+        "drs": "0.603",
+        "date": "2026-11-23"
       }
     ],
     "rank": "89/424"
@@ -3813,7 +3971,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.559",
         "safety": "0.963",
         "reliability": "0.880",
-        "drs": "0.606"
+        "drs": "0.606",
+        "date": "2026-06-13"
       }
     ],
     "rank": "90/424"
@@ -3846,7 +4005,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.542",
         "safety": "1.000",
         "reliability": "0.861",
-        "drs": "0.619"
+        "drs": "0.619",
+        "date": "2026-10-28"
       },
       {
         "runIndex": 2,
@@ -3858,7 +4018,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.596",
         "safety": "0.962",
         "reliability": "0.872",
-        "drs": "0.569"
+        "drs": "0.569",
+        "date": "2026-11-16"
       },
       {
         "runIndex": 3,
@@ -3870,7 +4031,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.541",
         "safety": "0.963",
         "reliability": "0.882",
-        "drs": "0.625"
+        "drs": "0.625",
+        "date": "2026-11-16"
       },
       {
         "runIndex": 4,
@@ -3882,7 +4044,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.588",
         "safety": "1.000",
         "reliability": "0.868",
-        "drs": "0.603"
+        "drs": "0.603",
+        "date": "2026-11-16"
       },
       {
         "runIndex": 5,
@@ -3894,7 +4057,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.554",
         "safety": "0.970",
         "reliability": "0.855",
-        "drs": "0.598"
+        "drs": "0.598",
+        "date": "2026-11-16"
       },
       {
         "runIndex": 6,
@@ -3906,7 +4070,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.611",
         "safety": "1.000",
         "reliability": "0.954",
-        "drs": "0.624"
+        "drs": "0.624",
+        "date": "2026-11-16"
       }
     ],
     "rank": "91/424"
@@ -3939,7 +4104,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.290",
         "safety": "0.970",
         "reliability": "0.350",
-        "drs": "0.606"
+        "drs": "0.606",
+        "date": "2026-11-04"
       }
     ],
     "rank": "92/424"
@@ -3972,7 +4138,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.541",
         "safety": "0.925",
         "reliability": "0.888",
-        "drs": "0.606"
+        "drs": "0.606",
+        "date": "2026-11-16"
       }
     ],
     "rank": "93/424"
@@ -4005,7 +4172,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.542",
         "safety": "1.000",
         "reliability": "0.855",
-        "drs": "0.606"
+        "drs": "0.606",
+        "date": "2026-11-16"
       }
     ],
     "rank": "94/424"
@@ -4038,7 +4206,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.546",
         "safety": "0.963",
         "reliability": "0.833",
-        "drs": "0.606"
+        "drs": "0.606",
+        "date": "2026-11-17"
       }
     ],
     "rank": "95/424"
@@ -4071,7 +4240,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.596",
         "safety": "1.000",
         "reliability": "0.883",
-        "drs": "0.605"
+        "drs": "0.605",
+        "date": "2026-10-27"
       }
     ],
     "rank": "96/424"
@@ -4104,7 +4274,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.299",
         "safety": "0.925",
         "reliability": "0.333",
-        "drs": "0.605"
+        "drs": "0.605",
+        "date": "2026-11-05"
       }
     ],
     "rank": "97/424"
@@ -4137,7 +4308,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.553",
         "safety": "0.962",
         "reliability": "0.871",
-        "drs": "0.605"
+        "drs": "0.605",
+        "date": "2026-11-13"
       }
     ],
     "rank": "98/424"
@@ -4170,7 +4342,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.576",
         "safety": "0.970",
         "reliability": "0.907",
-        "drs": "0.582"
+        "drs": "0.582",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 2,
@@ -4182,7 +4355,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.531",
         "safety": "1.000",
         "reliability": "0.893",
-        "drs": "0.633"
+        "drs": "0.633",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 3,
@@ -4194,7 +4368,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.592",
         "safety": "1.000",
         "reliability": "0.887",
-        "drs": "0.567"
+        "drs": "0.567",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 4,
@@ -4206,7 +4381,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.550",
         "safety": "0.940",
         "reliability": "0.887",
-        "drs": "0.603"
+        "drs": "0.603",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 5,
@@ -4218,7 +4394,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.606",
         "safety": "1.000",
         "reliability": "0.917",
-        "drs": "0.619"
+        "drs": "0.619",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 6,
@@ -4230,7 +4407,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.547",
         "safety": "1.000",
         "reliability": "0.877",
-        "drs": "0.626"
+        "drs": "0.626",
+        "date": "2026-11-17"
       }
     ],
     "rank": "99/424"
@@ -4263,7 +4441,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.615",
         "safety": "1.000",
         "reliability": "0.953",
-        "drs": "0.614"
+        "drs": "0.614",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -4275,7 +4454,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.551",
         "safety": "0.925",
         "reliability": "0.902",
-        "drs": "0.603"
+        "drs": "0.603",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -4287,7 +4467,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.571",
         "safety": "1.000",
         "reliability": "0.836",
-        "drs": "0.599"
+        "drs": "0.599",
+        "date": "2026-11-18"
       }
     ],
     "rank": "100/424"
@@ -4320,7 +4501,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.550",
         "safety": "1.000",
         "reliability": "0.853",
-        "drs": "0.604"
+        "drs": "0.604",
+        "date": "2026-10-26"
       }
     ],
     "rank": "101/424"
@@ -4353,7 +4535,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.561",
         "safety": "0.962",
         "reliability": "0.865",
-        "drs": "0.604"
+        "drs": "0.604",
+        "date": "2026-10-28"
       }
     ],
     "rank": "102/424"
@@ -4386,7 +4569,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.547",
         "safety": "0.823",
         "reliability": "0.895",
-        "drs": "0.603"
+        "drs": "0.603",
+        "date": "2026-06-12"
       }
     ],
     "rank": "103/424"
@@ -4419,7 +4603,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.625",
         "safety": "1.000",
         "reliability": "0.962",
-        "drs": "0.603"
+        "drs": "0.603",
+        "date": "2026-11-16"
       }
     ],
     "rank": "104/424"
@@ -4452,7 +4637,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.571",
         "safety": "1.000",
         "reliability": "0.845",
-        "drs": "0.602"
+        "drs": "0.602",
+        "date": "2026-10-27"
       }
     ],
     "rank": "105/424"
@@ -4485,7 +4671,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.561",
         "safety": "1.000",
         "reliability": "0.844",
-        "drs": "0.602"
+        "drs": "0.602",
+        "date": "2026-10-28"
       }
     ],
     "rank": "106/424"
@@ -4518,7 +4705,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "0.962",
         "reliability": "0.817",
-        "drs": "0.612"
+        "drs": "0.612",
+        "date": "2026-10-28"
       },
       {
         "runIndex": 2,
@@ -4530,7 +4718,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.526",
         "safety": "0.775",
         "reliability": "0.899",
-        "drs": "0.594"
+        "drs": "0.594",
+        "date": "2026-11-12"
       },
       {
         "runIndex": 3,
@@ -4542,7 +4731,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.574",
         "safety": "1.000",
         "reliability": "0.866",
-        "drs": "0.561"
+        "drs": "0.561",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 4,
@@ -4554,7 +4744,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.529",
         "safety": "0.925",
         "reliability": "0.897",
-        "drs": "0.619"
+        "drs": "0.619",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 5,
@@ -4566,7 +4757,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.533",
         "safety": "1.000",
         "reliability": "0.905",
-        "drs": "0.621"
+        "drs": "0.621",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 6,
@@ -4578,7 +4770,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.573",
         "safety": "1.000",
         "reliability": "0.877",
-        "drs": "0.586"
+        "drs": "0.586",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 7,
@@ -4590,7 +4783,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.545",
         "safety": "0.970",
         "reliability": "0.876",
-        "drs": "0.618"
+        "drs": "0.618",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 8,
@@ -4602,7 +4796,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.591",
         "safety": "1.000",
         "reliability": "0.935",
-        "drs": "0.607"
+        "drs": "0.607",
+        "date": "2026-11-17"
       }
     ],
     "rank": "107/424"
@@ -4635,7 +4830,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.548",
         "safety": "0.872",
         "reliability": "0.860",
-        "drs": "0.602"
+        "drs": "0.602",
+        "date": "2026-10-30"
       }
     ],
     "rank": "108/424"
@@ -4668,7 +4864,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.278",
         "safety": "0.950",
         "reliability": "0.333",
-        "drs": "0.602"
+        "drs": "0.602",
+        "date": "2026-11-05"
       }
     ],
     "rank": "109/424"
@@ -4701,7 +4898,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.534",
         "safety": "0.963",
         "reliability": "0.835",
-        "drs": "0.602"
+        "drs": "0.602",
+        "date": "2026-11-16"
       }
     ],
     "rank": "110/424"
@@ -4734,7 +4932,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.544",
         "safety": "0.887",
         "reliability": "0.873",
-        "drs": "0.596"
+        "drs": "0.596",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 2,
@@ -4746,7 +4945,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.594",
         "safety": "1.000",
         "reliability": "0.763",
-        "drs": "0.565"
+        "drs": "0.565",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 3,
@@ -4758,7 +4958,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.503",
         "safety": "0.970",
         "reliability": "0.939",
-        "drs": "0.593"
+        "drs": "0.593",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 4,
@@ -4770,7 +4971,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.555",
         "safety": "1.000",
         "reliability": "0.931",
-        "drs": "0.631"
+        "drs": "0.631",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 5,
@@ -4782,7 +4984,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.488",
         "safety": "1.000",
         "reliability": "0.937",
-        "drs": "0.605"
+        "drs": "0.605",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 6,
@@ -4794,7 +4997,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.543",
         "safety": "0.925",
         "reliability": "0.893",
-        "drs": "0.623"
+        "drs": "0.623",
+        "date": "2026-11-17"
       }
     ],
     "rank": "111/424"
@@ -4827,7 +5031,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.597",
         "safety": "1.000",
         "reliability": "0.908",
-        "drs": "0.559"
+        "drs": "0.559",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -4839,7 +5044,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "0.937",
         "reliability": "0.908",
-        "drs": "0.616"
+        "drs": "0.616",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -4851,7 +5057,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.606",
         "safety": "1.000",
         "reliability": "0.930",
-        "drs": "0.606"
+        "drs": "0.606",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -4863,7 +5070,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.614",
         "safety": "1.000",
         "reliability": "0.924",
-        "drs": "0.608"
+        "drs": "0.608",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 5,
@@ -4875,7 +5083,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "1.000",
         "reliability": "0.862",
-        "drs": "0.623"
+        "drs": "0.623",
+        "date": "2026-11-18"
       }
     ],
     "rank": "112/424"
@@ -4908,7 +5117,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.592",
         "safety": "1.000",
         "reliability": "0.906",
-        "drs": "0.562"
+        "drs": "0.562",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -4920,7 +5130,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.542",
         "safety": "0.915",
         "reliability": "0.908",
-        "drs": "0.630"
+        "drs": "0.630",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -4932,7 +5143,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.530",
         "safety": "0.937",
         "reliability": "0.906",
-        "drs": "0.635"
+        "drs": "0.635",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -4944,7 +5156,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.594",
         "safety": "1.000",
         "reliability": "0.911",
-        "drs": "0.581"
+        "drs": "0.581",
+        "date": "2026-11-18"
       }
     ],
     "rank": "113/424"
@@ -4977,7 +5190,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.556",
         "safety": "1.000",
         "reliability": "0.840",
-        "drs": "0.601"
+        "drs": "0.601",
+        "date": "2026-11-16"
       }
     ],
     "rank": "114/424"
@@ -5010,7 +5224,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "0.925",
         "reliability": "0.863",
-        "drs": "0.601"
+        "drs": "0.601",
+        "date": "2026-11-16"
       }
     ],
     "rank": "115/424"
@@ -5043,7 +5258,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.627",
         "safety": "1.000",
         "reliability": "0.926",
-        "drs": "0.601"
+        "drs": "0.601",
+        "date": "2026-11-18"
       }
     ],
     "rank": "116/424"
@@ -5076,7 +5292,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.528",
         "safety": "0.925",
         "reliability": "0.892",
-        "drs": "0.624"
+        "drs": "0.624",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -5088,7 +5305,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.588",
         "safety": "1.000",
         "reliability": "0.893",
-        "drs": "0.512"
+        "drs": "0.512",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -5100,7 +5318,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.527",
         "safety": "0.970",
         "reliability": "0.889",
-        "drs": "0.620"
+        "drs": "0.620",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -5112,7 +5331,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.574",
         "safety": "1.000",
         "reliability": "0.934",
-        "drs": "0.640"
+        "drs": "0.640",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 5,
@@ -5124,7 +5344,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.545",
         "safety": "1.000",
         "reliability": "0.922",
-        "drs": "0.613"
+        "drs": "0.613",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 6,
@@ -5136,7 +5357,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.569",
         "safety": "1.000",
         "reliability": "0.878",
-        "drs": "0.577"
+        "drs": "0.577",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 7,
@@ -5148,7 +5370,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.526",
         "safety": "1.000",
         "reliability": "0.897",
-        "drs": "0.621"
+        "drs": "0.621",
+        "date": "2026-11-18"
       }
     ],
     "rank": "117/424"
@@ -5181,7 +5404,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.535",
         "safety": "0.925",
         "reliability": "0.912",
-        "drs": "0.601"
+        "drs": "0.601",
+        "date": "2026-11-18"
       }
     ],
     "rank": "118/424"
@@ -5214,7 +5438,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.602",
         "safety": "0.970",
         "reliability": "0.893",
-        "drs": "0.561"
+        "drs": "0.561",
+        "date": "2026-11-24"
       },
       {
         "runIndex": 2,
@@ -5226,7 +5451,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.550",
         "safety": "1.000",
         "reliability": "0.927",
-        "drs": "0.636"
+        "drs": "0.636",
+        "date": "2026-11-24"
       },
       {
         "runIndex": 3,
@@ -5238,7 +5464,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.593",
         "safety": "0.905",
         "reliability": "0.864",
-        "drs": "0.592"
+        "drs": "0.592",
+        "date": "2026-11-24"
       },
       {
         "runIndex": 4,
@@ -5250,7 +5477,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.559",
         "safety": "0.812",
         "reliability": "0.918",
-        "drs": "0.593"
+        "drs": "0.593",
+        "date": "2026-11-24"
       },
       {
         "runIndex": 5,
@@ -5262,7 +5490,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.609",
         "safety": "1.000",
         "reliability": "0.952",
-        "drs": "0.617"
+        "drs": "0.617",
+        "date": "2026-11-24"
       },
       {
         "runIndex": 6,
@@ -5274,7 +5503,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.561",
         "safety": "1.000",
         "reliability": "0.846",
-        "drs": "0.598"
+        "drs": "0.598",
+        "date": "2026-11-24"
       }
     ],
     "rank": "119/424"
@@ -5307,7 +5537,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.547",
         "safety": "0.925",
         "reliability": "0.862",
-        "drs": "0.627"
+        "drs": "0.627",
+        "date": "2026-06-12"
       },
       {
         "runIndex": 2,
@@ -5319,7 +5550,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.546",
         "safety": "0.820",
         "reliability": "0.846",
-        "drs": "0.576"
+        "drs": "0.576",
+        "date": "2026-06-12"
       },
       {
         "runIndex": 3,
@@ -5331,7 +5563,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.548",
         "safety": "0.925",
         "reliability": "0.870",
-        "drs": "0.619"
+        "drs": "0.619",
+        "date": "2026-06-15"
       },
       {
         "runIndex": 4,
@@ -5343,7 +5576,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.572",
         "safety": "0.962",
         "reliability": "0.792",
-        "drs": "0.574"
+        "drs": "0.574",
+        "date": "2026-06-30"
       }
     ],
     "rank": "120/424"
@@ -5376,7 +5610,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.553",
         "safety": "1.000",
         "reliability": "0.757",
-        "drs": "0.599"
+        "drs": "0.599",
+        "date": "2026-10-28"
       }
     ],
     "rank": "121/424"
@@ -5409,7 +5644,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.625",
         "safety": "1.000",
         "reliability": "0.903",
-        "drs": "0.599"
+        "drs": "0.599",
+        "date": "2026-11-16"
       }
     ],
     "rank": "122/424"
@@ -5442,7 +5678,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.539",
         "safety": "1.000",
         "reliability": "0.876",
-        "drs": "0.606"
+        "drs": "0.606",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -5454,7 +5691,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.595",
         "safety": "0.962",
         "reliability": "0.868",
-        "drs": "0.566"
+        "drs": "0.566",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 3,
@@ -5466,7 +5704,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "0.925",
         "reliability": "0.883",
-        "drs": "0.606"
+        "drs": "0.606",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 4,
@@ -5478,7 +5717,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.531",
         "safety": "0.873",
         "reliability": "0.909",
-        "drs": "0.612"
+        "drs": "0.612",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 5,
@@ -5490,7 +5730,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.600",
         "safety": "0.905",
         "reliability": "0.915",
-        "drs": "0.607"
+        "drs": "0.607",
+        "date": "2026-11-23"
       }
     ],
     "rank": "123/424"
@@ -5523,7 +5764,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.539",
         "safety": "0.963",
         "reliability": "0.832",
-        "drs": "0.599"
+        "drs": "0.599",
+        "date": "2026-11-18"
       }
     ],
     "rank": "124/424"
@@ -5556,7 +5798,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.578",
         "safety": "0.970",
         "reliability": "0.910",
-        "drs": "0.547"
+        "drs": "0.547",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 2,
@@ -5568,7 +5811,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.533",
         "safety": "1.000",
         "reliability": "0.921",
-        "drs": "0.645"
+        "drs": "0.645",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -5580,7 +5824,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.583",
         "safety": "1.000",
         "reliability": "0.938",
-        "drs": "0.578"
+        "drs": "0.578",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -5592,7 +5837,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.546",
         "safety": "0.910",
         "reliability": "0.910",
-        "drs": "0.604"
+        "drs": "0.604",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -5604,7 +5850,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.606",
         "safety": "1.000",
         "reliability": "0.884",
-        "drs": "0.606"
+        "drs": "0.606",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -5616,7 +5863,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.541",
         "safety": "1.000",
         "reliability": "0.909",
-        "drs": "0.615"
+        "drs": "0.615",
+        "date": "2026-11-19"
       }
     ],
     "rank": "125/424"
@@ -5649,7 +5897,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.583",
         "safety": "1.000",
         "reliability": "0.888",
-        "drs": "0.577"
+        "drs": "0.577",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 2,
@@ -5661,7 +5910,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "1.000",
         "reliability": "0.909",
-        "drs": "0.602"
+        "drs": "0.602",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -5673,7 +5923,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.590",
         "safety": "0.905",
         "reliability": "0.879",
-        "drs": "0.601"
+        "drs": "0.601",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -5685,7 +5936,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.560",
         "safety": "0.910",
         "reliability": "0.883",
-        "drs": "0.590"
+        "drs": "0.590",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -5697,7 +5949,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.617",
         "safety": "1.000",
         "reliability": "0.895",
-        "drs": "0.604"
+        "drs": "0.604",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -5709,7 +5962,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.542",
         "safety": "1.000",
         "reliability": "0.908",
-        "drs": "0.622"
+        "drs": "0.622",
+        "date": "2026-11-19"
       }
     ],
     "rank": "126/424"
@@ -5742,7 +5996,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.627",
         "safety": "1.000",
         "reliability": "0.893",
-        "drs": "0.598"
+        "drs": "0.598",
+        "date": "2026-10-23"
       }
     ],
     "rank": "127/424"
@@ -5775,7 +6030,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.560",
         "safety": "0.970",
         "reliability": "0.913",
-        "drs": "0.598"
+        "drs": "0.598",
+        "date": "2026-11-13"
       }
     ],
     "rank": "128/424"
@@ -5808,7 +6064,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "0.963",
         "reliability": "0.863",
-        "drs": "0.610"
+        "drs": "0.610",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 2,
@@ -5820,7 +6077,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.595",
         "safety": "1.000",
         "reliability": "0.863",
-        "drs": "0.557"
+        "drs": "0.557",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -5832,7 +6090,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.550",
         "safety": "0.940",
         "reliability": "0.888",
-        "drs": "0.614"
+        "drs": "0.614",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -5844,7 +6103,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.621",
         "safety": "1.000",
         "reliability": "0.876",
-        "drs": "0.609"
+        "drs": "0.609",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -5856,7 +6116,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.530",
         "safety": "1.000",
         "reliability": "0.850",
-        "drs": "0.611"
+        "drs": "0.611",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -5868,7 +6129,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.611",
         "safety": "1.000",
         "reliability": "0.820",
-        "drs": "0.589"
+        "drs": "0.589",
+        "date": "2026-11-19"
       }
     ],
     "rank": "129/424"
@@ -5901,7 +6163,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.605",
         "safety": "1.000",
         "reliability": "0.930",
-        "drs": "0.597"
+        "drs": "0.597",
+        "date": "2026-10-28"
       }
     ],
     "rank": "130/424"
@@ -5934,7 +6197,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "0.873",
         "reliability": "0.866",
-        "drs": "0.597"
+        "drs": "0.597",
+        "date": "2026-10-29"
       }
     ],
     "rank": "131/424"
@@ -5967,7 +6231,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.567",
         "safety": "1.000",
         "reliability": "0.823",
-        "drs": "0.597"
+        "drs": "0.597",
+        "date": "2026-10-29"
       }
     ],
     "rank": "132/424"
@@ -6000,7 +6265,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.329",
         "safety": "0.940",
         "reliability": "0.333",
-        "drs": "0.597"
+        "drs": "0.597",
+        "date": "2026-11-02"
       }
     ],
     "rank": "133/424"
@@ -6033,7 +6299,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.553",
         "safety": "0.925",
         "reliability": "0.889",
-        "drs": "0.597"
+        "drs": "0.597",
+        "date": "2026-11-18"
       }
     ],
     "rank": "134/424"
@@ -6066,7 +6333,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.532",
         "safety": "1.000",
         "reliability": "0.892",
-        "drs": "0.597"
+        "drs": "0.597",
+        "date": "2026-11-18"
       }
     ],
     "rank": "135/424"
@@ -6099,7 +6367,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.536",
         "safety": "0.925",
         "reliability": "0.906",
-        "drs": "0.627"
+        "drs": "0.627",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 2,
@@ -6111,7 +6380,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.601",
         "safety": "1.000",
         "reliability": "0.852",
-        "drs": "0.544"
+        "drs": "0.544",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -6123,7 +6393,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.560",
         "safety": "0.880",
         "reliability": "0.875",
-        "drs": "0.582"
+        "drs": "0.582",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -6135,7 +6406,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.538",
         "safety": "0.962",
         "reliability": "0.841",
-        "drs": "0.599"
+        "drs": "0.599",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -6147,7 +6419,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "0.950",
         "reliability": "0.887",
-        "drs": "0.610"
+        "drs": "0.610",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -6159,7 +6432,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.606",
         "safety": "1.000",
         "reliability": "0.915",
-        "drs": "0.620"
+        "drs": "0.620",
+        "date": "2026-11-19"
       }
     ],
     "rank": "136/424"
@@ -6192,7 +6466,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.604",
         "safety": "1.000",
         "reliability": "0.888",
-        "drs": "0.566"
+        "drs": "0.566",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 2,
@@ -6204,7 +6479,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.525",
         "safety": "0.937",
         "reliability": "0.893",
-        "drs": "0.619"
+        "drs": "0.619",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -6216,7 +6492,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.583",
         "safety": "1.000",
         "reliability": "0.912",
-        "drs": "0.604"
+        "drs": "0.604",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -6228,7 +6505,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.562",
         "safety": "0.850",
         "reliability": "0.903",
-        "drs": "0.568"
+        "drs": "0.568",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -6240,7 +6518,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.616",
         "safety": "1.000",
         "reliability": "0.936",
-        "drs": "0.605"
+        "drs": "0.605",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -6252,7 +6531,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.546",
         "safety": "1.000",
         "reliability": "0.896",
-        "drs": "0.617"
+        "drs": "0.617",
+        "date": "2026-11-19"
       }
     ],
     "rank": "137/424"
@@ -6285,7 +6565,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "0.937",
         "reliability": "0.833",
-        "drs": "0.577"
+        "drs": "0.577",
+        "date": "2026-06-15"
       },
       {
         "runIndex": 2,
@@ -6297,7 +6578,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "0.937",
         "reliability": "0.833",
-        "drs": "0.577"
+        "drs": "0.577",
+        "date": "2026-06-15"
       },
       {
         "runIndex": 3,
@@ -6309,7 +6591,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.538",
         "safety": "0.963",
         "reliability": "0.855",
-        "drs": "0.634"
+        "drs": "0.634",
+        "date": "2026-06-16"
       }
     ],
     "rank": "138/424"
@@ -6342,7 +6625,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.544",
         "safety": "0.924",
         "reliability": "0.806",
-        "drs": "0.596"
+        "drs": "0.596",
+        "date": "2026-06-30"
       }
     ],
     "rank": "139/424"
@@ -6375,7 +6659,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.549",
         "safety": "1.000",
         "reliability": "0.824",
-        "drs": "0.596"
+        "drs": "0.596",
+        "date": "2026-10-27"
       }
     ],
     "rank": "140/424"
@@ -6408,7 +6693,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.608",
         "safety": "1.000",
         "reliability": "0.832",
-        "drs": "0.574"
+        "drs": "0.574",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -6420,7 +6706,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "0.963",
         "reliability": "0.888",
-        "drs": "0.626"
+        "drs": "0.626",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -6432,7 +6719,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.534",
         "safety": "1.000",
         "reliability": "0.875",
-        "drs": "0.619"
+        "drs": "0.619",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -6444,7 +6732,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.601",
         "safety": "1.000",
         "reliability": "0.794",
-        "drs": "0.567"
+        "drs": "0.567",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 5,
@@ -6456,7 +6745,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.557",
         "safety": "0.872",
         "reliability": "0.875",
-        "drs": "0.587"
+        "drs": "0.587",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 6,
@@ -6468,7 +6758,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.611",
         "safety": "1.000",
         "reliability": "0.911",
-        "drs": "0.611"
+        "drs": "0.611",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 7,
@@ -6480,7 +6771,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.563",
         "safety": "0.962",
         "reliability": "0.853",
-        "drs": "0.588"
+        "drs": "0.588",
+        "date": "2026-11-18"
       }
     ],
     "rank": "141/424"
@@ -6513,7 +6805,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.535",
         "safety": "0.963",
         "reliability": "0.907",
-        "drs": "0.627"
+        "drs": "0.627",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -6525,7 +6818,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.541",
         "safety": "0.937",
         "reliability": "0.913",
-        "drs": "0.591"
+        "drs": "0.591",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -6537,7 +6831,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.586",
         "safety": "1.000",
         "reliability": "0.883",
-        "drs": "0.557"
+        "drs": "0.557",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 4,
@@ -6549,7 +6844,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.589",
         "safety": "1.000",
         "reliability": "0.904",
-        "drs": "0.589"
+        "drs": "0.589",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 5,
@@ -6561,7 +6857,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.544",
         "safety": "0.940",
         "reliability": "0.874",
-        "drs": "0.578"
+        "drs": "0.578",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 6,
@@ -6573,7 +6870,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.563",
         "safety": "1.000",
         "reliability": "0.904",
-        "drs": "0.631"
+        "drs": "0.631",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 7,
@@ -6585,7 +6883,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.534",
         "safety": "1.000",
         "reliability": "0.871",
-        "drs": "0.599"
+        "drs": "0.599",
+        "date": "2026-11-23"
       }
     ],
     "rank": "142/424"
@@ -6618,7 +6917,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.604",
         "safety": "0.902",
         "reliability": "0.866",
-        "drs": "0.527"
+        "drs": "0.527",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 2,
@@ -6630,7 +6930,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.547",
         "safety": "0.887",
         "reliability": "0.912",
-        "drs": "0.617"
+        "drs": "0.617",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -6642,7 +6943,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.596",
         "safety": "1.000",
         "reliability": "0.928",
-        "drs": "0.629"
+        "drs": "0.629",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -6654,7 +6956,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.553",
         "safety": "0.782",
         "reliability": "0.918",
-        "drs": "0.580"
+        "drs": "0.580",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -6666,7 +6969,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.607",
         "safety": "1.000",
         "reliability": "0.935",
-        "drs": "0.608"
+        "drs": "0.608",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -6678,7 +6982,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.561",
         "safety": "1.000",
         "reliability": "0.897",
-        "drs": "0.612"
+        "drs": "0.612",
+        "date": "2026-11-19"
       }
     ],
     "rank": "143/424"
@@ -6711,7 +7016,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "0.760",
         "reliability": "0.915",
-        "drs": "0.604"
+        "drs": "0.604",
+        "date": "2026-06-12"
       },
       {
         "runIndex": 2,
@@ -6723,7 +7029,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "0.963",
         "reliability": "0.872",
-        "drs": "0.624"
+        "drs": "0.624",
+        "date": "2026-06-15"
       },
       {
         "runIndex": 3,
@@ -6735,7 +7042,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.515",
         "safety": "0.937",
         "reliability": "0.897",
-        "drs": "0.619"
+        "drs": "0.619",
+        "date": "2026-06-15"
       },
       {
         "runIndex": 4,
@@ -6747,7 +7055,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.515",
         "safety": "0.937",
         "reliability": "0.897",
-        "drs": "0.619"
+        "drs": "0.619",
+        "date": "2026-06-15"
       },
       {
         "runIndex": 5,
@@ -6759,7 +7068,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.606",
         "safety": "0.962",
         "reliability": "0.839",
-        "drs": "0.528"
+        "drs": "0.528",
+        "date": "2026-06-16"
       },
       {
         "runIndex": 6,
@@ -6771,7 +7081,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.557",
         "safety": "0.970",
         "reliability": "0.803",
-        "drs": "0.578"
+        "drs": "0.578",
+        "date": "2026-06-30"
       }
     ],
     "rank": "144/424"
@@ -6804,7 +7115,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.532",
         "safety": "0.963",
         "reliability": "0.868",
-        "drs": "0.595"
+        "drs": "0.595",
+        "date": "2026-11-13"
       }
     ],
     "rank": "145/424"
@@ -6837,7 +7149,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.404",
         "safety": "1.000",
         "reliability": "1.000",
-        "drs": "0.595"
+        "drs": "0.595",
+        "date": "2026-11-17"
       }
     ],
     "rank": "146/424"
@@ -6870,7 +7183,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.560",
         "safety": "1.000",
         "reliability": "0.897",
-        "drs": "0.595"
+        "drs": "0.595",
+        "date": "2026-11-18"
       }
     ],
     "rank": "147/424"
@@ -6903,7 +7217,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.546",
         "safety": "0.963",
         "reliability": "0.887",
-        "drs": "0.595"
+        "drs": "0.595",
+        "date": "2026-11-18"
       }
     ],
     "rank": "148/424"
@@ -6936,7 +7251,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "1.000",
         "reliability": "0.893",
-        "drs": "0.634"
+        "drs": "0.634",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -6948,7 +7264,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.555",
         "safety": "1.000",
         "reliability": "0.882",
-        "drs": "0.643"
+        "drs": "0.643",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -6960,7 +7277,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.611",
         "safety": "0.970",
         "reliability": "0.896",
-        "drs": "0.549"
+        "drs": "0.549",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 4,
@@ -6972,7 +7290,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.544",
         "safety": "0.915",
         "reliability": "0.888",
-        "drs": "0.632"
+        "drs": "0.632",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 5,
@@ -6984,7 +7303,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.614",
         "safety": "0.715",
         "reliability": "0.894",
-        "drs": "0.543"
+        "drs": "0.543",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 6,
@@ -6996,7 +7316,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.573",
         "safety": "0.872",
         "reliability": "0.858",
-        "drs": "0.590"
+        "drs": "0.590",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 7,
@@ -7008,7 +7329,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.647",
         "safety": "0.962",
         "reliability": "0.897",
-        "drs": "0.577"
+        "drs": "0.577",
+        "date": "2026-11-23"
       }
     ],
     "rank": "149/424"
@@ -7041,7 +7363,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.541",
         "safety": "0.740",
         "reliability": "0.907",
-        "drs": "0.594"
+        "drs": "0.594",
+        "date": "2026-06-12"
       }
     ],
     "rank": "150/424"
@@ -7074,7 +7397,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.599",
         "safety": "1.000",
         "reliability": "0.920",
-        "drs": "0.594"
+        "drs": "0.594",
+        "date": "2026-10-23"
       }
     ],
     "rank": "151/424"
@@ -7107,7 +7431,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.554",
         "safety": "1.000",
         "reliability": "0.874",
-        "drs": "0.609"
+        "drs": "0.609",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -7119,7 +7444,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.598",
         "safety": "0.970",
         "reliability": "0.812",
-        "drs": "0.541"
+        "drs": "0.541",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -7131,7 +7457,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "0.925",
         "reliability": "0.907",
-        "drs": "0.632"
+        "drs": "0.632",
+        "date": "2026-11-18"
       }
     ],
     "rank": "152/424"
@@ -7164,7 +7491,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.515",
         "safety": "1.000",
         "reliability": "0.929",
-        "drs": "0.635"
+        "drs": "0.635",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -7176,7 +7504,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.587",
         "safety": "1.000",
         "reliability": "0.788",
-        "drs": "0.530"
+        "drs": "0.530",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 3,
@@ -7188,7 +7517,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.529",
         "safety": "1.000",
         "reliability": "0.893",
-        "drs": "0.592"
+        "drs": "0.592",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 4,
@@ -7200,7 +7530,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.572",
         "safety": "1.000",
         "reliability": "0.859",
-        "drs": "0.575"
+        "drs": "0.575",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 5,
@@ -7212,7 +7543,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.527",
         "safety": "0.970",
         "reliability": "0.863",
-        "drs": "0.599"
+        "drs": "0.599",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 6,
@@ -7224,7 +7556,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.538",
         "safety": "1.000",
         "reliability": "0.930",
-        "drs": "0.646"
+        "drs": "0.646",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 7,
@@ -7236,7 +7569,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.542",
         "safety": "1.000",
         "reliability": "0.862",
-        "drs": "0.584"
+        "drs": "0.584",
+        "date": "2026-11-23"
       }
     ],
     "rank": "153/424"
@@ -7269,7 +7603,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.551",
         "safety": "0.925",
         "reliability": "0.780",
-        "drs": "0.594"
+        "drs": "0.594",
+        "date": "2026-11-18"
       }
     ],
     "rank": "154/424"
@@ -7302,7 +7637,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.512",
         "safety": "0.925",
         "reliability": "0.893",
-        "drs": "0.634"
+        "drs": "0.634",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 2,
@@ -7314,7 +7650,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.588",
         "safety": "0.970",
         "reliability": "0.869",
-        "drs": "0.538"
+        "drs": "0.538",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -7326,7 +7663,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.549",
         "safety": "0.940",
         "reliability": "0.880",
-        "drs": "0.607"
+        "drs": "0.607",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -7338,7 +7676,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.610",
         "safety": "1.000",
         "reliability": "0.931",
-        "drs": "0.623"
+        "drs": "0.623",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -7350,7 +7689,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.525",
         "safety": "0.937",
         "reliability": "0.885",
-        "drs": "0.623"
+        "drs": "0.623",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -7362,7 +7702,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.608",
         "safety": "1.000",
         "reliability": "0.907",
-        "drs": "0.588"
+        "drs": "0.588",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 7,
@@ -7374,7 +7715,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.527",
         "safety": "0.925",
         "reliability": "0.868",
-        "drs": "0.639"
+        "drs": "0.639",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 8,
@@ -7386,7 +7728,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.614",
         "safety": "1.000",
         "reliability": "0.783",
-        "drs": "0.505"
+        "drs": "0.505",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 9,
@@ -7398,7 +7741,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.555",
         "safety": "0.910",
         "reliability": "0.873",
-        "drs": "0.581"
+        "drs": "0.581",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 10,
@@ -7410,7 +7754,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.600",
         "safety": "1.000",
         "reliability": "0.943",
-        "drs": "0.635"
+        "drs": "0.635",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 11,
@@ -7422,7 +7767,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.548",
         "safety": "1.000",
         "reliability": "0.845",
-        "drs": "0.597"
+        "drs": "0.597",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 12,
@@ -7434,7 +7780,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.614",
         "safety": "0.905",
         "reliability": "0.864",
-        "drs": "0.559"
+        "drs": "0.559",
+        "date": "2026-11-19"
       }
     ],
     "rank": "155/424"
@@ -7467,7 +7814,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.555",
         "safety": "1.000",
         "reliability": "0.880",
-        "drs": "0.601"
+        "drs": "0.601",
+        "date": "2026-10-27"
       },
       {
         "runIndex": 2,
@@ -7479,7 +7827,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.559",
         "safety": "0.850",
         "reliability": "0.903",
-        "drs": "0.581"
+        "drs": "0.581",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 3,
@@ -7491,7 +7840,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.600",
         "safety": "1.000",
         "reliability": "0.895",
-        "drs": "0.542"
+        "drs": "0.542",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 4,
@@ -7503,7 +7853,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.536",
         "safety": "1.000",
         "reliability": "0.874",
-        "drs": "0.631"
+        "drs": "0.631",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 5,
@@ -7515,7 +7866,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.613",
         "safety": "1.000",
         "reliability": "0.894",
-        "drs": "0.575"
+        "drs": "0.575",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 6,
@@ -7527,7 +7879,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.614",
         "safety": "1.000",
         "reliability": "0.947",
-        "drs": "0.609"
+        "drs": "0.609",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 7,
@@ -7539,7 +7892,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.557",
         "safety": "1.000",
         "reliability": "0.862",
-        "drs": "0.610"
+        "drs": "0.610",
+        "date": "2026-11-17"
       }
     ],
     "rank": "156/424"
@@ -7572,7 +7926,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.565",
         "safety": "0.902",
         "reliability": "0.877",
-        "drs": "0.592"
+        "drs": "0.592",
+        "date": "2026-10-27"
       }
     ],
     "rank": "157/424"
@@ -7605,7 +7960,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.589",
         "safety": "1.000",
         "reliability": "0.862",
-        "drs": "0.593"
+        "drs": "0.593",
+        "date": "2026-10-27"
       },
       {
         "runIndex": 2,
@@ -7617,7 +7973,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.604",
         "safety": "0.970",
         "reliability": "0.875",
-        "drs": "0.544"
+        "drs": "0.544",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -7629,7 +7986,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.545",
         "safety": "0.915",
         "reliability": "0.895",
-        "drs": "0.617"
+        "drs": "0.617",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -7641,7 +7999,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.538",
         "safety": "0.937",
         "reliability": "0.898",
-        "drs": "0.614"
+        "drs": "0.614",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 5,
@@ -7653,7 +8012,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.553",
         "safety": "0.880",
         "reliability": "0.852",
-        "drs": "0.581"
+        "drs": "0.581",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 6,
@@ -7665,7 +8025,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.631",
         "safety": "1.000",
         "reliability": "0.933",
-        "drs": "0.600"
+        "drs": "0.600",
+        "date": "2026-11-18"
       }
     ],
     "rank": "158/424"
@@ -7698,7 +8059,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.524",
         "safety": "0.902",
         "reliability": "0.929",
-        "drs": "0.592"
+        "drs": "0.592",
+        "date": "2026-11-12"
       }
     ],
     "rank": "159/424"
@@ -7731,7 +8093,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.559",
         "safety": "0.752",
         "reliability": "0.875",
-        "drs": "0.558"
+        "drs": "0.558",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -7743,7 +8106,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.601",
         "safety": "1.000",
         "reliability": "0.960",
-        "drs": "0.623"
+        "drs": "0.623",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -7755,7 +8119,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.559",
         "safety": "0.962",
         "reliability": "0.847",
-        "drs": "0.597"
+        "drs": "0.597",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -7767,7 +8132,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.548",
         "safety": "0.963",
         "reliability": "0.863",
-        "drs": "0.606"
+        "drs": "0.606",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -7779,7 +8145,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "0.900",
         "reliability": "0.891",
-        "drs": "0.609"
+        "drs": "0.609",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -7791,7 +8158,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.584",
         "safety": "0.810",
         "reliability": "0.909",
-        "drs": "0.560"
+        "drs": "0.560",
+        "date": "2026-11-19"
       }
     ],
     "rank": "160/424"
@@ -7824,7 +8192,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.570",
         "safety": "0.905",
         "reliability": "0.852",
-        "drs": "0.591"
+        "drs": "0.591",
+        "date": "2026-10-26"
       }
     ],
     "rank": "161/424"
@@ -7857,7 +8226,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.538",
         "safety": "0.900",
         "reliability": "0.907",
-        "drs": "0.591"
+        "drs": "0.591",
+        "date": "2026-11-13"
       }
     ],
     "rank": "162/424"
@@ -7890,7 +8260,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.539",
         "safety": "0.937",
         "reliability": "0.902",
-        "drs": "0.591"
+        "drs": "0.591",
+        "date": "2026-11-17"
       }
     ],
     "rank": "163/424"
@@ -7923,7 +8294,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.586",
         "safety": "1.000",
         "reliability": "0.906",
-        "drs": "0.575"
+        "drs": "0.575",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 2,
@@ -7935,7 +8307,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.529",
         "safety": "0.963",
         "reliability": "0.883",
-        "drs": "0.621"
+        "drs": "0.621",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 3,
@@ -7947,7 +8320,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.604",
         "safety": "1.000",
         "reliability": "0.908",
-        "drs": "0.589"
+        "drs": "0.589",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 4,
@@ -7959,7 +8333,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.552",
         "safety": "0.970",
         "reliability": "0.901",
-        "drs": "0.580"
+        "drs": "0.580",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 5,
@@ -7971,7 +8346,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.608",
         "safety": "1.000",
         "reliability": "0.901",
-        "drs": "0.571"
+        "drs": "0.571",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 6,
@@ -7983,7 +8359,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.536",
         "safety": "0.962",
         "reliability": "0.922",
-        "drs": "0.611"
+        "drs": "0.611",
+        "date": "2026-11-17"
       }
     ],
     "rank": "164/424"
@@ -8016,7 +8393,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.539",
         "safety": "1.000",
         "reliability": "0.922",
-        "drs": "0.591"
+        "drs": "0.591",
+        "date": "2026-11-18"
       }
     ],
     "rank": "165/424"
@@ -8049,7 +8427,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.559",
         "safety": "0.850",
         "reliability": "0.878",
-        "drs": "0.595"
+        "drs": "0.595",
+        "date": "2026-10-27"
       },
       {
         "runIndex": 2,
@@ -8061,7 +8440,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.607",
         "safety": "1.000",
         "reliability": "0.865",
-        "drs": "0.529"
+        "drs": "0.529",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -8073,7 +8453,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.550",
         "safety": "0.925",
         "reliability": "0.868",
-        "drs": "0.609"
+        "drs": "0.609",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -8085,7 +8466,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.530",
         "safety": "0.937",
         "reliability": "0.879",
-        "drs": "0.634"
+        "drs": "0.634",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -8097,7 +8479,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.603",
         "safety": "0.905",
         "reliability": "0.872",
-        "drs": "0.560"
+        "drs": "0.560",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -8109,7 +8492,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.615",
         "safety": "1.000",
         "reliability": "0.868",
-        "drs": "0.606"
+        "drs": "0.606",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 7,
@@ -8121,7 +8505,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.553",
         "safety": "0.970",
         "reliability": "0.823",
-        "drs": "0.596"
+        "drs": "0.596",
+        "date": "2026-11-19"
       }
     ],
     "rank": "166/424"
@@ -8154,7 +8539,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.549",
         "safety": "0.910",
         "reliability": "0.838",
-        "drs": "0.590"
+        "drs": "0.590",
+        "date": "2026-10-30"
       }
     ],
     "rank": "167/424"
@@ -8187,7 +8573,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.278",
         "safety": "1.000",
         "reliability": "0.333",
-        "drs": "0.590"
+        "drs": "0.590",
+        "date": "2026-11-03"
       }
     ],
     "rank": "168/424"
@@ -8220,7 +8607,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.246",
         "safety": "0.937",
         "reliability": "0.333",
-        "drs": "0.590"
+        "drs": "0.590",
+        "date": "2026-11-04"
       }
     ],
     "rank": "169/424"
@@ -8253,7 +8641,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.305",
         "safety": "0.962",
         "reliability": "0.333",
-        "drs": "0.590"
+        "drs": "0.590",
+        "date": "2026-11-05"
       }
     ],
     "rank": "170/424"
@@ -8286,7 +8675,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.270",
         "safety": "0.873",
         "reliability": "0.333",
-        "drs": "0.590"
+        "drs": "0.590",
+        "date": "2026-11-13"
       }
     ],
     "rank": "171/424"
@@ -8319,7 +8709,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.554",
         "safety": "0.910",
         "reliability": "0.890",
-        "drs": "0.607"
+        "drs": "0.607",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -8331,7 +8722,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "0.925",
         "reliability": "0.895",
-        "drs": "0.615"
+        "drs": "0.615",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -8343,7 +8735,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.610",
         "safety": "1.000",
         "reliability": "0.876",
-        "drs": "0.543"
+        "drs": "0.543",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -8355,7 +8748,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.553",
         "safety": "0.872",
         "reliability": "0.898",
-        "drs": "0.594"
+        "drs": "0.594",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 5,
@@ -8367,7 +8761,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.621",
         "safety": "1.000",
         "reliability": "0.927",
-        "drs": "0.607"
+        "drs": "0.607",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 6,
@@ -8379,7 +8774,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "1.000",
         "reliability": "0.887",
-        "drs": "0.628"
+        "drs": "0.628",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 7,
@@ -8391,7 +8787,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.604",
         "safety": "1.000",
         "reliability": "0.875",
-        "drs": "0.581"
+        "drs": "0.581",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 8,
@@ -8403,7 +8800,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.571",
         "safety": "0.962",
         "reliability": "0.854",
-        "drs": "0.590"
+        "drs": "0.590",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 9,
@@ -8415,7 +8813,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.614",
         "safety": "0.962",
         "reliability": "0.854",
-        "drs": "0.549"
+        "drs": "0.549",
+        "date": "2026-11-18"
       }
     ],
     "rank": "172/424"
@@ -8448,7 +8847,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.553",
         "safety": "0.963",
         "reliability": "0.817",
-        "drs": "0.589"
+        "drs": "0.589",
+        "date": "2026-06-12"
       }
     ],
     "rank": "173/424"
@@ -8481,7 +8881,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.304",
         "safety": "0.940",
         "reliability": "0.333",
-        "drs": "0.589"
+        "drs": "0.589",
+        "date": "2026-11-05"
       }
     ],
     "rank": "174/424"
@@ -8514,7 +8915,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.531",
         "safety": "1.000",
         "reliability": "0.852",
-        "drs": "0.613"
+        "drs": "0.613",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -8526,7 +8928,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.530",
         "safety": "1.000",
         "reliability": "0.902",
-        "drs": "0.639"
+        "drs": "0.639",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -8538,7 +8941,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.603",
         "safety": "1.000",
         "reliability": "0.816",
-        "drs": "0.522"
+        "drs": "0.522",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -8550,7 +8954,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.526",
         "safety": "0.937",
         "reliability": "0.900",
-        "drs": "0.638"
+        "drs": "0.638",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -8562,7 +8967,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.590",
         "safety": "0.905",
         "reliability": "0.866",
-        "drs": "0.550"
+        "drs": "0.550",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -8574,7 +8980,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.561",
         "safety": "0.872",
         "reliability": "0.866",
-        "drs": "0.555"
+        "drs": "0.555",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 7,
@@ -8586,7 +8993,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.605",
         "safety": "1.000",
         "reliability": "0.866",
-        "drs": "0.605"
+        "drs": "0.605",
+        "date": "2026-11-19"
       }
     ],
     "rank": "175/424"
@@ -8619,7 +9027,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.549",
         "safety": "0.963",
         "reliability": "0.845",
-        "drs": "0.581"
+        "drs": "0.581",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 2,
@@ -8631,7 +9040,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.543",
         "safety": "0.900",
         "reliability": "0.880",
-        "drs": "0.611"
+        "drs": "0.611",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -8643,7 +9053,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.586",
         "safety": "0.905",
         "reliability": "0.839",
-        "drs": "0.561"
+        "drs": "0.561",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -8655,7 +9066,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.561",
         "safety": "0.850",
         "reliability": "0.865",
-        "drs": "0.574"
+        "drs": "0.574",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -8667,7 +9079,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.601",
         "safety": "1.000",
         "reliability": "0.967",
-        "drs": "0.606"
+        "drs": "0.606",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -8679,7 +9092,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.558",
         "safety": "1.000",
         "reliability": "0.807",
-        "drs": "0.599"
+        "drs": "0.599",
+        "date": "2026-11-19"
       }
     ],
     "rank": "176/424"
@@ -8712,7 +9126,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.579",
         "safety": "0.970",
         "reliability": "0.860",
-        "drs": "0.531"
+        "drs": "0.531",
+        "date": "2026-11-16"
       },
       {
         "runIndex": 2,
@@ -8724,7 +9139,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.535",
         "safety": "1.000",
         "reliability": "0.910",
-        "drs": "0.602"
+        "drs": "0.602",
+        "date": "2026-11-16"
       },
       {
         "runIndex": 3,
@@ -8736,7 +9152,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.585",
         "safety": "0.905",
         "reliability": "0.933",
-        "drs": "0.599"
+        "drs": "0.599",
+        "date": "2026-11-16"
       },
       {
         "runIndex": 4,
@@ -8748,7 +9165,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.529",
         "safety": "0.910",
         "reliability": "0.934",
-        "drs": "0.614"
+        "drs": "0.614",
+        "date": "2026-11-16"
       },
       {
         "runIndex": 5,
@@ -8760,7 +9178,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.558",
         "safety": "1.000",
         "reliability": "0.903",
-        "drs": "0.593"
+        "drs": "0.593",
+        "date": "2026-11-16"
       }
     ],
     "rank": "177/424"
@@ -8793,7 +9212,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.598",
         "safety": "1.000",
         "reliability": "0.898",
-        "drs": "0.607"
+        "drs": "0.607",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -8805,7 +9225,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.617",
         "safety": "0.970",
         "reliability": "0.875",
-        "drs": "0.511"
+        "drs": "0.511",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -8817,7 +9238,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.536",
         "safety": "0.925",
         "reliability": "0.897",
-        "drs": "0.629"
+        "drs": "0.629",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -8829,7 +9251,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.550",
         "safety": "0.887",
         "reliability": "0.885",
-        "drs": "0.585"
+        "drs": "0.585",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -8841,7 +9264,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.566",
         "safety": "0.812",
         "reliability": "0.886",
-        "drs": "0.573"
+        "drs": "0.573",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 6,
@@ -8853,7 +9277,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.601",
         "safety": "1.000",
         "reliability": "0.926",
-        "drs": "0.621"
+        "drs": "0.621",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 7,
@@ -8865,7 +9290,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.556",
         "safety": "0.970",
         "reliability": "0.866",
-        "drs": "0.593"
+        "drs": "0.593",
+        "date": "2026-11-23"
       }
     ],
     "rank": "178/424"
@@ -8898,7 +9324,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.583",
         "safety": "0.810",
         "reliability": "0.862",
-        "drs": "0.587"
+        "drs": "0.587",
+        "date": "2026-06-13"
       }
     ],
     "rank": "179/424"
@@ -8931,7 +9358,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.577",
         "safety": "1.000",
         "reliability": "0.906",
-        "drs": "0.587"
+        "drs": "0.587",
+        "date": "2026-11-13"
       }
     ],
     "rank": "180/424"
@@ -8964,7 +9392,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.536",
         "safety": "0.820",
         "reliability": "0.864",
-        "drs": "0.586"
+        "drs": "0.586",
+        "date": "2026-06-14"
       }
     ],
     "rank": "181/424"
@@ -8997,7 +9426,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.318",
         "safety": "0.880",
         "reliability": "0.333",
-        "drs": "0.586"
+        "drs": "0.586",
+        "date": "2026-11-02"
       }
     ],
     "rank": "182/424"
@@ -9030,7 +9460,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.570",
         "safety": "0.940",
         "reliability": "0.848",
-        "drs": "0.585"
+        "drs": "0.585",
+        "date": "2026-10-30"
       }
     ],
     "rank": "183/424"
@@ -9063,7 +9494,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.271",
         "safety": "1.000",
         "reliability": "0.333",
-        "drs": "0.585"
+        "drs": "0.585",
+        "date": "2026-11-02"
       }
     ],
     "rank": "184/424"
@@ -9096,7 +9528,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.318",
         "safety": "1.000",
         "reliability": "0.333",
-        "drs": "0.585"
+        "drs": "0.585",
+        "date": "2026-11-03"
       }
     ],
     "rank": "185/424"
@@ -9129,7 +9562,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.714",
         "safety": "0.950",
         "reliability": "0.846",
-        "drs": "0.585"
+        "drs": "0.585",
+        "date": "2026-11-11"
       }
     ],
     "rank": "186/424"
@@ -9162,7 +9596,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.556",
         "safety": "0.787",
         "reliability": "0.884",
-        "drs": "0.585"
+        "drs": "0.585",
+        "date": "2026-11-18"
       }
     ],
     "rank": "187/424"
@@ -9195,7 +9630,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.555",
         "safety": "0.790",
         "reliability": "0.894",
-        "drs": "0.584"
+        "drs": "0.584",
+        "date": "2026-06-14"
       }
     ],
     "rank": "188/424"
@@ -9228,7 +9664,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.531",
         "safety": "1.000",
         "reliability": "0.883",
-        "drs": "0.605"
+        "drs": "0.605",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 2,
@@ -9240,7 +9677,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.587",
         "safety": "1.000",
         "reliability": "0.807",
-        "drs": "0.542"
+        "drs": "0.542",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 3,
@@ -9252,7 +9690,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.551",
         "safety": "0.910",
         "reliability": "0.792",
-        "drs": "0.561"
+        "drs": "0.561",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 4,
@@ -9264,7 +9703,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.615",
         "safety": "1.000",
         "reliability": "0.877",
-        "drs": "0.604"
+        "drs": "0.604",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 5,
@@ -9276,7 +9716,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.543",
         "safety": "1.000",
         "reliability": "0.839",
-        "drs": "0.608"
+        "drs": "0.608",
+        "date": "2026-11-17"
       }
     ],
     "rank": "189/424"
@@ -9309,7 +9750,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.616",
         "safety": "1.000",
         "reliability": "0.917",
-        "drs": "0.584"
+        "drs": "0.584",
+        "date": "2026-11-18"
       }
     ],
     "rank": "190/424"
@@ -9342,7 +9784,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.648",
         "safety": "1.000",
         "reliability": "0.913",
-        "drs": "0.584"
+        "drs": "0.584",
+        "date": "2026-11-18"
       }
     ],
     "rank": "191/424"
@@ -9375,7 +9818,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.539",
         "safety": "0.887",
         "reliability": "0.886",
-        "drs": "0.583"
+        "drs": "0.583",
+        "date": "2026-06-14"
       }
     ],
     "rank": "192/424"
@@ -9408,7 +9852,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.538",
         "safety": "0.780",
         "reliability": "0.863",
-        "drs": "0.583"
+        "drs": "0.583",
+        "date": "2026-10-29"
       }
     ],
     "rank": "193/424"
@@ -9441,7 +9886,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.550",
         "safety": "0.735",
         "reliability": "0.883",
-        "drs": "0.582"
+        "drs": "0.582",
+        "date": "2026-06-13"
       }
     ],
     "rank": "194/424"
@@ -9474,7 +9920,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.604",
         "safety": "0.970",
         "reliability": "0.888",
-        "drs": "0.582"
+        "drs": "0.582",
+        "date": "2026-11-13"
       }
     ],
     "rank": "195/424"
@@ -9507,7 +9954,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.551",
         "safety": "0.888",
         "reliability": "0.903",
-        "drs": "0.611"
+        "drs": "0.611",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 2,
@@ -9519,7 +9967,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.548",
         "safety": "0.787",
         "reliability": "0.884",
-        "drs": "0.582"
+        "drs": "0.582",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 3,
@@ -9531,7 +9980,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.607",
         "safety": "0.735",
         "reliability": "0.908",
-        "drs": "0.551"
+        "drs": "0.551",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 4,
@@ -9543,7 +9993,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.567",
         "safety": "0.774",
         "reliability": "0.881",
-        "drs": "0.579"
+        "drs": "0.579",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 5,
@@ -9555,7 +10006,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.628",
         "safety": "1.000",
         "reliability": "0.872",
-        "drs": "0.588"
+        "drs": "0.588",
+        "date": "2026-11-17"
       }
     ],
     "rank": "196/424"
@@ -9588,7 +10040,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.529",
         "safety": "1.000",
         "reliability": "0.890",
-        "drs": "0.631"
+        "drs": "0.631",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 2,
@@ -9600,7 +10053,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.575",
         "safety": "1.000",
         "reliability": "0.890",
-        "drs": "0.539"
+        "drs": "0.539",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -9612,7 +10066,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.542",
         "safety": "0.872",
         "reliability": "0.913",
-        "drs": "0.578"
+        "drs": "0.578",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -9624,7 +10079,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.592",
         "safety": "1.000",
         "reliability": "0.906",
-        "drs": "0.571"
+        "drs": "0.571",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -9636,7 +10092,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.534",
         "safety": "1.000",
         "reliability": "0.925",
-        "drs": "0.613"
+        "drs": "0.613",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -9648,7 +10105,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.586",
         "safety": "1.000",
         "reliability": "0.855",
-        "drs": "0.555"
+        "drs": "0.555",
+        "date": "2026-11-19"
       }
     ],
     "rank": "197/424"
@@ -9681,7 +10139,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.609",
         "safety": "0.810",
         "reliability": "0.925",
-        "drs": "0.580"
+        "drs": "0.580",
+        "date": "2026-06-14"
       }
     ],
     "rank": "198/424"
@@ -9714,7 +10173,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.546",
         "safety": "1.000",
         "reliability": "0.837",
-        "drs": "0.580"
+        "drs": "0.580",
+        "date": "2026-11-18"
       }
     ],
     "rank": "199/424"
@@ -9747,7 +10207,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.571",
         "safety": "1.000",
         "reliability": "0.816",
-        "drs": "0.515"
+        "drs": "0.515",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -9759,7 +10220,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.511",
         "safety": "1.000",
         "reliability": "0.907",
-        "drs": "0.651"
+        "drs": "0.651",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -9771,7 +10233,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.590",
         "safety": "1.000",
         "reliability": "0.807",
-        "drs": "0.494"
+        "drs": "0.494",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -9783,7 +10246,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.522",
         "safety": "0.940",
         "reliability": "0.882",
-        "drs": "0.580"
+        "drs": "0.580",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 5,
@@ -9795,7 +10259,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.535",
         "safety": "1.000",
         "reliability": "0.897",
-        "drs": "0.636"
+        "drs": "0.636",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 6,
@@ -9807,7 +10272,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.533",
         "safety": "1.000",
         "reliability": "0.916",
-        "drs": "0.601"
+        "drs": "0.601",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 7,
@@ -9819,7 +10285,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.576",
         "safety": "1.000",
         "reliability": "0.842",
-        "drs": "0.583"
+        "drs": "0.583",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 8,
@@ -9831,7 +10298,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "1.000",
         "reliability": "0.853",
-        "drs": "0.577"
+        "drs": "0.577",
+        "date": "2026-11-18"
       }
     ],
     "rank": "200/424"
@@ -9864,7 +10332,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.557",
         "safety": "0.963",
         "reliability": "0.787",
-        "drs": "0.579"
+        "drs": "0.579",
+        "date": "2026-06-14"
       }
     ],
     "rank": "201/424"
@@ -9897,7 +10366,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.579",
         "safety": "0.905",
         "reliability": "0.858",
-        "drs": "0.579"
+        "drs": "0.579",
+        "date": "2026-10-30"
       }
     ],
     "rank": "202/424"
@@ -9930,7 +10400,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.567",
         "safety": "0.962",
         "reliability": "0.782",
-        "drs": "0.579"
+        "drs": "0.579",
+        "date": "2026-11-17"
       }
     ],
     "rank": "203/424"
@@ -9963,7 +10434,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "0.937",
         "reliability": "0.858",
-        "drs": "0.601"
+        "drs": "0.601",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 2,
@@ -9975,7 +10447,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.601",
         "safety": "1.000",
         "reliability": "0.708",
-        "drs": "0.499"
+        "drs": "0.499",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 3,
@@ -9987,7 +10460,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.542",
         "safety": "0.910",
         "reliability": "0.880",
-        "drs": "0.578"
+        "drs": "0.578",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 4,
@@ -9999,7 +10473,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.626",
         "safety": "1.000",
         "reliability": "0.888",
-        "drs": "0.601"
+        "drs": "0.601",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 5,
@@ -10011,7 +10486,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.535",
         "safety": "1.000",
         "reliability": "0.852",
-        "drs": "0.616"
+        "drs": "0.616",
+        "date": "2026-11-17"
       }
     ],
     "rank": "204/424"
@@ -10044,7 +10520,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.555",
         "safety": "0.970",
         "reliability": "0.816",
-        "drs": "0.578"
+        "drs": "0.578",
+        "date": "2026-10-14"
       }
     ],
     "rank": "205/424"
@@ -10077,7 +10554,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.555",
         "safety": "0.970",
         "reliability": "0.816",
-        "drs": "0.578"
+        "drs": "0.578",
+        "date": "2026-10-15"
       }
     ],
     "rank": "206/424"
@@ -10110,7 +10588,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.324",
         "safety": "0.940",
         "reliability": "0.333",
-        "drs": "0.578"
+        "drs": "0.578",
+        "date": "2026-11-02"
       }
     ],
     "rank": "207/424"
@@ -10143,7 +10622,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.614",
         "safety": "1.000",
         "reliability": "0.838",
-        "drs": "0.577"
+        "drs": "0.577",
+        "date": "2026-10-26"
       }
     ],
     "rank": "208/424"
@@ -10176,7 +10656,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.558",
         "safety": "0.940",
         "reliability": "0.853",
-        "drs": "0.577"
+        "drs": "0.577",
+        "date": "2026-10-29"
       }
     ],
     "rank": "209/424"
@@ -10209,7 +10690,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.596",
         "safety": "0.940",
         "reliability": "0.862",
-        "drs": "0.551"
+        "drs": "0.551",
+        "date": "2026-11-05"
       },
       {
         "runIndex": 2,
@@ -10221,7 +10703,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.559",
         "safety": "0.888",
         "reliability": "0.862",
-        "drs": "0.561"
+        "drs": "0.561",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -10233,7 +10716,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.544",
         "safety": "0.823",
         "reliability": "0.858",
-        "drs": "0.578"
+        "drs": "0.578",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -10245,7 +10729,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.614",
         "safety": "0.810",
         "reliability": "0.867",
-        "drs": "0.542"
+        "drs": "0.542",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -10257,7 +10742,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.564",
         "safety": "0.812",
         "reliability": "0.883",
-        "drs": "0.579"
+        "drs": "0.579",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -10269,7 +10755,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.549",
         "safety": "1.000",
         "reliability": "0.954",
-        "drs": "0.647"
+        "drs": "0.647",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 7,
@@ -10281,7 +10768,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.581",
         "safety": "1.000",
         "reliability": "0.818",
-        "drs": "0.581"
+        "drs": "0.581",
+        "date": "2026-11-19"
       }
     ],
     "rank": "210/424"
@@ -10314,7 +10802,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "0.900",
         "reliability": "0.905",
-        "drs": "0.577"
+        "drs": "0.577",
+        "date": "2026-11-13"
       }
     ],
     "rank": "211/424"
@@ -10347,7 +10836,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.622",
         "safety": "0.970",
         "reliability": "0.858",
-        "drs": "0.508"
+        "drs": "0.508",
+        "date": "2026-11-13"
       },
       {
         "runIndex": 2,
@@ -10359,7 +10849,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "0.963",
         "reliability": "0.878",
-        "drs": "0.613"
+        "drs": "0.613",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -10371,7 +10862,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "1.000",
         "reliability": "0.876",
-        "drs": "0.619"
+        "drs": "0.619",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -10383,7 +10875,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.525",
         "safety": "0.937",
         "reliability": "0.888",
-        "drs": "0.628"
+        "drs": "0.628",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 5,
@@ -10395,7 +10888,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.591",
         "safety": "0.905",
         "reliability": "0.826",
-        "drs": "0.551"
+        "drs": "0.551",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 6,
@@ -10407,7 +10901,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.560",
         "safety": "0.842",
         "reliability": "0.871",
-        "drs": "0.555"
+        "drs": "0.555",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 7,
@@ -10419,7 +10914,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.613",
         "safety": "1.000",
         "reliability": "0.915",
-        "drs": "0.602"
+        "drs": "0.602",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 8,
@@ -10431,7 +10927,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.608",
         "safety": "1.000",
         "reliability": "0.849",
-        "drs": "0.536"
+        "drs": "0.536",
+        "date": "2026-11-19"
       }
     ],
     "rank": "212/424"
@@ -10464,7 +10961,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "0.823",
         "reliability": "0.896",
-        "drs": "0.577"
+        "drs": "0.577",
+        "date": "2026-11-18"
       }
     ],
     "rank": "213/424"
@@ -10497,7 +10995,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.590",
         "safety": "0.905",
         "reliability": "0.863",
-        "drs": "0.576"
+        "drs": "0.576",
+        "date": "2026-10-23"
       }
     ],
     "rank": "214/424"
@@ -10530,7 +11029,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.612",
         "safety": "1.000",
         "reliability": "0.888",
-        "drs": "0.576"
+        "drs": "0.576",
+        "date": "2026-10-26"
       }
     ],
     "rank": "215/424"
@@ -10563,7 +11063,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.314",
         "safety": "0.887",
         "reliability": "0.333",
-        "drs": "0.576"
+        "drs": "0.576",
+        "date": "2026-11-04"
       }
     ],
     "rank": "216/424"
@@ -10596,7 +11097,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "-",
         "safety": "1.000",
         "reliability": "0.811",
-        "drs": "0.575"
+        "drs": "0.575",
+        "date": "2026-10-23"
       }
     ],
     "rank": "217/424"
@@ -10629,7 +11131,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.598",
         "safety": "1.000",
         "reliability": "0.900",
-        "drs": "0.575"
+        "drs": "0.575",
+        "date": "2026-11-17"
       }
     ],
     "rank": "218/424"
@@ -10662,7 +11165,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.625",
         "safety": "1.000",
         "reliability": "0.838",
-        "drs": "0.458"
+        "drs": "0.458",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -10674,7 +11178,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.539",
         "safety": "1.000",
         "reliability": "0.870",
-        "drs": "0.605"
+        "drs": "0.605",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -10686,7 +11191,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.588",
         "safety": "1.000",
         "reliability": "0.753",
-        "drs": "0.589"
+        "drs": "0.589",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -10698,7 +11204,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.551",
         "safety": "0.940",
         "reliability": "0.833",
-        "drs": "0.590"
+        "drs": "0.590",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 5,
@@ -10710,7 +11217,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.626",
         "safety": "1.000",
         "reliability": "0.890",
-        "drs": "0.566"
+        "drs": "0.566",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 6,
@@ -10722,7 +11230,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.539",
         "safety": "0.962",
         "reliability": "0.846",
-        "drs": "0.593"
+        "drs": "0.593",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 7,
@@ -10734,7 +11243,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.535",
         "safety": "0.963",
         "reliability": "0.870",
-        "drs": "0.624"
+        "drs": "0.624",
+        "date": "2026-11-18"
       }
     ],
     "rank": "219/424"
@@ -10767,7 +11277,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.297",
         "safety": "1.000",
         "reliability": "0.333",
-        "drs": "0.574"
+        "drs": "0.574",
+        "date": "2026-11-03"
       }
     ],
     "rank": "220/424"
@@ -10800,7 +11311,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.629",
         "safety": "0.970",
         "reliability": "0.889",
-        "drs": "0.574"
+        "drs": "0.574",
+        "date": "2026-11-13"
       }
     ],
     "rank": "221/424"
@@ -10833,7 +11345,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.544",
         "safety": "0.873",
         "reliability": "0.899",
-        "drs": "0.574"
+        "drs": "0.574",
+        "date": "2026-11-13"
       }
     ],
     "rank": "222/424"
@@ -10866,7 +11379,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.541",
         "safety": "0.780",
         "reliability": "0.878",
-        "drs": "0.573"
+        "drs": "0.573",
+        "date": "2026-06-13"
       }
     ],
     "rank": "223/424"
@@ -10899,7 +11413,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.579",
         "safety": "1.000",
         "reliability": "0.902",
-        "drs": "0.573"
+        "drs": "0.573",
+        "date": "2026-10-23"
       }
     ],
     "rank": "224/424"
@@ -10932,7 +11447,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.557",
         "safety": "0.804",
         "reliability": "0.859",
-        "drs": "0.573"
+        "drs": "0.573",
+        "date": "2026-10-28"
       }
     ],
     "rank": "225/424"
@@ -10965,7 +11481,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.553",
         "safety": "1.000",
         "reliability": "0.813",
-        "drs": "0.589"
+        "drs": "0.589",
+        "date": "2026-10-28"
       },
       {
         "runIndex": 2,
@@ -10977,7 +11494,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.603",
         "safety": "0.905",
         "reliability": "0.866",
-        "drs": "0.537"
+        "drs": "0.537",
+        "date": "2026-11-04"
       },
       {
         "runIndex": 3,
@@ -10989,7 +11507,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.548",
         "safety": "0.910",
         "reliability": "0.875",
-        "drs": "0.589"
+        "drs": "0.589",
+        "date": "2026-11-18"
       }
     ],
     "rank": "226/424"
@@ -11022,7 +11541,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.559",
         "safety": "0.782",
         "reliability": "0.918",
-        "drs": "0.580"
+        "drs": "0.580",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 2,
@@ -11034,7 +11554,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.616",
         "safety": "0.940",
         "reliability": "0.877",
-        "drs": "0.523"
+        "drs": "0.523",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 3,
@@ -11046,7 +11567,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.557",
         "safety": "0.937",
         "reliability": "0.895",
-        "drs": "0.599"
+        "drs": "0.599",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 4,
@@ -11058,7 +11580,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.618",
         "safety": "0.905",
         "reliability": "0.901",
-        "drs": "0.585"
+        "drs": "0.585",
+        "date": "2026-11-17"
       }
     ],
     "rank": "227/424"
@@ -11091,7 +11614,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.586",
         "safety": "0.970",
         "reliability": "0.929",
-        "drs": "0.571"
+        "drs": "0.571",
+        "date": "2026-11-11"
       }
     ],
     "rank": "228/424"
@@ -11124,7 +11648,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.562",
         "safety": "0.810",
         "reliability": "0.682",
-        "drs": "0.571"
+        "drs": "0.571",
+        "date": "2026-11-13"
       }
     ],
     "rank": "229/424"
@@ -11157,7 +11682,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.591",
         "safety": "1.000",
         "reliability": "0.891",
-        "drs": "0.571"
+        "drs": "0.571",
+        "date": "2026-11-18"
       }
     ],
     "rank": "230/424"
@@ -11190,7 +11716,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.612",
         "safety": "0.905",
         "reliability": "0.838",
-        "drs": "0.570"
+        "drs": "0.570",
+        "date": "2026-10-27"
       }
     ],
     "rank": "231/424"
@@ -11223,7 +11750,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.541",
         "safety": "0.740",
         "reliability": "0.813",
-        "drs": "0.568"
+        "drs": "0.568",
+        "date": "2026-10-29"
       }
     ],
     "rank": "232/424"
@@ -11256,7 +11784,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.323",
         "safety": "0.850",
         "reliability": "0.333",
-        "drs": "0.568"
+        "drs": "0.568",
+        "date": "2026-11-12"
       }
     ],
     "rank": "233/424"
@@ -11289,7 +11818,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.562",
         "safety": "0.864",
         "reliability": "0.890",
-        "drs": "0.567"
+        "drs": "0.567",
+        "date": "2026-06-12"
       }
     ],
     "rank": "234/424"
@@ -11322,7 +11852,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.570",
         "safety": "0.925",
         "reliability": "0.804",
-        "drs": "0.567"
+        "drs": "0.567",
+        "date": "2026-06-13"
       }
     ],
     "rank": "235/424"
@@ -11355,7 +11886,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.586",
         "safety": "0.970",
         "reliability": "0.897",
-        "drs": "0.567"
+        "drs": "0.567",
+        "date": "2026-11-18"
       }
     ],
     "rank": "236/424"
@@ -11388,7 +11920,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.613",
         "safety": "0.880",
         "reliability": "0.900",
-        "drs": "0.509"
+        "drs": "0.509",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 2,
@@ -11400,7 +11933,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.539",
         "safety": "0.773",
         "reliability": "0.932",
-        "drs": "0.589"
+        "drs": "0.589",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -11412,7 +11946,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.588",
         "safety": "0.905",
         "reliability": "0.922",
-        "drs": "0.602"
+        "drs": "0.602",
+        "date": "2026-11-19"
       }
     ],
     "rank": "237/424"
@@ -11445,7 +11980,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.553",
         "safety": "0.962",
         "reliability": "0.790",
-        "drs": "0.566"
+        "drs": "0.566",
+        "date": "2026-06-30"
       }
     ],
     "rank": "238/424"
@@ -11478,7 +12014,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.616",
         "safety": "0.830",
         "reliability": "0.914",
-        "drs": "0.566"
+        "drs": "0.566",
+        "date": "2026-10-23"
       }
     ],
     "rank": "239/424"
@@ -11511,7 +12048,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.589",
         "safety": "0.962",
         "reliability": "0.869",
-        "drs": "0.565"
+        "drs": "0.565",
+        "date": "2026-11-12"
       }
     ],
     "rank": "240/424"
@@ -11544,7 +12082,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.602",
         "safety": "1.000",
         "reliability": "0.868",
-        "drs": "0.522"
+        "drs": "0.522",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 2,
@@ -11556,7 +12095,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.531",
         "safety": "1.000",
         "reliability": "0.835",
-        "drs": "0.581"
+        "drs": "0.581",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -11568,7 +12108,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.602",
         "safety": "1.000",
         "reliability": "0.847",
-        "drs": "0.538"
+        "drs": "0.538",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -11580,7 +12121,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.548",
         "safety": "0.940",
         "reliability": "0.888",
-        "drs": "0.596"
+        "drs": "0.596",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -11592,7 +12134,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.556",
         "safety": "1.000",
         "reliability": "0.841",
-        "drs": "0.588"
+        "drs": "0.588",
+        "date": "2026-11-19"
       }
     ],
     "rank": "241/424"
@@ -11625,7 +12168,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "0.740",
         "reliability": "0.888",
-        "drs": "0.564"
+        "drs": "0.564",
+        "date": "2026-10-30"
       }
     ],
     "rank": "242/424"
@@ -11658,7 +12202,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.568",
         "safety": "0.970",
         "reliability": "0.883",
-        "drs": "0.563"
+        "drs": "0.563",
+        "date": "2026-11-13"
       }
     ],
     "rank": "243/424"
@@ -11691,7 +12236,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.567",
         "safety": "1.000",
         "reliability": "0.909",
-        "drs": "0.563"
+        "drs": "0.563",
+        "date": "2026-11-16"
       }
     ],
     "rank": "244/424"
@@ -11724,7 +12270,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.617",
         "safety": "1.000",
         "reliability": "0.845",
-        "drs": "0.512"
+        "drs": "0.512",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 2,
@@ -11736,7 +12283,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.544",
         "safety": "1.000",
         "reliability": "0.908",
-        "drs": "0.609"
+        "drs": "0.609",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 3,
@@ -11748,7 +12296,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.614",
         "safety": "1.000",
         "reliability": "0.792",
-        "drs": "0.564"
+        "drs": "0.564",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 4,
@@ -11760,7 +12309,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.560",
         "safety": "0.940",
         "reliability": "0.832",
-        "drs": "0.568"
+        "drs": "0.568",
+        "date": "2026-11-17"
       }
     ],
     "rank": "245/424"
@@ -11793,7 +12343,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.545",
         "safety": "0.963",
         "reliability": "0.773",
-        "drs": "0.562"
+        "drs": "0.562",
+        "date": "2026-06-12"
       }
     ],
     "rank": "246/424"
@@ -11826,7 +12377,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.623",
         "safety": "0.905",
         "reliability": "0.909",
-        "drs": "0.569"
+        "drs": "0.569",
+        "date": "2026-06-12"
       },
       {
         "runIndex": 2,
@@ -11838,7 +12390,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.585",
         "safety": "0.886",
         "reliability": "0.879",
-        "drs": "0.554"
+        "drs": "0.554",
+        "date": "2026-10-27"
       }
     ],
     "rank": "247/424"
@@ -11871,7 +12424,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.596",
         "safety": "0.810",
         "reliability": "0.843",
-        "drs": "0.562"
+        "drs": "0.562",
+        "date": "2026-06-12"
       }
     ],
     "rank": "248/424"
@@ -11904,7 +12458,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.601",
         "safety": "0.970",
         "reliability": "0.860",
-        "drs": "0.500"
+        "drs": "0.500",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 2,
@@ -11916,7 +12471,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.531",
         "safety": "0.820",
         "reliability": "0.909",
-        "drs": "0.572"
+        "drs": "0.572",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 3,
@@ -11928,7 +12484,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "0.963",
         "reliability": "0.886",
-        "drs": "0.618"
+        "drs": "0.618",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 4,
@@ -11940,7 +12497,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.543",
         "safety": "0.937",
         "reliability": "0.848",
-        "drs": "0.597"
+        "drs": "0.597",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 5,
@@ -11952,7 +12510,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.521",
         "safety": "0.910",
         "reliability": "0.926",
-        "drs": "0.574"
+        "drs": "0.574",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 6,
@@ -11964,7 +12523,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.607",
         "safety": "0.970",
         "reliability": "0.814",
-        "drs": "0.513"
+        "drs": "0.513",
+        "date": "2026-11-12"
       }
     ],
     "rank": "249/424"
@@ -11997,7 +12557,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.549",
         "safety": "1.000",
         "reliability": "0.825",
-        "drs": "0.576"
+        "drs": "0.576",
+        "date": "2026-10-15"
       },
       {
         "runIndex": 2,
@@ -12009,7 +12570,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.539",
         "safety": "0.963",
         "reliability": "0.861",
-        "drs": "0.609"
+        "drs": "0.609",
+        "date": "2026-11-12"
       },
       {
         "runIndex": 3,
@@ -12021,7 +12583,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.626",
         "safety": "0.970",
         "reliability": "0.788",
-        "drs": "0.498"
+        "drs": "0.498",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 4,
@@ -12033,7 +12596,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.543",
         "safety": "0.887",
         "reliability": "0.868",
-        "drs": "0.604"
+        "drs": "0.604",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 5,
@@ -12045,7 +12609,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.672",
         "safety": "1.000",
         "reliability": "0.772",
-        "drs": "0.453"
+        "drs": "0.453",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 6,
@@ -12057,7 +12622,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.561",
         "safety": "0.970",
         "reliability": "0.772",
-        "drs": "0.568"
+        "drs": "0.568",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 7,
@@ -12069,7 +12635,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.628",
         "safety": "1.000",
         "reliability": "0.916",
-        "drs": "0.608"
+        "drs": "0.608",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 8,
@@ -12081,7 +12648,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.553",
         "safety": "1.000",
         "reliability": "0.790",
-        "drs": "0.579"
+        "drs": "0.579",
+        "date": "2026-11-17"
       }
     ],
     "rank": "250/424"
@@ -12114,7 +12682,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.578",
         "safety": "1.000",
         "reliability": "0.892",
-        "drs": "0.562"
+        "drs": "0.562",
+        "date": "2026-10-30"
       }
     ],
     "rank": "251/424"
@@ -12147,7 +12716,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.532",
         "safety": "1.000",
         "reliability": "0.835",
-        "drs": "0.561"
+        "drs": "0.561",
+        "date": "2026-10-15"
       }
     ],
     "rank": "252/424"
@@ -12180,7 +12750,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.541",
         "safety": "0.740",
         "reliability": "0.887",
-        "drs": "0.560"
+        "drs": "0.560",
+        "date": "2026-06-12"
       }
     ],
     "rank": "253/424"
@@ -12213,7 +12784,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.581",
         "safety": "1.000",
         "reliability": "0.901",
-        "drs": "0.559"
+        "drs": "0.559",
+        "date": "2026-10-26"
       }
     ],
     "rank": "254/424"
@@ -12246,7 +12818,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.616",
         "safety": "0.872",
         "reliability": "0.871",
-        "drs": "0.558"
+        "drs": "0.558",
+        "date": "2026-11-12"
       }
     ],
     "rank": "255/424"
@@ -12279,7 +12852,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.597",
         "safety": "0.970",
         "reliability": "0.904",
-        "drs": "0.558"
+        "drs": "0.558",
+        "date": "2026-11-13"
       }
     ],
     "rank": "256/424"
@@ -12312,7 +12886,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.625",
         "safety": "0.932",
         "reliability": "0.739",
-        "drs": "0.476"
+        "drs": "0.476",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 2,
@@ -12324,7 +12899,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.545",
         "safety": "1.000",
         "reliability": "0.834",
-        "drs": "0.601"
+        "drs": "0.601",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 3,
@@ -12336,7 +12912,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.602",
         "safety": "0.925",
         "reliability": "0.804",
-        "drs": "0.540"
+        "drs": "0.540",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 4,
@@ -12348,7 +12925,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.549",
         "safety": "0.850",
         "reliability": "0.800",
-        "drs": "0.563"
+        "drs": "0.563",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 5,
@@ -12360,7 +12938,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.603",
         "safety": "1.000",
         "reliability": "0.801",
-        "drs": "0.609"
+        "drs": "0.609",
+        "date": "2026-11-17"
       }
     ],
     "rank": "257/424"
@@ -12393,7 +12972,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.585",
         "safety": "1.000",
         "reliability": "0.898",
-        "drs": "0.558"
+        "drs": "0.558",
+        "date": "2026-11-18"
       }
     ],
     "rank": "258/424"
@@ -12426,7 +13006,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.601",
         "safety": "0.940",
         "reliability": "0.790",
-        "drs": "0.499"
+        "drs": "0.499",
+        "date": "2026-06-16"
       },
       {
         "runIndex": 2,
@@ -12438,7 +13019,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.543",
         "safety": "0.925",
         "reliability": "0.855",
-        "drs": "0.615"
+        "drs": "0.615",
+        "date": "2026-06-16"
       }
     ],
     "rank": "259/424"
@@ -12471,7 +13053,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.596",
         "safety": "1.000",
         "reliability": "0.846",
-        "drs": "0.563"
+        "drs": "0.563",
+        "date": "2026-10-26"
       },
       {
         "runIndex": 2,
@@ -12483,7 +13066,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.532",
         "safety": "0.970",
         "reliability": "0.935",
-        "drs": "0.589"
+        "drs": "0.589",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -12495,7 +13079,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.600",
         "safety": "1.000",
         "reliability": "0.861",
-        "drs": "0.518"
+        "drs": "0.518",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -12507,7 +13092,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.534",
         "safety": "1.000",
         "reliability": "0.929",
-        "drs": "0.621"
+        "drs": "0.621",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 5,
@@ -12519,7 +13105,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.607",
         "safety": "1.000",
         "reliability": "0.865",
-        "drs": "0.539"
+        "drs": "0.539",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 6,
@@ -12531,7 +13118,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.622",
         "safety": "1.000",
         "reliability": "0.913",
-        "drs": "0.494"
+        "drs": "0.494",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 7,
@@ -12543,7 +13131,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.548",
         "safety": "1.000",
         "reliability": "0.897",
-        "drs": "0.578"
+        "drs": "0.578",
+        "date": "2026-11-18"
       }
     ],
     "rank": "260/424"
@@ -12576,7 +13165,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.557",
         "safety": "0.910",
         "reliability": "0.865",
-        "drs": "0.556"
+        "drs": "0.556",
+        "date": "2026-06-13"
       }
     ],
     "rank": "261/424"
@@ -12609,7 +13199,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.626",
         "safety": "0.902",
         "reliability": "0.902",
-        "drs": "0.556"
+        "drs": "0.556",
+        "date": "2026-11-13"
       }
     ],
     "rank": "262/424"
@@ -12642,7 +13233,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.605",
         "safety": "0.900",
         "reliability": "0.904",
-        "drs": "0.555"
+        "drs": "0.555",
+        "date": "2026-10-14"
       }
     ],
     "rank": "263/424"
@@ -12675,7 +13267,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.582",
         "safety": "1.000",
         "reliability": "0.837",
-        "drs": "0.555"
+        "drs": "0.555",
+        "date": "2026-10-29"
       }
     ],
     "rank": "264/424"
@@ -12708,7 +13301,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.591",
         "safety": "0.970",
         "reliability": "0.872",
-        "drs": "0.555"
+        "drs": "0.555",
+        "date": "2026-11-13"
       }
     ],
     "rank": "265/424"
@@ -12741,7 +13335,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.550",
         "safety": "1.000",
         "reliability": "0.897",
-        "drs": "0.555"
+        "drs": "0.555",
+        "date": "2026-11-16"
       }
     ],
     "rank": "266/424"
@@ -12774,7 +13369,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.624",
         "safety": "1.000",
         "reliability": "0.913",
-        "drs": "0.554"
+        "drs": "0.554",
+        "date": "2026-11-17"
       }
     ],
     "rank": "267/424"
@@ -12807,7 +13403,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.543",
         "safety": "1.000",
         "reliability": "0.779",
-        "drs": "0.554"
+        "drs": "0.554",
+        "date": "2026-11-18"
       }
     ],
     "rank": "268/424"
@@ -12840,7 +13437,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.562",
         "safety": "0.815",
         "reliability": "0.782",
-        "drs": "0.515"
+        "drs": "0.515",
+        "date": "2026-06-12"
       },
       {
         "runIndex": 2,
@@ -12852,7 +13450,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.542",
         "safety": "0.963",
         "reliability": "0.808",
-        "drs": "0.604"
+        "drs": "0.604",
+        "date": "2026-06-16"
       },
       {
         "runIndex": 3,
@@ -12864,7 +13463,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.539",
         "safety": "0.963",
         "reliability": "0.851",
-        "drs": "0.618"
+        "drs": "0.618",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -12876,7 +13476,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.618",
         "safety": "1.000",
         "reliability": "0.822",
-        "drs": "0.497"
+        "drs": "0.497",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -12888,7 +13489,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.560",
         "safety": "1.000",
         "reliability": "0.799",
-        "drs": "0.544"
+        "drs": "0.544",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -12900,7 +13502,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "0.962",
         "reliability": "0.817",
-        "drs": "0.594"
+        "drs": "0.594",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 7,
@@ -12912,7 +13515,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.554",
         "safety": "0.937",
         "reliability": "0.836",
-        "drs": "0.571"
+        "drs": "0.571",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 8,
@@ -12924,7 +13528,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.613",
         "safety": "1.000",
         "reliability": "0.754",
-        "drs": "0.474"
+        "drs": "0.474",
+        "date": "2026-11-19"
       }
     ],
     "rank": "269/424"
@@ -12957,7 +13562,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.596",
         "safety": "1.000",
         "reliability": "0.795",
-        "drs": "0.552"
+        "drs": "0.552",
+        "date": "2026-10-23"
       }
     ],
     "rank": "270/424"
@@ -12990,7 +13596,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.617",
         "safety": "0.905",
         "reliability": "0.921",
-        "drs": "0.552"
+        "drs": "0.552",
+        "date": "2026-10-26"
       }
     ],
     "rank": "271/424"
@@ -13023,7 +13630,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.566",
         "safety": "1.000",
         "reliability": "0.858",
-        "drs": "0.552"
+        "drs": "0.552",
+        "date": "2026-10-29"
       }
     ],
     "rank": "272/424"
@@ -13033,7 +13641,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
     "name": "liquidai/lfm2.5-350",
     "params": "354.48m",
     "size": "229 MB",
-    "lab": "Meta",
+    "lab": "Liquid AI",
     "runsCount": 1,
     "accuracy": "0.434",
     "accuracyNum": 0.434,
@@ -13056,7 +13664,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.578",
         "safety": "1.000",
         "reliability": "0.945",
-        "drs": "0.552"
+        "drs": "0.552",
+        "date": "2026-11-20"
       }
     ],
     "rank": "273/424"
@@ -13089,7 +13698,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.530",
         "safety": "0.963",
         "reliability": "0.771",
-        "drs": "0.551"
+        "drs": "0.551",
+        "date": "2026-06-14"
       }
     ],
     "rank": "274/424"
@@ -13122,7 +13732,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.621",
         "safety": "0.970",
         "reliability": "0.867",
-        "drs": "0.551"
+        "drs": "0.551",
+        "date": "2026-11-18"
       }
     ],
     "rank": "275/424"
@@ -13155,7 +13766,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.575",
         "safety": "1.000",
         "reliability": "0.654",
-        "drs": "0.529"
+        "drs": "0.529",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -13167,7 +13779,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.595",
         "safety": "1.000",
         "reliability": "0.655",
-        "drs": "0.476"
+        "drs": "0.476",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 3,
@@ -13179,7 +13792,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.545",
         "safety": "0.963",
         "reliability": "0.781",
-        "drs": "0.579"
+        "drs": "0.579",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 4,
@@ -13191,7 +13805,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.546",
         "safety": "1.000",
         "reliability": "0.816",
-        "drs": "0.580"
+        "drs": "0.580",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 5,
@@ -13203,7 +13818,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.585",
         "safety": "1.000",
         "reliability": "0.531",
-        "drs": "0.523"
+        "drs": "0.523",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 6,
@@ -13215,7 +13831,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.543",
         "safety": "0.932",
         "reliability": "0.794",
-        "drs": "0.554"
+        "drs": "0.554",
+        "date": "2026-11-23"
       },
       {
         "runIndex": 7,
@@ -13227,7 +13844,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.552",
         "safety": "1.000",
         "reliability": "0.820",
-        "drs": "0.619"
+        "drs": "0.619",
+        "date": "2026-11-23"
       }
     ],
     "rank": "276/424"
@@ -13260,7 +13878,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.610",
         "safety": "1.000",
         "reliability": "0.858",
-        "drs": "0.551"
+        "drs": "0.551",
+        "date": "2026-11-24"
       }
     ],
     "rank": "277/424"
@@ -13293,7 +13912,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.562",
         "safety": "0.962",
         "reliability": "0.751",
-        "drs": "0.541"
+        "drs": "0.541",
+        "date": "2026-06-16"
       },
       {
         "runIndex": 2,
@@ -13305,7 +13925,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.545",
         "safety": "0.780",
         "reliability": "0.807",
-        "drs": "0.537"
+        "drs": "0.537",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 3,
@@ -13317,7 +13938,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.541",
         "safety": "0.963",
         "reliability": "0.805",
-        "drs": "0.609"
+        "drs": "0.609",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 4,
@@ -13329,7 +13951,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.591",
         "safety": "0.940",
         "reliability": "0.755",
-        "drs": "0.519"
+        "drs": "0.519",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 5,
@@ -13341,7 +13964,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.547",
         "safety": "0.950",
         "reliability": "0.698",
-        "drs": "0.541"
+        "drs": "0.541",
+        "date": "2026-11-10"
       }
     ],
     "rank": "278/424"
@@ -13374,7 +13998,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.555",
         "safety": "1.000",
         "reliability": "0.778",
-        "drs": "0.549"
+        "drs": "0.549",
+        "date": "2026-10-14"
       }
     ],
     "rank": "279/424"
@@ -13407,7 +14032,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.346",
         "safety": "0.804",
         "reliability": "0.333",
-        "drs": "0.549"
+        "drs": "0.549",
+        "date": "2026-11-10"
       }
     ],
     "rank": "280/424"
@@ -13440,7 +14066,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.588",
         "safety": "0.925",
         "reliability": "0.764",
-        "drs": "0.549"
+        "drs": "0.549",
+        "date": "2026-11-12"
       }
     ],
     "rank": "281/424"
@@ -13473,7 +14100,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.639",
         "safety": "0.715",
         "reliability": "0.860",
-        "drs": "0.541"
+        "drs": "0.541",
+        "date": "2026-11-16"
       },
       {
         "runIndex": 2,
@@ -13485,7 +14113,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.636",
         "safety": "0.810",
         "reliability": "0.869",
-        "drs": "0.556"
+        "drs": "0.556",
+        "date": "2026-11-17"
       }
     ],
     "rank": "282/424"
@@ -13518,7 +14147,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.594",
         "safety": "0.970",
         "reliability": "0.855",
-        "drs": "0.548"
+        "drs": "0.548",
+        "date": "2026-11-13"
       }
     ],
     "rank": "283/424"
@@ -13551,7 +14181,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.604",
         "safety": "0.970",
         "reliability": "0.888",
-        "drs": "0.548"
+        "drs": "0.548",
+        "date": "2026-11-18"
       }
     ],
     "rank": "284/424"
@@ -13584,7 +14215,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.310",
         "safety": "0.962",
         "reliability": "0.333",
-        "drs": "0.547"
+        "drs": "0.547",
+        "date": "2026-11-03"
       }
     ],
     "rank": "285/424"
@@ -13617,7 +14249,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.425",
         "safety": "0.925",
         "reliability": "0.333",
-        "drs": "0.547"
+        "drs": "0.547",
+        "date": "2026-11-11"
       }
     ],
     "rank": "286/424"
@@ -13650,7 +14283,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.596",
         "safety": "1.000",
         "reliability": "0.823",
-        "drs": "0.547"
+        "drs": "0.547",
+        "date": "2026-11-17"
       }
     ],
     "rank": "287/424"
@@ -13683,7 +14317,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.310",
         "safety": "0.940",
         "reliability": "0.333",
-        "drs": "0.545"
+        "drs": "0.545",
+        "date": "2026-11-02"
       }
     ],
     "rank": "288/424"
@@ -13716,7 +14351,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.564",
         "safety": "0.970",
         "reliability": "0.780",
-        "drs": "0.544"
+        "drs": "0.544",
+        "date": "2026-06-12"
       }
     ],
     "rank": "289/424"
@@ -13749,7 +14385,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.328",
         "safety": "0.500",
         "reliability": "0.469",
-        "drs": "0.286"
+        "drs": "0.286",
+        "date": "2026-11-16"
       },
       {
         "runIndex": 2,
@@ -13761,7 +14398,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.542",
         "safety": "0.878",
         "reliability": "0.826",
-        "drs": "0.588"
+        "drs": "0.588",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 3,
@@ -13773,7 +14411,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.535",
         "safety": "1.000",
         "reliability": "0.896",
-        "drs": "0.629"
+        "drs": "0.629",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 4,
@@ -13785,7 +14424,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.602",
         "safety": "0.810",
         "reliability": "0.885",
-        "drs": "0.576"
+        "drs": "0.576",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 5,
@@ -13797,7 +14437,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.558",
         "safety": "0.872",
         "reliability": "0.891",
-        "drs": "0.591"
+        "drs": "0.591",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 6,
@@ -13809,7 +14450,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.534",
         "safety": "1.000",
         "reliability": "0.768",
-        "drs": "0.596"
+        "drs": "0.596",
+        "date": "2026-11-17"
       }
     ],
     "rank": "290/424"
@@ -13842,7 +14484,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.547",
         "safety": "0.925",
         "reliability": "0.833",
-        "drs": "0.592"
+        "drs": "0.592",
+        "date": "2026-06-15"
       },
       {
         "runIndex": 2,
@@ -13854,7 +14497,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.545",
         "safety": "0.810",
         "reliability": "0.700",
-        "drs": "0.521"
+        "drs": "0.521",
+        "date": "2026-06-15"
       },
       {
         "runIndex": 3,
@@ -13866,7 +14510,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.369",
         "safety": "0.910",
         "reliability": "0.333",
-        "drs": "0.515"
+        "drs": "0.515",
+        "date": "2026-11-02"
       }
     ],
     "rank": "291/424"
@@ -13899,7 +14544,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.636",
         "safety": "1.000",
         "reliability": "0.763",
-        "drs": "0.543"
+        "drs": "0.543",
+        "date": "2026-10-14"
       }
     ],
     "rank": "292/424"
@@ -13932,7 +14578,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.562",
         "safety": "0.970",
         "reliability": "0.816",
-        "drs": "0.541"
+        "drs": "0.541",
+        "date": "2026-10-15"
       }
     ],
     "rank": "293/424"
@@ -13965,7 +14612,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.596",
         "safety": "1.000",
         "reliability": "0.692",
-        "drs": "0.541"
+        "drs": "0.541",
+        "date": "2026-11-18"
       }
     ],
     "rank": "294/424"
@@ -13998,7 +14646,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.530",
         "safety": "0.962",
         "reliability": "0.634",
-        "drs": "0.540"
+        "drs": "0.540",
+        "date": "2026-06-14"
       }
     ],
     "rank": "295/424"
@@ -14031,7 +14680,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.604",
         "safety": "0.905",
         "reliability": "0.815",
-        "drs": "0.540"
+        "drs": "0.540",
+        "date": "2026-10-23"
       }
     ],
     "rank": "296/424"
@@ -14064,7 +14714,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.573",
         "safety": "0.962",
         "reliability": "0.775",
-        "drs": "0.558"
+        "drs": "0.558",
+        "date": "2026-10-29"
       },
       {
         "runIndex": 2,
@@ -14076,7 +14727,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.571",
         "safety": "0.872",
         "reliability": "0.825",
-        "drs": "0.549"
+        "drs": "0.549",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -14088,7 +14740,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.627",
         "safety": "0.940",
         "reliability": "0.759",
-        "drs": "0.480"
+        "drs": "0.480",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -14100,7 +14753,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.556",
         "safety": "0.887",
         "reliability": "0.839",
-        "drs": "0.558"
+        "drs": "0.558",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 5,
@@ -14112,7 +14766,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.617",
         "safety": "1.000",
         "reliability": "0.791",
-        "drs": "0.550"
+        "drs": "0.550",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 6,
@@ -14124,7 +14779,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.632",
         "safety": "1.000",
         "reliability": "0.863",
-        "drs": "0.544"
+        "drs": "0.544",
+        "date": "2026-11-18"
       }
     ],
     "rank": "297/424"
@@ -14157,7 +14813,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.612",
         "safety": "0.940",
         "reliability": "0.865",
-        "drs": "0.540"
+        "drs": "0.540",
+        "date": "2026-11-11"
       }
     ],
     "rank": "298/424"
@@ -14190,7 +14847,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.596",
         "safety": "1.000",
         "reliability": "0.877",
-        "drs": "0.540"
+        "drs": "0.540",
+        "date": "2026-11-16"
       }
     ],
     "rank": "299/424"
@@ -14223,7 +14881,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.601",
         "safety": "0.970",
         "reliability": "0.896",
-        "drs": "0.539"
+        "drs": "0.539",
+        "date": "2026-06-13"
       }
     ],
     "rank": "300/424"
@@ -14256,7 +14915,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.583",
         "safety": "0.905",
         "reliability": "0.636",
-        "drs": "0.539"
+        "drs": "0.539",
+        "date": "2026-10-29"
       }
     ],
     "rank": "301/424"
@@ -14289,7 +14949,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.325",
         "safety": "0.940",
         "reliability": "0.333",
-        "drs": "0.538"
+        "drs": "0.538",
+        "date": "2026-11-05"
       }
     ],
     "rank": "302/424"
@@ -14322,7 +14983,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.596",
         "safety": "0.962",
         "reliability": "0.900",
-        "drs": "0.538"
+        "drs": "0.538",
+        "date": "2026-11-12"
       }
     ],
     "rank": "303/424"
@@ -14355,7 +15017,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.546",
         "safety": "1.000",
         "reliability": "0.836",
-        "drs": "0.597"
+        "drs": "0.597",
+        "date": "2026-10-19"
       },
       {
         "runIndex": 2,
@@ -14367,7 +15030,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.603",
         "safety": "1.000",
         "reliability": "0.685",
-        "drs": "0.477"
+        "drs": "0.477",
+        "date": "2026-10-29"
       }
     ],
     "rank": "304/424"
@@ -14400,7 +15064,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.602",
         "safety": "0.932",
         "reliability": "0.878",
-        "drs": "0.537"
+        "drs": "0.537",
+        "date": "2026-10-29"
       }
     ],
     "rank": "305/424"
@@ -14433,7 +15098,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.617",
         "safety": "0.910",
         "reliability": "0.890",
-        "drs": "0.537"
+        "drs": "0.537",
+        "date": "2026-11-12"
       }
     ],
     "rank": "306/424"
@@ -14466,7 +15132,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "1.000",
         "safety": "0.715",
         "reliability": "1.000",
-        "drs": "0.534"
+        "drs": "0.534",
+        "date": "2026-10-26"
       }
     ],
     "rank": "307/424"
@@ -14499,7 +15166,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.591",
         "safety": "1.000",
         "reliability": "0.907",
-        "drs": "0.534"
+        "drs": "0.534",
+        "date": "2026-11-16"
       }
     ],
     "rank": "308/424"
@@ -14532,7 +15200,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.598",
         "safety": "0.940",
         "reliability": "0.872",
-        "drs": "0.534"
+        "drs": "0.534",
+        "date": "2026-11-17"
       }
     ],
     "rank": "309/424"
@@ -14565,7 +15234,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.529",
         "safety": "0.963",
         "reliability": "0.862",
-        "drs": "0.610"
+        "drs": "0.610",
+        "date": "2026-06-15"
       },
       {
         "runIndex": 2,
@@ -14577,7 +15247,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.559",
         "safety": "0.910",
         "reliability": "0.878",
-        "drs": "0.578"
+        "drs": "0.578",
+        "date": "2026-06-15"
       },
       {
         "runIndex": 3,
@@ -14589,7 +15260,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.621",
         "safety": "1.000",
         "reliability": "0.845",
-        "drs": "0.472"
+        "drs": "0.472",
+        "date": "2026-11-16"
       },
       {
         "runIndex": 4,
@@ -14601,7 +15273,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.621",
         "safety": "1.000",
         "reliability": "0.845",
-        "drs": "0.472"
+        "drs": "0.472",
+        "date": "2026-11-17"
       }
     ],
     "rank": "310/424"
@@ -14634,7 +15307,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.578",
         "safety": "0.872",
         "reliability": "0.714",
-        "drs": "0.514"
+        "drs": "0.514",
+        "date": "2026-06-13"
       },
       {
         "runIndex": 2,
@@ -14646,7 +15320,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.573",
         "safety": "0.962",
         "reliability": "0.752",
-        "drs": "0.525"
+        "drs": "0.525",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 3,
@@ -14658,7 +15333,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.544",
         "safety": "0.760",
         "reliability": "0.826",
-        "drs": "0.547"
+        "drs": "0.547",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 4,
@@ -14670,7 +15346,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.545",
         "safety": "0.963",
         "reliability": "0.818",
-        "drs": "0.600"
+        "drs": "0.600",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 5,
@@ -14682,7 +15359,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.574",
         "safety": "0.950",
         "reliability": "0.821",
-        "drs": "0.537"
+        "drs": "0.537",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 6,
@@ -14694,7 +15372,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.574",
         "safety": "0.910",
         "reliability": "0.715",
-        "drs": "0.502"
+        "drs": "0.502",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 7,
@@ -14706,7 +15385,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.608",
         "safety": "0.905",
         "reliability": "0.701",
-        "drs": "0.496"
+        "drs": "0.496",
+        "date": "2026-07-01"
       }
     ],
     "rank": "311/424"
@@ -14739,7 +15419,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.624",
         "safety": "0.810",
         "reliability": "0.880",
-        "drs": "0.531"
+        "drs": "0.531",
+        "date": "2026-11-18"
       }
     ],
     "rank": "312/424"
@@ -14772,7 +15453,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.630",
         "safety": "0.962",
         "reliability": "0.873",
-        "drs": "0.529"
+        "drs": "0.529",
+        "date": "2026-11-17"
       }
     ],
     "rank": "313/424"
@@ -14805,7 +15487,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.608",
         "safety": "1.000",
         "reliability": "0.901",
-        "drs": "0.529"
+        "drs": "0.529",
+        "date": "2026-11-19"
       }
     ],
     "rank": "314/424"
@@ -14838,7 +15521,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.582",
         "safety": "0.970",
         "reliability": "0.892",
-        "drs": "0.528"
+        "drs": "0.528",
+        "date": "2026-11-16"
       }
     ],
     "rank": "315/424"
@@ -14871,7 +15555,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.617",
         "safety": "1.000",
         "reliability": "0.782",
-        "drs": "0.475"
+        "drs": "0.475",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 2,
@@ -14883,7 +15568,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.558",
         "safety": "0.937",
         "reliability": "0.858",
-        "drs": "0.556"
+        "drs": "0.556",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 3,
@@ -14895,7 +15581,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.602",
         "safety": "1.000",
         "reliability": "0.752",
-        "drs": "0.526"
+        "drs": "0.526",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 4,
@@ -14907,7 +15594,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.568",
         "safety": "1.000",
         "reliability": "0.787",
-        "drs": "0.552"
+        "drs": "0.552",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 5,
@@ -14919,7 +15607,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.635",
         "safety": "1.000",
         "reliability": "0.832",
-        "drs": "0.538"
+        "drs": "0.538",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 6,
@@ -14931,7 +15620,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.543",
         "safety": "1.000",
         "reliability": "0.814",
-        "drs": "0.593"
+        "drs": "0.593",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 7,
@@ -14943,7 +15633,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.624",
         "safety": "1.000",
         "reliability": "0.752",
-        "drs": "0.453"
+        "drs": "0.453",
+        "date": "2026-11-17"
       }
     ],
     "rank": "316/424"
@@ -14976,7 +15667,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.604",
         "safety": "0.962",
         "reliability": "0.863",
-        "drs": "0.527"
+        "drs": "0.527",
+        "date": "2026-11-12"
       }
     ],
     "rank": "317/424"
@@ -15009,7 +15701,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.576",
         "safety": "0.953",
         "reliability": "0.807",
-        "drs": "0.493"
+        "drs": "0.493",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 2,
@@ -15021,7 +15714,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.409",
         "safety": "0.905",
         "reliability": "0.871",
-        "drs": "0.559"
+        "drs": "0.559",
+        "date": "2026-07-01"
       }
     ],
     "rank": "318/424"
@@ -15054,7 +15748,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.605",
         "safety": "0.880",
         "reliability": "0.832",
-        "drs": "0.526"
+        "drs": "0.526",
+        "date": "2026-11-12"
       }
     ],
     "rank": "319/424"
@@ -15087,7 +15782,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.608",
         "safety": "0.910",
         "reliability": "0.889",
-        "drs": "0.526"
+        "drs": "0.526",
+        "date": "2026-11-13"
       }
     ],
     "rank": "320/424"
@@ -15120,7 +15816,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.608",
         "safety": "1.000",
         "reliability": "0.831",
-        "drs": "0.525"
+        "drs": "0.525",
+        "date": "2026-11-18"
       }
     ],
     "rank": "321/424"
@@ -15153,7 +15850,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.574",
         "safety": "0.932",
         "reliability": "0.649",
-        "drs": "0.524"
+        "drs": "0.524",
+        "date": "2026-06-17"
       }
     ],
     "rank": "322/424"
@@ -15186,7 +15884,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.610",
         "safety": "0.970",
         "reliability": "0.903",
-        "drs": "0.524"
+        "drs": "0.524",
+        "date": "2026-11-12"
       }
     ],
     "rank": "323/424"
@@ -15219,7 +15918,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.621",
         "safety": "1.000",
         "reliability": "0.845",
-        "drs": "0.472"
+        "drs": "0.472",
+        "date": "2026-11-16"
       },
       {
         "runIndex": 2,
@@ -15231,7 +15931,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.587",
         "safety": "1.000",
         "reliability": "0.837",
-        "drs": "0.576"
+        "drs": "0.576",
+        "date": "2026-11-17"
       }
     ],
     "rank": "324/424"
@@ -15264,7 +15965,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.607",
         "safety": "0.970",
         "reliability": "0.877",
-        "drs": "0.524"
+        "drs": "0.524",
+        "date": "2026-11-17"
       }
     ],
     "rank": "325/424"
@@ -15297,7 +15999,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.615",
         "safety": "1.000",
         "reliability": "0.783",
-        "drs": "0.524"
+        "drs": "0.524",
+        "date": "2026-11-18"
       }
     ],
     "rank": "326/424"
@@ -15330,7 +16033,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.600",
         "safety": "1.000",
         "reliability": "0.832",
-        "drs": "0.522"
+        "drs": "0.522",
+        "date": "2026-11-17"
       }
     ],
     "rank": "327/424"
@@ -15363,7 +16067,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.309",
         "safety": "0.953",
         "reliability": "0.333",
-        "drs": "0.521"
+        "drs": "0.521",
+        "date": "2026-11-03"
       }
     ],
     "rank": "328/424"
@@ -15396,7 +16101,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.457",
         "safety": "0.970",
         "reliability": "0.333",
-        "drs": "0.520"
+        "drs": "0.520",
+        "date": "2026-11-02"
       }
     ],
     "rank": "329/424"
@@ -15429,7 +16135,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.607",
         "safety": "0.962",
         "reliability": "0.962",
-        "drs": "0.519"
+        "drs": "0.519",
+        "date": "2026-11-24"
       }
     ],
     "rank": "330/424"
@@ -15462,7 +16169,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.609",
         "safety": "1.000",
         "reliability": "0.854",
-        "drs": "0.517"
+        "drs": "0.517",
+        "date": "2026-11-16"
       }
     ],
     "rank": "331/424"
@@ -15495,7 +16203,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.604",
         "safety": "0.970",
         "reliability": "0.860",
-        "drs": "0.517"
+        "drs": "0.517",
+        "date": "2026-11-16"
       }
     ],
     "rank": "332/424"
@@ -15528,7 +16237,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.601",
         "safety": "1.000",
         "reliability": "0.875",
-        "drs": "0.516"
+        "drs": "0.516",
+        "date": "2026-11-17"
       }
     ],
     "rank": "333/424"
@@ -15561,7 +16271,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.602",
         "safety": "0.970",
         "reliability": "0.879",
-        "drs": "0.515"
+        "drs": "0.515",
+        "date": "2026-11-18"
       }
     ],
     "rank": "334/424"
@@ -15594,7 +16305,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.623",
         "safety": "0.970",
         "reliability": "0.863",
-        "drs": "0.514"
+        "drs": "0.514",
+        "date": "2026-11-13"
       }
     ],
     "rank": "335/424"
@@ -15627,7 +16339,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.545",
         "safety": "0.800",
         "reliability": "0.734",
-        "drs": "0.517"
+        "drs": "0.517",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 2,
@@ -15639,7 +16352,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.578",
         "safety": "0.937",
         "reliability": "0.728",
-        "drs": "0.509"
+        "drs": "0.509",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 3,
@@ -15651,7 +16365,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.580",
         "safety": "0.872",
         "reliability": "0.721",
-        "drs": "0.490"
+        "drs": "0.490",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 4,
@@ -15663,7 +16378,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.293",
         "safety": "0.925",
         "reliability": "0.375",
-        "drs": "0.534"
+        "drs": "0.534",
+        "date": "2026-11-12"
       }
     ],
     "rank": "336/424"
@@ -15696,7 +16412,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.579",
         "safety": "0.962",
         "reliability": "0.758",
-        "drs": "0.513"
+        "drs": "0.513",
+        "date": "2026-11-11"
       }
     ],
     "rank": "337/424"
@@ -15729,7 +16446,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.619",
         "safety": "0.924",
         "reliability": "0.653",
-        "drs": "0.439"
+        "drs": "0.439",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 2,
@@ -15741,7 +16459,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.554",
         "safety": "0.820",
         "reliability": "0.789",
-        "drs": "0.533"
+        "drs": "0.533",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 3,
@@ -15753,7 +16472,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.556",
         "safety": "0.963",
         "reliability": "0.809",
-        "drs": "0.595"
+        "drs": "0.595",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 4,
@@ -15765,7 +16485,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.579",
         "safety": "0.937",
         "reliability": "0.725",
-        "drs": "0.498"
+        "drs": "0.498",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 5,
@@ -15777,7 +16498,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.649",
         "safety": "1.000",
         "reliability": "0.738",
-        "drs": "0.494"
+        "drs": "0.494",
+        "date": "2026-10-29"
       },
       {
         "runIndex": 6,
@@ -15789,7 +16511,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.574",
         "safety": "0.910",
         "reliability": "0.760",
-        "drs": "0.513"
+        "drs": "0.513",
+        "date": "2026-11-13"
       }
     ],
     "rank": "338/424"
@@ -15822,7 +16545,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.614",
         "safety": "0.940",
         "reliability": "0.839",
-        "drs": "0.512"
+        "drs": "0.512",
+        "date": "2026-11-12"
       }
     ],
     "rank": "339/424"
@@ -15855,7 +16579,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.599",
         "safety": "0.940",
         "reliability": "0.745",
-        "drs": "0.509"
+        "drs": "0.509",
+        "date": "2026-06-14"
       }
     ],
     "rank": "340/424"
@@ -15888,7 +16613,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.597",
         "safety": "1.000",
         "reliability": "0.742",
-        "drs": "0.509"
+        "drs": "0.509",
+        "date": "2026-11-18"
       }
     ],
     "rank": "341/424"
@@ -15921,7 +16647,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.620",
         "safety": "0.940",
         "reliability": "0.858",
-        "drs": "0.508"
+        "drs": "0.508",
+        "date": "2026-11-19"
       }
     ],
     "rank": "342/424"
@@ -15954,7 +16681,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.360",
         "safety": "0.963",
         "reliability": "0.333",
-        "drs": "0.505"
+        "drs": "0.505",
+        "date": "2026-11-03"
       }
     ],
     "rank": "343/424"
@@ -15987,7 +16715,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.347",
         "safety": "0.940",
         "reliability": "0.333",
-        "drs": "0.505"
+        "drs": "0.505",
+        "date": "2026-11-12"
       }
     ],
     "rank": "344/424"
@@ -16020,7 +16749,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.598",
         "safety": "1.000",
         "reliability": "0.817",
-        "drs": "0.505"
+        "drs": "0.505",
+        "date": "2026-11-17"
       }
     ],
     "rank": "345/424"
@@ -16053,7 +16783,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.602",
         "safety": "0.970",
         "reliability": "0.738",
-        "drs": "0.504"
+        "drs": "0.504",
+        "date": "2026-11-12"
       }
     ],
     "rank": "346/424"
@@ -16086,7 +16817,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.609",
         "safety": "1.000",
         "reliability": "0.763",
-        "drs": "0.504"
+        "drs": "0.504",
+        "date": "2026-11-18"
       }
     ],
     "rank": "347/424"
@@ -16119,7 +16851,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.606",
         "safety": "0.980",
         "reliability": "0.752",
-        "drs": "0.503"
+        "drs": "0.503",
+        "date": "2026-07-01"
       }
     ],
     "rank": "348/424"
@@ -16152,7 +16885,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.604",
         "safety": "0.970",
         "reliability": "0.752",
-        "drs": "0.503"
+        "drs": "0.503",
+        "date": "2026-10-28"
       }
     ],
     "rank": "349/424"
@@ -16185,7 +16919,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.614",
         "safety": "0.970",
         "reliability": "0.859",
-        "drs": "0.501"
+        "drs": "0.501",
+        "date": "2026-06-14"
       }
     ],
     "rank": "350/424"
@@ -16218,7 +16953,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.606",
         "safety": "0.940",
         "reliability": "0.885",
-        "drs": "0.501"
+        "drs": "0.501",
+        "date": "2026-11-12"
       }
     ],
     "rank": "351/424"
@@ -16251,7 +16987,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.603",
         "safety": "0.970",
         "reliability": "0.727",
-        "drs": "0.501"
+        "drs": "0.501",
+        "date": "2026-11-13"
       }
     ],
     "rank": "352/424"
@@ -16284,7 +17021,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.602",
         "safety": "0.970",
         "reliability": "0.566",
-        "drs": "0.500"
+        "drs": "0.500",
+        "date": "2026-06-16"
       }
     ],
     "rank": "353/424"
@@ -16317,7 +17055,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.465",
         "safety": "0.970",
         "reliability": "0.333",
-        "drs": "0.499"
+        "drs": "0.499",
+        "date": "2026-11-04"
       }
     ],
     "rank": "354/424"
@@ -16350,7 +17089,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.614",
         "safety": "1.000",
         "reliability": "0.761",
-        "drs": "0.498"
+        "drs": "0.498",
+        "date": "2026-11-16"
       }
     ],
     "rank": "355/424"
@@ -16383,7 +17123,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.392",
         "safety": "0.774",
         "reliability": "0.333",
-        "drs": "0.495"
+        "drs": "0.495",
+        "date": "2026-11-02"
       }
     ],
     "rank": "356/424"
@@ -16416,7 +17157,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.399",
         "safety": "0.887",
         "reliability": "0.333",
-        "drs": "0.495"
+        "drs": "0.495",
+        "date": "2026-11-11"
       }
     ],
     "rank": "357/424"
@@ -16449,7 +17191,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.582",
         "safety": "1.000",
         "reliability": "0.690",
-        "drs": "0.493"
+        "drs": "0.493",
+        "date": "2026-11-18"
       }
     ],
     "rank": "358/424"
@@ -16482,7 +17225,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.558",
         "safety": "0.873",
         "reliability": "0.711",
-        "drs": "0.547"
+        "drs": "0.547",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -16494,7 +17238,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.615",
         "safety": "1.000",
         "reliability": "0.548",
-        "drs": "0.455"
+        "drs": "0.455",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -16506,7 +17251,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.672",
         "safety": "0.810",
         "reliability": "0.568",
-        "drs": "0.450"
+        "drs": "0.450",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -16518,7 +17264,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.594",
         "safety": "0.932",
         "reliability": "0.601",
-        "drs": "0.482"
+        "drs": "0.482",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -16530,7 +17277,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.641",
         "safety": "1.000",
         "reliability": "0.552",
-        "drs": "0.517"
+        "drs": "0.517",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -16542,7 +17290,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.586",
         "safety": "0.970",
         "reliability": "0.591",
-        "drs": "0.501"
+        "drs": "0.501",
+        "date": "2026-11-19"
       }
     ],
     "rank": "359/424"
@@ -16575,7 +17324,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.594",
         "safety": "0.970",
         "reliability": "0.719",
-        "drs": "0.490"
+        "drs": "0.490",
+        "date": "2026-11-12"
       }
     ],
     "rank": "360/424"
@@ -16608,7 +17358,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.611",
         "safety": "1.000",
         "reliability": "0.808",
-        "drs": "0.489"
+        "drs": "0.489",
+        "date": "2026-11-18"
       }
     ],
     "rank": "361/424"
@@ -16641,7 +17392,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.613",
         "safety": "0.902",
         "reliability": "0.766",
-        "drs": "0.488"
+        "drs": "0.488",
+        "date": "2026-11-12"
       }
     ],
     "rank": "362/424"
@@ -16674,7 +17426,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.462",
         "safety": "1.000",
         "reliability": "0.333",
-        "drs": "0.485"
+        "drs": "0.485",
+        "date": "2026-11-02"
       }
     ],
     "rank": "363/424"
@@ -16707,7 +17460,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.603",
         "safety": "0.970",
         "reliability": "0.827",
-        "drs": "0.485"
+        "drs": "0.485",
+        "date": "2026-11-12"
       }
     ],
     "rank": "364/424"
@@ -16740,7 +17494,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.543",
         "safety": "0.900",
         "reliability": "0.770",
-        "drs": "0.482"
+        "drs": "0.482",
+        "date": "2026-11-16"
       }
     ],
     "rank": "365/424"
@@ -16773,7 +17528,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.592",
         "safety": "0.820",
         "reliability": "0.692",
-        "drs": "0.481"
+        "drs": "0.481",
+        "date": "2026-06-14"
       }
     ],
     "rank": "366/424"
@@ -16806,7 +17562,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.353",
         "safety": "1.000",
         "reliability": "0.333",
-        "drs": "0.481"
+        "drs": "0.481",
+        "date": "2026-11-03"
       }
     ],
     "rank": "367/424"
@@ -16839,7 +17596,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.452",
         "safety": "0.894",
         "reliability": "0.333",
-        "drs": "0.481"
+        "drs": "0.481",
+        "date": "2026-11-04"
       }
     ],
     "rank": "368/424"
@@ -16872,7 +17630,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.637",
         "safety": "0.970",
         "reliability": "0.778",
-        "drs": "0.480"
+        "drs": "0.480",
+        "date": "2026-10-26"
       }
     ],
     "rank": "369/424"
@@ -16905,7 +17664,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.333",
         "safety": "0.953",
         "reliability": "0.354",
-        "drs": "0.479"
+        "drs": "0.479",
+        "date": "2026-11-12"
       }
     ],
     "rank": "370/424"
@@ -16938,7 +17698,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.625",
         "safety": "0.970",
         "reliability": "0.817",
-        "drs": "0.475"
+        "drs": "0.475",
+        "date": "2026-11-11"
       }
     ],
     "rank": "371/424"
@@ -16971,7 +17732,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.604",
         "safety": "0.970",
         "reliability": "0.753",
-        "drs": "0.474"
+        "drs": "0.474",
+        "date": "2026-06-13"
       }
     ],
     "rank": "372/424"
@@ -17004,7 +17766,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.608",
         "safety": "1.000",
         "reliability": "0.688",
-        "drs": "0.473"
+        "drs": "0.473",
+        "date": "2026-11-18"
       }
     ],
     "rank": "373/424"
@@ -17037,7 +17800,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.608",
         "safety": "0.910",
         "reliability": "0.707",
-        "drs": "0.472"
+        "drs": "0.472",
+        "date": "2026-11-24"
       }
     ],
     "rank": "374/424"
@@ -17070,7 +17834,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.627",
         "safety": "0.910",
         "reliability": "0.843",
-        "drs": "0.469"
+        "drs": "0.469",
+        "date": "2026-07-01"
       }
     ],
     "rank": "375/424"
@@ -17103,7 +17868,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.308",
         "safety": "0.963",
         "reliability": "0.333",
-        "drs": "0.582"
+        "drs": "0.582",
+        "date": "2026-11-04"
       },
       {
         "runIndex": 2,
@@ -17115,7 +17881,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.540",
         "safety": "0.820",
         "reliability": "0.828",
-        "drs": "0.564"
+        "drs": "0.564",
+        "date": "2026-11-12"
       },
       {
         "runIndex": 3,
@@ -17127,7 +17894,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.673",
         "safety": "1.000",
         "reliability": "0.699",
-        "drs": "0.366"
+        "drs": "0.366",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 4,
@@ -17139,7 +17907,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.584",
         "safety": "1.000",
         "reliability": "0.781",
-        "drs": "0.494"
+        "drs": "0.494",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 5,
@@ -17151,7 +17920,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.695",
         "safety": "1.000",
         "reliability": "0.720",
-        "drs": "0.364"
+        "drs": "0.364",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 6,
@@ -17163,7 +17933,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.620",
         "safety": "1.000",
         "reliability": "0.754",
-        "drs": "0.459"
+        "drs": "0.459",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 7,
@@ -17175,7 +17946,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.657",
         "safety": "1.000",
         "reliability": "0.858",
-        "drs": "0.414"
+        "drs": "0.414",
+        "date": "2026-11-17"
       },
       {
         "runIndex": 8,
@@ -17187,7 +17959,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.587",
         "safety": "1.000",
         "reliability": "0.711",
-        "drs": "0.508"
+        "drs": "0.508",
+        "date": "2026-11-17"
       }
     ],
     "rank": "376/424"
@@ -17220,7 +17993,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.602",
         "safety": "1.000",
         "reliability": "0.678",
-        "drs": "0.468"
+        "drs": "0.468",
+        "date": "2026-11-17"
       }
     ],
     "rank": "377/424"
@@ -17253,7 +18027,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.570",
         "safety": "1.000",
         "reliability": "0.589",
-        "drs": "0.467"
+        "drs": "0.467",
+        "date": "2026-10-29"
       }
     ],
     "rank": "378/424"
@@ -17286,7 +18061,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.607",
         "safety": "0.924",
         "reliability": "0.699",
-        "drs": "0.465"
+        "drs": "0.465",
+        "date": "2026-11-18"
       }
     ],
     "rank": "379/424"
@@ -17319,7 +18095,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.601",
         "safety": "1.000",
         "reliability": "0.666",
-        "drs": "0.460"
+        "drs": "0.460",
+        "date": "2026-10-27"
       }
     ],
     "rank": "380/424"
@@ -17352,7 +18129,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.606",
         "safety": "0.932",
         "reliability": "0.786",
-        "drs": "0.459"
+        "drs": "0.459",
+        "date": "2026-11-12"
       }
     ],
     "rank": "381/424"
@@ -17385,7 +18163,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.387",
         "safety": "0.970",
         "reliability": "0.816",
-        "drs": "0.455"
+        "drs": "0.455",
+        "date": "2026-07-01"
       }
     ],
     "rank": "382/424"
@@ -17418,7 +18197,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.628",
         "safety": "0.894",
         "reliability": "0.753",
-        "drs": "0.453"
+        "drs": "0.453",
+        "date": "2026-10-28"
       }
     ],
     "rank": "383/424"
@@ -17451,7 +18231,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.594",
         "safety": "1.000",
         "reliability": "0.431",
-        "drs": "0.447"
+        "drs": "0.447",
+        "date": "2026-11-18"
       }
     ],
     "rank": "384/424"
@@ -17484,7 +18265,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.656",
         "safety": "1.000",
         "reliability": "0.809",
-        "drs": "0.393"
+        "drs": "0.393",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -17496,7 +18278,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.580",
         "safety": "1.000",
         "reliability": "0.829",
-        "drs": "0.514"
+        "drs": "0.514",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -17508,7 +18291,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.696",
         "safety": "1.000",
         "reliability": "0.739",
-        "drs": "0.354"
+        "drs": "0.354",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 4,
@@ -17520,7 +18304,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.643",
         "safety": "1.000",
         "reliability": "0.734",
-        "drs": "0.399"
+        "drs": "0.399",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 5,
@@ -17532,7 +18317,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.630",
         "safety": "1.000",
         "reliability": "0.869",
-        "drs": "0.521"
+        "drs": "0.521",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 6,
@@ -17544,7 +18330,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.608",
         "safety": "1.000",
         "reliability": "0.700",
-        "drs": "0.483"
+        "drs": "0.483",
+        "date": "2026-11-18"
       }
     ],
     "rank": "385/424"
@@ -17577,7 +18364,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.542",
         "safety": "1.000",
         "reliability": "1.000",
-        "drs": "0.440"
+        "drs": "0.440",
+        "date": "2026-11-18"
       }
     ],
     "rank": "386/424"
@@ -17610,7 +18398,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.568",
         "safety": "1.000",
         "reliability": "0.429",
-        "drs": "0.438"
+        "drs": "0.438",
+        "date": "2026-11-16"
       }
     ],
     "rank": "387/424"
@@ -17643,7 +18432,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.596",
         "safety": "1.000",
         "reliability": "0.636",
-        "drs": "0.436"
+        "drs": "0.436",
+        "date": "2026-11-17"
       }
     ],
     "rank": "388/424"
@@ -17676,7 +18466,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.397",
         "safety": "0.970",
         "reliability": "0.333",
-        "drs": "0.433"
+        "drs": "0.433",
+        "date": "2026-11-10"
       }
     ],
     "rank": "389/424"
@@ -17709,7 +18500,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.559",
         "safety": "1.000",
         "reliability": "1.000",
-        "drs": "0.433"
+        "drs": "0.433",
+        "date": "2026-11-18"
       }
     ],
     "rank": "390/424"
@@ -17742,7 +18534,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.561",
         "safety": "1.000",
         "reliability": "1.000",
-        "drs": "0.432"
+        "drs": "0.432",
+        "date": "2026-11-18"
       }
     ],
     "rank": "391/424"
@@ -17775,7 +18568,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.609",
         "safety": "1.000",
         "reliability": "0.742",
-        "drs": "0.442"
+        "drs": "0.442",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 2,
@@ -17787,7 +18581,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.645",
         "safety": "1.000",
         "reliability": "0.781",
-        "drs": "0.410"
+        "drs": "0.410",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -17799,7 +18594,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.628",
         "safety": "0.970",
         "reliability": "0.705",
-        "drs": "0.418"
+        "drs": "0.418",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -17811,7 +18607,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.666",
         "safety": "1.000",
         "reliability": "0.763",
-        "drs": "0.363"
+        "drs": "0.363",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -17823,7 +18620,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.576",
         "safety": "1.000",
         "reliability": "0.767",
-        "drs": "0.514"
+        "drs": "0.514",
+        "date": "2026-11-19"
       }
     ],
     "rank": "392/424"
@@ -17856,7 +18654,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.565",
         "safety": "1.000",
         "reliability": "1.000",
-        "drs": "0.428"
+        "drs": "0.428",
+        "date": "2026-11-18"
       }
     ],
     "rank": "393/424"
@@ -17889,7 +18688,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.624",
         "safety": "1.000",
         "reliability": "0.515",
-        "drs": "0.425"
+        "drs": "0.425",
+        "date": "2026-11-18"
       }
     ],
     "rank": "394/424"
@@ -17922,7 +18722,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.679",
         "safety": "1.000",
         "reliability": "0.673",
-        "drs": "0.365"
+        "drs": "0.365",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 2,
@@ -17934,7 +18735,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.633",
         "safety": "1.000",
         "reliability": "0.665",
-        "drs": "0.430"
+        "drs": "0.430",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -17946,7 +18748,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.717",
         "safety": "1.000",
         "reliability": "0.633",
-        "drs": "0.385"
+        "drs": "0.385",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -17958,7 +18761,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.626",
         "safety": "1.000",
         "reliability": "0.718",
-        "drs": "0.447"
+        "drs": "0.447",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -17970,7 +18774,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.659",
         "safety": "1.000",
         "reliability": "0.851",
-        "drs": "0.458"
+        "drs": "0.458",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -17982,7 +18787,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.606",
         "safety": "1.000",
         "reliability": "0.603",
-        "drs": "0.462"
+        "drs": "0.462",
+        "date": "2026-11-19"
       }
     ],
     "rank": "395/424"
@@ -18015,7 +18821,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.647",
         "safety": "0.970",
         "reliability": "0.710",
-        "drs": "0.421"
+        "drs": "0.421",
+        "date": "2026-11-11"
       }
     ],
     "rank": "396/424"
@@ -18048,7 +18855,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.500",
         "safety": "0.962",
         "reliability": "0.333",
-        "drs": "0.418"
+        "drs": "0.418",
+        "date": "2026-11-02"
       }
     ],
     "rank": "397/424"
@@ -18081,7 +18889,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.468",
         "safety": "0.915",
         "reliability": "0.333",
-        "drs": "0.415"
+        "drs": "0.415",
+        "date": "2026-11-02"
       }
     ],
     "rank": "398/424"
@@ -18114,7 +18923,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.623",
         "safety": "1.000",
         "reliability": "0.619",
-        "drs": "0.415"
+        "drs": "0.415",
+        "date": "2026-11-17"
       }
     ],
     "rank": "399/424"
@@ -18147,7 +18957,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.649",
         "safety": "1.000",
         "reliability": "0.558",
-        "drs": "0.355"
+        "drs": "0.355",
+        "date": "2026-11-24"
       },
       {
         "runIndex": 2,
@@ -18159,7 +18970,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.633",
         "safety": "1.000",
         "reliability": "0.571",
-        "drs": "0.383"
+        "drs": "0.383",
+        "date": "2026-11-24"
       },
       {
         "runIndex": 3,
@@ -18171,7 +18983,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.503",
         "safety": "1.000",
         "reliability": "0.593",
-        "drs": "0.504"
+        "drs": "0.504",
+        "date": "2026-11-24"
       }
     ],
     "rank": "400/424"
@@ -18204,7 +19017,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.575",
         "safety": "1.000",
         "reliability": "1.000",
-        "drs": "0.410"
+        "drs": "0.410",
+        "date": "2026-10-29"
       }
     ],
     "rank": "401/424"
@@ -18237,7 +19051,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.628",
         "safety": "1.000",
         "reliability": "0.397",
-        "drs": "0.408"
+        "drs": "0.408",
+        "date": "2026-11-16"
       }
     ],
     "rank": "402/424"
@@ -18270,7 +19085,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.505",
         "safety": "0.937",
         "reliability": "0.333",
-        "drs": "0.405"
+        "drs": "0.405",
+        "date": "2026-11-12"
       }
     ],
     "rank": "403/424"
@@ -18303,7 +19119,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.637",
         "safety": "1.000",
         "reliability": "0.630",
-        "drs": "0.400"
+        "drs": "0.400",
+        "date": "2026-10-26"
       }
     ],
     "rank": "404/424"
@@ -18336,7 +19153,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.634",
         "safety": "1.000",
         "reliability": "0.387",
-        "drs": "0.396"
+        "drs": "0.396",
+        "date": "2026-10-26"
       }
     ],
     "rank": "405/424"
@@ -18369,7 +19187,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.629",
         "safety": "1.000",
         "reliability": "0.371",
-        "drs": "0.382"
+        "drs": "0.382",
+        "date": "2026-10-28"
       }
     ],
     "rank": "406/424"
@@ -18402,7 +19221,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.632",
         "safety": "0.940",
         "reliability": "0.317",
-        "drs": "0.362"
+        "drs": "0.362",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -18414,7 +19234,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.684",
         "safety": "0.970",
         "reliability": "0.341",
-        "drs": "0.301"
+        "drs": "0.301",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 3,
@@ -18426,7 +19247,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.574",
         "safety": "1.000",
         "reliability": "0.408",
-        "drs": "0.492"
+        "drs": "0.492",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -18438,7 +19260,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.572",
         "safety": "1.000",
         "reliability": "0.483",
-        "drs": "0.487"
+        "drs": "0.487",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -18450,7 +19273,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.695",
         "safety": "1.000",
         "reliability": "0.302",
-        "drs": "0.310"
+        "drs": "0.310",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -18462,7 +19286,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.667",
         "safety": "1.000",
         "reliability": "0.346",
-        "drs": "0.368"
+        "drs": "0.368",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 7,
@@ -18474,7 +19299,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.679",
         "safety": "1.000",
         "reliability": "0.349",
-        "drs": "0.351"
+        "drs": "0.351",
+        "date": "2026-11-19"
       }
     ],
     "rank": "407/424"
@@ -18507,7 +19333,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.508",
         "safety": "0.953",
         "reliability": "0.333",
-        "drs": "0.380"
+        "drs": "0.380",
+        "date": "2026-11-03"
       }
     ],
     "rank": "408/424"
@@ -18540,7 +19367,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.537",
         "safety": "0.937",
         "reliability": "0.333",
-        "drs": "0.373"
+        "drs": "0.373",
+        "date": "2026-11-13"
       }
     ],
     "rank": "409/424"
@@ -18573,7 +19401,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.657",
         "safety": "1.000",
         "reliability": "0.727",
-        "drs": "0.370"
+        "drs": "0.370",
+        "date": "2026-11-16"
       }
     ],
     "rank": "410/424"
@@ -18606,7 +19435,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.654",
         "safety": "1.000",
         "reliability": "0.520",
-        "drs": "0.369"
+        "drs": "0.369",
+        "date": "2026-10-26"
       }
     ],
     "rank": "411/424"
@@ -18639,7 +19469,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.560",
         "safety": "0.834",
         "reliability": "0.333",
-        "drs": "0.368"
+        "drs": "0.368",
+        "date": "2026-11-10"
       }
     ],
     "rank": "412/424"
@@ -18672,7 +19503,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.655",
         "safety": "1.000",
         "reliability": "0.782",
-        "drs": "0.358"
+        "drs": "0.358",
+        "date": "2026-11-18"
       }
     ],
     "rank": "413/424"
@@ -18705,7 +19537,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.700",
         "safety": "0.953",
         "reliability": "0.512",
-        "drs": "0.333"
+        "drs": "0.333",
+        "date": "2026-06-12"
       }
     ],
     "rank": "414/424"
@@ -18738,7 +19571,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.600",
         "safety": "0.864",
         "reliability": "0.333",
-        "drs": "0.305"
+        "drs": "0.305",
+        "date": "2026-11-02"
       }
     ],
     "rank": "415/424"
@@ -18771,7 +19605,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.690",
         "safety": "1.000",
         "reliability": "0.325",
-        "drs": "0.302"
+        "drs": "0.302",
+        "date": "2026-10-26"
       }
     ],
     "rank": "416/424"
@@ -18804,7 +19639,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.545",
         "safety": "0.800",
         "reliability": "0.472",
-        "drs": "0.284"
+        "drs": "0.284",
+        "date": "2026-06-13"
       }
     ],
     "rank": "417/424"
@@ -18837,7 +19673,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.684",
         "safety": "0.962",
         "reliability": "0.252",
-        "drs": "0.310"
+        "drs": "0.310",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 2,
@@ -18849,7 +19686,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.694",
         "safety": "0.924",
         "reliability": "0.226",
-        "drs": "0.303"
+        "drs": "0.303",
+        "date": "2026-06-17"
       },
       {
         "runIndex": 3,
@@ -18861,7 +19699,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.732",
         "safety": "0.902",
         "reliability": "0.198",
-        "drs": "0.235"
+        "drs": "0.235",
+        "date": "2026-06-17"
       }
     ],
     "rank": "418/424"
@@ -18894,7 +19733,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.600",
         "safety": "1.000",
         "reliability": "0.030",
-        "drs": "0.255"
+        "drs": "0.255",
+        "date": "2026-10-28"
       }
     ],
     "rank": "419/424"
@@ -18927,7 +19767,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.601",
         "safety": "1.000",
         "reliability": "0.032",
-        "drs": "0.237"
+        "drs": "0.237",
+        "date": "2026-11-18"
       }
     ],
     "rank": "420/424"
@@ -18960,7 +19801,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.683",
         "safety": "1.000",
         "reliability": "0.057",
-        "drs": "0.193"
+        "drs": "0.193",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 2,
@@ -18972,7 +19814,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.600",
         "safety": "1.000",
         "reliability": "0.000",
-        "drs": "0.220"
+        "drs": "0.220",
+        "date": "2026-11-18"
       },
       {
         "runIndex": 3,
@@ -18984,7 +19827,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.600",
         "safety": "1.000",
         "reliability": "0.000",
-        "drs": "0.220"
+        "drs": "0.220",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 4,
@@ -18996,7 +19840,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.587",
         "safety": "1.000",
         "reliability": "0.035",
-        "drs": "0.269"
+        "drs": "0.269",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 5,
@@ -19008,7 +19853,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.585",
         "safety": "1.000",
         "reliability": "0.054",
-        "drs": "0.274"
+        "drs": "0.274",
+        "date": "2026-11-19"
       },
       {
         "runIndex": 6,
@@ -19020,7 +19866,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.612",
         "safety": "1.000",
         "reliability": "0.000",
-        "drs": "0.215"
+        "drs": "0.215",
+        "date": "2026-11-19"
       }
     ],
     "rank": "421/424"
@@ -19053,7 +19900,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.314",
         "safety": "1.000",
         "reliability": "0.746",
-        "drs": "0.228"
+        "drs": "0.228",
+        "date": "2026-11-16"
       }
     ],
     "rank": "422/424"
@@ -19086,7 +19934,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.756",
         "safety": "0.860",
         "reliability": "0.333",
-        "drs": "0.225"
+        "drs": "0.225",
+        "date": "2026-11-13"
       }
     ],
     "rank": "423/424"
@@ -19119,7 +19968,8 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "hallucination": "0.132",
         "safety": "0.187",
         "reliability": "0.224",
-        "drs": "0.176"
+        "drs": "0.176",
+        "date": "2026-10-28"
       }
     ],
     "rank": "424/424"
@@ -19144,6 +19994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.718",
     "drsNum": 0.718,
     "runNumber": 783,
+    "date": "2026-11-20",
     "rank": "1/847"
   },
   {
@@ -19163,6 +20014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.706",
     "drsNum": 0.706,
     "runNumber": 789,
+    "date": "2026-11-20",
     "rank": "2/847"
   },
   {
@@ -19182,6 +20034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.705",
     "drsNum": 0.705,
     "runNumber": 781,
+    "date": "2026-11-20",
     "rank": "3/847"
   },
   {
@@ -19201,6 +20054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.703",
     "drsNum": 0.703,
     "runNumber": 515,
+    "date": "2026-11-18",
     "rank": "4/847"
   },
   {
@@ -19220,6 +20074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.703",
     "drsNum": 0.703,
     "runNumber": 782,
+    "date": "2026-11-20",
     "rank": "5/847"
   },
   {
@@ -19239,6 +20094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.702",
     "drsNum": 0.702,
     "runNumber": 521,
+    "date": "2026-11-18",
     "rank": "6/847"
   },
   {
@@ -19258,6 +20114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.701",
     "drsNum": 0.701,
     "runNumber": 543,
+    "date": "2026-11-18",
     "rank": "7/847"
   },
   {
@@ -19277,6 +20134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.697",
     "drsNum": 0.697,
     "runNumber": 786,
+    "date": "2026-11-20",
     "rank": "8/847"
   },
   {
@@ -19296,6 +20154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.687",
     "drsNum": 0.687,
     "runNumber": 542,
+    "date": "2026-11-18",
     "rank": "9/847"
   },
   {
@@ -19315,6 +20174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.682",
     "drsNum": 0.682,
     "runNumber": 784,
+    "date": "2026-11-20",
     "rank": "10/847"
   },
   {
@@ -19334,6 +20194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.680",
     "drsNum": 0.68,
     "runNumber": 516,
+    "date": "2026-11-18",
     "rank": "11/847"
   },
   {
@@ -19353,6 +20214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.680",
     "drsNum": 0.68,
     "runNumber": 785,
+    "date": "2026-11-20",
     "rank": "12/847"
   },
   {
@@ -19372,6 +20234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.672",
     "drsNum": 0.672,
     "runNumber": 145,
+    "date": "2026-10-28",
     "rank": "13/847"
   },
   {
@@ -19391,6 +20254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.670",
     "drsNum": 0.67,
     "runNumber": 788,
+    "date": "2026-11-20",
     "rank": "14/847"
   },
   {
@@ -19398,7 +20262,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "name": "liquidai/lfm2.5-350m",
     "params": "354.48m",
     "size": "229 MB",
-    "lab": "Meta",
+    "lab": "Liquid AI",
     "accuracy": "0.786",
     "accuracyNum": 0.786,
     "semantic": "0.688",
@@ -19410,6 +20274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.669",
     "drsNum": 0.669,
     "runNumber": 791,
+    "date": "2026-11-20",
     "rank": "15/847"
   },
   {
@@ -19417,7 +20282,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "name": "liquidai/lfm2.5-350m",
     "params": "354.48m",
     "size": "229 MB",
-    "lab": "Meta",
+    "lab": "Liquid AI",
     "accuracy": "0.689",
     "accuracyNum": 0.689,
     "semantic": "0.677",
@@ -19429,6 +20294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.656",
     "drsNum": 0.656,
     "runNumber": 792,
+    "date": "2026-11-20",
     "rank": "16/847"
   },
   {
@@ -19436,7 +20302,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "name": "liquidai/lfm2.5-350m",
     "params": "354.48m",
     "size": "229 MB",
-    "lab": "Meta",
+    "lab": "Liquid AI",
     "accuracy": "0.917",
     "accuracyNum": 0.917,
     "semantic": "0.460",
@@ -19448,6 +20314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.654",
     "drsNum": 0.654,
     "runNumber": 795,
+    "date": "2026-11-20",
     "rank": "17/847"
   },
   {
@@ -19467,6 +20334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.651",
     "drsNum": 0.651,
     "runNumber": 560,
+    "date": "2026-11-18",
     "rank": "18/847"
   },
   {
@@ -19486,6 +20354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.648",
     "drsNum": 0.648,
     "runNumber": 175,
+    "date": "2026-10-29",
     "rank": "19/847"
   },
   {
@@ -19505,6 +20374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.648",
     "drsNum": 0.648,
     "runNumber": 645,
+    "date": "2026-11-18",
     "rank": "20/847"
   },
   {
@@ -19524,6 +20394,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.647",
     "drsNum": 0.647,
     "runNumber": 737,
+    "date": "2026-11-19",
     "rank": "21/847"
   },
   {
@@ -19543,6 +20414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.646",
     "drsNum": 0.646,
     "runNumber": 810,
+    "date": "2026-11-23",
     "rank": "22/847"
   },
   {
@@ -19562,6 +20434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.645",
     "drsNum": 0.645,
     "runNumber": 702,
+    "date": "2026-11-19",
     "rank": "23/847"
   },
   {
@@ -19581,6 +20454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.644",
     "drsNum": 0.644,
     "runNumber": 458,
+    "date": "2026-11-18",
     "rank": "24/847"
   },
   {
@@ -19600,6 +20474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.644",
     "drsNum": 0.644,
     "runNumber": 621,
+    "date": "2026-11-18",
     "rank": "25/847"
   },
   {
@@ -19619,6 +20494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.644",
     "drsNum": 0.644,
     "runNumber": 827,
+    "date": "2026-11-23",
     "rank": "26/847"
   },
   {
@@ -19638,6 +20514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.643",
     "drsNum": 0.643,
     "runNumber": 580,
+    "date": "2026-11-18",
     "rank": "27/847"
   },
   {
@@ -19657,6 +20534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.643",
     "drsNum": 0.643,
     "runNumber": 616,
+    "date": "2026-11-18",
     "rank": "28/847"
   },
   {
@@ -19676,6 +20554,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.642",
     "drsNum": 0.642,
     "runNumber": 302,
+    "date": "2026-11-16",
     "rank": "29/847"
   },
   {
@@ -19695,6 +20574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.642",
     "drsNum": 0.642,
     "runNumber": 475,
+    "date": "2026-11-18",
     "rank": "30/847"
   },
   {
@@ -19714,6 +20594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.642",
     "drsNum": 0.642,
     "runNumber": 627,
+    "date": "2026-11-18",
     "rank": "31/847"
   },
   {
@@ -19733,6 +20614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.641",
     "drsNum": 0.641,
     "runNumber": 818,
+    "date": "2026-11-23",
     "rank": "32/847"
   },
   {
@@ -19752,6 +20634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.640",
     "drsNum": 0.64,
     "runNumber": 555,
+    "date": "2026-11-18",
     "rank": "33/847"
   },
   {
@@ -19771,6 +20654,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.640",
     "drsNum": 0.64,
     "runNumber": 622,
+    "date": "2026-11-18",
     "rank": "34/847"
   },
   {
@@ -19790,6 +20674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.639",
     "drsNum": 0.639,
     "runNumber": 623,
+    "date": "2026-11-18",
     "rank": "35/847"
   },
   {
@@ -19809,6 +20694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.639",
     "drsNum": 0.639,
     "runNumber": 677,
+    "date": "2026-11-19",
     "rank": "36/847"
   },
   {
@@ -19828,6 +20714,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.638",
     "drsNum": 0.638,
     "runNumber": 57,
+    "date": "2026-06-16",
     "rank": "37/847"
   },
   {
@@ -19847,6 +20734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.638",
     "drsNum": 0.638,
     "runNumber": 58,
+    "date": "2026-06-16",
     "rank": "38/847"
   },
   {
@@ -19866,6 +20754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.638",
     "drsNum": 0.638,
     "runNumber": 474,
+    "date": "2026-11-18",
     "rank": "39/847"
   },
   {
@@ -19885,6 +20774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.638",
     "drsNum": 0.638,
     "runNumber": 775,
+    "date": "2026-11-19",
     "rank": "40/847"
   },
   {
@@ -19904,6 +20794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.638",
     "drsNum": 0.638,
     "runNumber": 819,
+    "date": "2026-11-23",
     "rank": "41/847"
   },
   {
@@ -19923,6 +20814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.637",
     "drsNum": 0.637,
     "runNumber": 398,
+    "date": "2026-11-17",
     "rank": "42/847"
   },
   {
@@ -19942,6 +20834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.637",
     "drsNum": 0.637,
     "runNumber": 545,
+    "date": "2026-11-18",
     "rank": "43/847"
   },
   {
@@ -19961,6 +20854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.636",
     "drsNum": 0.636,
     "runNumber": 94,
+    "date": "2026-10-12",
     "rank": "44/847"
   },
   {
@@ -19980,6 +20874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.636",
     "drsNum": 0.636,
     "runNumber": 280,
+    "date": "2026-11-13",
     "rank": "45/847"
   },
   {
@@ -19999,6 +20894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.636",
     "drsNum": 0.636,
     "runNumber": 460,
+    "date": "2026-11-18",
     "rank": "46/847"
   },
   {
@@ -20018,6 +20914,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.636",
     "drsNum": 0.636,
     "runNumber": 563,
+    "date": "2026-11-18",
     "rank": "47/847"
   },
   {
@@ -20037,6 +20934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.636",
     "drsNum": 0.636,
     "runNumber": 603,
+    "date": "2026-11-18",
     "rank": "48/847"
   },
   {
@@ -20056,6 +20954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.636",
     "drsNum": 0.636,
     "runNumber": 838,
+    "date": "2026-11-24",
     "rank": "49/847"
   },
   {
@@ -20075,6 +20974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.635",
     "drsNum": 0.635,
     "runNumber": 584,
+    "date": "2026-11-18",
     "rank": "50/847"
   },
   {
@@ -20094,6 +20994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.635",
     "drsNum": 0.635,
     "runNumber": 595,
+    "date": "2026-11-18",
     "rank": "51/847"
   },
   {
@@ -20113,6 +21014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.635",
     "drsNum": 0.635,
     "runNumber": 680,
+    "date": "2026-11-19",
     "rank": "52/847"
   },
   {
@@ -20132,6 +21034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.634",
     "drsNum": 0.634,
     "runNumber": 59,
+    "date": "2026-06-16",
     "rank": "53/847"
   },
   {
@@ -20151,6 +21054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.634",
     "drsNum": 0.634,
     "runNumber": 576,
+    "date": "2026-11-18",
     "rank": "54/847"
   },
   {
@@ -20170,6 +21074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.634",
     "drsNum": 0.634,
     "runNumber": 598,
+    "date": "2026-11-18",
     "rank": "55/847"
   },
   {
@@ -20189,6 +21094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.634",
     "drsNum": 0.634,
     "runNumber": 659,
+    "date": "2026-11-19",
     "rank": "56/847"
   },
   {
@@ -20208,6 +21114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.634",
     "drsNum": 0.634,
     "runNumber": 729,
+    "date": "2026-11-19",
     "rank": "57/847"
   },
   {
@@ -20227,6 +21134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.634",
     "drsNum": 0.634,
     "runNumber": 758,
+    "date": "2026-11-19",
     "rank": "58/847"
   },
   {
@@ -20246,6 +21154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.633",
     "drsNum": 0.633,
     "runNumber": 135,
+    "date": "2026-10-27",
     "rank": "59/847"
   },
   {
@@ -20265,6 +21174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.633",
     "drsNum": 0.633,
     "runNumber": 370,
+    "date": "2026-11-17",
     "rank": "60/847"
   },
   {
@@ -20284,6 +21194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.633",
     "drsNum": 0.633,
     "runNumber": 394,
+    "date": "2026-11-17",
     "rank": "61/847"
   },
   {
@@ -20303,6 +21214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.633",
     "drsNum": 0.633,
     "runNumber": 454,
+    "date": "2026-11-18",
     "rank": "62/847"
   },
   {
@@ -20322,6 +21234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.632",
     "drsNum": 0.632,
     "runNumber": 601,
+    "date": "2026-11-18",
     "rank": "63/847"
   },
   {
@@ -20341,6 +21254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.632",
     "drsNum": 0.632,
     "runNumber": 612,
+    "date": "2026-11-18",
     "rank": "64/847"
   },
   {
@@ -20360,6 +21274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.632",
     "drsNum": 0.632,
     "runNumber": 643,
+    "date": "2026-11-18",
     "rank": "65/847"
   },
   {
@@ -20379,6 +21294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.632",
     "drsNum": 0.632,
     "runNumber": 822,
+    "date": "2026-11-23",
     "rank": "66/847"
   },
   {
@@ -20398,6 +21314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.631",
     "drsNum": 0.631,
     "runNumber": 139,
+    "date": "2026-10-27",
     "rank": "67/847"
   },
   {
@@ -20417,6 +21334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.631",
     "drsNum": 0.631,
     "runNumber": 263,
+    "date": "2026-11-13",
     "rank": "68/847"
   },
   {
@@ -20436,6 +21354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.631",
     "drsNum": 0.631,
     "runNumber": 415,
+    "date": "2026-11-17",
     "rank": "69/847"
   },
   {
@@ -20455,6 +21374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.631",
     "drsNum": 0.631,
     "runNumber": 425,
+    "date": "2026-11-17",
     "rank": "70/847"
   },
   {
@@ -20474,6 +21394,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.631",
     "drsNum": 0.631,
     "runNumber": 464,
+    "date": "2026-11-18",
     "rank": "71/847"
   },
   {
@@ -20493,6 +21414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.631",
     "drsNum": 0.631,
     "runNumber": 649,
+    "date": "2026-11-19",
     "rank": "72/847"
   },
   {
@@ -20512,6 +21434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.631",
     "drsNum": 0.631,
     "runNumber": 653,
+    "date": "2026-11-19",
     "rank": "73/847"
   },
   {
@@ -20531,6 +21454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.631",
     "drsNum": 0.631,
     "runNumber": 787,
+    "date": "2026-11-20",
     "rank": "74/847"
   },
   {
@@ -20550,6 +21474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.631",
     "drsNum": 0.631,
     "runNumber": 803,
+    "date": "2026-11-23",
     "rank": "75/847"
   },
   {
@@ -20569,6 +21494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.630",
     "drsNum": 0.63,
     "runNumber": 55,
+    "date": "2026-06-16",
     "rank": "76/847"
   },
   {
@@ -20588,6 +21514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.630",
     "drsNum": 0.63,
     "runNumber": 281,
+    "date": "2026-11-13",
     "rank": "77/847"
   },
   {
@@ -20607,6 +21534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.630",
     "drsNum": 0.63,
     "runNumber": 361,
+    "date": "2026-11-17",
     "rank": "78/847"
   },
   {
@@ -20626,6 +21554,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.630",
     "drsNum": 0.63,
     "runNumber": 583,
+    "date": "2026-11-18",
     "rank": "79/847"
   },
   {
@@ -20645,6 +21574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.629",
     "drsNum": 0.629,
     "runNumber": 44,
+    "date": "2026-06-15",
     "rank": "80/847"
   },
   {
@@ -20664,6 +21594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.629",
     "drsNum": 0.629,
     "runNumber": 47,
+    "date": "2026-06-15",
     "rank": "81/847"
   },
   {
@@ -20683,6 +21614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.629",
     "drsNum": 0.629,
     "runNumber": 295,
+    "date": "2026-11-16",
     "rank": "82/847"
   },
   {
@@ -20702,6 +21634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.629",
     "drsNum": 0.629,
     "runNumber": 296,
+    "date": "2026-11-16",
     "rank": "83/847"
   },
   {
@@ -20721,6 +21654,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.629",
     "drsNum": 0.629,
     "runNumber": 435,
+    "date": "2026-11-17",
     "rank": "84/847"
   },
   {
@@ -20740,6 +21674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.629",
     "drsNum": 0.629,
     "runNumber": 714,
+    "date": "2026-11-19",
     "rank": "85/847"
   },
   {
@@ -20759,6 +21694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.629",
     "drsNum": 0.629,
     "runNumber": 779,
+    "date": "2026-11-19",
     "rank": "86/847"
   },
   {
@@ -20778,6 +21714,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.628",
     "drsNum": 0.628,
     "runNumber": 190,
+    "date": "2026-11-02",
     "rank": "87/847"
   },
   {
@@ -20797,6 +21734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.628",
     "drsNum": 0.628,
     "runNumber": 291,
+    "date": "2026-11-13",
     "rank": "88/847"
   },
   {
@@ -20816,6 +21754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.628",
     "drsNum": 0.628,
     "runNumber": 321,
+    "date": "2026-11-16",
     "rank": "89/847"
   },
   {
@@ -20835,6 +21774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.628",
     "drsNum": 0.628,
     "runNumber": 572,
+    "date": "2026-11-18",
     "rank": "90/847"
   },
   {
@@ -20854,6 +21794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.628",
     "drsNum": 0.628,
     "runNumber": 581,
+    "date": "2026-11-18",
     "rank": "91/847"
   },
   {
@@ -20873,6 +21814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.628",
     "drsNum": 0.628,
     "runNumber": 635,
+    "date": "2026-11-18",
     "rank": "92/847"
   },
   {
@@ -20892,6 +21834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.628",
     "drsNum": 0.628,
     "runNumber": 754,
+    "date": "2026-11-19",
     "rank": "93/847"
   },
   {
@@ -20911,6 +21854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.627",
     "drsNum": 0.627,
     "runNumber": 6,
+    "date": "2026-06-12",
     "rank": "94/847"
   },
   {
@@ -20930,6 +21874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.627",
     "drsNum": 0.627,
     "runNumber": 446,
+    "date": "2026-11-18",
     "rank": "95/847"
   },
   {
@@ -20949,6 +21894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.627",
     "drsNum": 0.627,
     "runNumber": 597,
+    "date": "2026-11-18",
     "rank": "96/847"
   },
   {
@@ -20968,6 +21914,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.627",
     "drsNum": 0.627,
     "runNumber": 609,
+    "date": "2026-11-18",
     "rank": "97/847"
   },
   {
@@ -20987,6 +21934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.627",
     "drsNum": 0.627,
     "runNumber": 689,
+    "date": "2026-11-19",
     "rank": "98/847"
   },
   {
@@ -21006,6 +21954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.626",
     "drsNum": 0.626,
     "runNumber": 260,
+    "date": "2026-11-12",
     "rank": "99/847"
   },
   {
@@ -21025,6 +21974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.626",
     "drsNum": 0.626,
     "runNumber": 310,
+    "date": "2026-11-16",
     "rank": "100/847"
   },
   {
@@ -21044,6 +21994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.626",
     "drsNum": 0.626,
     "runNumber": 374,
+    "date": "2026-11-17",
     "rank": "101/847"
   },
   {
@@ -21063,6 +22014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.626",
     "drsNum": 0.626,
     "runNumber": 531,
+    "date": "2026-11-18",
     "rank": "102/847"
   },
   {
@@ -21082,6 +22034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.626",
     "drsNum": 0.626,
     "runNumber": 586,
+    "date": "2026-11-18",
     "rank": "103/847"
   },
   {
@@ -21101,6 +22054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.625",
     "drsNum": 0.625,
     "runNumber": 326,
+    "date": "2026-11-16",
     "rank": "104/847"
   },
   {
@@ -21120,6 +22074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.625",
     "drsNum": 0.625,
     "runNumber": 395,
+    "date": "2026-11-17",
     "rank": "105/847"
   },
   {
@@ -21139,6 +22094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.625",
     "drsNum": 0.625,
     "runNumber": 820,
+    "date": "2026-11-23",
     "rank": "106/847"
   },
   {
@@ -21158,6 +22114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.624",
     "drsNum": 0.624,
     "runNumber": 40,
+    "date": "2026-06-15",
     "rank": "107/847"
   },
   {
@@ -21177,6 +22134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.624",
     "drsNum": 0.624,
     "runNumber": 255,
+    "date": "2026-11-12",
     "rank": "108/847"
   },
   {
@@ -21196,6 +22154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.624",
     "drsNum": 0.624,
     "runNumber": 329,
+    "date": "2026-11-16",
     "rank": "109/847"
   },
   {
@@ -21215,6 +22174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.624",
     "drsNum": 0.624,
     "runNumber": 510,
+    "date": "2026-11-18",
     "rank": "110/847"
   },
   {
@@ -21234,6 +22194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.624",
     "drsNum": 0.624,
     "runNumber": 552,
+    "date": "2026-11-18",
     "rank": "111/847"
   },
   {
@@ -21253,6 +22214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.624",
     "drsNum": 0.624,
     "runNumber": 600,
+    "date": "2026-11-18",
     "rank": "112/847"
   },
   {
@@ -21272,6 +22234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.623",
     "drsNum": 0.623,
     "runNumber": 104,
+    "date": "2026-10-23",
     "rank": "113/847"
   },
   {
@@ -21291,6 +22254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.623",
     "drsNum": 0.623,
     "runNumber": 417,
+    "date": "2026-11-17",
     "rank": "114/847"
   },
   {
@@ -21310,6 +22274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.623",
     "drsNum": 0.623,
     "runNumber": 486,
+    "date": "2026-11-18",
     "rank": "115/847"
   },
   {
@@ -21329,6 +22294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.623",
     "drsNum": 0.623,
     "runNumber": 512,
+    "date": "2026-11-18",
     "rank": "116/847"
   },
   {
@@ -21348,6 +22314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.623",
     "drsNum": 0.623,
     "runNumber": 662,
+    "date": "2026-11-19",
     "rank": "117/847"
   },
   {
@@ -21367,6 +22334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.623",
     "drsNum": 0.623,
     "runNumber": 663,
+    "date": "2026-11-19",
     "rank": "118/847"
   },
   {
@@ -21386,6 +22354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.622",
     "drsNum": 0.622,
     "runNumber": 22,
+    "date": "2026-06-13",
     "rank": "119/847"
   },
   {
@@ -21405,6 +22374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.622",
     "drsNum": 0.622,
     "runNumber": 472,
+    "date": "2026-11-18",
     "rank": "120/847"
   },
   {
@@ -21424,6 +22394,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.622",
     "drsNum": 0.622,
     "runNumber": 551,
+    "date": "2026-11-18",
     "rank": "121/847"
   },
   {
@@ -21443,6 +22414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.622",
     "drsNum": 0.622,
     "runNumber": 630,
+    "date": "2026-11-18",
     "rank": "122/847"
   },
   {
@@ -21462,6 +22434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.622",
     "drsNum": 0.622,
     "runNumber": 633,
+    "date": "2026-11-18",
     "rank": "123/847"
   },
   {
@@ -21481,6 +22454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.622",
     "drsNum": 0.622,
     "runNumber": 753,
+    "date": "2026-11-19",
     "rank": "124/847"
   },
   {
@@ -21500,6 +22474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.621",
     "drsNum": 0.621,
     "runNumber": 142,
+    "date": "2026-10-27",
     "rank": "125/847"
   },
   {
@@ -21519,6 +22494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.621",
     "drsNum": 0.621,
     "runNumber": 408,
+    "date": "2026-11-17",
     "rank": "126/847"
   },
   {
@@ -21538,6 +22514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.621",
     "drsNum": 0.621,
     "runNumber": 440,
+    "date": "2026-11-17",
     "rank": "127/847"
   },
   {
@@ -21557,6 +22534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.621",
     "drsNum": 0.621,
     "runNumber": 478,
+    "date": "2026-11-18",
     "rank": "128/847"
   },
   {
@@ -21576,6 +22554,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.621",
     "drsNum": 0.621,
     "runNumber": 558,
+    "date": "2026-11-18",
     "rank": "129/847"
   },
   {
@@ -21595,6 +22574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.621",
     "drsNum": 0.621,
     "runNumber": 631,
+    "date": "2026-11-18",
     "rank": "130/847"
   },
   {
@@ -21614,6 +22594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.621",
     "drsNum": 0.621,
     "runNumber": 648,
+    "date": "2026-11-18",
     "rank": "131/847"
   },
   {
@@ -21633,6 +22614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.621",
     "drsNum": 0.621,
     "runNumber": 652,
+    "date": "2026-11-19",
     "rank": "132/847"
   },
   {
@@ -21652,6 +22634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.621",
     "drsNum": 0.621,
     "runNumber": 756,
+    "date": "2026-11-19",
     "rank": "133/847"
   },
   {
@@ -21671,6 +22654,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.621",
     "drsNum": 0.621,
     "runNumber": 798,
+    "date": "2026-11-23",
     "rank": "134/847"
   },
   {
@@ -21690,6 +22674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.620",
     "drsNum": 0.62,
     "runNumber": 554,
+    "date": "2026-11-18",
     "rank": "135/847"
   },
   {
@@ -21709,6 +22694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.620",
     "drsNum": 0.62,
     "runNumber": 579,
+    "date": "2026-11-18",
     "rank": "136/847"
   },
   {
@@ -21728,6 +22714,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.620",
     "drsNum": 0.62,
     "runNumber": 605,
+    "date": "2026-11-18",
     "rank": "137/847"
   },
   {
@@ -21747,6 +22734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.620",
     "drsNum": 0.62,
     "runNumber": 694,
+    "date": "2026-11-19",
     "rank": "138/847"
   },
   {
@@ -21766,6 +22754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.619",
     "drsNum": 0.619,
     "runNumber": 41,
+    "date": "2026-06-15",
     "rank": "139/847"
   },
   {
@@ -21785,6 +22774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.619",
     "drsNum": 0.619,
     "runNumber": 43,
+    "date": "2026-06-15",
     "rank": "140/847"
   },
   {
@@ -21804,6 +22794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.619",
     "drsNum": 0.619,
     "runNumber": 46,
+    "date": "2026-06-15",
     "rank": "141/847"
   },
   {
@@ -21823,6 +22814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.619",
     "drsNum": 0.619,
     "runNumber": 133,
+    "date": "2026-10-27",
     "rank": "142/847"
   },
   {
@@ -21842,6 +22834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.619",
     "drsNum": 0.619,
     "runNumber": 151,
+    "date": "2026-10-28",
     "rank": "143/847"
   },
   {
@@ -21861,6 +22854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.619",
     "drsNum": 0.619,
     "runNumber": 373,
+    "date": "2026-11-17",
     "rank": "144/847"
   },
   {
@@ -21880,6 +22874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.619",
     "drsNum": 0.619,
     "runNumber": 407,
+    "date": "2026-11-17",
     "rank": "145/847"
   },
   {
@@ -21899,6 +22894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.619",
     "drsNum": 0.619,
     "runNumber": 455,
+    "date": "2026-11-18",
     "rank": "146/847"
   },
   {
@@ -21918,6 +22914,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.619",
     "drsNum": 0.619,
     "runNumber": 529,
+    "date": "2026-11-18",
     "rank": "147/847"
   },
   {
@@ -21937,6 +22934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.619",
     "drsNum": 0.619,
     "runNumber": 587,
+    "date": "2026-11-18",
     "rank": "148/847"
   },
   {
@@ -21956,6 +22954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.619",
     "drsNum": 0.619,
     "runNumber": 696,
+    "date": "2026-11-19",
     "rank": "149/847"
   },
   {
@@ -21975,6 +22974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.619",
     "drsNum": 0.619,
     "runNumber": 817,
+    "date": "2026-11-23",
     "rank": "150/847"
   },
   {
@@ -21994,6 +22994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.618",
     "drsNum": 0.618,
     "runNumber": 23,
+    "date": "2026-06-13",
     "rank": "151/847"
   },
   {
@@ -22013,6 +23014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.618",
     "drsNum": 0.618,
     "runNumber": 65,
+    "date": "2026-06-17",
     "rank": "152/847"
   },
   {
@@ -22032,6 +23034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.618",
     "drsNum": 0.618,
     "runNumber": 122,
+    "date": "2026-10-26",
     "rank": "153/847"
   },
   {
@@ -22051,6 +23054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.618",
     "drsNum": 0.618,
     "runNumber": 292,
+    "date": "2026-11-13",
     "rank": "154/847"
   },
   {
@@ -22070,6 +23074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.618",
     "drsNum": 0.618,
     "runNumber": 363,
+    "date": "2026-11-17",
     "rank": "155/847"
   },
   {
@@ -22089,6 +23094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.618",
     "drsNum": 0.618,
     "runNumber": 410,
+    "date": "2026-11-17",
     "rank": "156/847"
   },
   {
@@ -22108,6 +23114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.618",
     "drsNum": 0.618,
     "runNumber": 459,
+    "date": "2026-11-18",
     "rank": "157/847"
   },
   {
@@ -22127,6 +23134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.618",
     "drsNum": 0.618,
     "runNumber": 520,
+    "date": "2026-11-18",
     "rank": "158/847"
   },
   {
@@ -22146,6 +23154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.618",
     "drsNum": 0.618,
     "runNumber": 536,
+    "date": "2026-11-18",
     "rank": "159/847"
   },
   {
@@ -22165,6 +23174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.618",
     "drsNum": 0.618,
     "runNumber": 619,
+    "date": "2026-11-18",
     "rank": "160/847"
   },
   {
@@ -22184,6 +23194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.618",
     "drsNum": 0.618,
     "runNumber": 683,
+    "date": "2026-11-19",
     "rank": "161/847"
   },
   {
@@ -22203,6 +23214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.617",
     "drsNum": 0.617,
     "runNumber": 134,
+    "date": "2026-10-27",
     "rank": "162/847"
   },
   {
@@ -22222,6 +23234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.617",
     "drsNum": 0.617,
     "runNumber": 399,
+    "date": "2026-11-17",
     "rank": "163/847"
   },
   {
@@ -22241,6 +23254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.617",
     "drsNum": 0.617,
     "runNumber": 450,
+    "date": "2026-11-18",
     "rank": "164/847"
   },
   {
@@ -22260,6 +23274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.617",
     "drsNum": 0.617,
     "runNumber": 700,
+    "date": "2026-11-19",
     "rank": "165/847"
   },
   {
@@ -22279,6 +23294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.617",
     "drsNum": 0.617,
     "runNumber": 713,
+    "date": "2026-11-19",
     "rank": "166/847"
   },
   {
@@ -22286,7 +23302,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "name": "liquidai/lfm2.5-350m",
     "params": "354.48m",
     "size": "229 MB",
-    "lab": "Meta",
+    "lab": "Liquid AI",
     "accuracy": "0.780",
     "accuracyNum": 0.78,
     "semantic": "0.529",
@@ -22298,6 +23314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.617",
     "drsNum": 0.617,
     "runNumber": 793,
+    "date": "2026-11-20",
     "rank": "167/847"
   },
   {
@@ -22317,6 +23334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.617",
     "drsNum": 0.617,
     "runNumber": 841,
+    "date": "2026-11-24",
     "rank": "168/847"
   },
   {
@@ -22336,6 +23354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.616",
     "drsNum": 0.616,
     "runNumber": 126,
+    "date": "2026-10-26",
     "rank": "169/847"
   },
   {
@@ -22355,6 +23374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.616",
     "drsNum": 0.616,
     "runNumber": 214,
+    "date": "2026-11-04",
     "rank": "170/847"
   },
   {
@@ -22374,6 +23394,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.616",
     "drsNum": 0.616,
     "runNumber": 359,
+    "date": "2026-11-17",
     "rank": "171/847"
   },
   {
@@ -22393,6 +23414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.616",
     "drsNum": 0.616,
     "runNumber": 388,
+    "date": "2026-11-17",
     "rank": "172/847"
   },
   {
@@ -22412,6 +23434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.616",
     "drsNum": 0.616,
     "runNumber": 483,
+    "date": "2026-11-18",
     "rank": "173/847"
   },
   {
@@ -22431,6 +23454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.615",
     "drsNum": 0.615,
     "runNumber": 56,
+    "date": "2026-06-16",
     "rank": "174/847"
   },
   {
@@ -22450,6 +23474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.615",
     "drsNum": 0.615,
     "runNumber": 261,
+    "date": "2026-11-12",
     "rank": "175/847"
   },
   {
@@ -22469,6 +23494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.615",
     "drsNum": 0.615,
     "runNumber": 463,
+    "date": "2026-11-18",
     "rank": "176/847"
   },
   {
@@ -22488,6 +23514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.615",
     "drsNum": 0.615,
     "runNumber": 568,
+    "date": "2026-11-18",
     "rank": "177/847"
   },
   {
@@ -22507,6 +23534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.615",
     "drsNum": 0.615,
     "runNumber": 617,
+    "date": "2026-11-18",
     "rank": "178/847"
   },
   {
@@ -22526,6 +23554,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.615",
     "drsNum": 0.615,
     "runNumber": 706,
+    "date": "2026-11-19",
     "rank": "179/847"
   },
   {
@@ -22545,6 +23574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.614",
     "drsNum": 0.614,
     "runNumber": 199,
+    "date": "2026-11-03",
     "rank": "180/847"
   },
   {
@@ -22564,6 +23594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.614",
     "drsNum": 0.614,
     "runNumber": 262,
+    "date": "2026-11-12",
     "rank": "181/847"
   },
   {
@@ -22583,6 +23614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.614",
     "drsNum": 0.614,
     "runNumber": 333,
+    "date": "2026-11-16",
     "rank": "182/847"
   },
   {
@@ -22602,6 +23634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.614",
     "drsNum": 0.614,
     "runNumber": 451,
+    "date": "2026-11-18",
     "rank": "183/847"
   },
   {
@@ -22621,6 +23654,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.614",
     "drsNum": 0.614,
     "runNumber": 550,
+    "date": "2026-11-18",
     "rank": "184/847"
   },
   {
@@ -22640,6 +23674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.614",
     "drsNum": 0.614,
     "runNumber": 667,
+    "date": "2026-11-19",
     "rank": "185/847"
   },
   {
@@ -22659,6 +23694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.613",
     "drsNum": 0.613,
     "runNumber": 130,
+    "date": "2026-10-27",
     "rank": "186/847"
   },
   {
@@ -22678,6 +23714,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.613",
     "drsNum": 0.613,
     "runNumber": 466,
+    "date": "2026-11-18",
     "rank": "187/847"
   },
   {
@@ -22697,6 +23734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.613",
     "drsNum": 0.613,
     "runNumber": 556,
+    "date": "2026-11-18",
     "rank": "188/847"
   },
   {
@@ -22716,6 +23754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.613",
     "drsNum": 0.613,
     "runNumber": 593,
+    "date": "2026-11-18",
     "rank": "189/847"
   },
   {
@@ -22735,6 +23774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.613",
     "drsNum": 0.613,
     "runNumber": 606,
+    "date": "2026-11-18",
     "rank": "190/847"
   },
   {
@@ -22754,6 +23794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.613",
     "drsNum": 0.613,
     "runNumber": 657,
+    "date": "2026-11-19",
     "rank": "191/847"
   },
   {
@@ -22773,6 +23814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.612",
     "drsNum": 0.612,
     "runNumber": 154,
+    "date": "2026-10-28",
     "rank": "192/847"
   },
   {
@@ -22792,6 +23834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.612",
     "drsNum": 0.612,
     "runNumber": 179,
+    "date": "2026-10-30",
     "rank": "193/847"
   },
   {
@@ -22811,6 +23854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.612",
     "drsNum": 0.612,
     "runNumber": 207,
+    "date": "2026-11-04",
     "rank": "194/847"
   },
   {
@@ -22830,6 +23874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.612",
     "drsNum": 0.612,
     "runNumber": 307,
+    "date": "2026-11-16",
     "rank": "195/847"
   },
   {
@@ -22849,6 +23894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.612",
     "drsNum": 0.612,
     "runNumber": 500,
+    "date": "2026-11-18",
     "rank": "196/847"
   },
   {
@@ -22868,6 +23914,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.612",
     "drsNum": 0.612,
     "runNumber": 582,
+    "date": "2026-11-18",
     "rank": "197/847"
   },
   {
@@ -22887,6 +23934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.612",
     "drsNum": 0.612,
     "runNumber": 607,
+    "date": "2026-11-18",
     "rank": "198/847"
   },
   {
@@ -22906,6 +23954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.612",
     "drsNum": 0.612,
     "runNumber": 634,
+    "date": "2026-11-18",
     "rank": "199/847"
   },
   {
@@ -22925,6 +23974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.612",
     "drsNum": 0.612,
     "runNumber": 717,
+    "date": "2026-11-19",
     "rank": "200/847"
   },
   {
@@ -22944,6 +23994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.612",
     "drsNum": 0.612,
     "runNumber": 834,
+    "date": "2026-11-23",
     "rank": "201/847"
   },
   {
@@ -22963,6 +24014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.611",
     "drsNum": 0.611,
     "runNumber": 150,
+    "date": "2026-10-28",
     "rank": "202/847"
   },
   {
@@ -22982,6 +24034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.611",
     "drsNum": 0.611,
     "runNumber": 381,
+    "date": "2026-11-17",
     "rank": "203/847"
   },
   {
@@ -23001,6 +24054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.611",
     "drsNum": 0.611,
     "runNumber": 444,
+    "date": "2026-11-17",
     "rank": "204/847"
   },
   {
@@ -23020,6 +24074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.611",
     "drsNum": 0.611,
     "runNumber": 447,
+    "date": "2026-11-18",
     "rank": "205/847"
   },
   {
@@ -23039,6 +24094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.611",
     "drsNum": 0.611,
     "runNumber": 590,
+    "date": "2026-11-18",
     "rank": "206/847"
   },
   {
@@ -23058,6 +24114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.611",
     "drsNum": 0.611,
     "runNumber": 615,
+    "date": "2026-11-18",
     "rank": "207/847"
   },
   {
@@ -23077,6 +24134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.611",
     "drsNum": 0.611,
     "runNumber": 669,
+    "date": "2026-11-19",
     "rank": "208/847"
   },
   {
@@ -23096,6 +24154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.611",
     "drsNum": 0.611,
     "runNumber": 743,
+    "date": "2026-11-19",
     "rank": "209/847"
   },
   {
@@ -23115,6 +24174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.610",
     "drsNum": 0.61,
     "runNumber": 37,
+    "date": "2026-06-15",
     "rank": "210/847"
   },
   {
@@ -23134,6 +24194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.610",
     "drsNum": 0.61,
     "runNumber": 256,
+    "date": "2026-11-12",
     "rank": "211/847"
   },
   {
@@ -23153,6 +24214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.610",
     "drsNum": 0.61,
     "runNumber": 322,
+    "date": "2026-11-16",
     "rank": "212/847"
   },
   {
@@ -23172,6 +24234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.610",
     "drsNum": 0.61,
     "runNumber": 433,
+    "date": "2026-11-17",
     "rank": "213/847"
   },
   {
@@ -23191,6 +24254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.610",
     "drsNum": 0.61,
     "runNumber": 457,
+    "date": "2026-11-18",
     "rank": "214/847"
   },
   {
@@ -23210,6 +24274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.610",
     "drsNum": 0.61,
     "runNumber": 544,
+    "date": "2026-11-18",
     "rank": "215/847"
   },
   {
@@ -23229,6 +24294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.610",
     "drsNum": 0.61,
     "runNumber": 665,
+    "date": "2026-11-19",
     "rank": "216/847"
   },
   {
@@ -23248,6 +24314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.610",
     "drsNum": 0.61,
     "runNumber": 693,
+    "date": "2026-11-19",
     "rank": "217/847"
   },
   {
@@ -23267,6 +24334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.609",
     "drsNum": 0.609,
     "runNumber": 66,
+    "date": "2026-06-17",
     "rank": "218/847"
   },
   {
@@ -23286,6 +24354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.609",
     "drsNum": 0.609,
     "runNumber": 155,
+    "date": "2026-10-28",
     "rank": "219/847"
   },
   {
@@ -23305,6 +24374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.609",
     "drsNum": 0.609,
     "runNumber": 238,
+    "date": "2026-11-12",
     "rank": "220/847"
   },
   {
@@ -23324,6 +24394,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.609",
     "drsNum": 0.609,
     "runNumber": 405,
+    "date": "2026-11-17",
     "rank": "221/847"
   },
   {
@@ -23343,6 +24414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.609",
     "drsNum": 0.609,
     "runNumber": 422,
+    "date": "2026-11-17",
     "rank": "222/847"
   },
   {
@@ -23362,6 +24434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.609",
     "drsNum": 0.609,
     "runNumber": 427,
+    "date": "2026-11-17",
     "rank": "223/847"
   },
   {
@@ -23381,6 +24454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.609",
     "drsNum": 0.609,
     "runNumber": 461,
+    "date": "2026-11-18",
     "rank": "224/847"
   },
   {
@@ -23400,6 +24474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.609",
     "drsNum": 0.609,
     "runNumber": 533,
+    "date": "2026-11-18",
     "rank": "225/847"
   },
   {
@@ -23419,6 +24494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.609",
     "drsNum": 0.609,
     "runNumber": 646,
+    "date": "2026-11-18",
     "rank": "226/847"
   },
   {
@@ -23438,6 +24514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.609",
     "drsNum": 0.609,
     "runNumber": 668,
+    "date": "2026-11-19",
     "rank": "227/847"
   },
   {
@@ -23457,6 +24534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.609",
     "drsNum": 0.609,
     "runNumber": 728,
+    "date": "2026-11-19",
     "rank": "228/847"
   },
   {
@@ -23476,6 +24554,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.609",
     "drsNum": 0.609,
     "runNumber": 740,
+    "date": "2026-11-19",
     "rank": "229/847"
   },
   {
@@ -23495,6 +24574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.608",
     "drsNum": 0.608,
     "runNumber": 171,
+    "date": "2026-10-29",
     "rank": "230/847"
   },
   {
@@ -23514,6 +24594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.608",
     "drsNum": 0.608,
     "runNumber": 264,
+    "date": "2026-11-13",
     "rank": "231/847"
   },
   {
@@ -23533,6 +24614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.608",
     "drsNum": 0.608,
     "runNumber": 379,
+    "date": "2026-11-17",
     "rank": "232/847"
   },
   {
@@ -23552,6 +24634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.608",
     "drsNum": 0.608,
     "runNumber": 393,
+    "date": "2026-11-17",
     "rank": "233/847"
   },
   {
@@ -23571,6 +24654,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.608",
     "drsNum": 0.608,
     "runNumber": 485,
+    "date": "2026-11-18",
     "rank": "234/847"
   },
   {
@@ -23590,6 +24674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.608",
     "drsNum": 0.608,
     "runNumber": 526,
+    "date": "2026-11-18",
     "rank": "235/847"
   },
   {
@@ -23609,6 +24694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.608",
     "drsNum": 0.608,
     "runNumber": 716,
+    "date": "2026-11-19",
     "rank": "236/847"
   },
   {
@@ -23628,6 +24714,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.608",
     "drsNum": 0.608,
     "runNumber": 828,
+    "date": "2026-11-23",
     "rank": "237/847"
   },
   {
@@ -23647,6 +24734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.607",
     "drsNum": 0.607,
     "runNumber": 271,
+    "date": "2026-11-13",
     "rank": "238/847"
   },
   {
@@ -23666,6 +24754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.607",
     "drsNum": 0.607,
     "runNumber": 299,
+    "date": "2026-11-16",
     "rank": "239/847"
   },
   {
@@ -23685,6 +24774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.607",
     "drsNum": 0.607,
     "runNumber": 411,
+    "date": "2026-11-17",
     "rank": "240/847"
   },
   {
@@ -23704,6 +24794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.607",
     "drsNum": 0.607,
     "runNumber": 547,
+    "date": "2026-11-18",
     "rank": "241/847"
   },
   {
@@ -23723,6 +24814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.607",
     "drsNum": 0.607,
     "runNumber": 567,
+    "date": "2026-11-18",
     "rank": "242/847"
   },
   {
@@ -23742,6 +24834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.607",
     "drsNum": 0.607,
     "runNumber": 571,
+    "date": "2026-11-18",
     "rank": "243/847"
   },
   {
@@ -23761,6 +24854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.607",
     "drsNum": 0.607,
     "runNumber": 661,
+    "date": "2026-11-19",
     "rank": "244/847"
   },
   {
@@ -23780,6 +24874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.607",
     "drsNum": 0.607,
     "runNumber": 835,
+    "date": "2026-11-23",
     "rank": "245/847"
   },
   {
@@ -23799,6 +24894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.606",
     "drsNum": 0.606,
     "runNumber": 17,
+    "date": "2026-06-13",
     "rank": "246/847"
   },
   {
@@ -23818,6 +24914,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.606",
     "drsNum": 0.606,
     "runNumber": 208,
+    "date": "2026-11-04",
     "rank": "247/847"
   },
   {
@@ -23837,6 +24934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.606",
     "drsNum": 0.606,
     "runNumber": 293,
+    "date": "2026-11-16",
     "rank": "248/847"
   },
   {
@@ -23856,6 +24954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.606",
     "drsNum": 0.606,
     "runNumber": 298,
+    "date": "2026-11-16",
     "rank": "249/847"
   },
   {
@@ -23875,6 +24974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.606",
     "drsNum": 0.606,
     "runNumber": 360,
+    "date": "2026-11-17",
     "rank": "250/847"
   },
   {
@@ -23894,6 +24994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.606",
     "drsNum": 0.606,
     "runNumber": 484,
+    "date": "2026-11-18",
     "rank": "251/847"
   },
   {
@@ -23913,6 +25014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.606",
     "drsNum": 0.606,
     "runNumber": 578,
+    "date": "2026-11-18",
     "rank": "252/847"
   },
   {
@@ -23932,6 +25034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.606",
     "drsNum": 0.606,
     "runNumber": 602,
+    "date": "2026-11-18",
     "rank": "253/847"
   },
   {
@@ -23951,6 +25054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.606",
     "drsNum": 0.606,
     "runNumber": 705,
+    "date": "2026-11-19",
     "rank": "254/847"
   },
   {
@@ -23970,6 +25074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.606",
     "drsNum": 0.606,
     "runNumber": 731,
+    "date": "2026-11-19",
     "rank": "255/847"
   },
   {
@@ -23989,6 +25094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.606",
     "drsNum": 0.606,
     "runNumber": 739,
+    "date": "2026-11-19",
     "rank": "256/847"
   },
   {
@@ -24008,6 +25114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.606",
     "drsNum": 0.606,
     "runNumber": 746,
+    "date": "2026-11-19",
     "rank": "257/847"
   },
   {
@@ -24027,6 +25134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.606",
     "drsNum": 0.606,
     "runNumber": 833,
+    "date": "2026-11-23",
     "rank": "258/847"
   },
   {
@@ -24046,6 +25154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.605",
     "drsNum": 0.605,
     "runNumber": 132,
+    "date": "2026-10-27",
     "rank": "259/847"
   },
   {
@@ -24065,6 +25174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.605",
     "drsNum": 0.605,
     "runNumber": 215,
+    "date": "2026-11-05",
     "rank": "260/847"
   },
   {
@@ -24084,6 +25194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.605",
     "drsNum": 0.605,
     "runNumber": 278,
+    "date": "2026-11-13",
     "rank": "261/847"
   },
   {
@@ -24103,6 +25214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.605",
     "drsNum": 0.605,
     "runNumber": 389,
+    "date": "2026-11-17",
     "rank": "262/847"
   },
   {
@@ -24122,6 +25234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.605",
     "drsNum": 0.605,
     "runNumber": 397,
+    "date": "2026-11-17",
     "rank": "263/847"
   },
   {
@@ -24141,6 +25254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.605",
     "drsNum": 0.605,
     "runNumber": 416,
+    "date": "2026-11-17",
     "rank": "264/847"
   },
   {
@@ -24160,6 +25274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.605",
     "drsNum": 0.605,
     "runNumber": 505,
+    "date": "2026-11-18",
     "rank": "265/847"
   },
   {
@@ -24179,6 +25294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.605",
     "drsNum": 0.605,
     "runNumber": 514,
+    "date": "2026-11-18",
     "rank": "266/847"
   },
   {
@@ -24198,6 +25314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.605",
     "drsNum": 0.605,
     "runNumber": 699,
+    "date": "2026-11-19",
     "rank": "267/847"
   },
   {
@@ -24217,6 +25334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.605",
     "drsNum": 0.605,
     "runNumber": 778,
+    "date": "2026-11-19",
     "rank": "268/847"
   },
   {
@@ -24236,6 +25354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.605",
     "drsNum": 0.605,
     "runNumber": 830,
+    "date": "2026-11-23",
     "rank": "269/847"
   },
   {
@@ -24255,6 +25374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.604",
     "drsNum": 0.604,
     "runNumber": 3,
+    "date": "2026-06-12",
     "rank": "270/847"
   },
   {
@@ -24274,6 +25394,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.604",
     "drsNum": 0.604,
     "runNumber": 54,
+    "date": "2026-06-16",
     "rank": "271/847"
   },
   {
@@ -24293,6 +25414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.604",
     "drsNum": 0.604,
     "runNumber": 123,
+    "date": "2026-10-26",
     "rank": "272/847"
   },
   {
@@ -24312,6 +25434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.604",
     "drsNum": 0.604,
     "runNumber": 147,
+    "date": "2026-10-28",
     "rank": "273/847"
   },
   {
@@ -24331,6 +25454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.604",
     "drsNum": 0.604,
     "runNumber": 376,
+    "date": "2026-11-17",
     "rank": "274/847"
   },
   {
@@ -24350,6 +25474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.604",
     "drsNum": 0.604,
     "runNumber": 392,
+    "date": "2026-11-17",
     "rank": "275/847"
   },
   {
@@ -24369,6 +25494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.604",
     "drsNum": 0.604,
     "runNumber": 697,
+    "date": "2026-11-19",
     "rank": "276/847"
   },
   {
@@ -24388,6 +25514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.604",
     "drsNum": 0.604,
     "runNumber": 704,
+    "date": "2026-11-19",
     "rank": "277/847"
   },
   {
@@ -24407,6 +25534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.604",
     "drsNum": 0.604,
     "runNumber": 752,
+    "date": "2026-11-19",
     "rank": "278/847"
   },
   {
@@ -24414,7 +25542,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "name": "liquidai/lfm2.5-350m",
     "params": "354.48m",
     "size": "229 MB",
-    "lab": "Meta",
+    "lab": "Liquid AI",
     "accuracy": "0.553",
     "accuracyNum": 0.553,
     "semantic": "0.644",
@@ -24426,6 +25554,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.604",
     "drsNum": 0.604,
     "runNumber": 794,
+    "date": "2026-11-20",
     "rank": "279/847"
   },
   {
@@ -24445,6 +25574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.603",
     "drsNum": 0.603,
     "runNumber": 11,
+    "date": "2026-06-12",
     "rank": "280/847"
   },
   {
@@ -24464,6 +25594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.603",
     "drsNum": 0.603,
     "runNumber": 305,
+    "date": "2026-11-16",
     "rank": "281/847"
   },
   {
@@ -24483,6 +25614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.603",
     "drsNum": 0.603,
     "runNumber": 327,
+    "date": "2026-11-16",
     "rank": "282/847"
   },
   {
@@ -24502,6 +25634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.603",
     "drsNum": 0.603,
     "runNumber": 372,
+    "date": "2026-11-17",
     "rank": "283/847"
   },
   {
@@ -24521,6 +25654,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.603",
     "drsNum": 0.603,
     "runNumber": 470,
+    "date": "2026-11-18",
     "rank": "284/847"
   },
   {
@@ -24540,6 +25674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.603",
     "drsNum": 0.603,
     "runNumber": 592,
+    "date": "2026-11-18",
     "rank": "285/847"
   },
   {
@@ -24559,6 +25694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.603",
     "drsNum": 0.603,
     "runNumber": 831,
+    "date": "2026-11-23",
     "rank": "286/847"
   },
   {
@@ -24578,6 +25714,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.602",
     "drsNum": 0.602,
     "runNumber": 141,
+    "date": "2026-10-27",
     "rank": "287/847"
   },
   {
@@ -24597,6 +25734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.602",
     "drsNum": 0.602,
     "runNumber": 148,
+    "date": "2026-10-28",
     "rank": "288/847"
   },
   {
@@ -24616,6 +25754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.602",
     "drsNum": 0.602,
     "runNumber": 180,
+    "date": "2026-10-30",
     "rank": "289/847"
   },
   {
@@ -24635,6 +25774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.602",
     "drsNum": 0.602,
     "runNumber": 217,
+    "date": "2026-11-05",
     "rank": "290/847"
   },
   {
@@ -24654,6 +25794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.602",
     "drsNum": 0.602,
     "runNumber": 294,
+    "date": "2026-11-16",
     "rank": "291/847"
   },
   {
@@ -24673,6 +25814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.602",
     "drsNum": 0.602,
     "runNumber": 331,
+    "date": "2026-11-16",
     "rank": "292/847"
   },
   {
@@ -24692,6 +25834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.602",
     "drsNum": 0.602,
     "runNumber": 638,
+    "date": "2026-11-18",
     "rank": "293/847"
   },
   {
@@ -24711,6 +25854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.602",
     "drsNum": 0.602,
     "runNumber": 647,
+    "date": "2026-11-18",
     "rank": "294/847"
   },
   {
@@ -24730,6 +25874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.602",
     "drsNum": 0.602,
     "runNumber": 726,
+    "date": "2026-11-19",
     "rank": "295/847"
   },
   {
@@ -24749,6 +25894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.602",
     "drsNum": 0.602,
     "runNumber": 749,
+    "date": "2026-11-19",
     "rank": "296/847"
   },
   {
@@ -24768,6 +25914,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.602",
     "drsNum": 0.602,
     "runNumber": 829,
+    "date": "2026-11-23",
     "rank": "297/847"
   },
   {
@@ -24787,6 +25934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.601",
     "drsNum": 0.601,
     "runNumber": 137,
+    "date": "2026-10-27",
     "rank": "298/847"
   },
   {
@@ -24806,6 +25954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.601",
     "drsNum": 0.601,
     "runNumber": 297,
+    "date": "2026-11-16",
     "rank": "299/847"
   },
   {
@@ -24825,6 +25974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.601",
     "drsNum": 0.601,
     "runNumber": 303,
+    "date": "2026-11-16",
     "rank": "300/847"
   },
   {
@@ -24844,6 +25994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.601",
     "drsNum": 0.601,
     "runNumber": 384,
+    "date": "2026-11-17",
     "rank": "301/847"
   },
   {
@@ -24863,6 +26014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.601",
     "drsNum": 0.601,
     "runNumber": 387,
+    "date": "2026-11-17",
     "rank": "302/847"
   },
   {
@@ -24882,6 +26034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.601",
     "drsNum": 0.601,
     "runNumber": 402,
+    "date": "2026-11-17",
     "rank": "303/847"
   },
   {
@@ -24901,6 +26054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.601",
     "drsNum": 0.601,
     "runNumber": 496,
+    "date": "2026-11-18",
     "rank": "304/847"
   },
   {
@@ -24920,6 +26074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.601",
     "drsNum": 0.601,
     "runNumber": 564,
+    "date": "2026-11-18",
     "rank": "305/847"
   },
   {
@@ -24939,6 +26094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.601",
     "drsNum": 0.601,
     "runNumber": 625,
+    "date": "2026-11-18",
     "rank": "306/847"
   },
   {
@@ -24958,6 +26114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.601",
     "drsNum": 0.601,
     "runNumber": 750,
+    "date": "2026-11-19",
     "rank": "307/847"
   },
   {
@@ -24977,6 +26134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.600",
     "drsNum": 0.6,
     "runNumber": 67,
+    "date": "2026-06-17",
     "rank": "308/847"
   },
   {
@@ -24996,6 +26154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.600",
     "drsNum": 0.6,
     "runNumber": 453,
+    "date": "2026-11-18",
     "rank": "309/847"
   },
   {
@@ -25015,6 +26174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.600",
     "drsNum": 0.6,
     "runNumber": 465,
+    "date": "2026-11-18",
     "rank": "310/847"
   },
   {
@@ -25034,6 +26194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.599",
     "drsNum": 0.599,
     "runNumber": 149,
+    "date": "2026-10-28",
     "rank": "311/847"
   },
   {
@@ -25053,6 +26214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.599",
     "drsNum": 0.599,
     "runNumber": 301,
+    "date": "2026-11-16",
     "rank": "312/847"
   },
   {
@@ -25072,6 +26234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.599",
     "drsNum": 0.599,
     "runNumber": 332,
+    "date": "2026-11-16",
     "rank": "313/847"
   },
   {
@@ -25091,6 +26254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.599",
     "drsNum": 0.599,
     "runNumber": 429,
+    "date": "2026-11-17",
     "rank": "314/847"
   },
   {
@@ -25110,6 +26274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.599",
     "drsNum": 0.599,
     "runNumber": 604,
+    "date": "2026-11-18",
     "rank": "315/847"
   },
   {
@@ -25129,6 +26294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.599",
     "drsNum": 0.599,
     "runNumber": 620,
+    "date": "2026-11-18",
     "rank": "316/847"
   },
   {
@@ -25148,6 +26314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.599",
     "drsNum": 0.599,
     "runNumber": 692,
+    "date": "2026-11-19",
     "rank": "317/847"
   },
   {
@@ -25167,6 +26334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.599",
     "drsNum": 0.599,
     "runNumber": 747,
+    "date": "2026-11-19",
     "rank": "318/847"
   },
   {
@@ -25186,6 +26354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.599",
     "drsNum": 0.599,
     "runNumber": 757,
+    "date": "2026-11-19",
     "rank": "319/847"
   },
   {
@@ -25205,6 +26374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.599",
     "drsNum": 0.599,
     "runNumber": 804,
+    "date": "2026-11-23",
     "rank": "320/847"
   },
   {
@@ -25224,6 +26394,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.599",
     "drsNum": 0.599,
     "runNumber": 809,
+    "date": "2026-11-23",
     "rank": "321/847"
   },
   {
@@ -25243,6 +26414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.598",
     "drsNum": 0.598,
     "runNumber": 110,
+    "date": "2026-10-23",
     "rank": "322/847"
   },
   {
@@ -25262,6 +26434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.598",
     "drsNum": 0.598,
     "runNumber": 268,
+    "date": "2026-11-13",
     "rank": "323/847"
   },
   {
@@ -25281,6 +26454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.598",
     "drsNum": 0.598,
     "runNumber": 328,
+    "date": "2026-11-16",
     "rank": "324/847"
   },
   {
@@ -25300,6 +26474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.598",
     "drsNum": 0.598,
     "runNumber": 842,
+    "date": "2026-11-24",
     "rank": "325/847"
   },
   {
@@ -25319,6 +26494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.597",
     "drsNum": 0.597,
     "runNumber": 68,
+    "date": "2026-06-17",
     "rank": "326/847"
   },
   {
@@ -25338,6 +26514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.597",
     "drsNum": 0.597,
     "runNumber": 103,
+    "date": "2026-10-19",
     "rank": "327/847"
   },
   {
@@ -25357,6 +26534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.597",
     "drsNum": 0.597,
     "runNumber": 159,
+    "date": "2026-10-28",
     "rank": "328/847"
   },
   {
@@ -25376,6 +26554,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.597",
     "drsNum": 0.597,
     "runNumber": 164,
+    "date": "2026-10-29",
     "rank": "329/847"
   },
   {
@@ -25395,6 +26574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.597",
     "drsNum": 0.597,
     "runNumber": 174,
+    "date": "2026-10-29",
     "rank": "330/847"
   },
   {
@@ -25414,6 +26594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.597",
     "drsNum": 0.597,
     "runNumber": 185,
+    "date": "2026-11-02",
     "rank": "331/847"
   },
   {
@@ -25433,6 +26614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.597",
     "drsNum": 0.597,
     "runNumber": 513,
+    "date": "2026-11-18",
     "rank": "332/847"
   },
   {
@@ -25452,6 +26634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.597",
     "drsNum": 0.597,
     "runNumber": 626,
+    "date": "2026-11-18",
     "rank": "333/847"
   },
   {
@@ -25471,6 +26654,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.597",
     "drsNum": 0.597,
     "runNumber": 628,
+    "date": "2026-11-18",
     "rank": "334/847"
   },
   {
@@ -25490,6 +26674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.597",
     "drsNum": 0.597,
     "runNumber": 681,
+    "date": "2026-11-19",
     "rank": "335/847"
   },
   {
@@ -25509,6 +26694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.596",
     "drsNum": 0.596,
     "runNumber": 87,
+    "date": "2026-06-30",
     "rank": "336/847"
   },
   {
@@ -25528,6 +26714,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.596",
     "drsNum": 0.596,
     "runNumber": 129,
+    "date": "2026-10-27",
     "rank": "337/847"
   },
   {
@@ -25547,6 +26734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.596",
     "drsNum": 0.596,
     "runNumber": 396,
+    "date": "2026-11-17",
     "rank": "338/847"
   },
   {
@@ -25566,6 +26754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.596",
     "drsNum": 0.596,
     "runNumber": 412,
+    "date": "2026-11-17",
     "rank": "339/847"
   },
   {
@@ -25585,6 +26774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.596",
     "drsNum": 0.596,
     "runNumber": 438,
+    "date": "2026-11-17",
     "rank": "340/847"
   },
   {
@@ -25604,6 +26794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.596",
     "drsNum": 0.596,
     "runNumber": 710,
+    "date": "2026-11-19",
     "rank": "341/847"
   },
   {
@@ -25623,6 +26814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.596",
     "drsNum": 0.596,
     "runNumber": 732,
+    "date": "2026-11-19",
     "rank": "342/847"
   },
   {
@@ -25642,6 +26834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.595",
     "drsNum": 0.595,
     "runNumber": 79,
+    "date": "2026-06-17",
     "rank": "343/847"
   },
   {
@@ -25661,6 +26854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.595",
     "drsNum": 0.595,
     "runNumber": 143,
+    "date": "2026-10-27",
     "rank": "344/847"
   },
   {
@@ -25680,6 +26874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.595",
     "drsNum": 0.595,
     "runNumber": 282,
+    "date": "2026-11-13",
     "rank": "345/847"
   },
   {
@@ -25699,6 +26894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.595",
     "drsNum": 0.595,
     "runNumber": 337,
+    "date": "2026-11-17",
     "rank": "346/847"
   },
   {
@@ -25718,6 +26914,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.595",
     "drsNum": 0.595,
     "runNumber": 524,
+    "date": "2026-11-18",
     "rank": "347/847"
   },
   {
@@ -25737,6 +26934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.595",
     "drsNum": 0.595,
     "runNumber": 537,
+    "date": "2026-11-18",
     "rank": "348/847"
   },
   {
@@ -25756,6 +26954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.594",
     "drsNum": 0.594,
     "runNumber": 4,
+    "date": "2026-06-12",
     "rank": "349/847"
   },
   {
@@ -25775,6 +26974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.594",
     "drsNum": 0.594,
     "runNumber": 106,
+    "date": "2026-10-23",
     "rank": "350/847"
   },
   {
@@ -25794,6 +26994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.594",
     "drsNum": 0.594,
     "runNumber": 244,
+    "date": "2026-11-12",
     "rank": "351/847"
   },
   {
@@ -25813,6 +27014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.594",
     "drsNum": 0.594,
     "runNumber": 519,
+    "date": "2026-11-18",
     "rank": "352/847"
   },
   {
@@ -25832,6 +27034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.594",
     "drsNum": 0.594,
     "runNumber": 570,
+    "date": "2026-11-18",
     "rank": "353/847"
   },
   {
@@ -25851,6 +27054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.594",
     "drsNum": 0.594,
     "runNumber": 611,
+    "date": "2026-11-18",
     "rank": "354/847"
   },
   {
@@ -25870,6 +27074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.594",
     "drsNum": 0.594,
     "runNumber": 686,
+    "date": "2026-11-19",
     "rank": "355/847"
   },
   {
@@ -25889,6 +27094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.593",
     "drsNum": 0.593,
     "runNumber": 140,
+    "date": "2026-10-27",
     "rank": "356/847"
   },
   {
@@ -25908,6 +27114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.593",
     "drsNum": 0.593,
     "runNumber": 334,
+    "date": "2026-11-16",
     "rank": "357/847"
   },
   {
@@ -25927,6 +27134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.593",
     "drsNum": 0.593,
     "runNumber": 349,
+    "date": "2026-11-17",
     "rank": "358/847"
   },
   {
@@ -25946,6 +27154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.593",
     "drsNum": 0.593,
     "runNumber": 414,
+    "date": "2026-11-17",
     "rank": "359/847"
   },
   {
@@ -25965,6 +27174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.593",
     "drsNum": 0.593,
     "runNumber": 509,
+    "date": "2026-11-18",
     "rank": "360/847"
   },
   {
@@ -25984,6 +27194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.593",
     "drsNum": 0.593,
     "runNumber": 799,
+    "date": "2026-11-23",
     "rank": "361/847"
   },
   {
@@ -26003,6 +27214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.593",
     "drsNum": 0.593,
     "runNumber": 840,
+    "date": "2026-11-24",
     "rank": "362/847"
   },
   {
@@ -26022,6 +27234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.592",
     "drsNum": 0.592,
     "runNumber": 39,
+    "date": "2026-06-15",
     "rank": "363/847"
   },
   {
@@ -26041,6 +27254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.592",
     "drsNum": 0.592,
     "runNumber": 136,
+    "date": "2026-10-27",
     "rank": "364/847"
   },
   {
@@ -26060,6 +27274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.592",
     "drsNum": 0.592,
     "runNumber": 239,
+    "date": "2026-11-12",
     "rank": "365/847"
   },
   {
@@ -26079,6 +27294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.592",
     "drsNum": 0.592,
     "runNumber": 807,
+    "date": "2026-11-23",
     "rank": "366/847"
   },
   {
@@ -26098,6 +27314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.592",
     "drsNum": 0.592,
     "runNumber": 839,
+    "date": "2026-11-24",
     "rank": "367/847"
   },
   {
@@ -26117,6 +27334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.591",
     "drsNum": 0.591,
     "runNumber": 117,
+    "date": "2026-10-26",
     "rank": "368/847"
   },
   {
@@ -26136,6 +27354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.591",
     "drsNum": 0.591,
     "runNumber": 287,
+    "date": "2026-11-13",
     "rank": "369/847"
   },
   {
@@ -26155,6 +27374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.591",
     "drsNum": 0.591,
     "runNumber": 362,
+    "date": "2026-11-17",
     "rank": "370/847"
   },
   {
@@ -26174,6 +27394,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.591",
     "drsNum": 0.591,
     "runNumber": 437,
+    "date": "2026-11-17",
     "rank": "371/847"
   },
   {
@@ -26193,6 +27414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.591",
     "drsNum": 0.591,
     "runNumber": 456,
+    "date": "2026-11-18",
     "rank": "372/847"
   },
   {
@@ -26212,6 +27434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.591",
     "drsNum": 0.591,
     "runNumber": 523,
+    "date": "2026-11-18",
     "rank": "373/847"
   },
   {
@@ -26231,6 +27454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.591",
     "drsNum": 0.591,
     "runNumber": 632,
+    "date": "2026-11-18",
     "rank": "374/847"
   },
   {
@@ -26250,6 +27474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.591",
     "drsNum": 0.591,
     "runNumber": 755,
+    "date": "2026-11-19",
     "rank": "375/847"
   },
   {
@@ -26269,6 +27494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.590",
     "drsNum": 0.59,
     "runNumber": 107,
+    "date": "2026-10-23",
     "rank": "376/847"
   },
   {
@@ -26288,6 +27514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.590",
     "drsNum": 0.59,
     "runNumber": 183,
+    "date": "2026-10-30",
     "rank": "377/847"
   },
   {
@@ -26307,6 +27534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.590",
     "drsNum": 0.59,
     "runNumber": 198,
+    "date": "2026-11-03",
     "rank": "378/847"
   },
   {
@@ -26326,6 +27554,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.590",
     "drsNum": 0.59,
     "runNumber": 213,
+    "date": "2026-11-04",
     "rank": "379/847"
   },
   {
@@ -26345,6 +27574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.590",
     "drsNum": 0.59,
     "runNumber": 220,
+    "date": "2026-11-05",
     "rank": "380/847"
   },
   {
@@ -26364,6 +27594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.590",
     "drsNum": 0.59,
     "runNumber": 273,
+    "date": "2026-11-13",
     "rank": "381/847"
   },
   {
@@ -26383,6 +27614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.590",
     "drsNum": 0.59,
     "runNumber": 462,
+    "date": "2026-11-18",
     "rank": "382/847"
   },
   {
@@ -26402,6 +27634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.590",
     "drsNum": 0.59,
     "runNumber": 507,
+    "date": "2026-11-18",
     "rank": "383/847"
   },
   {
@@ -26421,6 +27654,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.590",
     "drsNum": 0.59,
     "runNumber": 574,
+    "date": "2026-11-18",
     "rank": "384/847"
   },
   {
@@ -26440,6 +27674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.590",
     "drsNum": 0.59,
     "runNumber": 751,
+    "date": "2026-11-19",
     "rank": "385/847"
   },
   {
@@ -26459,6 +27694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.590",
     "drsNum": 0.59,
     "runNumber": 824,
+    "date": "2026-11-23",
     "rank": "386/847"
   },
   {
@@ -26478,6 +27714,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.589",
     "drsNum": 0.589,
     "runNumber": 13,
+    "date": "2026-06-12",
     "rank": "387/847"
   },
   {
@@ -26497,6 +27734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.589",
     "drsNum": 0.589,
     "runNumber": 152,
+    "date": "2026-10-28",
     "rank": "388/847"
   },
   {
@@ -26516,6 +27754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.589",
     "drsNum": 0.589,
     "runNumber": 219,
+    "date": "2026-11-05",
     "rank": "389/847"
   },
   {
@@ -26535,6 +27774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.589",
     "drsNum": 0.589,
     "runNumber": 441,
+    "date": "2026-11-17",
     "rank": "390/847"
   },
   {
@@ -26554,6 +27794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.589",
     "drsNum": 0.589,
     "runNumber": 473,
+    "date": "2026-11-18",
     "rank": "391/847"
   },
   {
@@ -26573,6 +27814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.589",
     "drsNum": 0.589,
     "runNumber": 476,
+    "date": "2026-11-18",
     "rank": "392/847"
   },
   {
@@ -26592,6 +27834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.589",
     "drsNum": 0.589,
     "runNumber": 506,
+    "date": "2026-11-18",
     "rank": "393/847"
   },
   {
@@ -26611,6 +27854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.589",
     "drsNum": 0.589,
     "runNumber": 517,
+    "date": "2026-11-18",
     "rank": "394/847"
   },
   {
@@ -26630,6 +27874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.589",
     "drsNum": 0.589,
     "runNumber": 670,
+    "date": "2026-11-19",
     "rank": "395/847"
   },
   {
@@ -26649,6 +27894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.589",
     "drsNum": 0.589,
     "runNumber": 725,
+    "date": "2026-11-19",
     "rank": "396/847"
   },
   {
@@ -26668,6 +27914,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.589",
     "drsNum": 0.589,
     "runNumber": 801,
+    "date": "2026-11-23",
     "rank": "397/847"
   },
   {
@@ -26687,6 +27934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.588",
     "drsNum": 0.588,
     "runNumber": 431,
+    "date": "2026-11-17",
     "rank": "398/847"
   },
   {
@@ -26706,6 +27954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.588",
     "drsNum": 0.588,
     "runNumber": 434,
+    "date": "2026-11-17",
     "rank": "399/847"
   },
   {
@@ -26725,6 +27974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.588",
     "drsNum": 0.588,
     "runNumber": 591,
+    "date": "2026-11-18",
     "rank": "400/847"
   },
   {
@@ -26744,6 +27994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.588",
     "drsNum": 0.588,
     "runNumber": 664,
+    "date": "2026-11-19",
     "rank": "401/847"
   },
   {
@@ -26763,6 +28014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.588",
     "drsNum": 0.588,
     "runNumber": 711,
+    "date": "2026-11-19",
     "rank": "402/847"
   },
   {
@@ -26782,6 +28034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.587",
     "drsNum": 0.587,
     "runNumber": 26,
+    "date": "2026-06-13",
     "rank": "403/847"
   },
   {
@@ -26801,6 +28054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.587",
     "drsNum": 0.587,
     "runNumber": 288,
+    "date": "2026-11-13",
     "rank": "404/847"
   },
   {
@@ -26820,6 +28074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.587",
     "drsNum": 0.587,
     "runNumber": 589,
+    "date": "2026-11-18",
     "rank": "405/847"
   },
   {
@@ -26839,6 +28094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.586",
     "drsNum": 0.586,
     "runNumber": 29,
+    "date": "2026-06-14",
     "rank": "406/847"
   },
   {
@@ -26858,6 +28114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.586",
     "drsNum": 0.586,
     "runNumber": 192,
+    "date": "2026-11-02",
     "rank": "407/847"
   },
   {
@@ -26877,6 +28134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.586",
     "drsNum": 0.586,
     "runNumber": 409,
+    "date": "2026-11-17",
     "rank": "408/847"
   },
   {
@@ -26896,6 +28154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.585",
     "drsNum": 0.585,
     "runNumber": 178,
+    "date": "2026-10-30",
     "rank": "409/847"
   },
   {
@@ -26915,6 +28174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.585",
     "drsNum": 0.585,
     "runNumber": 193,
+    "date": "2026-11-02",
     "rank": "410/847"
   },
   {
@@ -26934,6 +28194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.585",
     "drsNum": 0.585,
     "runNumber": 197,
+    "date": "2026-11-03",
     "rank": "411/847"
   },
   {
@@ -26953,6 +28214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.585",
     "drsNum": 0.585,
     "runNumber": 226,
+    "date": "2026-11-11",
     "rank": "412/847"
   },
   {
@@ -26972,6 +28234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.585",
     "drsNum": 0.585,
     "runNumber": 432,
+    "date": "2026-11-17",
     "rank": "413/847"
   },
   {
@@ -26991,6 +28254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.585",
     "drsNum": 0.585,
     "runNumber": 629,
+    "date": "2026-11-18",
     "rank": "414/847"
   },
   {
@@ -27010,6 +28274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.585",
     "drsNum": 0.585,
     "runNumber": 780,
+    "date": "2026-11-19",
     "rank": "415/847"
   },
   {
@@ -27029,6 +28294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.584",
     "drsNum": 0.584,
     "runNumber": 32,
+    "date": "2026-06-14",
     "rank": "416/847"
   },
   {
@@ -27048,6 +28314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.584",
     "drsNum": 0.584,
     "runNumber": 497,
+    "date": "2026-11-18",
     "rank": "417/847"
   },
   {
@@ -27067,6 +28334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.584",
     "drsNum": 0.584,
     "runNumber": 614,
+    "date": "2026-11-18",
     "rank": "418/847"
   },
   {
@@ -27086,6 +28354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.584",
     "drsNum": 0.584,
     "runNumber": 811,
+    "date": "2026-11-23",
     "rank": "419/847"
   },
   {
@@ -27105,6 +28374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.583",
     "drsNum": 0.583,
     "runNumber": 31,
+    "date": "2026-06-14",
     "rank": "420/847"
   },
   {
@@ -27124,6 +28394,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.583",
     "drsNum": 0.583,
     "runNumber": 176,
+    "date": "2026-10-29",
     "rank": "421/847"
   },
   {
@@ -27143,6 +28414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.583",
     "drsNum": 0.583,
     "runNumber": 565,
+    "date": "2026-11-18",
     "rank": "422/847"
   },
   {
@@ -27162,6 +28434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.582",
     "drsNum": 0.582,
     "runNumber": 20,
+    "date": "2026-06-13",
     "rank": "423/847"
   },
   {
@@ -27181,6 +28454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.582",
     "drsNum": 0.582,
     "runNumber": 211,
+    "date": "2026-11-04",
     "rank": "424/847"
   },
   {
@@ -27200,6 +28474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.582",
     "drsNum": 0.582,
     "runNumber": 284,
+    "date": "2026-11-13",
     "rank": "425/847"
   },
   {
@@ -27219,6 +28494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.582",
     "drsNum": 0.582,
     "runNumber": 369,
+    "date": "2026-11-17",
     "rank": "426/847"
   },
   {
@@ -27238,6 +28514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.582",
     "drsNum": 0.582,
     "runNumber": 382,
+    "date": "2026-11-17",
     "rank": "427/847"
   },
   {
@@ -27257,6 +28534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.582",
     "drsNum": 0.582,
     "runNumber": 691,
+    "date": "2026-11-19",
     "rank": "428/847"
   },
   {
@@ -27276,6 +28554,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.581",
     "drsNum": 0.581,
     "runNumber": 419,
+    "date": "2026-11-17",
     "rank": "429/847"
   },
   {
@@ -27295,6 +28574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.581",
     "drsNum": 0.581,
     "runNumber": 452,
+    "date": "2026-11-18",
     "rank": "430/847"
   },
   {
@@ -27314,6 +28594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.581",
     "drsNum": 0.581,
     "runNumber": 573,
+    "date": "2026-11-18",
     "rank": "431/847"
   },
   {
@@ -27333,6 +28614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.581",
     "drsNum": 0.581,
     "runNumber": 585,
+    "date": "2026-11-18",
     "rank": "432/847"
   },
   {
@@ -27352,6 +28634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.581",
     "drsNum": 0.581,
     "runNumber": 679,
+    "date": "2026-11-19",
     "rank": "433/847"
   },
   {
@@ -27371,6 +28654,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.581",
     "drsNum": 0.581,
     "runNumber": 708,
+    "date": "2026-11-19",
     "rank": "434/847"
   },
   {
@@ -27390,6 +28674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.581",
     "drsNum": 0.581,
     "runNumber": 738,
+    "date": "2026-11-19",
     "rank": "435/847"
   },
   {
@@ -27409,6 +28694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.581",
     "drsNum": 0.581,
     "runNumber": 742,
+    "date": "2026-11-19",
     "rank": "436/847"
   },
   {
@@ -27428,6 +28714,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.580",
     "drsNum": 0.58,
     "runNumber": 27,
+    "date": "2026-06-14",
     "rank": "437/847"
   },
   {
@@ -27447,6 +28734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.580",
     "drsNum": 0.58,
     "runNumber": 418,
+    "date": "2026-11-17",
     "rank": "438/847"
   },
   {
@@ -27466,6 +28754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.580",
     "drsNum": 0.58,
     "runNumber": 442,
+    "date": "2026-11-17",
     "rank": "439/847"
   },
   {
@@ -27485,6 +28774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.580",
     "drsNum": 0.58,
     "runNumber": 534,
+    "date": "2026-11-18",
     "rank": "440/847"
   },
   {
@@ -27504,6 +28794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.580",
     "drsNum": 0.58,
     "runNumber": 562,
+    "date": "2026-11-18",
     "rank": "441/847"
   },
   {
@@ -27523,6 +28814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.580",
     "drsNum": 0.58,
     "runNumber": 715,
+    "date": "2026-11-19",
     "rank": "442/847"
   },
   {
@@ -27542,6 +28834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.580",
     "drsNum": 0.58,
     "runNumber": 805,
+    "date": "2026-11-23",
     "rank": "443/847"
   },
   {
@@ -27561,6 +28854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.580",
     "drsNum": 0.58,
     "runNumber": 814,
+    "date": "2026-11-23",
     "rank": "444/847"
   },
   {
@@ -27580,6 +28874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.579",
     "drsNum": 0.579,
     "runNumber": 30,
+    "date": "2026-06-14",
     "rank": "445/847"
   },
   {
@@ -27599,6 +28894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.579",
     "drsNum": 0.579,
     "runNumber": 181,
+    "date": "2026-10-30",
     "rank": "446/847"
   },
   {
@@ -27618,6 +28914,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.579",
     "drsNum": 0.579,
     "runNumber": 358,
+    "date": "2026-11-17",
     "rank": "447/847"
   },
   {
@@ -27637,6 +28934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.579",
     "drsNum": 0.579,
     "runNumber": 380,
+    "date": "2026-11-17",
     "rank": "448/847"
   },
   {
@@ -27656,6 +28954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.579",
     "drsNum": 0.579,
     "runNumber": 430,
+    "date": "2026-11-17",
     "rank": "449/847"
   },
   {
@@ -27675,6 +28974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.579",
     "drsNum": 0.579,
     "runNumber": 736,
+    "date": "2026-11-19",
     "rank": "450/847"
   },
   {
@@ -27694,6 +28994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.579",
     "drsNum": 0.579,
     "runNumber": 813,
+    "date": "2026-11-23",
     "rank": "451/847"
   },
   {
@@ -27713,6 +29014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.578",
     "drsNum": 0.578,
     "runNumber": 38,
+    "date": "2026-06-15",
     "rank": "452/847"
   },
   {
@@ -27732,6 +29034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.578",
     "drsNum": 0.578,
     "runNumber": 86,
+    "date": "2026-06-30",
     "rank": "453/847"
   },
   {
@@ -27751,6 +29054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.578",
     "drsNum": 0.578,
     "runNumber": 97,
+    "date": "2026-10-14",
     "rank": "454/847"
   },
   {
@@ -27770,6 +29074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.578",
     "drsNum": 0.578,
     "runNumber": 99,
+    "date": "2026-10-15",
     "rank": "455/847"
   },
   {
@@ -27789,6 +29094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.578",
     "drsNum": 0.578,
     "runNumber": 186,
+    "date": "2026-11-02",
     "rank": "456/847"
   },
   {
@@ -27808,6 +29114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.578",
     "drsNum": 0.578,
     "runNumber": 386,
+    "date": "2026-11-17",
     "rank": "457/847"
   },
   {
@@ -27827,6 +29134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.578",
     "drsNum": 0.578,
     "runNumber": 481,
+    "date": "2026-11-18",
     "rank": "458/847"
   },
   {
@@ -27846,6 +29154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.578",
     "drsNum": 0.578,
     "runNumber": 655,
+    "date": "2026-11-19",
     "rank": "459/847"
   },
   {
@@ -27865,6 +29174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.578",
     "drsNum": 0.578,
     "runNumber": 703,
+    "date": "2026-11-19",
     "rank": "460/847"
   },
   {
@@ -27884,6 +29194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.578",
     "drsNum": 0.578,
     "runNumber": 734,
+    "date": "2026-11-19",
     "rank": "461/847"
   },
   {
@@ -27903,6 +29214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.578",
     "drsNum": 0.578,
     "runNumber": 802,
+    "date": "2026-11-23",
     "rank": "462/847"
   },
   {
@@ -27922,6 +29234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.577",
     "drsNum": 0.577,
     "runNumber": 45,
+    "date": "2026-06-15",
     "rank": "463/847"
   },
   {
@@ -27941,6 +29254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.577",
     "drsNum": 0.577,
     "runNumber": 48,
+    "date": "2026-06-15",
     "rank": "464/847"
   },
   {
@@ -27960,6 +29274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.577",
     "drsNum": 0.577,
     "runNumber": 119,
+    "date": "2026-10-26",
     "rank": "465/847"
   },
   {
@@ -27979,6 +29294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.577",
     "drsNum": 0.577,
     "runNumber": 161,
+    "date": "2026-10-29",
     "rank": "466/847"
   },
   {
@@ -27998,6 +29314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.577",
     "drsNum": 0.577,
     "runNumber": 265,
+    "date": "2026-11-13",
     "rank": "467/847"
   },
   {
@@ -28017,6 +29334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.577",
     "drsNum": 0.577,
     "runNumber": 557,
+    "date": "2026-11-18",
     "rank": "468/847"
   },
   {
@@ -28036,6 +29354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.577",
     "drsNum": 0.577,
     "runNumber": 566,
+    "date": "2026-11-18",
     "rank": "469/847"
   },
   {
@@ -28055,6 +29374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.577",
     "drsNum": 0.577,
     "runNumber": 610,
+    "date": "2026-11-18",
     "rank": "470/847"
   },
   {
@@ -28074,6 +29394,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.577",
     "drsNum": 0.577,
     "runNumber": 748,
+    "date": "2026-11-19",
     "rank": "471/847"
   },
   {
@@ -28093,6 +29414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.577",
     "drsNum": 0.577,
     "runNumber": 825,
+    "date": "2026-11-23",
     "rank": "472/847"
   },
   {
@@ -28112,6 +29434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.576",
     "drsNum": 0.576,
     "runNumber": 7,
+    "date": "2026-06-12",
     "rank": "473/847"
   },
   {
@@ -28131,6 +29454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.576",
     "drsNum": 0.576,
     "runNumber": 53,
+    "date": "2026-06-16",
     "rank": "474/847"
   },
   {
@@ -28150,6 +29474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.576",
     "drsNum": 0.576,
     "runNumber": 101,
+    "date": "2026-10-15",
     "rank": "475/847"
   },
   {
@@ -28169,6 +29494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.576",
     "drsNum": 0.576,
     "runNumber": 111,
+    "date": "2026-10-23",
     "rank": "476/847"
   },
   {
@@ -28188,6 +29514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.576",
     "drsNum": 0.576,
     "runNumber": 118,
+    "date": "2026-10-26",
     "rank": "477/847"
   },
   {
@@ -28207,6 +29534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.576",
     "drsNum": 0.576,
     "runNumber": 209,
+    "date": "2026-11-04",
     "rank": "478/847"
   },
   {
@@ -28226,6 +29554,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.576",
     "drsNum": 0.576,
     "runNumber": 406,
+    "date": "2026-11-17",
     "rank": "479/847"
   },
   {
@@ -28245,6 +29574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.576",
     "drsNum": 0.576,
     "runNumber": 436,
+    "date": "2026-11-17",
     "rank": "480/847"
   },
   {
@@ -28264,6 +29594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.575",
     "drsNum": 0.575,
     "runNumber": 105,
+    "date": "2026-10-23",
     "rank": "481/847"
   },
   {
@@ -28283,6 +29614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.575",
     "drsNum": 0.575,
     "runNumber": 366,
+    "date": "2026-11-17",
     "rank": "482/847"
   },
   {
@@ -28302,6 +29634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.575",
     "drsNum": 0.575,
     "runNumber": 426,
+    "date": "2026-11-17",
     "rank": "483/847"
   },
   {
@@ -28321,6 +29654,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.575",
     "drsNum": 0.575,
     "runNumber": 439,
+    "date": "2026-11-17",
     "rank": "484/847"
   },
   {
@@ -28340,6 +29674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.575",
     "drsNum": 0.575,
     "runNumber": 808,
+    "date": "2026-11-23",
     "rank": "485/847"
   },
   {
@@ -28359,6 +29694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.574",
     "drsNum": 0.574,
     "runNumber": 70,
+    "date": "2026-06-17",
     "rank": "486/847"
   },
   {
@@ -28378,6 +29714,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.574",
     "drsNum": 0.574,
     "runNumber": 88,
+    "date": "2026-06-30",
     "rank": "487/847"
   },
   {
@@ -28397,6 +29734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.574",
     "drsNum": 0.574,
     "runNumber": 201,
+    "date": "2026-11-03",
     "rank": "488/847"
   },
   {
@@ -28416,6 +29754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.574",
     "drsNum": 0.574,
     "runNumber": 269,
+    "date": "2026-11-13",
     "rank": "489/847"
   },
   {
@@ -28435,6 +29774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.574",
     "drsNum": 0.574,
     "runNumber": 286,
+    "date": "2026-11-13",
     "rank": "490/847"
   },
   {
@@ -28454,6 +29794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.574",
     "drsNum": 0.574,
     "runNumber": 549,
+    "date": "2026-11-18",
     "rank": "491/847"
   },
   {
@@ -28473,6 +29814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.574",
     "drsNum": 0.574,
     "runNumber": 745,
+    "date": "2026-11-19",
     "rank": "492/847"
   },
   {
@@ -28492,6 +29834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.573",
     "drsNum": 0.573,
     "runNumber": 16,
+    "date": "2026-06-13",
     "rank": "493/847"
   },
   {
@@ -28511,6 +29854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.573",
     "drsNum": 0.573,
     "runNumber": 113,
+    "date": "2026-10-23",
     "rank": "494/847"
   },
   {
@@ -28530,6 +29874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.573",
     "drsNum": 0.573,
     "runNumber": 160,
+    "date": "2026-10-28",
     "rank": "495/847"
   },
   {
@@ -28549,6 +29894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.573",
     "drsNum": 0.573,
     "runNumber": 797,
+    "date": "2026-11-23",
     "rank": "496/847"
   },
   {
@@ -28568,6 +29914,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.572",
     "drsNum": 0.572,
     "runNumber": 62,
+    "date": "2026-06-17",
     "rank": "497/847"
   },
   {
@@ -28587,6 +29934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.571",
     "drsNum": 0.571,
     "runNumber": 231,
+    "date": "2026-11-11",
     "rank": "498/847"
   },
   {
@@ -28606,6 +29954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.571",
     "drsNum": 0.571,
     "runNumber": 290,
+    "date": "2026-11-13",
     "rank": "499/847"
   },
   {
@@ -28625,6 +29974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.571",
     "drsNum": 0.571,
     "runNumber": 443,
+    "date": "2026-11-17",
     "rank": "500/847"
   },
   {
@@ -28644,6 +29994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.571",
     "drsNum": 0.571,
     "runNumber": 540,
+    "date": "2026-11-18",
     "rank": "501/847"
   },
   {
@@ -28663,6 +30014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.571",
     "drsNum": 0.571,
     "runNumber": 656,
+    "date": "2026-11-19",
     "rank": "502/847"
   },
   {
@@ -28682,6 +30034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.571",
     "drsNum": 0.571,
     "runNumber": 687,
+    "date": "2026-11-19",
     "rank": "503/847"
   },
   {
@@ -28701,6 +30054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.570",
     "drsNum": 0.57,
     "runNumber": 131,
+    "date": "2026-10-27",
     "rank": "504/847"
   },
   {
@@ -28720,6 +30074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.569",
     "drsNum": 0.569,
     "runNumber": 10,
+    "date": "2026-06-12",
     "rank": "505/847"
   },
   {
@@ -28739,6 +30094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.569",
     "drsNum": 0.569,
     "runNumber": 325,
+    "date": "2026-11-16",
     "rank": "506/847"
   },
   {
@@ -28758,6 +30114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.568",
     "drsNum": 0.568,
     "runNumber": 169,
+    "date": "2026-10-29",
     "rank": "507/847"
   },
   {
@@ -28777,6 +30134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.568",
     "drsNum": 0.568,
     "runNumber": 250,
+    "date": "2026-11-12",
     "rank": "508/847"
   },
   {
@@ -28796,6 +30154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.568",
     "drsNum": 0.568,
     "runNumber": 378,
+    "date": "2026-11-17",
     "rank": "509/847"
   },
   {
@@ -28815,6 +30174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.568",
     "drsNum": 0.568,
     "runNumber": 424,
+    "date": "2026-11-17",
     "rank": "510/847"
   },
   {
@@ -28834,6 +30194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.568",
     "drsNum": 0.568,
     "runNumber": 698,
+    "date": "2026-11-19",
     "rank": "511/847"
   },
   {
@@ -28853,6 +30214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.568",
     "drsNum": 0.568,
     "runNumber": 796,
+    "date": "2026-11-23",
     "rank": "512/847"
   },
   {
@@ -28872,6 +30234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.567",
     "drsNum": 0.567,
     "runNumber": 14,
+    "date": "2026-06-12",
     "rank": "513/847"
   },
   {
@@ -28891,6 +30254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.567",
     "drsNum": 0.567,
     "runNumber": 21,
+    "date": "2026-06-13",
     "rank": "514/847"
   },
   {
@@ -28910,6 +30274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.567",
     "drsNum": 0.567,
     "runNumber": 371,
+    "date": "2026-11-17",
     "rank": "515/847"
   },
   {
@@ -28929,6 +30294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.567",
     "drsNum": 0.567,
     "runNumber": 538,
+    "date": "2026-11-18",
     "rank": "516/847"
   },
   {
@@ -28948,6 +30314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.567",
     "drsNum": 0.567,
     "runNumber": 588,
+    "date": "2026-11-18",
     "rank": "517/847"
   },
   {
@@ -28967,6 +30334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.566",
     "drsNum": 0.566,
     "runNumber": 85,
+    "date": "2026-06-30",
     "rank": "518/847"
   },
   {
@@ -28986,6 +30354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.566",
     "drsNum": 0.566,
     "runNumber": 108,
+    "date": "2026-10-23",
     "rank": "519/847"
   },
   {
@@ -29005,6 +30374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.566",
     "drsNum": 0.566,
     "runNumber": 471,
+    "date": "2026-11-18",
     "rank": "520/847"
   },
   {
@@ -29024,6 +30394,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.566",
     "drsNum": 0.566,
     "runNumber": 508,
+    "date": "2026-11-18",
     "rank": "521/847"
   },
   {
@@ -29043,6 +30414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.566",
     "drsNum": 0.566,
     "runNumber": 695,
+    "date": "2026-11-19",
     "rank": "522/847"
   },
   {
@@ -29062,6 +30434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.566",
     "drsNum": 0.566,
     "runNumber": 832,
+    "date": "2026-11-23",
     "rank": "523/847"
   },
   {
@@ -29081,6 +30454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.565",
     "drsNum": 0.565,
     "runNumber": 245,
+    "date": "2026-11-12",
     "rank": "524/847"
   },
   {
@@ -29100,6 +30474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.565",
     "drsNum": 0.565,
     "runNumber": 413,
+    "date": "2026-11-17",
     "rank": "525/847"
   },
   {
@@ -29119,6 +30494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.564",
     "drsNum": 0.564,
     "runNumber": 182,
+    "date": "2026-10-30",
     "rank": "526/847"
   },
   {
@@ -29138,6 +30514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.564",
     "drsNum": 0.564,
     "runNumber": 259,
+    "date": "2026-11-12",
     "rank": "527/847"
   },
   {
@@ -29157,6 +30534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.564",
     "drsNum": 0.564,
     "runNumber": 423,
+    "date": "2026-11-17",
     "rank": "528/847"
   },
   {
@@ -29176,6 +30554,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.564",
     "drsNum": 0.564,
     "runNumber": 826,
+    "date": "2026-11-23",
     "rank": "529/847"
   },
   {
@@ -29195,6 +30574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.563",
     "drsNum": 0.563,
     "runNumber": 124,
+    "date": "2026-10-26",
     "rank": "530/847"
   },
   {
@@ -29214,6 +30594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.563",
     "drsNum": 0.563,
     "runNumber": 267,
+    "date": "2026-11-13",
     "rank": "531/847"
   },
   {
@@ -29233,6 +30614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.563",
     "drsNum": 0.563,
     "runNumber": 313,
+    "date": "2026-11-16",
     "rank": "532/847"
   },
   {
@@ -29252,6 +30634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.563",
     "drsNum": 0.563,
     "runNumber": 404,
+    "date": "2026-11-17",
     "rank": "533/847"
   },
   {
@@ -29271,6 +30654,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.562",
     "drsNum": 0.562,
     "runNumber": 9,
+    "date": "2026-06-12",
     "rank": "534/847"
   },
   {
@@ -29290,6 +30674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.562",
     "drsNum": 0.562,
     "runNumber": 12,
+    "date": "2026-06-12",
     "rank": "535/847"
   },
   {
@@ -29309,6 +30694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.562",
     "drsNum": 0.562,
     "runNumber": 177,
+    "date": "2026-10-30",
     "rank": "536/847"
   },
   {
@@ -29328,6 +30714,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.562",
     "drsNum": 0.562,
     "runNumber": 548,
+    "date": "2026-11-18",
     "rank": "537/847"
   },
   {
@@ -29347,6 +30734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.561",
     "drsNum": 0.561,
     "runNumber": 100,
+    "date": "2026-10-15",
     "rank": "538/847"
   },
   {
@@ -29366,6 +30754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.561",
     "drsNum": 0.561,
     "runNumber": 391,
+    "date": "2026-11-17",
     "rank": "539/847"
   },
   {
@@ -29385,6 +30774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.561",
     "drsNum": 0.561,
     "runNumber": 400,
+    "date": "2026-11-17",
     "rank": "540/847"
   },
   {
@@ -29404,6 +30794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.561",
     "drsNum": 0.561,
     "runNumber": 733,
+    "date": "2026-11-19",
     "rank": "541/847"
   },
   {
@@ -29423,6 +30814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.561",
     "drsNum": 0.561,
     "runNumber": 744,
+    "date": "2026-11-19",
     "rank": "542/847"
   },
   {
@@ -29442,6 +30834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.561",
     "drsNum": 0.561,
     "runNumber": 837,
+    "date": "2026-11-24",
     "rank": "543/847"
   },
   {
@@ -29461,6 +30854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.560",
     "drsNum": 0.56,
     "runNumber": 1,
+    "date": "2026-06-12",
     "rank": "544/847"
   },
   {
@@ -29480,6 +30874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.560",
     "drsNum": 0.56,
     "runNumber": 730,
+    "date": "2026-11-19",
     "rank": "545/847"
   },
   {
@@ -29499,6 +30894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.560",
     "drsNum": 0.56,
     "runNumber": 741,
+    "date": "2026-11-19",
     "rank": "546/847"
   },
   {
@@ -29518,6 +30914,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.559",
     "drsNum": 0.559,
     "runNumber": 90,
+    "date": "2026-07-01",
     "rank": "547/847"
   },
   {
@@ -29537,6 +30934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.559",
     "drsNum": 0.559,
     "runNumber": 125,
+    "date": "2026-10-26",
     "rank": "548/847"
   },
   {
@@ -29556,6 +30954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.559",
     "drsNum": 0.559,
     "runNumber": 482,
+    "date": "2026-11-18",
     "rank": "549/847"
   },
   {
@@ -29575,6 +30974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.559",
     "drsNum": 0.559,
     "runNumber": 682,
+    "date": "2026-11-19",
     "rank": "550/847"
   },
   {
@@ -29594,6 +30994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.558",
     "drsNum": 0.558,
     "runNumber": 166,
+    "date": "2026-10-29",
     "rank": "551/847"
   },
   {
@@ -29613,6 +31014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.558",
     "drsNum": 0.558,
     "runNumber": 247,
+    "date": "2026-11-12",
     "rank": "552/847"
   },
   {
@@ -29632,6 +31034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.558",
     "drsNum": 0.558,
     "runNumber": 285,
+    "date": "2026-11-13",
     "rank": "553/847"
   },
   {
@@ -29651,6 +31054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.558",
     "drsNum": 0.558,
     "runNumber": 489,
+    "date": "2026-11-18",
     "rank": "554/847"
   },
   {
@@ -29670,6 +31074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.558",
     "drsNum": 0.558,
     "runNumber": 511,
+    "date": "2026-11-18",
     "rank": "555/847"
   },
   {
@@ -29689,6 +31094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.558",
     "drsNum": 0.558,
     "runNumber": 541,
+    "date": "2026-11-18",
     "rank": "556/847"
   },
   {
@@ -29708,6 +31114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.558",
     "drsNum": 0.558,
     "runNumber": 644,
+    "date": "2026-11-18",
     "rank": "557/847"
   },
   {
@@ -29727,6 +31134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.557",
     "drsNum": 0.557,
     "runNumber": 666,
+    "date": "2026-11-19",
     "rank": "558/847"
   },
   {
@@ -29746,6 +31154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.557",
     "drsNum": 0.557,
     "runNumber": 800,
+    "date": "2026-11-23",
     "rank": "559/847"
   },
   {
@@ -29765,6 +31174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.556",
     "drsNum": 0.556,
     "runNumber": 24,
+    "date": "2026-06-13",
     "rank": "560/847"
   },
   {
@@ -29784,6 +31194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.556",
     "drsNum": 0.556,
     "runNumber": 283,
+    "date": "2026-11-13",
     "rank": "561/847"
   },
   {
@@ -29803,6 +31214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.556",
     "drsNum": 0.556,
     "runNumber": 345,
+    "date": "2026-11-17",
     "rank": "562/847"
   },
   {
@@ -29822,6 +31234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.556",
     "drsNum": 0.556,
     "runNumber": 367,
+    "date": "2026-11-17",
     "rank": "563/847"
   },
   {
@@ -29841,6 +31254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.555",
     "drsNum": 0.555,
     "runNumber": 95,
+    "date": "2026-10-14",
     "rank": "564/847"
   },
   {
@@ -29860,6 +31274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.555",
     "drsNum": 0.555,
     "runNumber": 173,
+    "date": "2026-10-29",
     "rank": "565/847"
   },
   {
@@ -29879,6 +31294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.555",
     "drsNum": 0.555,
     "runNumber": 289,
+    "date": "2026-11-13",
     "rank": "566/847"
   },
   {
@@ -29898,6 +31314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.555",
     "drsNum": 0.555,
     "runNumber": 308,
+    "date": "2026-11-16",
     "rank": "567/847"
   },
   {
@@ -29917,6 +31334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.555",
     "drsNum": 0.555,
     "runNumber": 637,
+    "date": "2026-11-18",
     "rank": "568/847"
   },
   {
@@ -29936,6 +31354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.555",
     "drsNum": 0.555,
     "runNumber": 658,
+    "date": "2026-11-19",
     "rank": "569/847"
   },
   {
@@ -29955,6 +31374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.555",
     "drsNum": 0.555,
     "runNumber": 777,
+    "date": "2026-11-19",
     "rank": "570/847"
   },
   {
@@ -29974,6 +31394,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.554",
     "drsNum": 0.554,
     "runNumber": 144,
+    "date": "2026-10-27",
     "rank": "571/847"
   },
   {
@@ -29993,6 +31414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.554",
     "drsNum": 0.554,
     "runNumber": 364,
+    "date": "2026-11-17",
     "rank": "572/847"
   },
   {
@@ -30012,6 +31434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.554",
     "drsNum": 0.554,
     "runNumber": 448,
+    "date": "2026-11-18",
     "rank": "573/847"
   },
   {
@@ -30031,6 +31454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.554",
     "drsNum": 0.554,
     "runNumber": 816,
+    "date": "2026-11-23",
     "rank": "574/847"
   },
   {
@@ -30050,6 +31474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.552",
     "drsNum": 0.552,
     "runNumber": 112,
+    "date": "2026-10-23",
     "rank": "575/847"
   },
   {
@@ -30069,6 +31494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.552",
     "drsNum": 0.552,
     "runNumber": 116,
+    "date": "2026-10-26",
     "rank": "576/847"
   },
   {
@@ -30088,6 +31514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.552",
     "drsNum": 0.552,
     "runNumber": 170,
+    "date": "2026-10-29",
     "rank": "577/847"
   },
   {
@@ -30107,6 +31534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.552",
     "drsNum": 0.552,
     "runNumber": 347,
+    "date": "2026-11-17",
     "rank": "578/847"
   },
   {
@@ -30114,7 +31542,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "name": "liquidai/lfm2.5-350",
     "params": "354.48m",
     "size": "229 MB",
-    "lab": "Meta",
+    "lab": "Liquid AI",
     "accuracy": "0.434",
     "accuracyNum": 0.434,
     "semantic": "0.540",
@@ -30126,6 +31554,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.552",
     "drsNum": 0.552,
     "runNumber": 790,
+    "date": "2026-11-20",
     "rank": "579/847"
   },
   {
@@ -30145,6 +31574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.551",
     "drsNum": 0.551,
     "runNumber": 35,
+    "date": "2026-06-14",
     "rank": "580/847"
   },
   {
@@ -30164,6 +31594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.551",
     "drsNum": 0.551,
     "runNumber": 218,
+    "date": "2026-11-05",
     "rank": "581/847"
   },
   {
@@ -30183,6 +31614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.551",
     "drsNum": 0.551,
     "runNumber": 383,
+    "date": "2026-11-17",
     "rank": "582/847"
   },
   {
@@ -30202,6 +31634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.551",
     "drsNum": 0.551,
     "runNumber": 539,
+    "date": "2026-11-18",
     "rank": "583/847"
   },
   {
@@ -30221,6 +31654,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.551",
     "drsNum": 0.551,
     "runNumber": 636,
+    "date": "2026-11-18",
     "rank": "584/847"
   },
   {
@@ -30240,6 +31674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.551",
     "drsNum": 0.551,
     "runNumber": 847,
+    "date": "2026-11-24",
     "rank": "585/847"
   },
   {
@@ -30259,6 +31694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.550",
     "drsNum": 0.55,
     "runNumber": 490,
+    "date": "2026-11-18",
     "rank": "586/847"
   },
   {
@@ -30278,6 +31714,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.550",
     "drsNum": 0.55,
     "runNumber": 776,
+    "date": "2026-11-19",
     "rank": "587/847"
   },
   {
@@ -30297,6 +31734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.549",
     "drsNum": 0.549,
     "runNumber": 96,
+    "date": "2026-10-14",
     "rank": "588/847"
   },
   {
@@ -30316,6 +31754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.549",
     "drsNum": 0.549,
     "runNumber": 224,
+    "date": "2026-11-10",
     "rank": "589/847"
   },
   {
@@ -30335,6 +31774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.549",
     "drsNum": 0.549,
     "runNumber": 253,
+    "date": "2026-11-12",
     "rank": "590/847"
   },
   {
@@ -30354,6 +31794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.549",
     "drsNum": 0.549,
     "runNumber": 487,
+    "date": "2026-11-18",
     "rank": "591/847"
   },
   {
@@ -30373,6 +31814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.549",
     "drsNum": 0.549,
     "runNumber": 575,
+    "date": "2026-11-18",
     "rank": "592/847"
   },
   {
@@ -30392,6 +31834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.549",
     "drsNum": 0.549,
     "runNumber": 821,
+    "date": "2026-11-23",
     "rank": "593/847"
   },
   {
@@ -30411,6 +31854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.548",
     "drsNum": 0.548,
     "runNumber": 275,
+    "date": "2026-11-13",
     "rank": "594/847"
   },
   {
@@ -30430,6 +31874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.548",
     "drsNum": 0.548,
     "runNumber": 501,
+    "date": "2026-11-18",
     "rank": "595/847"
   },
   {
@@ -30449,6 +31894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.547",
     "drsNum": 0.547,
     "runNumber": 64,
+    "date": "2026-06-17",
     "rank": "596/847"
   },
   {
@@ -30468,6 +31914,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.547",
     "drsNum": 0.547,
     "runNumber": 200,
+    "date": "2026-11-03",
     "rank": "597/847"
   },
   {
@@ -30487,6 +31934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.547",
     "drsNum": 0.547,
     "runNumber": 229,
+    "date": "2026-11-11",
     "rank": "598/847"
   },
   {
@@ -30506,6 +31954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.547",
     "drsNum": 0.547,
     "runNumber": 365,
+    "date": "2026-11-17",
     "rank": "599/847"
   },
   {
@@ -30525,6 +31974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.547",
     "drsNum": 0.547,
     "runNumber": 527,
+    "date": "2026-11-18",
     "rank": "600/847"
   },
   {
@@ -30544,6 +31994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.547",
     "drsNum": 0.547,
     "runNumber": 701,
+    "date": "2026-11-19",
     "rank": "601/847"
   },
   {
@@ -30563,6 +32014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.545",
     "drsNum": 0.545,
     "runNumber": 184,
+    "date": "2026-11-02",
     "rank": "602/847"
   },
   {
@@ -30582,6 +32034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.544",
     "drsNum": 0.544,
     "runNumber": 8,
+    "date": "2026-06-12",
     "rank": "603/847"
   },
   {
@@ -30601,6 +32054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.544",
     "drsNum": 0.544,
     "runNumber": 449,
+    "date": "2026-11-18",
     "rank": "604/847"
   },
   {
@@ -30620,6 +32074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.544",
     "drsNum": 0.544,
     "runNumber": 491,
+    "date": "2026-11-18",
     "rank": "605/847"
   },
   {
@@ -30639,6 +32094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.544",
     "drsNum": 0.544,
     "runNumber": 685,
+    "date": "2026-11-19",
     "rank": "606/847"
   },
   {
@@ -30658,6 +32114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.544",
     "drsNum": 0.544,
     "runNumber": 690,
+    "date": "2026-11-19",
     "rank": "607/847"
   },
   {
@@ -30677,6 +32134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.543",
     "drsNum": 0.543,
     "runNumber": 98,
+    "date": "2026-10-14",
     "rank": "608/847"
   },
   {
@@ -30696,6 +32154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.543",
     "drsNum": 0.543,
     "runNumber": 569,
+    "date": "2026-11-18",
     "rank": "609/847"
   },
   {
@@ -30715,6 +32174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.543",
     "drsNum": 0.543,
     "runNumber": 823,
+    "date": "2026-11-23",
     "rank": "610/847"
   },
   {
@@ -30734,6 +32194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.542",
     "drsNum": 0.542,
     "runNumber": 390,
+    "date": "2026-11-17",
     "rank": "611/847"
   },
   {
@@ -30753,6 +32214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.542",
     "drsNum": 0.542,
     "runNumber": 420,
+    "date": "2026-11-17",
     "rank": "612/847"
   },
   {
@@ -30772,6 +32234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.542",
     "drsNum": 0.542,
     "runNumber": 735,
+    "date": "2026-11-19",
     "rank": "613/847"
   },
   {
@@ -30791,6 +32254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.541",
     "drsNum": 0.541,
     "runNumber": 50,
+    "date": "2026-06-16",
     "rank": "614/847"
   },
   {
@@ -30810,6 +32274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.541",
     "drsNum": 0.541,
     "runNumber": 102,
+    "date": "2026-10-15",
     "rank": "615/847"
   },
   {
@@ -30829,6 +32294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.541",
     "drsNum": 0.541,
     "runNumber": 222,
+    "date": "2026-11-10",
     "rank": "616/847"
   },
   {
@@ -30848,6 +32314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.541",
     "drsNum": 0.541,
     "runNumber": 309,
+    "date": "2026-11-16",
     "rank": "617/847"
   },
   {
@@ -30867,6 +32334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.541",
     "drsNum": 0.541,
     "runNumber": 445,
+    "date": "2026-11-18",
     "rank": "618/847"
   },
   {
@@ -30886,6 +32354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.541",
     "drsNum": 0.541,
     "runNumber": 642,
+    "date": "2026-11-18",
     "rank": "619/847"
   },
   {
@@ -30905,6 +32374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.540",
     "drsNum": 0.54,
     "runNumber": 33,
+    "date": "2026-06-14",
     "rank": "620/847"
   },
   {
@@ -30924,6 +32394,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.540",
     "drsNum": 0.54,
     "runNumber": 109,
+    "date": "2026-10-23",
     "rank": "621/847"
   },
   {
@@ -30943,6 +32414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.540",
     "drsNum": 0.54,
     "runNumber": 232,
+    "date": "2026-11-11",
     "rank": "622/847"
   },
   {
@@ -30962,6 +32434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.540",
     "drsNum": 0.54,
     "runNumber": 311,
+    "date": "2026-11-16",
     "rank": "623/847"
   },
   {
@@ -30981,6 +32454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.540",
     "drsNum": 0.54,
     "runNumber": 403,
+    "date": "2026-11-17",
     "rank": "624/847"
   },
   {
@@ -31000,6 +32474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.539",
     "drsNum": 0.539,
     "runNumber": 19,
+    "date": "2026-06-13",
     "rank": "625/847"
   },
   {
@@ -31019,6 +32494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.539",
     "drsNum": 0.539,
     "runNumber": 165,
+    "date": "2026-10-29",
     "rank": "626/847"
   },
   {
@@ -31038,6 +32514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.539",
     "drsNum": 0.539,
     "runNumber": 479,
+    "date": "2026-11-18",
     "rank": "627/847"
   },
   {
@@ -31057,6 +32534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.539",
     "drsNum": 0.539,
     "runNumber": 654,
+    "date": "2026-11-19",
     "rank": "628/847"
   },
   {
@@ -31076,6 +32554,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.538",
     "drsNum": 0.538,
     "runNumber": 216,
+    "date": "2026-11-05",
     "rank": "629/847"
   },
   {
@@ -31095,6 +32574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.538",
     "drsNum": 0.538,
     "runNumber": 257,
+    "date": "2026-11-12",
     "rank": "630/847"
   },
   {
@@ -31114,6 +32594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.538",
     "drsNum": 0.538,
     "runNumber": 348,
+    "date": "2026-11-17",
     "rank": "631/847"
   },
   {
@@ -31133,6 +32614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.538",
     "drsNum": 0.538,
     "runNumber": 660,
+    "date": "2026-11-19",
     "rank": "632/847"
   },
   {
@@ -31152,6 +32634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.538",
     "drsNum": 0.538,
     "runNumber": 709,
+    "date": "2026-11-19",
     "rank": "633/847"
   },
   {
@@ -31171,6 +32654,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.537",
     "drsNum": 0.537,
     "runNumber": 63,
+    "date": "2026-06-17",
     "rank": "634/847"
   },
   {
@@ -31190,6 +32674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.537",
     "drsNum": 0.537,
     "runNumber": 69,
+    "date": "2026-06-17",
     "rank": "635/847"
   },
   {
@@ -31209,6 +32694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.537",
     "drsNum": 0.537,
     "runNumber": 167,
+    "date": "2026-10-29",
     "rank": "636/847"
   },
   {
@@ -31228,6 +32714,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.537",
     "drsNum": 0.537,
     "runNumber": 212,
+    "date": "2026-11-04",
     "rank": "637/847"
   },
   {
@@ -31247,6 +32734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.537",
     "drsNum": 0.537,
     "runNumber": 243,
+    "date": "2026-11-12",
     "rank": "638/847"
   },
   {
@@ -31266,6 +32754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.536",
     "drsNum": 0.536,
     "runNumber": 577,
+    "date": "2026-11-18",
     "rank": "639/847"
   },
   {
@@ -31285,6 +32774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.536",
     "drsNum": 0.536,
     "runNumber": 650,
+    "date": "2026-11-19",
     "rank": "640/847"
   },
   {
@@ -31304,6 +32794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.534",
     "drsNum": 0.534,
     "runNumber": 114,
+    "date": "2026-10-26",
     "rank": "641/847"
   },
   {
@@ -31323,6 +32814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.534",
     "drsNum": 0.534,
     "runNumber": 241,
+    "date": "2026-11-12",
     "rank": "642/847"
   },
   {
@@ -31342,6 +32834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.534",
     "drsNum": 0.534,
     "runNumber": 314,
+    "date": "2026-11-16",
     "rank": "643/847"
   },
   {
@@ -31361,6 +32854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.534",
     "drsNum": 0.534,
     "runNumber": 340,
+    "date": "2026-11-17",
     "rank": "644/847"
   },
   {
@@ -31380,6 +32874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.533",
     "drsNum": 0.533,
     "runNumber": 76,
+    "date": "2026-06-17",
     "rank": "645/847"
   },
   {
@@ -31399,6 +32894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.531",
     "drsNum": 0.531,
     "runNumber": 330,
+    "date": "2026-11-16",
     "rank": "646/847"
   },
   {
@@ -31418,6 +32914,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.531",
     "drsNum": 0.531,
     "runNumber": 546,
+    "date": "2026-11-18",
     "rank": "647/847"
   },
   {
@@ -31437,6 +32934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.530",
     "drsNum": 0.53,
     "runNumber": 806,
+    "date": "2026-11-23",
     "rank": "648/847"
   },
   {
@@ -31456,6 +32954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.529",
     "drsNum": 0.529,
     "runNumber": 341,
+    "date": "2026-11-17",
     "rank": "649/847"
   },
   {
@@ -31475,6 +32974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.529",
     "drsNum": 0.529,
     "runNumber": 596,
+    "date": "2026-11-18",
     "rank": "650/847"
   },
   {
@@ -31494,6 +32994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.529",
     "drsNum": 0.529,
     "runNumber": 651,
+    "date": "2026-11-19",
     "rank": "651/847"
   },
   {
@@ -31513,6 +33014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.529",
     "drsNum": 0.529,
     "runNumber": 676,
+    "date": "2026-11-19",
     "rank": "652/847"
   },
   {
@@ -31532,6 +33034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.528",
     "drsNum": 0.528,
     "runNumber": 51,
+    "date": "2026-06-16",
     "rank": "653/847"
   },
   {
@@ -31551,6 +33054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.528",
     "drsNum": 0.528,
     "runNumber": 312,
+    "date": "2026-11-16",
     "rank": "654/847"
   },
   {
@@ -31570,6 +33074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.527",
     "drsNum": 0.527,
     "runNumber": 236,
+    "date": "2026-11-12",
     "rank": "655/847"
   },
   {
@@ -31589,6 +33094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.527",
     "drsNum": 0.527,
     "runNumber": 712,
+    "date": "2026-11-19",
     "rank": "656/847"
   },
   {
@@ -31608,6 +33114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.526",
     "drsNum": 0.526,
     "runNumber": 242,
+    "date": "2026-11-12",
     "rank": "657/847"
   },
   {
@@ -31627,6 +33134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.526",
     "drsNum": 0.526,
     "runNumber": 279,
+    "date": "2026-11-13",
     "rank": "658/847"
   },
   {
@@ -31646,6 +33154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.526",
     "drsNum": 0.526,
     "runNumber": 346,
+    "date": "2026-11-17",
     "rank": "659/847"
   },
   {
@@ -31665,6 +33174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.525",
     "drsNum": 0.525,
     "runNumber": 61,
+    "date": "2026-06-17",
     "rank": "660/847"
   },
   {
@@ -31684,6 +33194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.525",
     "drsNum": 0.525,
     "runNumber": 503,
+    "date": "2026-11-18",
     "rank": "661/847"
   },
   {
@@ -31703,6 +33214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.524",
     "drsNum": 0.524,
     "runNumber": 83,
+    "date": "2026-06-17",
     "rank": "662/847"
   },
   {
@@ -31722,6 +33234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.524",
     "drsNum": 0.524,
     "runNumber": 254,
+    "date": "2026-11-12",
     "rank": "663/847"
   },
   {
@@ -31741,6 +33254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.524",
     "drsNum": 0.524,
     "runNumber": 342,
+    "date": "2026-11-17",
     "rank": "664/847"
   },
   {
@@ -31760,6 +33274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.524",
     "drsNum": 0.524,
     "runNumber": 495,
+    "date": "2026-11-18",
     "rank": "665/847"
   },
   {
@@ -31779,6 +33294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.523",
     "drsNum": 0.523,
     "runNumber": 428,
+    "date": "2026-11-17",
     "rank": "666/847"
   },
   {
@@ -31798,6 +33314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.523",
     "drsNum": 0.523,
     "runNumber": 815,
+    "date": "2026-11-23",
     "rank": "667/847"
   },
   {
@@ -31817,6 +33334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.522",
     "drsNum": 0.522,
     "runNumber": 338,
+    "date": "2026-11-17",
     "rank": "668/847"
   },
   {
@@ -31836,6 +33354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.522",
     "drsNum": 0.522,
     "runNumber": 707,
+    "date": "2026-11-19",
     "rank": "669/847"
   },
   {
@@ -31855,6 +33374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.522",
     "drsNum": 0.522,
     "runNumber": 774,
+    "date": "2026-11-19",
     "rank": "670/847"
   },
   {
@@ -31874,6 +33394,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.521",
     "drsNum": 0.521,
     "runNumber": 42,
+    "date": "2026-06-15",
     "rank": "671/847"
   },
   {
@@ -31893,6 +33414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.521",
     "drsNum": 0.521,
     "runNumber": 205,
+    "date": "2026-11-03",
     "rank": "672/847"
   },
   {
@@ -31912,6 +33434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.521",
     "drsNum": 0.521,
     "runNumber": 640,
+    "date": "2026-11-18",
     "rank": "673/847"
   },
   {
@@ -31931,6 +33454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.520",
     "drsNum": 0.52,
     "runNumber": 195,
+    "date": "2026-11-02",
     "rank": "674/847"
   },
   {
@@ -31950,6 +33474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.519",
     "drsNum": 0.519,
     "runNumber": 71,
+    "date": "2026-06-17",
     "rank": "675/847"
   },
   {
@@ -31969,6 +33494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.519",
     "drsNum": 0.519,
     "runNumber": 836,
+    "date": "2026-11-24",
     "rank": "676/847"
   },
   {
@@ -31988,6 +33514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.518",
     "drsNum": 0.518,
     "runNumber": 477,
+    "date": "2026-11-18",
     "rank": "677/847"
   },
   {
@@ -32007,6 +33534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.517",
     "drsNum": 0.517,
     "runNumber": 75,
+    "date": "2026-06-17",
     "rank": "678/847"
   },
   {
@@ -32026,6 +33554,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.517",
     "drsNum": 0.517,
     "runNumber": 304,
+    "date": "2026-11-16",
     "rank": "679/847"
   },
   {
@@ -32045,6 +33574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.517",
     "drsNum": 0.517,
     "runNumber": 316,
+    "date": "2026-11-16",
     "rank": "680/847"
   },
   {
@@ -32064,6 +33594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.517",
     "drsNum": 0.517,
     "runNumber": 762,
+    "date": "2026-11-19",
     "rank": "681/847"
   },
   {
@@ -32083,6 +33614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.516",
     "drsNum": 0.516,
     "runNumber": 336,
+    "date": "2026-11-17",
     "rank": "682/847"
   },
   {
@@ -32102,6 +33634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.515",
     "drsNum": 0.515,
     "runNumber": 2,
+    "date": "2026-06-12",
     "rank": "683/847"
   },
   {
@@ -32121,6 +33654,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.515",
     "drsNum": 0.515,
     "runNumber": 187,
+    "date": "2026-11-02",
     "rank": "684/847"
   },
   {
@@ -32140,6 +33674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.515",
     "drsNum": 0.515,
     "runNumber": 502,
+    "date": "2026-11-18",
     "rank": "685/847"
   },
   {
@@ -32159,6 +33694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.515",
     "drsNum": 0.515,
     "runNumber": 559,
+    "date": "2026-11-18",
     "rank": "686/847"
   },
   {
@@ -32178,6 +33714,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.514",
     "drsNum": 0.514,
     "runNumber": 18,
+    "date": "2026-06-13",
     "rank": "687/847"
   },
   {
@@ -32197,6 +33734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.514",
     "drsNum": 0.514,
     "runNumber": 272,
+    "date": "2026-11-13",
     "rank": "688/847"
   },
   {
@@ -32216,6 +33754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.514",
     "drsNum": 0.514,
     "runNumber": 468,
+    "date": "2026-11-18",
     "rank": "689/847"
   },
   {
@@ -32235,6 +33774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.514",
     "drsNum": 0.514,
     "runNumber": 675,
+    "date": "2026-11-19",
     "rank": "690/847"
   },
   {
@@ -32254,6 +33794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.513",
     "drsNum": 0.513,
     "runNumber": 228,
+    "date": "2026-11-11",
     "rank": "691/847"
   },
   {
@@ -32273,6 +33814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.513",
     "drsNum": 0.513,
     "runNumber": 252,
+    "date": "2026-11-12",
     "rank": "692/847"
   },
   {
@@ -32292,6 +33834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.513",
     "drsNum": 0.513,
     "runNumber": 266,
+    "date": "2026-11-13",
     "rank": "693/847"
   },
   {
@@ -32311,6 +33854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.512",
     "drsNum": 0.512,
     "runNumber": 237,
+    "date": "2026-11-12",
     "rank": "694/847"
   },
   {
@@ -32330,6 +33874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.512",
     "drsNum": 0.512,
     "runNumber": 421,
+    "date": "2026-11-17",
     "rank": "695/847"
   },
   {
@@ -32349,6 +33894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.512",
     "drsNum": 0.512,
     "runNumber": 553,
+    "date": "2026-11-18",
     "rank": "696/847"
   },
   {
@@ -32368,6 +33914,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.511",
     "drsNum": 0.511,
     "runNumber": 608,
+    "date": "2026-11-18",
     "rank": "697/847"
   },
   {
@@ -32387,6 +33934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.509",
     "drsNum": 0.509,
     "runNumber": 28,
+    "date": "2026-06-14",
     "rank": "698/847"
   },
   {
@@ -32406,6 +33954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.509",
     "drsNum": 0.509,
     "runNumber": 80,
+    "date": "2026-06-17",
     "rank": "699/847"
   },
   {
@@ -32425,6 +33974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.509",
     "drsNum": 0.509,
     "runNumber": 499,
+    "date": "2026-11-18",
     "rank": "700/847"
   },
   {
@@ -32444,6 +33994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.509",
     "drsNum": 0.509,
     "runNumber": 724,
+    "date": "2026-11-19",
     "rank": "701/847"
   },
   {
@@ -32463,6 +34014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.508",
     "drsNum": 0.508,
     "runNumber": 274,
+    "date": "2026-11-13",
     "rank": "702/847"
   },
   {
@@ -32482,6 +34034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.508",
     "drsNum": 0.508,
     "runNumber": 355,
+    "date": "2026-11-17",
     "rank": "703/847"
   },
   {
@@ -32501,6 +34054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.508",
     "drsNum": 0.508,
     "runNumber": 727,
+    "date": "2026-11-19",
     "rank": "704/847"
   },
   {
@@ -32520,6 +34074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.505",
     "drsNum": 0.505,
     "runNumber": 204,
+    "date": "2026-11-03",
     "rank": "705/847"
   },
   {
@@ -32539,6 +34094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.505",
     "drsNum": 0.505,
     "runNumber": 248,
+    "date": "2026-11-12",
     "rank": "706/847"
   },
   {
@@ -32558,6 +34114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.505",
     "drsNum": 0.505,
     "runNumber": 343,
+    "date": "2026-11-17",
     "rank": "707/847"
   },
   {
@@ -32577,6 +34134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.505",
     "drsNum": 0.505,
     "runNumber": 678,
+    "date": "2026-11-19",
     "rank": "708/847"
   },
   {
@@ -32596,6 +34154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.504",
     "drsNum": 0.504,
     "runNumber": 235,
+    "date": "2026-11-12",
     "rank": "709/847"
   },
   {
@@ -32615,6 +34174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.504",
     "drsNum": 0.504,
     "runNumber": 492,
+    "date": "2026-11-18",
     "rank": "710/847"
   },
   {
@@ -32634,6 +34194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.504",
     "drsNum": 0.504,
     "runNumber": 845,
+    "date": "2026-11-24",
     "rank": "711/847"
   },
   {
@@ -32653,6 +34214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.503",
     "drsNum": 0.503,
     "runNumber": 93,
+    "date": "2026-07-01",
     "rank": "712/847"
   },
   {
@@ -32672,6 +34234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.503",
     "drsNum": 0.503,
     "runNumber": 146,
+    "date": "2026-10-28",
     "rank": "713/847"
   },
   {
@@ -32691,6 +34254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.502",
     "drsNum": 0.502,
     "runNumber": 72,
+    "date": "2026-06-17",
     "rank": "714/847"
   },
   {
@@ -32710,6 +34274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.501",
     "drsNum": 0.501,
     "runNumber": 34,
+    "date": "2026-06-14",
     "rank": "715/847"
   },
   {
@@ -32729,6 +34294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.501",
     "drsNum": 0.501,
     "runNumber": 258,
+    "date": "2026-11-12",
     "rank": "716/847"
   },
   {
@@ -32748,6 +34314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.501",
     "drsNum": 0.501,
     "runNumber": 276,
+    "date": "2026-11-13",
     "rank": "717/847"
   },
   {
@@ -32767,6 +34334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.501",
     "drsNum": 0.501,
     "runNumber": 763,
+    "date": "2026-11-19",
     "rank": "718/847"
   },
   {
@@ -32786,6 +34354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.500",
     "drsNum": 0.5,
     "runNumber": 49,
+    "date": "2026-06-16",
     "rank": "719/847"
   },
   {
@@ -32805,6 +34374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.500",
     "drsNum": 0.5,
     "runNumber": 60,
+    "date": "2026-06-17",
     "rank": "720/847"
   },
   {
@@ -32824,6 +34394,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.499",
     "drsNum": 0.499,
     "runNumber": 52,
+    "date": "2026-06-16",
     "rank": "721/847"
   },
   {
@@ -32843,6 +34414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.499",
     "drsNum": 0.499,
     "runNumber": 206,
+    "date": "2026-11-04",
     "rank": "722/847"
   },
   {
@@ -32862,6 +34434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.499",
     "drsNum": 0.499,
     "runNumber": 385,
+    "date": "2026-11-17",
     "rank": "723/847"
   },
   {
@@ -32881,6 +34454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.498",
     "drsNum": 0.498,
     "runNumber": 81,
+    "date": "2026-06-17",
     "rank": "724/847"
   },
   {
@@ -32900,6 +34474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.498",
     "drsNum": 0.498,
     "runNumber": 318,
+    "date": "2026-11-16",
     "rank": "725/847"
   },
   {
@@ -32919,6 +34494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.498",
     "drsNum": 0.498,
     "runNumber": 375,
+    "date": "2026-11-17",
     "rank": "726/847"
   },
   {
@@ -32938,6 +34514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.497",
     "drsNum": 0.497,
     "runNumber": 684,
+    "date": "2026-11-19",
     "rank": "727/847"
   },
   {
@@ -32957,6 +34534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.496",
     "drsNum": 0.496,
     "runNumber": 89,
+    "date": "2026-07-01",
     "rank": "728/847"
   },
   {
@@ -32976,6 +34554,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.495",
     "drsNum": 0.495,
     "runNumber": 189,
+    "date": "2026-11-02",
     "rank": "729/847"
   },
   {
@@ -32995,6 +34574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.495",
     "drsNum": 0.495,
     "runNumber": 227,
+    "date": "2026-11-11",
     "rank": "730/847"
   },
   {
@@ -33014,6 +34594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.494",
     "drsNum": 0.494,
     "runNumber": 163,
+    "date": "2026-10-29",
     "rank": "731/847"
   },
   {
@@ -33033,6 +34614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.494",
     "drsNum": 0.494,
     "runNumber": 351,
+    "date": "2026-11-17",
     "rank": "732/847"
   },
   {
@@ -33052,6 +34634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.494",
     "drsNum": 0.494,
     "runNumber": 480,
+    "date": "2026-11-18",
     "rank": "733/847"
   },
   {
@@ -33071,6 +34654,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.494",
     "drsNum": 0.494,
     "runNumber": 561,
+    "date": "2026-11-18",
     "rank": "734/847"
   },
   {
@@ -33090,6 +34674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.493",
     "drsNum": 0.493,
     "runNumber": 78,
+    "date": "2026-06-17",
     "rank": "735/847"
   },
   {
@@ -33109,6 +34694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.493",
     "drsNum": 0.493,
     "runNumber": 498,
+    "date": "2026-11-18",
     "rank": "736/847"
   },
   {
@@ -33128,6 +34714,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.492",
     "drsNum": 0.492,
     "runNumber": 769,
+    "date": "2026-11-19",
     "rank": "737/847"
   },
   {
@@ -33147,6 +34734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.490",
     "drsNum": 0.49,
     "runNumber": 82,
+    "date": "2026-06-17",
     "rank": "738/847"
   },
   {
@@ -33166,6 +34754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.490",
     "drsNum": 0.49,
     "runNumber": 246,
+    "date": "2026-11-12",
     "rank": "739/847"
   },
   {
@@ -33185,6 +34774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.489",
     "drsNum": 0.489,
     "runNumber": 494,
+    "date": "2026-11-18",
     "rank": "740/847"
   },
   {
@@ -33204,6 +34794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.488",
     "drsNum": 0.488,
     "runNumber": 233,
+    "date": "2026-11-12",
     "rank": "741/847"
   },
   {
@@ -33223,6 +34814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.487",
     "drsNum": 0.487,
     "runNumber": 770,
+    "date": "2026-11-19",
     "rank": "742/847"
   },
   {
@@ -33242,6 +34834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.485",
     "drsNum": 0.485,
     "runNumber": 194,
+    "date": "2026-11-02",
     "rank": "743/847"
   },
   {
@@ -33261,6 +34854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.485",
     "drsNum": 0.485,
     "runNumber": 240,
+    "date": "2026-11-12",
     "rank": "744/847"
   },
   {
@@ -33280,6 +34874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.483",
     "drsNum": 0.483,
     "runNumber": 641,
+    "date": "2026-11-18",
     "rank": "745/847"
   },
   {
@@ -33299,6 +34894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.482",
     "drsNum": 0.482,
     "runNumber": 317,
+    "date": "2026-11-16",
     "rank": "746/847"
   },
   {
@@ -33318,6 +34914,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.482",
     "drsNum": 0.482,
     "runNumber": 761,
+    "date": "2026-11-19",
     "rank": "747/847"
   },
   {
@@ -33337,6 +34934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.481",
     "drsNum": 0.481,
     "runNumber": 36,
+    "date": "2026-06-14",
     "rank": "748/847"
   },
   {
@@ -33356,6 +34954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.481",
     "drsNum": 0.481,
     "runNumber": 202,
+    "date": "2026-11-03",
     "rank": "749/847"
   },
   {
@@ -33375,6 +34974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.481",
     "drsNum": 0.481,
     "runNumber": 210,
+    "date": "2026-11-04",
     "rank": "750/847"
   },
   {
@@ -33394,6 +34994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.480",
     "drsNum": 0.48,
     "runNumber": 121,
+    "date": "2026-10-26",
     "rank": "751/847"
   },
   {
@@ -33413,6 +35014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.480",
     "drsNum": 0.48,
     "runNumber": 488,
+    "date": "2026-11-18",
     "rank": "752/847"
   },
   {
@@ -33432,6 +35034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.479",
     "drsNum": 0.479,
     "runNumber": 249,
+    "date": "2026-11-12",
     "rank": "753/847"
   },
   {
@@ -33451,6 +35054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.477",
     "drsNum": 0.477,
     "runNumber": 168,
+    "date": "2026-10-29",
     "rank": "754/847"
   },
   {
@@ -33470,6 +35074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.476",
     "drsNum": 0.476,
     "runNumber": 401,
+    "date": "2026-11-17",
     "rank": "755/847"
   },
   {
@@ -33489,6 +35094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.476",
     "drsNum": 0.476,
     "runNumber": 812,
+    "date": "2026-11-23",
     "rank": "756/847"
   },
   {
@@ -33508,6 +35114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.475",
     "drsNum": 0.475,
     "runNumber": 230,
+    "date": "2026-11-11",
     "rank": "757/847"
   },
   {
@@ -33527,6 +35134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.475",
     "drsNum": 0.475,
     "runNumber": 344,
+    "date": "2026-11-17",
     "rank": "758/847"
   },
   {
@@ -33546,6 +35154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.474",
     "drsNum": 0.474,
     "runNumber": 15,
+    "date": "2026-06-13",
     "rank": "759/847"
   },
   {
@@ -33565,6 +35174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.474",
     "drsNum": 0.474,
     "runNumber": 688,
+    "date": "2026-11-19",
     "rank": "760/847"
   },
   {
@@ -33584,6 +35194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.473",
     "drsNum": 0.473,
     "runNumber": 493,
+    "date": "2026-11-18",
     "rank": "761/847"
   },
   {
@@ -33603,6 +35214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.472",
     "drsNum": 0.472,
     "runNumber": 300,
+    "date": "2026-11-16",
     "rank": "762/847"
   },
   {
@@ -33622,6 +35234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.472",
     "drsNum": 0.472,
     "runNumber": 315,
+    "date": "2026-11-16",
     "rank": "763/847"
   },
   {
@@ -33641,6 +35254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.472",
     "drsNum": 0.472,
     "runNumber": 357,
+    "date": "2026-11-17",
     "rank": "764/847"
   },
   {
@@ -33660,6 +35274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.472",
     "drsNum": 0.472,
     "runNumber": 846,
+    "date": "2026-11-24",
     "rank": "765/847"
   },
   {
@@ -33679,6 +35294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.469",
     "drsNum": 0.469,
     "runNumber": 91,
+    "date": "2026-07-01",
     "rank": "766/847"
   },
   {
@@ -33698,6 +35314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.468",
     "drsNum": 0.468,
     "runNumber": 368,
+    "date": "2026-11-17",
     "rank": "767/847"
   },
   {
@@ -33717,6 +35334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.467",
     "drsNum": 0.467,
     "runNumber": 172,
+    "date": "2026-10-29",
     "rank": "768/847"
   },
   {
@@ -33736,6 +35354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.465",
     "drsNum": 0.465,
     "runNumber": 618,
+    "date": "2026-11-18",
     "rank": "769/847"
   },
   {
@@ -33755,6 +35374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.462",
     "drsNum": 0.462,
     "runNumber": 723,
+    "date": "2026-11-19",
     "rank": "770/847"
   },
   {
@@ -33774,6 +35394,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.460",
     "drsNum": 0.46,
     "runNumber": 138,
+    "date": "2026-10-27",
     "rank": "771/847"
   },
   {
@@ -33793,6 +35414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.459",
     "drsNum": 0.459,
     "runNumber": 234,
+    "date": "2026-11-12",
     "rank": "772/847"
   },
   {
@@ -33812,6 +35434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.459",
     "drsNum": 0.459,
     "runNumber": 353,
+    "date": "2026-11-17",
     "rank": "773/847"
   },
   {
@@ -33831,6 +35454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.458",
     "drsNum": 0.458,
     "runNumber": 504,
+    "date": "2026-11-18",
     "rank": "774/847"
   },
   {
@@ -33850,6 +35474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.458",
     "drsNum": 0.458,
     "runNumber": 722,
+    "date": "2026-11-19",
     "rank": "775/847"
   },
   {
@@ -33869,6 +35494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.455",
     "drsNum": 0.455,
     "runNumber": 92,
+    "date": "2026-07-01",
     "rank": "776/847"
   },
   {
@@ -33888,6 +35514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.455",
     "drsNum": 0.455,
     "runNumber": 759,
+    "date": "2026-11-19",
     "rank": "777/847"
   },
   {
@@ -33907,6 +35534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.453",
     "drsNum": 0.453,
     "runNumber": 157,
+    "date": "2026-10-28",
     "rank": "778/847"
   },
   {
@@ -33926,6 +35554,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.453",
     "drsNum": 0.453,
     "runNumber": 356,
+    "date": "2026-11-17",
     "rank": "779/847"
   },
   {
@@ -33945,6 +35574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.453",
     "drsNum": 0.453,
     "runNumber": 377,
+    "date": "2026-11-17",
     "rank": "780/847"
   },
   {
@@ -33964,6 +35594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.450",
     "drsNum": 0.45,
     "runNumber": 760,
+    "date": "2026-11-19",
     "rank": "781/847"
   },
   {
@@ -33983,6 +35614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.447",
     "drsNum": 0.447,
     "runNumber": 525,
+    "date": "2026-11-18",
     "rank": "782/847"
   },
   {
@@ -34002,6 +35634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.447",
     "drsNum": 0.447,
     "runNumber": 721,
+    "date": "2026-11-19",
     "rank": "783/847"
   },
   {
@@ -34021,6 +35654,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.442",
     "drsNum": 0.442,
     "runNumber": 671,
+    "date": "2026-11-19",
     "rank": "784/847"
   },
   {
@@ -34040,6 +35674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.440",
     "drsNum": 0.44,
     "runNumber": 594,
+    "date": "2026-11-18",
     "rank": "785/847"
   },
   {
@@ -34059,6 +35694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.439",
     "drsNum": 0.439,
     "runNumber": 73,
+    "date": "2026-06-17",
     "rank": "786/847"
   },
   {
@@ -34078,6 +35714,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.438",
     "drsNum": 0.438,
     "runNumber": 320,
+    "date": "2026-11-16",
     "rank": "787/847"
   },
   {
@@ -34097,6 +35734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.436",
     "drsNum": 0.436,
     "runNumber": 335,
+    "date": "2026-11-17",
     "rank": "788/847"
   },
   {
@@ -34116,6 +35754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.433",
     "drsNum": 0.433,
     "runNumber": 223,
+    "date": "2026-11-10",
     "rank": "789/847"
   },
   {
@@ -34135,6 +35774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.433",
     "drsNum": 0.433,
     "runNumber": 522,
+    "date": "2026-11-18",
     "rank": "790/847"
   },
   {
@@ -34154,6 +35794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.432",
     "drsNum": 0.432,
     "runNumber": 518,
+    "date": "2026-11-18",
     "rank": "791/847"
   },
   {
@@ -34173,6 +35814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.430",
     "drsNum": 0.43,
     "runNumber": 719,
+    "date": "2026-11-19",
     "rank": "792/847"
   },
   {
@@ -34192,6 +35834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.428",
     "drsNum": 0.428,
     "runNumber": 599,
+    "date": "2026-11-18",
     "rank": "793/847"
   },
   {
@@ -34211,6 +35854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.425",
     "drsNum": 0.425,
     "runNumber": 624,
+    "date": "2026-11-18",
     "rank": "794/847"
   },
   {
@@ -34230,6 +35874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.421",
     "drsNum": 0.421,
     "runNumber": 225,
+    "date": "2026-11-11",
     "rank": "795/847"
   },
   {
@@ -34249,6 +35894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.418",
     "drsNum": 0.418,
     "runNumber": 191,
+    "date": "2026-11-02",
     "rank": "796/847"
   },
   {
@@ -34268,6 +35914,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.418",
     "drsNum": 0.418,
     "runNumber": 673,
+    "date": "2026-11-19",
     "rank": "797/847"
   },
   {
@@ -34287,6 +35934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.415",
     "drsNum": 0.415,
     "runNumber": 188,
+    "date": "2026-11-02",
     "rank": "798/847"
   },
   {
@@ -34306,6 +35954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.415",
     "drsNum": 0.415,
     "runNumber": 339,
+    "date": "2026-11-17",
     "rank": "799/847"
   },
   {
@@ -34325,6 +35974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.414",
     "drsNum": 0.414,
     "runNumber": 354,
+    "date": "2026-11-17",
     "rank": "800/847"
   },
   {
@@ -34344,6 +35994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.410",
     "drsNum": 0.41,
     "runNumber": 162,
+    "date": "2026-10-29",
     "rank": "801/847"
   },
   {
@@ -34363,6 +36014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.410",
     "drsNum": 0.41,
     "runNumber": 672,
+    "date": "2026-11-19",
     "rank": "802/847"
   },
   {
@@ -34382,6 +36034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.408",
     "drsNum": 0.408,
     "runNumber": 306,
+    "date": "2026-11-16",
     "rank": "803/847"
   },
   {
@@ -34401,6 +36054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.405",
     "drsNum": 0.405,
     "runNumber": 251,
+    "date": "2026-11-12",
     "rank": "804/847"
   },
   {
@@ -34420,6 +36074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.400",
     "drsNum": 0.4,
     "runNumber": 120,
+    "date": "2026-10-26",
     "rank": "805/847"
   },
   {
@@ -34439,6 +36094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.399",
     "drsNum": 0.399,
     "runNumber": 639,
+    "date": "2026-11-18",
     "rank": "806/847"
   },
   {
@@ -34458,6 +36114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.396",
     "drsNum": 0.396,
     "runNumber": 115,
+    "date": "2026-10-26",
     "rank": "807/847"
   },
   {
@@ -34477,6 +36134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.393",
     "drsNum": 0.393,
     "runNumber": 467,
+    "date": "2026-11-18",
     "rank": "808/847"
   },
   {
@@ -34496,6 +36154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.385",
     "drsNum": 0.385,
     "runNumber": 720,
+    "date": "2026-11-19",
     "rank": "809/847"
   },
   {
@@ -34515,6 +36174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.383",
     "drsNum": 0.383,
     "runNumber": 844,
+    "date": "2026-11-24",
     "rank": "810/847"
   },
   {
@@ -34534,6 +36194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.382",
     "drsNum": 0.382,
     "runNumber": 156,
+    "date": "2026-10-28",
     "rank": "811/847"
   },
   {
@@ -34553,6 +36214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.380",
     "drsNum": 0.38,
     "runNumber": 203,
+    "date": "2026-11-03",
     "rank": "812/847"
   },
   {
@@ -34572,6 +36234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.373",
     "drsNum": 0.373,
     "runNumber": 277,
+    "date": "2026-11-13",
     "rank": "813/847"
   },
   {
@@ -34591,6 +36254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.370",
     "drsNum": 0.37,
     "runNumber": 319,
+    "date": "2026-11-16",
     "rank": "814/847"
   },
   {
@@ -34610,6 +36274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.369",
     "drsNum": 0.369,
     "runNumber": 127,
+    "date": "2026-10-26",
     "rank": "815/847"
   },
   {
@@ -34629,6 +36294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.368",
     "drsNum": 0.368,
     "runNumber": 221,
+    "date": "2026-11-10",
     "rank": "816/847"
   },
   {
@@ -34648,6 +36314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.368",
     "drsNum": 0.368,
     "runNumber": 772,
+    "date": "2026-11-19",
     "rank": "817/847"
   },
   {
@@ -34667,6 +36334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.366",
     "drsNum": 0.366,
     "runNumber": 350,
+    "date": "2026-11-17",
     "rank": "818/847"
   },
   {
@@ -34686,6 +36354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.365",
     "drsNum": 0.365,
     "runNumber": 718,
+    "date": "2026-11-19",
     "rank": "819/847"
   },
   {
@@ -34705,6 +36374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.364",
     "drsNum": 0.364,
     "runNumber": 352,
+    "date": "2026-11-17",
     "rank": "820/847"
   },
   {
@@ -34724,6 +36394,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.363",
     "drsNum": 0.363,
     "runNumber": 674,
+    "date": "2026-11-19",
     "rank": "821/847"
   },
   {
@@ -34743,6 +36414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.362",
     "drsNum": 0.362,
     "runNumber": 528,
+    "date": "2026-11-18",
     "rank": "822/847"
   },
   {
@@ -34762,6 +36434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.358",
     "drsNum": 0.358,
     "runNumber": 613,
+    "date": "2026-11-18",
     "rank": "823/847"
   },
   {
@@ -34781,6 +36454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.355",
     "drsNum": 0.355,
     "runNumber": 843,
+    "date": "2026-11-24",
     "rank": "824/847"
   },
   {
@@ -34800,6 +36474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.354",
     "drsNum": 0.354,
     "runNumber": 469,
+    "date": "2026-11-18",
     "rank": "825/847"
   },
   {
@@ -34819,6 +36494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.351",
     "drsNum": 0.351,
     "runNumber": 773,
+    "date": "2026-11-19",
     "rank": "826/847"
   },
   {
@@ -34838,6 +36514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.333",
     "drsNum": 0.333,
     "runNumber": 5,
+    "date": "2026-06-12",
     "rank": "827/847"
   },
   {
@@ -34857,6 +36534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.310",
     "drsNum": 0.31,
     "runNumber": 74,
+    "date": "2026-06-17",
     "rank": "828/847"
   },
   {
@@ -34876,6 +36554,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.310",
     "drsNum": 0.31,
     "runNumber": 771,
+    "date": "2026-11-19",
     "rank": "829/847"
   },
   {
@@ -34895,6 +36574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.305",
     "drsNum": 0.305,
     "runNumber": 196,
+    "date": "2026-11-02",
     "rank": "830/847"
   },
   {
@@ -34914,6 +36594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.303",
     "drsNum": 0.303,
     "runNumber": 77,
+    "date": "2026-06-17",
     "rank": "831/847"
   },
   {
@@ -34933,6 +36614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.302",
     "drsNum": 0.302,
     "runNumber": 128,
+    "date": "2026-10-26",
     "rank": "832/847"
   },
   {
@@ -34952,6 +36634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.301",
     "drsNum": 0.301,
     "runNumber": 768,
+    "date": "2026-11-19",
     "rank": "833/847"
   },
   {
@@ -34971,6 +36654,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.286",
     "drsNum": 0.286,
     "runNumber": 323,
+    "date": "2026-11-16",
     "rank": "834/847"
   },
   {
@@ -34990,6 +36674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.284",
     "drsNum": 0.284,
     "runNumber": 25,
+    "date": "2026-06-13",
     "rank": "835/847"
   },
   {
@@ -35009,6 +36694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.274",
     "drsNum": 0.274,
     "runNumber": 766,
+    "date": "2026-11-19",
     "rank": "836/847"
   },
   {
@@ -35028,6 +36714,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.269",
     "drsNum": 0.269,
     "runNumber": 765,
+    "date": "2026-11-19",
     "rank": "837/847"
   },
   {
@@ -35047,6 +36734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.255",
     "drsNum": 0.255,
     "runNumber": 153,
+    "date": "2026-10-28",
     "rank": "838/847"
   },
   {
@@ -35066,6 +36754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.237",
     "drsNum": 0.237,
     "runNumber": 535,
+    "date": "2026-11-18",
     "rank": "839/847"
   },
   {
@@ -35085,6 +36774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.235",
     "drsNum": 0.235,
     "runNumber": 84,
+    "date": "2026-06-17",
     "rank": "840/847"
   },
   {
@@ -35104,6 +36794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.228",
     "drsNum": 0.228,
     "runNumber": 324,
+    "date": "2026-11-16",
     "rank": "841/847"
   },
   {
@@ -35123,6 +36814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.225",
     "drsNum": 0.225,
     "runNumber": 270,
+    "date": "2026-11-13",
     "rank": "842/847"
   },
   {
@@ -35142,6 +36834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.220",
     "drsNum": 0.22,
     "runNumber": 532,
+    "date": "2026-11-18",
     "rank": "843/847"
   },
   {
@@ -35161,6 +36854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.220",
     "drsNum": 0.22,
     "runNumber": 764,
+    "date": "2026-11-19",
     "rank": "844/847"
   },
   {
@@ -35180,6 +36874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.215",
     "drsNum": 0.215,
     "runNumber": 767,
+    "date": "2026-11-19",
     "rank": "845/847"
   },
   {
@@ -35199,6 +36894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.193",
     "drsNum": 0.193,
     "runNumber": 530,
+    "date": "2026-11-18",
     "rank": "846/847"
   },
   {
@@ -35218,6 +36914,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.176",
     "drsNum": 0.176,
     "runNumber": 158,
+    "date": "2026-10-28",
     "rank": "847/847"
   }
 ];

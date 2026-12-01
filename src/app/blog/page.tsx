@@ -6,6 +6,7 @@ import styles from "../../components/ui.module.css";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { blogPostPath, mergeLocalBlogPosts } from "./localPosts";
+import SubscribeButton from "../../components/SubscribeDialog";
 
 export const revalidate = 60; // Revalidate every minute
 
@@ -53,6 +54,9 @@ export default async function BlogIndex() {
             <p style={{ color: "var(--text-muted)", fontSize: "18px", maxWidth: "600px" }}>
               Deep-tech insights into AI reliability, prompt injection defense, and model validation.
             </p>
+            <div style={{ marginTop: "24px" }}>
+              <SubscribeButton label="Subscribe by email" showIcon />
+            </div>
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: "24px" }}>

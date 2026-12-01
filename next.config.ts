@@ -49,6 +49,12 @@ const nextConfig: NextConfig = {
         destination: "/openvals-docs",
         permanent: true,
       },
+      {
+        // Community Slack channel. Temporary (307) so the target can change later.
+        source: "/community",
+        destination: "https://drpinnacle.slack.com/archives/C0CMYN3N7EU",
+        permanent: false,
+      },
     ];
   },
 };
