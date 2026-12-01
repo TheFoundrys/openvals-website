@@ -43,6 +43,7 @@ const QUICK_SEARCH_LINKS = [
   { name: "RedShield", category: "Solutions", href: "/redshield", desc: "AI red teaming & security defense" },
   { name: "Book a Demo", category: "Demo", href: "/book-a-demo", desc: "Schedule a 30-minute technical walkthrough" },
   { name: "Pricing", category: "General", href: "/pricing", desc: "Enterprise & developer tiers" },
+  { name: "Community", category: "General", href: "/community", desc: "Join the OpenVals Slack community" },
   { name: "OpenVals Docs", category: "Documentation", href: "/openvals-docs", desc: "Trust infrastructure, DRS & API references" },
   { name: "AIxLence Docs", category: "Documentation", href: "/aixlence-docs", desc: "Enterprise AI readiness & capability diagnostics" },
   // { name: "Research & Blog", category: "Insights", href: "/blog", desc: "Technical papers & security briefs" },
@@ -362,6 +363,16 @@ export default function Header() {
             >
               <span>Pricing</span>
             </Link>
+
+            {/* 8. Community — /community redirects to the Slack channel */}
+            <a
+              href="/community"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.navIconLink}
+            >
+              <span>Community</span>
+            </a>
           </nav>
 
           {/* Vertical Divider */}
@@ -546,6 +557,16 @@ export default function Header() {
             >
               <span>Pricing</span>
             </Link>
+
+            <a
+              href="/community"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsMenuOpen(false)}
+              style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "16px", fontWeight: 500, color: "var(--text-main)" }}
+            >
+              <span>Community</span>
+            </a>
             
             {/* <Link
               href="/blog"

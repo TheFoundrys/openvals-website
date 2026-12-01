@@ -2413,7 +2413,9 @@
   }
 }
 
-@media (max-width: 1023px) {
+/* Below 1240px the full nav (now incl. Community) no longer fits beside the
+   header search, so the menu button takes over up to 1239px. */
+@media (max-width: 1239px) {
 
   .nav,
   .navBarWithIcons,
