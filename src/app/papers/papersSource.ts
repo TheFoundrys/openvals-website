@@ -31,6 +31,8 @@
  *   Face's /api/daily_papers ({ paper: {...}, ... }) are flattened.
  */
 
+import papersSnapshot from "./papersSnapshot.json";
+
 export type ResearchPaper = {
   id: string;
   title: string;
@@ -177,28 +179,54 @@ function listFrom(json: unknown): unknown[] {
   return [];
 }
 
-/** Research papers from PAPERS_SOURCE_URL, newest first, de-duplicated by id. */
+/** Normalize, de-duplicate by id, newest first */
+function toPapers(json: unknown): ResearchPaper[] {
+  const seen = new Set<string>();
+  return listFrom(json)
+    .map(normalize)
+    .filter((p): p is ResearchPaper => {
+      if (!p || seen.has(p.id)) return false;
+      seen.add(p.id);
+      return true;
+    })
+    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+}
+
+/** Give up on a slow source so the page never hangs waiting for it */
+const FETCH_TIMEOUT_MS = 6000;
+
+/**
+ * Research papers, newest first.
+ *
+ * Tries the live source first. For the default OpenAlex source, a saved copy
+ * (papersSnapshot.json) is used whenever the live request fails or comes back
+ * empty — OpenAlex can refuse, rate-limit or time out requests from hosting
+ * providers' servers even when it answers a normal computer fine. Refresh the
+ * snapshot by saving the DEFAULT_PAPERS_SOURCE_URL response over that file.
+ */
 export async function loadResearchPapers(): Promise<PapersResult> {
-  const source = process.env.PAPERS_SOURCE_URL?.trim() || DEFAULT_PAPERS_SOURCE_URL;
+  const custom = process.env.PAPERS_SOURCE_URL?.trim();
+  const source = custom || DEFAULT_PAPERS_SOURCE_URL;
 
   try {
     const res = await fetch(source, {
-      headers: { Accept: "application/json" },
+      headers: { Accept: "application/json", "User-Agent": "openvals-website (daily papers)" },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
       next: { revalidate: REVALIDATE_SECONDS },
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const seen = new Set<string>();
-    const papers = listFrom(await res.json())
-      .map(normalize)
-      .filter((p): p is ResearchPaper => {
-        if (!p || seen.has(p.id)) return false;
-        seen.add(p.id);
-        return true;
-      })
-      .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
-    return { status: "ok", papers };
+    if (!res.ok) {
+      const body = (await res.text().catch(() => "")).slice(0, 200);
+      throw new Error(`HTTP ${res.status} from ${new URL(source).host}: ${body}`);
+    }
+    const papers = toPapers(await res.json());
+    if (papers.length > 0 || custom) return { status: "ok", papers };
+    console.error("Research papers source returned no papers; using the saved copy");
   } catch (error) {
-    console.error("Failed to load research papers from PAPERS_SOURCE_URL", error);
-    return { status: "error", papers: [] };
+    console.error("Failed to load research papers from the live source", error);
+    if (custom) return { status: "error", papers: [] };
   }
+
+  // Default source only: fall back to the saved OpenAlex response
+  const snapshot = toPapers(papersSnapshot);
+  return snapshot.length > 0 ? { status: "ok", papers: snapshot } : { status: "error", papers: [] };
 }
