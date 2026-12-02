@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import JsonLdScript from "@/components/JsonLd";
 import { absoluteUrl } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structuredData";
+import SubscribeButton from "@/components/SubscribeDialog";
 import PapersBrowser from "./PapersBrowser";
 import { loadResearchPapers } from "./papersSource";
 import { periodHref, periodKey, periodTitle, type Period } from "./papersDates";
@@ -61,6 +62,15 @@ export default async function PapersView({ period, periodKeyValue }: { period: P
       <JsonLdScript data={jsonLd} />
       <Header />
       <main className={styles.pageWrapper}>
+        {/* Newsletter strip under the nav, as on huggingface.co/papers */}
+        <div className={styles.subscribeBar}>
+          <span className={styles.subscribeBadge}>NEW</span>
+          <span className={styles.subscribeText}>
+            <span className={styles.subscribeTextLong}>Get new papers in your email inbox</span>
+            <span className={styles.subscribeTextShort}>New papers by email</span>
+          </span>
+          <SubscribeButton className={styles.subscribeBtn} />
+        </div>
         <div className={styles.container}>
           <PapersBrowser
             papers={papers}
