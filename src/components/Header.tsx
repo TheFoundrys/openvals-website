@@ -46,7 +46,7 @@ const QUICK_SEARCH_LINKS = [
   { name: "Community", category: "General", href: "/community", desc: "Join the OpenVals Slack community" },
   { name: "OpenVals Docs", category: "Documentation", href: "/openvals-docs", desc: "Trust infrastructure, DRS & API references" },
   { name: "AIxLence Docs", category: "Documentation", href: "/aixlence-docs", desc: "Enterprise AI readiness & capability diagnostics" },
-  // { name: "Research & Blog", category: "Insights", href: "/blog", desc: "Technical papers & security briefs" },
+  { name: "Research & Blog", category: "Insights", href: "/blog", desc: "Technical papers & security briefs" },
 ];
 
 const POPULAR_MODELS = [
@@ -286,6 +286,14 @@ export default function Header() {
               <span>Daily Papers</span>
             </Link>
 
+            {/* 2c. Blog — short label so the full nav fits; the mobile menu says "Research & Blog" */}
+            <Link
+              href="/blog"
+              className={`${styles.navIconLink} ${pathname?.startsWith("/blog") ? styles.navIconLinkActive : ""}`}
+            >
+              <span>Blog</span>
+            </Link>
+
             {/* 3. Spaces */}
             {/* <Link
               href="/spaces"
@@ -520,6 +528,14 @@ export default function Header() {
               <span>Daily Papers</span>
             </Link>
 
+            <Link
+              href="/blog"
+              onClick={() => setIsMenuOpen(false)}
+              style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "16px", fontWeight: 500, color: "var(--text-main)" }}
+            >
+              <span>Research &amp; Blog</span>
+            </Link>
+
             {/* <Link
               href="/spaces"
               onClick={() => setIsMenuOpen(false)}
@@ -568,13 +584,6 @@ export default function Header() {
               <span>Community</span>
             </a>
             
-            {/* <Link
-              href="/blog"
-              onClick={() => setIsMenuOpen(false)}
-              style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "16px", fontWeight: 500, color: "var(--text-main)" }}
-            >
-              <span>Research & Blog</span>
-            </Link> */}
 
             {/* <Link
               href="/book-a-demo"

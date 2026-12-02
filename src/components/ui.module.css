@@ -523,6 +523,28 @@
   }
 }
 
+/* With the full nav showing (≥1366px) the search box stays compact, and
+   grows only a little on focus, so it never runs into the nav links. */
+@media (min-width: 1366px) {
+  .headerSearchInput {
+    width: 160px;
+  }
+
+  .headerSearchWrap:focus-within .headerSearchInput {
+    width: 180px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .headerSearchInput {
+    width: 200px;
+  }
+
+  .headerSearchWrap:focus-within .headerSearchInput {
+    width: 240px;
+  }
+}
+
 .headerSearchInput::placeholder {
   color: var(--text-muted);
   opacity: 0.75;
@@ -2413,9 +2435,9 @@
   }
 }
 
-/* Below 1240px the full nav (now incl. Community) no longer fits beside the
-   header search, so the menu button takes over up to 1239px. */
-@media (max-width: 1239px) {
+/* Below 1366px the full nav (incl. Daily Papers, Blog and Community) no
+   longer fits beside the header search, so the menu button takes over. */
+@media (max-width: 1365px) {
 
   .nav,
   .navBarWithIcons,
