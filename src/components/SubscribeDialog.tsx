@@ -71,7 +71,7 @@ export default function SubscribeButton({
         <div className={styles.panel}>
           <div className={styles.panelHead}>
             <h2 id={`${ids}-title`} className={styles.heading}>
-              Subscribe to OpenVals papers
+              Subscribe to the OpenVals blog
             </h2>
             <button type="button" className={styles.closeBtn} onClick={close} aria-label="Close">
               <X size={18} aria-hidden="true" />
@@ -90,7 +90,7 @@ export default function SubscribeButton({
           ) : (
             <form className={styles.form} onSubmit={onSubmit}>
               <p className={styles.intro}>
-                Get new research notes and briefs on AI assurance, validation and security by email.
+                Get new OpenVals blog posts on AI assurance, validation and security by email.
               </p>
 
               <div className={styles.row}>

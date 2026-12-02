@@ -3,9 +3,8 @@ import Footer from "@/components/Footer";
 import JsonLdScript from "@/components/JsonLd";
 import { absoluteUrl } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structuredData";
-import SubscribeButton from "@/components/SubscribeDialog";
 import PapersBrowser from "./PapersBrowser";
-import { loadPapers } from "./loadPapers";
+import { loadResearchPapers } from "./papersSource";
 import { periodHref, periodKey, periodTitle, type Period } from "./papersDates";
 import styles from "./papers.module.css";
 
@@ -14,7 +13,7 @@ import styles from "./papers.module.css";
  * (see papersDates.ts); null means "the period of the newest paper".
  */
 export default async function PapersView({ period, periodKeyValue }: { period: Period; periodKeyValue: string | null }) {
-  const papers = await loadPapers();
+  const { status, papers } = await loadResearchPapers();
   const currentKey = periodKeyValue ?? (papers[0] ? periodKey(papers[0].day, period) : null);
 
   /* Previous / Next jump to the nearest period that has papers, so the
@@ -50,7 +49,7 @@ export default async function PapersView({ period, periodKeyValue }: { period: P
         itemListElement: inPeriod.map((paper, index) => ({
           "@type": "ListItem",
           position: index + 1,
-          url: paper.external ? paper.href : absoluteUrl(paper.href),
+          url: paper.url,
           name: paper.title,
         })),
       },
@@ -62,18 +61,10 @@ export default async function PapersView({ period, periodKeyValue }: { period: P
       <JsonLdScript data={jsonLd} />
       <Header />
       <main className={styles.pageWrapper}>
-        {/* Newsletter strip under the nav, as on huggingface.co/papers */}
-        <div className={styles.subscribeBar}>
-          <span className={styles.subscribeBadge}>NEW</span>
-          <span className={styles.subscribeText}>
-            <span className={styles.subscribeTextLong}>Get new papers in your email inbox</span>
-            <span className={styles.subscribeTextShort}>New papers by email</span>
-          </span>
-          <SubscribeButton className={styles.subscribeBtn} />
-        </div>
         <div className={styles.container}>
           <PapersBrowser
             papers={papers}
+            status={status}
             period={period}
             currentKey={currentKey}
             olderHref={olderKey ? periodHref(olderKey, period) : null}

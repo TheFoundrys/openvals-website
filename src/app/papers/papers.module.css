@@ -31,74 +31,6 @@
   }
 }
 
-/* ── SUBSCRIBE STRIP (directly under the fixed site header) ── */
-.subscribeBar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  padding: 8px var(--container-padding);
-  border-bottom: 1px solid var(--border);
-  background: var(--secondary-bg);
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.subscribeBadge {
-  padding: 0 6px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--accent-light) 14%, var(--card-bg));
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--accent-light);
-}
-
-.subscribeText {
-  color: var(--text-main);
-}
-
-.subscribeTextShort {
-  display: none;
-}
-
-/* Phones: shorter text so badge, text and button stay on one line */
-@media (max-width: 479px) {
-  .subscribeBar {
-    flex-wrap: nowrap;
-    gap: 8px;
-  }
-
-  .subscribeTextLong {
-    display: none;
-  }
-
-  .subscribeTextShort {
-    display: inline;
-    white-space: nowrap;
-  }
-}
-
-.subscribeBtn {
-  height: 28px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--card-bg);
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-main);
-  cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
-}
-
-.subscribeBtn:hover {
-  border-color: var(--accent-light);
-  color: var(--accent-light);
-}
-
 /* ── HEADER ROW ───────────────────────────────────────────────────────
    < 1280px: title / tabs + date / search, stacked.
    ≥ 1280px: three equal columns — title | search | tabs + date.        */
@@ -606,9 +538,11 @@ a.dateNavBtn:hover {
 .sourceChip {
   display: inline-flex;
   align-items: center;
+  /* Keep the venue whole; the tag beside it shortens instead */
+  flex-shrink: 0;
   gap: 6px;
   min-width: 0;
-  max-width: 100%;
+  max-width: 65%;
   margin-top: 4px;
   padding: 2px 8px;
   border: 1px solid color-mix(in srgb, var(--accent-light) 30%, transparent);
@@ -641,15 +575,24 @@ a.dateNavBtn:hover {
   font-weight: 500;
 }
 
+/* Right-hand items shorten (ellipsis) before the venue chip does */
 .cardTags {
   display: flex;
   align-items: center;
+  flex: 0 1 auto;
   gap: 8px;
   min-width: 0;
 }
 
+.upvoteIcon {
+  fill: currentColor;
+  color: var(--text-main);
+}
+
 /* Small bordered item, like HF's star/comment counters */
 .cardTag {
+  display: inline-block;
+  text-decoration: none;
   min-width: 0;
   overflow: hidden;
   padding: 2px 4px;
@@ -714,4 +657,17 @@ a.dateNavBtn:hover {
   .searchInput {
     transition: none;
   }
+}
+
+/* PDF link: icon + label, never shortened */
+a.cardTag {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+a.cardTag:hover {
+  border-color: var(--accent-light);
+  color: var(--accent-light);
 }

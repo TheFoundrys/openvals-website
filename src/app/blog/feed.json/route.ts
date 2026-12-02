@@ -1,5 +1,5 @@
 import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/lib/seo";
-import { loadPapers } from "@/app/papers/loadPapers";
+import { loadBlogItems } from "../blogItems";
 
 /**
  * GET /blog/feed.json — every blog post, newest first, in the shape the
@@ -25,29 +25,29 @@ function shortSummary(text: string): string {
 }
 
 export async function GET() {
-  const papers = await loadPapers();
+  const posts = await loadBlogItems();
 
-  const items = papers.map((paper) => {
-    const url = absoluteUrl(`/blog/${paper.slug}`);
-    const image = paper.imageUrl
-      ? paper.imageUrl.startsWith("http")
-        ? paper.imageUrl
-        : absoluteUrl(paper.imageUrl)
+  const items = posts.map((post) => {
+    const url = absoluteUrl(`/blog/${post.slug}`);
+    const image = post.imageUrl
+      ? post.imageUrl.startsWith("http")
+        ? post.imageUrl
+        : absoluteUrl(post.imageUrl)
       : absoluteUrl(DEFAULT_OG_IMAGE);
     return {
       id: url,
-      slug: paper.slug,
-      title: paper.title,
+      slug: post.slug,
+      title: post.title,
       url,
       // Same text the post page uses for og:description when there is no excerpt
-      summary: paper.abstract
-        ? shortSummary(paper.abstract)
-        : `${paper.title} — OpenVals research and commentary on AI validation and assurance.`,
+      summary: post.abstract
+        ? shortSummary(post.abstract)
+        : `${post.title} — OpenVals research and commentary on AI validation and assurance.`,
       image,
-      date_published: new Date(paper.publishedAt).toISOString(),
-      ...(paper.authors.length > 0 ? { authors: paper.authors.map((name) => ({ name })) } : {}),
-      ...(paper.tags.length > 0 ? { tags: paper.tags } : {}),
-      ...(paper.external ? { external_url: paper.href } : {}),
+      date_published: new Date(post.publishedAt).toISOString(),
+      ...(post.authors.length > 0 ? { authors: post.authors.map((name) => ({ name })) } : {}),
+      ...(post.tags.length > 0 ? { tags: post.tags } : {}),
+      ...(post.external ? { external_url: post.href } : {}),
     };
   });
 
