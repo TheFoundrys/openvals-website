@@ -1,0 +1,13 @@
+/* /blog: tighter space under the fixed header, in line with /models and
+   /papers. The shared .section class (ui.module.css) still sets the side and
+   bottom padding; only the top is overridden. The doubled class beats that
+   class's own phone rule, which uses !important. */
+.blogMain.blogMain {
+  padding-top: 30px !important;
+}
+
+@media (max-width: 767px) {
+  .blogMain.blogMain {
+    padding-top: 12px !important;
+  }
+}

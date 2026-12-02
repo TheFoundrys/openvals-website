@@ -3,6 +3,7 @@ import { client } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
 import { postsQuery } from "../../sanity/lib/queries";
 import styles from "../../components/ui.module.css";
+import blogStyles from "./blog.module.css";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { blogPostPath, mergeLocalBlogPosts } from "./localPosts";
@@ -42,7 +43,7 @@ export default async function BlogIndex() {
     <>
       <Header />
 
-      <main className={styles.section} style={{ paddingTop: "120px" }}>
+      <main className={`${styles.section} ${blogStyles.blogMain}`}>
         <div className="container" style={{ margin: "0 auto", padding: "0 var(--container-padding)" }}>
           <div style={{ marginBottom: "60px" }}>
             <h1 
