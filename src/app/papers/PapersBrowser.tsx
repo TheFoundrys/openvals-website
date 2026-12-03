@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, FileText, Search, Triangle, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, Triangle, X } from "lucide-react";
 import type { PapersResult, ResearchPaper } from "./papersSource";
+import { OPENVALS_TOPICS, type OpenValsTopic } from "./papersTopics";
 import { formatLongDay, periodKey, periodLabel, periodTitle, type Period } from "./papersDates";
 import styles from "./papers.module.css";
 
@@ -39,17 +40,20 @@ type Props = {
   olderHref: string | null;
   newerHref: string | null;
   tabHrefs: Record<Period, string>;
+  /** Paging for periods with more than one page of papers */
+  pager: { from: number; to: number; total: number; prevHref: string | null; nextHref: string | null } | null;
 };
 
-export default function PapersBrowser({ papers, status, period, currentKey, olderHref, newerHref, tabHrefs }: Props) {
+export default function PapersBrowser({ papers, status, period, currentKey, olderHref, newerHref, tabHrefs, pager }: Props) {
   const [query, setQuery] = useState("");
+  const [topic, setTopic] = useState<OpenValsTopic | null>(null);
   const q = query.trim().toLowerCase();
 
-  const visible = useMemo(() => {
+  /** Papers in the current period (search covers the whole loaded list) */
+  const base = useMemo(() => {
     if (q) {
-      // Search covers every paper, not just the current period
       return papers.filter((p) =>
-        [p.title, p.abstract ?? "", p.authors.join(" "), p.tags.join(" "), p.source ?? ""]
+        [p.title, p.abstract ?? "", p.authors.join(" "), p.tags.join(" "), p.topics.join(" "), p.source]
           .join(" ")
           .toLowerCase()
           .includes(q),
@@ -59,6 +63,17 @@ export default function PapersBrowser({ papers, status, period, currentKey, olde
     return papers.filter((p) => periodKey(p.day, period) === currentKey);
   }, [papers, q, currentKey, period]);
 
+  /** Topic chips with counts; only topics that occur are shown */
+  const topicCounts = useMemo(
+    () =>
+      OPENVALS_TOPICS.map((t) => ({ label: t.label, count: base.filter((p) => p.topics.includes(t.label)).length })).filter(
+        (t) => t.count > 0,
+      ),
+    [base],
+  );
+  const activeTopic = topic && topicCounts.some((t) => t.label === topic) ? topic : null;
+  const visible = activeTopic ? base.filter((p) => p.topics.includes(activeTopic)) : base;
+
   return (
     <>
       {/* ── HEADER ROW: title · search · tabs + date ── */}
@@ -66,11 +81,10 @@ export default function PapersBrowser({ papers, status, period, currentKey, olde
         <div className={styles.titleBlock}>
           <h1 className={styles.pageTitle}>Daily Papers</h1>
           <p className={styles.byline}>
-            by
-            <span className={styles.bylineMark} aria-hidden="true">
-              OV
-            </span>
-            <span className={styles.bylineName}>OpenVals</span> and the research team
+            OpenVals-related papers from
+            <a href="https://arxiv.org" target="_blank" rel="noopener noreferrer" className={styles.bylineName}>
+              arXiv
+            </a>
           </p>
         </div>
 
@@ -135,6 +149,31 @@ export default function PapersBrowser({ papers, status, period, currentKey, olde
         </div>
       </div>
 
+      {/* ── OPENVALS TOPIC FILTERS ── */}
+      {base.length > 0 && (
+        <div className={styles.topicBar} role="group" aria-label="Filter by OpenVals topic">
+          <button
+            type="button"
+            className={`${styles.topicChip} ${activeTopic === null ? styles.topicChipActive : ""}`}
+            aria-pressed={activeTopic === null}
+            onClick={() => setTopic(null)}
+          >
+            All OpenVals topics <span className={styles.topicCount}>{base.length}</span>
+          </button>
+          {topicCounts.map((t) => (
+            <button
+              key={t.label}
+              type="button"
+              className={`${styles.topicChip} ${activeTopic === t.label ? styles.topicChipActive : ""}`}
+              aria-pressed={activeTopic === t.label}
+              onClick={() => setTopic(activeTopic === t.label ? null : t.label)}
+            >
+              {t.label} <span className={styles.topicCount}>{t.count}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* ── CARD GRID: 1 / 2 / 3 columns ── */}
       {visible.length === 0 ? (
         <div className={styles.emptyState}>
@@ -144,7 +183,7 @@ export default function PapersBrowser({ papers, status, period, currentKey, olde
                 : q
                   ? `No papers match “${query.trim()}”.`
                   : currentKey
-                    ? `No papers for ${periodTitle(currentKey, period)}.`
+                    ? `No OpenVals-related papers for ${periodTitle(currentKey, period)}.`
                     : "No papers yet."}
           </p>
           {(q || olderHref) && (
@@ -169,26 +208,62 @@ export default function PapersBrowser({ papers, status, period, currentKey, olde
           ))}
         </div>
       )}
+
+      {pager && !q && (
+        <nav className={styles.pager} aria-label="More papers">
+          {pager.prevHref ? (
+            <Link href={pager.prevHref} className={styles.emptyBtn}>
+              ← Newer
+            </Link>
+          ) : (
+            <span />
+          )}
+          <span className={styles.pagerText}>
+            Showing {pager.from}–{pager.to} of {pager.total.toLocaleString("en-US")}
+          </span>
+          {pager.nextHref ? (
+            <Link href={pager.nextHref} className={styles.emptyBtn}>
+              Load more →
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+      )}
     </>
   );
 }
 
 function PaperCard({ paper }: { paper: ResearchPaper }) {
-  // Papers live on other sites (arXiv, a venue, …): always a new tab
-  const linkProps = { target: "_blank", rel: "noopener noreferrer" };
+  // Each paper has its own OpenVals page, like huggingface.co/papers/<id>
+  const href = `/papers/${paper.id}`;
   const [, month, day] = paper.day.split("-").map(Number);
   const author = paper.authors[0];
 
   return (
     <article className={styles.card}>
-      <a href={paper.url} className={styles.thumb} tabIndex={-1} aria-hidden="true" {...linkProps}>
+      <Link href={href} className={styles.thumb} tabIndex={-1} aria-hidden="true">
         {paper.thumbnail ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={paper.thumbnail} alt="" loading="lazy" decoding="async" className={styles.thumbImg} />
         ) : (
-          <span className={styles.thumbFallback}>{paper.title}</span>
+          // arXiv has no thumbnails: draw a first-page preview from its data
+          <span className={styles.thumbFallback}>
+            <span className={styles.thumbPaperTitle}>{paper.title}</span>
+            {paper.authors.length > 0 && (
+              <span className={styles.thumbPaperAuthors}>
+                {paper.authors.slice(0, 6).join(", ")}
+                {paper.authors.length > 6 ? ", et al." : ""}
+              </span>
+            )}
+            {paper.abstract && (
+              <span className={styles.thumbPaperAbstract}>
+                <b>Abstract.</b> {paper.abstract}
+              </span>
+            )}
+          </span>
         )}
-      </a>
+      </Link>
 
       {author && (
         <div className={styles.byPill}>
@@ -217,9 +292,9 @@ function PaperCard({ paper }: { paper: ResearchPaper }) {
 
           <div className={styles.cardText}>
             <h3 className={styles.cardTitle}>
-              <a href={paper.url} className={styles.cardTitleLink} {...linkProps}>
+              <Link href={href} className={styles.cardTitleLink}>
                 {paper.title}
-              </a>
+              </Link>
             </h3>
             <div className={styles.cardMeta}>
               {paper.source ? (
@@ -233,16 +308,11 @@ function PaperCard({ paper }: { paper: ResearchPaper }) {
                 <span />
               )}
               <div className={styles.cardTags}>
-                {paper.tags.slice(0, 1).map((tag) => (
+                {paper.topics.slice(0, 1).map((tag) => (
                   <span key={tag} className={styles.cardTag}>
                     {tag}
                   </span>
                 ))}
-                {paper.pdfUrl && (
-                  <a href={paper.pdfUrl} className={styles.cardTag} aria-label={`PDF: ${paper.title}`} {...linkProps}>
-                    <FileText size={13} aria-hidden="true" /> PDF
-                  </a>
-                )}
               </div>
             </div>
           </div>

@@ -5,35 +5,58 @@ import { absoluteUrl } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structuredData";
 import SubscribeButton from "@/components/SubscribeDialog";
 import PapersBrowser from "./PapersBrowser";
-import { loadResearchPapers } from "./papersSource";
-import { periodHref, periodKey, periodTitle, type Period } from "./papersDates";
+import { loadDailyPapers, PAGE_SIZE } from "./papersSource";
+import { keyStartDay, periodHref, periodKey, periodTitle, shiftKey, todayKey, type Period } from "./papersDates";
 import styles from "./papers.module.css";
 
 /**
- * Daily Papers for one day, ISO week or month. `key` is the period key
- * (see papersDates.ts); null means "the period of the newest paper".
+ * Daily Papers for one day, ISO week or month: that period's arXiv papers,
+ * most upvoted first (see papersSource.ts). `periodKeyValue` is the period key
+ * (see papersDates.ts); null means the newest day, as on huggingface.co/papers.
  */
-export default async function PapersView({ period, periodKeyValue }: { period: Period; periodKeyValue: string | null }) {
-  const { status, papers } = await loadResearchPapers();
-  const currentKey = periodKeyValue ?? (papers[0] ? periodKey(papers[0].day, period) : null);
+export default async function PapersView({
+  period,
+  periodKeyValue,
+  page = 1,
+}: {
+  period: Period;
+  periodKeyValue: string | null;
+  page?: number;
+}) {
+  const { status, papers, total } = await loadDailyPapers(period, periodKeyValue, page);
+  const today = todayKey(period);
+  const currentKey = periodKeyValue ?? (papers[0] ? periodKey(papers[0].day, period) : today);
 
-  /* Previous / Next jump to the nearest period that has papers, so the
-     arrows never land on an empty page. Keys sort as strings. */
-  const keys = Array.from(new Set(papers.map((p) => periodKey(p.day, period)))).sort();
-  const olderKey = currentKey ? [...keys].reverse().find((k) => k < currentKey) : undefined;
-  const newerKey = currentKey ? keys.find((k) => k > currentKey) : undefined;
+  /* Previous / Next step one day, week or month, like Hugging Face; Next
+     stops at the current period. */
+  const olderKey = shiftKey(currentKey, period, -1);
+  const nextKey = shiftKey(currentKey, period, 1);
+  const newerKey = nextKey <= today ? nextKey : undefined;
 
-  /* Switching tabs keeps you on the same stretch of time: the period of the
-     other kind that contains the newest paper shown here (or its first day). */
-  const inPeriod = currentKey ? papers.filter((p) => periodKey(p.day, period) === currentKey) : [];
-  const anchorDay = inPeriod[0]?.day ?? (currentKey ? (period === "month" ? `${currentKey}-01` : currentKey) : null);
+  /* Switching tabs keeps you on the same stretch of time */
+  const inPeriod = papers.filter((p) => periodKey(p.day, period) === currentKey);
+  const anchorDay = period === "day" ? currentKey : keyStartDay(currentKey, period);
   const tabHrefs: Record<Period, string> = {
-    day: anchorDay ? periodHref(periodKey(anchorDay, "day"), "day") : "/papers",
-    week: anchorDay ? periodHref(periodKey(anchorDay, "week"), "week") : "/papers",
-    month: anchorDay ? periodHref(periodKey(anchorDay, "month"), "month") : "/papers",
+    day: periodHref(periodKey(anchorDay, "day"), "day"),
+    week: periodHref(periodKey(anchorDay, "week"), "week"),
+    month: periodHref(periodKey(anchorDay, "month"), "month"),
   };
 
-  const path = currentKey && periodKeyValue ? periodHref(currentKey, period) : "/papers";
+  const path = periodKeyValue ? periodHref(currentKey, period) : "/papers";
+
+  /* Big weeks and months come in pages of PAGE_SIZE (?page=2, …) */
+  const pageHref = (n: number) => `${periodHref(currentKey, period)}${n > 1 ? `?page=${n}` : ""}`;
+  const first = (page - 1) * PAGE_SIZE + 1;
+  const pager =
+    total > PAGE_SIZE
+      ? {
+          from: first,
+          to: Math.min(first + papers.length - 1, total),
+          total,
+          prevHref: page > 1 ? pageHref(page - 1) : null,
+          nextHref: page * PAGE_SIZE < total ? pageHref(page + 1) : null,
+        }
+      : null;
   const jsonLd = [
     breadcrumbJsonLd([
       { name: "Home", path: "/" },
@@ -42,7 +65,7 @@ export default async function PapersView({ period, periodKeyValue }: { period: P
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: currentKey ? `Daily Papers — ${periodTitle(currentKey, period)}` : "Daily Papers",
+      name: `Daily Papers — ${periodTitle(currentKey, period)}`,
       url: absoluteUrl(path),
       mainEntity: {
         "@type": "ItemList",
@@ -50,7 +73,7 @@ export default async function PapersView({ period, periodKeyValue }: { period: P
         itemListElement: inPeriod.map((paper, index) => ({
           "@type": "ListItem",
           position: index + 1,
-          url: paper.url,
+          url: absoluteUrl(`/papers/${paper.id}`),
           name: paper.title,
         })),
       },
@@ -77,9 +100,10 @@ export default async function PapersView({ period, periodKeyValue }: { period: P
             status={status}
             period={period}
             currentKey={currentKey}
-            olderHref={olderKey ? periodHref(olderKey, period) : null}
+            olderHref={periodHref(olderKey, period)}
             newerHref={newerKey ? periodHref(newerKey, period) : null}
             tabHrefs={tabHrefs}
+            pager={pager}
           />
         </div>
       </main>

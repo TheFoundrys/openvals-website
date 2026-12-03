@@ -212,7 +212,7 @@
 }
 
 .bylineName {
-  margin-right: 0.3em;
+  margin: 0 0.3em;
   color: var(--text-main);
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -457,16 +457,45 @@ a.dateNavBtn:hover {
 
 .thumbFallback {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
   height: 100%;
-  padding: 24px;
+  padding: 22px 26px 0;
   box-sizing: border-box;
-  background: var(--secondary-bg);
+  overflow: hidden;
+  background: var(--card-bg);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 20px;
-  line-height: 1.3;
+  color: var(--text-main);
   text-align: center;
+  /* Fade the abstract out at the bottom like a cropped page */
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+
+.thumbPaperTitle {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.thumbPaperAuthors {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.thumbPaperAbstract {
+  margin-top: 4px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  text-align: justify;
+  hyphens: auto;
+  color: var(--text-muted);
+}
+
+.thumbPaperAbstract b {
   color: var(--text-main);
 }
 
@@ -738,4 +767,299 @@ a.cardTag {
 a.cardTag:hover {
   border-color: var(--accent-light);
   color: var(--accent-light);
+}
+
+/* Phones: the card row only has room for the organization and PDF; a
+   keyword squeezed beside them would show as a fragment */
+@media (max-width: 479px) {
+  .cardTags > span.cardTag {
+    display: none;
+  }
+}
+
+/* ── OPENVALS TOPIC FILTERS (above the grid) ── */
+.topicBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -12px 0 24px;
+}
+
+.topicChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: var(--card-bg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.topicChip:hover {
+  border-color: var(--accent-light);
+  color: var(--text-main);
+}
+
+.topicChipActive,
+.topicChipActive:hover {
+  border-color: var(--text-main);
+  background: var(--text-main);
+  color: var(--primary-bg);
+}
+
+.topicCount {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+/* Phones: one scrollable row instead of several wrapped rows */
+@media (max-width: 479px) {
+  .topicBar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: -16px calc(-1 * var(--container-padding)) 20px;
+    padding: 0 var(--container-padding) 4px;
+    scrollbar-width: none;
+  }
+
+  .topicBar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topicChip {
+    flex-shrink: 0;
+  }
+}
+
+/* ── PAPER PAGE (/papers/<arXiv id>), laid out like huggingface.co/papers/<id> ── */
+.paperContainer {
+  max-width: 1200px;
+}
+
+.paperBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.paperBack:hover {
+  color: var(--text-main);
+}
+
+.paperTitle {
+  max-width: 960px;
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+  text-wrap: pretty;
+}
+
+.paperMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.paperMeta .sourceChip {
+  margin-top: 0;
+  max-width: none;
+}
+
+.paperAuthors {
+  max-width: 960px;
+  margin: 0 0 28px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+
+.paperAuthorsLabel {
+  color: var(--text-muted);
+}
+
+/* 8 / 4 split on desktop, stacked below 1024px */
+.paperLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 1023px) {
+  .paperLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.paperMain {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.paperActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.paperUpvotes {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--card-bg);
+  box-shadow: var(--pp-shadow), 0 0 0 1px var(--border);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+
+.paperAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-bg);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.paperAction:hover {
+  border-color: var(--accent-light);
+  color: var(--accent-light);
+}
+
+.paperSectionTitle {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.paperText {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-main);
+}
+
+.paperSummary {
+  padding: 16px 18px;
+  border: 1px solid color-mix(in srgb, var(--accent-light) 25%, var(--border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent-light) 6%, var(--card-bg));
+}
+
+.paperKeywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.paperMedia {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--secondary-bg);
+}
+
+.paperMedia img,
+.paperMedia video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.paperSide {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.paperSideBox {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-bg);
+}
+
+.paperLinked {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paperLinked li {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+.paperSource {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ── PAGER (weeks and months with more than one page) ── */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.pager > :last-child {
+  justify-self: end;
+}
+
+.pagerText {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }

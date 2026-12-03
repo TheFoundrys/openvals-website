@@ -212,7 +212,7 @@ export const PAGE_SEO: Record<string, SeoEntry> = {
   "/papers": {
     title: "Daily Papers",
     description:
-      "OpenVals Daily Papers: research notes and briefs on AI assurance, model validation, red teaming, and AI governance, browsable by day, week, or month.",
+      "OpenVals Daily Papers: new arXiv papers on AI evaluation, safety, red teaming, hallucination and trust, browsable by day, week, or month.",
     keywords: ["Daily Papers", "AI assurance research", "AI validation papers", "AI red teaming", "AI governance", "OpenVals"],
     priority: 0.8,
     changeFrequency: "weekly",

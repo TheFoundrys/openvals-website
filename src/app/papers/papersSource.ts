@@ -1,232 +1,258 @@
 /**
- * Daily Papers data: research papers read from an external JSON endpoint.
+ * Daily Papers data, straight from arXiv's API (export.arxiv.org/api/query),
+ * fetched live and cached briefly. Nothing comes from any other site.
  *
- * Source: PAPERS_SOURCE_URL (server-side env var) if set, otherwise
- * DEFAULT_PAPERS_SOURCE_URL below — Vishwanath Akuthota's works in OpenAlex
- * (openalex.org, a free CC0 scholarly index). ResearchGate, where his profile
- * lives, has no public API and blocks automated requests, so OpenAlex serves
- * the same papers. Nothing here invents papers or numbers: fields the source
- * doesn't provide are left out of the card.
+ * A list page asks arXiv for papers that are
+ *   - in an AI category (ARXIV_CATEGORIES), and
+ *   - have an OpenVals topic word in the title (papersTopics.ts), and
+ *   - were submitted in the period (submittedDate, UTC),
+ * newest first, PAGE_SIZE at a time. A paper page asks for one id.
  *
- * Accepted response shapes: an array of papers, or an object with the array
- * under `papers`, `items`, `data` or `results` (OpenAlex). Each paper may use any of these names
- * (first match wins):
+ * arXiv provides title, authors, abstract, dates, categories, comments,
+ * journal reference, DOI and links. It has no upvotes or thumbnails, so the
+ * cards show the submission date and draw the title instead of an image.
  *
- *   title        title | display_name | name                    (required)
- *   url          url | link | html_url | paperUrl | doi | arxiv id (required*)
- *   published    publishedAt | published_at | published | date_published |
- *                publication_date | date | submittedOnDailyAt    (required)
- *   authors      authors (string[] | {name}[] | "A, B") | author |
- *                authorships[].author.display_name (OpenAlex)
- *   abstract     abstract | summary | description | abstract_inverted_index
- *   pdf          pdfUrl | pdf_url | pdf | best_oa_location.pdf_url
- *   thumbnail    thumbnail | image | imageUrl | image_url
- *   tags         tags | categories | keywords (string[] | {name|display_name}[])
- *   source       source | venue | conference | journal |
- *                primary_location.source.display_name   (e.g. "arXiv")
- *   upvotes      upvotes (number; shown only when present)
- *
- * * An arXiv id (`arxivId`, or an `id` like "2411.01234") becomes
- *   https://arxiv.org/abs/<id> when no url is given. Items shaped like Hugging
- *   Face's /api/daily_papers ({ paper: {...}, ... }) are flattened.
+ * arXiv asks API users to stay under one request every 3 seconds; the cache
+ * (REVALIDATE_SECONDS) keeps traffic to a few requests per page per 5 minutes.
  */
 
-import papersSnapshot from "./papersSnapshot.json";
+import { addDaysToDay, keyStartDay, keyEndDay, type Period } from "./papersDates";
+import { ARXIV_CATEGORIES, arxivTitleQuery, openValsTopics, type OpenValsTopic } from "./papersTopics";
 
 export type ResearchPaper = {
+  /** arXiv id without version, e.g. "2612.02900" */
   id: string;
   title: string;
-  /** Where the card links to: the paper's page (opens in a new tab) */
+  /** arxiv.org/abs/<id> */
   url: string;
-  pdfUrl: string | null;
-  /** ISO timestamp */
+  pdfUrl: string;
+  /** First-version submission time (ISO) */
   publishedAt: string;
-  /** YYYY-MM-DD in UTC, used for the date navigator */
+  /** YYYY-MM-DD (UTC) of publishedAt; drives the date navigator */
   day: string;
   authors: string[];
   abstract: string | null;
-  thumbnail: string | null;
+  /** arXiv has no thumbnails; always null (the card draws the title) */
+  thumbnail: null;
+  /** arXiv categories, primary first */
   tags: string[];
-  /** Venue or archive, e.g. "arXiv" */
-  source: string | null;
-  upvotes: number | null;
+  topics: OpenValsTopic[];
+  /** Primary arXiv category, e.g. "cs.CL" */
+  source: string;
+  /** arXiv has no upvotes; always null */
+  upvotes: null;
 };
 
 export type PapersResult =
-  | { status: "error"; papers: [] }
-  | { status: "ok"; papers: ResearchPaper[] };
+  | { status: "error"; papers: []; total: 0 }
+  | { status: "ok"; papers: ResearchPaper[]; total: number };
 
-/** Vishwanath Akuthota (OpenAlex author A5094254049), newest first */
-export const DEFAULT_PAPERS_SOURCE_URL =
-  "https://api.openalex.org/works?filter=author.id:A5094254049&sort=publication_date:desc&per_page=100" +
-  "&select=id,title,display_name,publication_date,doi,authorships,primary_location,best_oa_location,abstract_inverted_index,keywords";
-
-/** Re-fetch the source at most every 5 minutes */
+const API_URL = "https://export.arxiv.org/api/query";
 const REVALIDATE_SECONDS = 300;
-const ARXIV_ID = /^\d{4}\.\d{4,5}(v\d+)?$/;
+const FETCH_TIMEOUT_MS = 15000;
+/** Papers per list page ("Load more" fetches the next page) */
+export const PAGE_SIZE = 200;
+/** The newest-papers page looks back this many days for the latest day with papers */
+const LATEST_LOOKBACK_DAYS = 7;
+const ARXIV_ID = /^\d{4}\.\d{4,5}$/;
+const HEADERS = { Accept: "application/atom+xml", "User-Agent": "openvals-website (daily papers)" };
 
-type Raw = Record<string, unknown>;
+/* ── Minimal Atom parsing for arXiv's response ─────────────────────────── */
 
-const isObj = (v: unknown): v is Raw => typeof v === "object" && v !== null && !Array.isArray(v);
+const decode = (s: string) =>
+  s
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&amp;/g, "&");
 
-function str(item: Raw, ...keys: string[]): string | null {
-  for (const k of keys) {
-    const v = item[k];
-    if (typeof v === "string" && v.trim()) return v.trim();
-  }
-  return null;
+const clean = (s: string | undefined) => (s ? decode(s).replace(/\s+/g, " ").trim() : "");
+
+function tag(xml: string, name: string): string | undefined {
+  const m = xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`));
+  return m?.[1];
 }
 
-function names(value: unknown): string[] {
-  if (typeof value === "string") {
-    return value
-      .split(/\s*(?:,|;| and )\s*/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-  }
-  if (!Array.isArray(value)) return [];
-  return value
-    .map((v) => (typeof v === "string" ? v : isObj(v) ? str(v, "name", "display_name", "title", "term", "label") : null))
-    .filter((v): v is string => Boolean(v && v.trim()))
-    .map((v) => v.trim());
+function tags(xml: string, name: string): string[] {
+  return Array.from(xml.matchAll(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`, "g")), (m) => m[1]);
 }
 
-function httpUrl(value: string | null): string | null {
-  if (!value) return null;
-  try {
-    const u = new URL(value);
-    return u.protocol === "https:" || u.protocol === "http:" ? u.toString() : null;
-  } catch {
-    return null;
-  }
+function attrs(xml: string, name: string, attr: string): string[] {
+  return Array.from(xml.matchAll(new RegExp(`<${name}\\b[^>]*\\b${attr}="([^"]*)"`, "g")), (m) => decode(m[1]));
 }
 
-/** OpenAlex stores abstracts as { word: [positions] }; rebuild the text */
-function invertedIndexText(index: unknown): string | null {
-  if (!isObj(index)) return null;
-  const words: string[] = [];
-  for (const [word, positions] of Object.entries(index)) {
-    if (!Array.isArray(positions)) continue;
-    for (const pos of positions) if (typeof pos === "number") words[pos] = word;
-  }
-  const text = words.filter(Boolean).join(" ").trim();
-  return text || null;
-}
-
-const nested = (item: Raw, a: string, b: string): Raw | null => {
-  const outer = item[a];
-  return isObj(outer) && isObj(outer[b]) ? (outer[b] as Raw) : null;
+type ArxivEntry = {
+  id: string;
+  version: string;
+  title: string;
+  abstract: string;
+  published: string;
+  updated: string;
+  authors: string[];
+  primaryCategory: string;
+  categories: string[];
+  comment: string | null;
+  journalRef: string | null;
+  doi: string | null;
 };
 
-function normalize(input: unknown): ResearchPaper | null {
-  if (!isObj(input)) return null;
-  // Hugging Face daily_papers: { paper: {...}, title, thumbnail, publishedAt }
-  const item: Raw = isObj(input.paper) ? { ...input.paper, ...input } : input;
+function parseEntries(xml: string): { total: number; entries: ArxivEntry[] } {
+  const total = Number(tag(xml, "opensearch:totalResults") ?? 0) || 0;
+  const entries: ArxivEntry[] = [];
+  for (const entry of tags(xml, "entry")) {
+    // <id>http://arxiv.org/abs/2612.02900v1</id>
+    const idMatch = clean(tag(entry, "id")).match(/abs\/(\d{4}\.\d{4,5})(v\d+)?$/);
+    if (!idMatch) continue;
+    const title = clean(tag(entry, "title"));
+    const published = clean(tag(entry, "published"));
+    if (!title || Number.isNaN(Date.parse(published))) continue;
+    const primary = attrs(entry, "arxiv:primary_category", "term")[0] ?? "";
+    const categories = Array.from(new Set([primary, ...attrs(entry, "category", "term")].filter(Boolean)));
+    entries.push({
+      id: idMatch[1],
+      version: idMatch[2] ?? "",
+      title,
+      abstract: clean(tag(entry, "summary")),
+      published,
+      updated: clean(tag(entry, "updated")),
+      authors: tags(entry, "author").map((a) => clean(tag(a, "name"))).filter(Boolean),
+      primaryCategory: primary,
+      categories,
+      comment: clean(tag(entry, "arxiv:comment")) || null,
+      journalRef: clean(tag(entry, "arxiv:journal_ref")) || null,
+      doi: clean(tag(entry, "arxiv:doi")) || null,
+    });
+  }
+  return { total, entries };
+}
 
-  const title = str(item, "title", "display_name", "name");
-  if (!title) return null;
+async function queryArxiv(params: Record<string, string>, revalidate = REVALIDATE_SECONDS) {
+  const url = `${API_URL}?${new URLSearchParams(params).toString()}`;
+  const res = await fetch(url, {
+    headers: HEADERS,
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    next: { revalidate },
+  });
+  if (!res.ok) {
+    const body = (await res.text().catch(() => "")).slice(0, 200);
+    throw new Error(`HTTP ${res.status} from export.arxiv.org: ${body}`);
+  }
+  return parseEntries(await res.text());
+}
 
-  const rawId = str(item, "arxivId", "arxiv_id", "id");
-  const arxivId = rawId && ARXIV_ID.test(rawId) ? rawId : null;
-  const url =
-    httpUrl(str(item, "url", "link", "html_url", "paperUrl", "paper_url", "doi")) ??
-    (arxivId ? `https://arxiv.org/abs/${arxivId}` : null);
-  if (!url) return null;
-
-  const dateRaw = str(item, "publishedAt", "published_at", "published", "date_published", "publication_date", "date", "submittedOnDailyAt");
-  const time = dateRaw ? Date.parse(dateRaw) : NaN;
-  if (Number.isNaN(time)) return null;
-  const publishedAt = new Date(time).toISOString();
-
-  const upvotes = typeof item.upvotes === "number" && Number.isFinite(item.upvotes) ? item.upvotes : null;
-
+function toPaper(e: ArxivEntry): ResearchPaper {
+  const publishedAt = new Date(e.published).toISOString();
   return {
-    id: rawId ?? url,
-    title: title.replace(/\s+/g, " "),
-    url,
-    pdfUrl:
-      httpUrl(str(item, "pdfUrl", "pdf_url", "pdf")) ??
-      httpUrl(isObj(item.best_oa_location) ? str(item.best_oa_location, "pdf_url") : null) ??
-      (arxivId ? `https://arxiv.org/pdf/${arxivId}` : null),
+    id: e.id,
+    title: e.title,
+    url: `https://arxiv.org/abs/${e.id}`,
+    pdfUrl: `https://arxiv.org/pdf/${e.id}`,
     publishedAt,
     day: publishedAt.slice(0, 10),
-    authors: Array.isArray(item.authorships)
-      ? item.authorships
-          .map((a) => (isObj(a) && isObj(a.author) ? str(a.author, "display_name", "name") : null))
-          .filter((n): n is string => Boolean(n))
-      : names(item.authors ?? item.author),
-    abstract:
-      (str(item, "abstract", "summary", "description") ?? invertedIndexText(item.abstract_inverted_index))?.replace(
-        /\s+/g,
-        " ",
-      ) ?? null,
-    thumbnail: httpUrl(str(item, "thumbnail", "image", "imageUrl", "image_url")),
-    tags: Array.from(new Set(names(item.tags ?? item.categories ?? item.keywords))),
-    source:
-      str(item, "source", "venue", "conference", "journal") ??
-      (nested(item, "primary_location", "source") ? str(nested(item, "primary_location", "source")!, "display_name") : null),
-    upvotes,
+    authors: e.authors,
+    abstract: e.abstract || null,
+    thumbnail: null,
+    tags: e.categories,
+    topics: openValsTopics(e.title),
+    source: e.primaryCategory || "arXiv",
+    upvotes: null,
   };
 }
 
-function listFrom(json: unknown): unknown[] {
-  if (Array.isArray(json)) return json;
-  if (isObj(json)) {
-    for (const key of ["papers", "items", "data", "results"]) {
-      if (Array.isArray(json[key])) return json[key] as unknown[];
-    }
-  }
-  return [];
-}
+/* ── List pages ────────────────────────────────────────────────────────── */
 
-/** Normalize, de-duplicate by id, newest first */
-function toPapers(json: unknown): ResearchPaper[] {
-  const seen = new Set<string>();
-  return listFrom(json)
-    .map(normalize)
-    .filter((p): p is ResearchPaper => {
-      if (!p || seen.has(p.id)) return false;
-      seen.add(p.id);
-      return true;
-    })
-    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
-}
+/** YYYY-MM-DD → arXiv's YYYYMMDDHHMM */
+const stamp = (day: string, time: "0000" | "2359") => `${day.replace(/-/g, "")}${time}`;
 
-/** Give up on a slow source so the page never hangs waiting for it */
-const FETCH_TIMEOUT_MS = 6000;
+function searchQuery(fromDay: string, toDay: string): string {
+  const cats = ARXIV_CATEGORIES.map((c) => `cat:${c}`).join(" OR ");
+  return `(${cats}) AND (${arxivTitleQuery()}) AND submittedDate:[${stamp(fromDay, "0000")} TO ${stamp(toDay, "2359")}]`;
+}
 
 /**
- * Research papers, newest first.
- *
- * Tries the live source first. For the default OpenAlex source, a saved copy
- * (papersSnapshot.json) is used whenever the live request fails or comes back
- * empty — OpenAlex can refuse, rate-limit or time out requests from hosting
- * providers' servers even when it answers a normal computer fine. Refresh the
- * snapshot by saving the DEFAULT_PAPERS_SOURCE_URL response over that file.
+ * OpenVals-related arXiv papers submitted in one day, ISO week or month,
+ * newest first, page `page` (1-based) of PAGE_SIZE. With no key: the most
+ * recent day in the last LATEST_LOOKBACK_DAYS that has any (today's
+ * submissions only appear once arXiv announces them).
  */
-export async function loadResearchPapers(): Promise<PapersResult> {
-  const custom = process.env.PAPERS_SOURCE_URL?.trim();
-  const source = custom || DEFAULT_PAPERS_SOURCE_URL;
-
+export async function loadDailyPapers(period: Period, key: string | null, page = 1): Promise<PapersResult> {
   try {
-    const res = await fetch(source, {
-      headers: { Accept: "application/json", "User-Agent": "openvals-website (daily papers)" },
-      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-      next: { revalidate: REVALIDATE_SECONDS },
-    });
-    if (!res.ok) {
-      const body = (await res.text().catch(() => "")).slice(0, 200);
-      throw new Error(`HTTP ${res.status} from ${new URL(source).host}: ${body}`);
+    if (!key) {
+      const today = new Date().toISOString().slice(0, 10);
+      const { entries } = await queryArxiv({
+        search_query: searchQuery(addDaysToDay(today, -LATEST_LOOKBACK_DAYS), today),
+        start: "0",
+        max_results: String(PAGE_SIZE),
+        sortBy: "submittedDate",
+        sortOrder: "descending",
+      });
+      const papers = entries.map(toPaper);
+      const newest = papers[0]?.day;
+      const latest = newest ? papers.filter((p) => p.day === newest) : [];
+      return { status: "ok", papers: latest, total: latest.length };
     }
-    const papers = toPapers(await res.json());
-    if (papers.length > 0 || custom) return { status: "ok", papers };
-    console.error("Research papers source returned no papers; using the saved copy");
-  } catch (error) {
-    console.error("Failed to load research papers from the live source", error);
-    if (custom) return { status: "error", papers: [] };
-  }
 
-  // Default source only: fall back to the saved OpenAlex response
-  const snapshot = toPapers(papersSnapshot);
-  return snapshot.length > 0 ? { status: "ok", papers: snapshot } : { status: "error", papers: [] };
+    const { total, entries } = await queryArxiv({
+      search_query: searchQuery(keyStartDay(key, period), keyEndDay(key, period)),
+      start: String((Math.max(1, page) - 1) * PAGE_SIZE),
+      max_results: String(PAGE_SIZE),
+      sortBy: "submittedDate",
+      sortOrder: "descending",
+    });
+    return { status: "ok", papers: entries.map(toPaper), total };
+  } catch (error) {
+    console.error("Failed to load daily papers from arXiv", error);
+    return { status: "error", papers: [], total: 0 };
+  }
+}
+
+/* ── One paper (the /papers/<id> page) ─────────────────────────────────── */
+
+export type PaperDetail = {
+  id: string;
+  version: string;
+  title: string;
+  authors: string[];
+  abstract: string | null;
+  /** First version (ISO) */
+  publishedAt: string;
+  /** Latest version (ISO), when it differs from the first */
+  updatedAt: string | null;
+  primaryCategory: string;
+  categories: string[];
+  comment: string | null;
+  journalRef: string | null;
+  doi: string | null;
+  arxivUrl: string;
+  pdfUrl: string;
+  htmlUrl: string;
+  topics: OpenValsTopic[];
+};
+
+/** One paper by arXiv id; null if the id is malformed or arXiv doesn't have it */
+export async function loadPaper(id: string): Promise<PaperDetail | null> {
+  if (!ARXIV_ID.test(id)) return null;
+  const { entries } = await queryArxiv({ id_list: id, max_results: "1" }, 3600);
+  const e = entries.find((x) => x.id === id);
+  if (!e) return null;
+  return {
+    id: e.id,
+    version: e.version,
+    title: e.title,
+    authors: e.authors,
+    abstract: e.abstract || null,
+    publishedAt: new Date(e.published).toISOString(),
+    updatedAt: e.updated && e.updated !== e.published ? new Date(e.updated).toISOString() : null,
+    primaryCategory: e.primaryCategory,
+    categories: e.categories,
+    comment: e.comment,
+    journalRef: e.journalRef,
+    doi: e.doi,
+    arxivUrl: `https://arxiv.org/abs/${e.id}`,
+    pdfUrl: `https://arxiv.org/pdf/${e.id}`,
+    htmlUrl: `https://arxiv.org/html/${e.id}`,
+    topics: openValsTopics(e.title),
+  };
 }

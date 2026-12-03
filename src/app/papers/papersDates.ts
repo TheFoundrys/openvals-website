@@ -49,6 +49,33 @@ export function keyStartDay(key: string, period: Period): string {
   return period === "month" ? `${key}-01` : key;
 }
 
+/** `day` shifted by `n` days */
+export function addDaysToDay(day: string, n: number): string {
+  return addDays(day, n);
+}
+
+/** Last day covered by a period key */
+export function keyEndDay(key: string, period: Period): string {
+  if (period === "day") return key;
+  if (period === "week") return addDays(key, 6);
+  const [y, m] = key.split("-").map(Number);
+  return toDay(new Date(Date.UTC(y, m, 0)));
+}
+
+/** The period `n` steps before (negative) or after (positive) `key` */
+export function shiftKey(key: string, period: Period, n: number): string {
+  if (period === "day") return addDays(key, n);
+  if (period === "week") return addDays(key, 7 * n);
+  const [y, m] = key.split("-").map(Number);
+  const d = new Date(Date.UTC(y, m - 1 + n, 1));
+  return toDay(d).slice(0, 7);
+}
+
+/** Today's period key in UTC */
+export function todayKey(period: Period): string {
+  return periodKey(new Date().toISOString().slice(0, 10), period);
+}
+
 /* ── URL segments ───────────────────────────────────────────────────── */
 
 export function isoWeekSegment(monday: string): string {
