@@ -30,10 +30,10 @@ export const REPORTS_FEED_META = {
   "oldestDate": "2026-11-03",
   "days": 14,
   "totalEvaluationDays": 32,
-  "runs": 513,
-  "models": 245,
-  "newModels": 236,
-  "newlyRanked": 60,
+  "runs": 469,
+  "models": 234,
+  "newModels": 225,
+  "newlyRanked": 56,
   "minRuns": 3
 } as const;
 
@@ -46,32 +46,15 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "name": "gemma3n:e2b",
     "params": "4.5B",
     "lab": "Google",
-    "runsAdded": 6,
-    "runsAfter": 6,
-    "drsDay": 60,
+    "runsAdded": 3,
+    "runsAfter": 3,
+    "drsDay": 58.2,
     "drsBefore": null,
-    "drsAfter": 60,
+    "drsAfter": 58.2,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 18,
-    "runsNow": 6
-  },
-  {
-    "date": "2026-11-24",
-    "modelId": "hermes-3-3b",
-    "key": "Hermes 3|3b",
-    "name": "Hermes 3",
-    "params": "3B",
-    "lab": "Hermes Agent",
-    "runsAdded": 1,
-    "runsAfter": 1,
-    "drsDay": 55.1,
-    "drsBefore": null,
-    "drsAfter": 55.1,
-    "isNewModel": true,
-    "becameRanked": false,
-    "rankNow": null,
-    "runsNow": 1
+    "rankNow": 40,
+    "runsNow": 3
   },
   {
     "date": "2026-11-24",
@@ -121,7 +104,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 61,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 10,
+    "rankNow": 7,
     "runsNow": 5
   },
   {
@@ -131,15 +114,15 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "name": "command-r7b-arabic:7b",
     "params": "7B",
     "lab": "Cohere",
-    "runsAdded": 6,
-    "runsAfter": 7,
+    "runsAdded": 5,
+    "runsAfter": 6,
     "drsDay": 60.4,
     "drsBefore": 62.4,
-    "drsAfter": 60.7,
+    "drsAfter": 60.8,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 12,
-    "runsNow": 7
+    "rankNow": 9,
+    "runsNow": 6
   },
   {
     "date": "2026-11-23",
@@ -155,7 +138,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59.9,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 20,
+    "rankNow": 18,
     "runsNow": 5
   },
   {
@@ -172,7 +155,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59.6,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 28,
+    "rankNow": 23,
     "runsNow": 7
   },
   {
@@ -189,7 +172,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59.5,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 32,
+    "rankNow": 27,
     "runsNow": 7
   },
   {
@@ -206,7 +189,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59.4,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 35,
+    "rankNow": 31,
     "runsNow": 7
   },
   {
@@ -223,7 +206,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 55.1,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 57,
+    "rankNow": 54,
     "runsNow": 7
   },
   {
@@ -240,42 +223,8 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 58.8,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 42,
+    "rankNow": 38,
     "runsNow": 7
-  },
-  {
-    "date": "2026-11-20",
-    "modelId": "liquidai-lfm2-5-350m-354-48m",
-    "key": "liquidai/lfm2.5-350m|354.48m",
-    "name": "liquidai/lfm2.5-350m",
-    "params": "354.48M",
-    "lab": "Liquid AI",
-    "runsAdded": 5,
-    "runsAfter": 5,
-    "drsDay": 64,
-    "drsBefore": null,
-    "drsAfter": 64,
-    "isNewModel": true,
-    "becameRanked": true,
-    "rankNow": 3,
-    "runsNow": 5
-  },
-  {
-    "date": "2026-11-20",
-    "modelId": "lfm3-audio-2b-2b",
-    "key": "lfm3-audio:2b|2b",
-    "name": "lfm3-audio:2b",
-    "params": "2B",
-    "lab": "Liquid AI",
-    "runsAdded": 3,
-    "runsAfter": 5,
-    "drsDay": 70.9,
-    "drsBefore": 65.4,
-    "drsAfter": 68.7,
-    "isNewModel": false,
-    "becameRanked": true,
-    "rankNow": 1,
-    "runsNow": 5
   },
   {
     "date": "2026-11-20",
@@ -291,25 +240,25 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 68.1,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 2,
+    "rankNow": 1,
     "runsNow": 7
   },
   {
     "date": "2026-11-20",
-    "modelId": "liquidai-lfm2-5-350-354-48m",
-    "key": "liquidai/lfm2.5-350|354.48m",
-    "name": "liquidai/lfm2.5-350",
+    "modelId": "liquidai-lfm2-5-350m-354-48m",
+    "key": "liquidai/lfm2.5-350m|354.48m",
+    "name": "liquidai/lfm2.5-350m",
     "params": "354.48M",
     "lab": "Liquid AI",
-    "runsAdded": 1,
-    "runsAfter": 1,
-    "drsDay": 55.2,
+    "runsAdded": 2,
+    "runsAfter": 2,
+    "drsDay": 63.7,
     "drsBefore": null,
-    "drsAfter": 55.2,
+    "drsAfter": 63.7,
     "isNewModel": true,
     "becameRanked": false,
     "rankNow": null,
-    "runsNow": 1
+    "runsNow": 2
   },
   {
     "date": "2026-11-19",
@@ -325,7 +274,24 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 61.5,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 6,
+    "rankNow": 4,
+    "runsNow": 5
+  },
+  {
+    "date": "2026-11-19",
+    "modelId": "dolphin-phi-3b",
+    "key": "dolphin-phi|3b",
+    "name": "dolphin-phi",
+    "params": "3B",
+    "lab": "Hugging Face",
+    "runsAdded": 5,
+    "runsAfter": 5,
+    "drsDay": 60.8,
+    "drsBefore": null,
+    "drsAfter": 60.8,
+    "isNewModel": true,
+    "becameRanked": true,
+    "rankNow": 9,
     "runsNow": 5
   },
   {
@@ -342,25 +308,25 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 60.1,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 16,
+    "rankNow": 15,
     "runsNow": 4
   },
   {
     "date": "2026-11-19",
-    "modelId": "cogito-14b-14b",
-    "key": "cogito:14b|14b",
-    "name": "cogito:14b",
+    "modelId": "qwen2-5-14b-14b",
+    "key": "qwen2.5:14b|14b",
+    "name": "qwen2.5:14b",
     "params": "14B",
-    "lab": "Deep Cogito",
-    "runsAdded": 6,
-    "runsAfter": 6,
-    "drsDay": 59.9,
+    "lab": "Alibaba",
+    "runsAdded": 3,
+    "runsAfter": 3,
+    "drsDay": 60.1,
     "drsBefore": null,
-    "drsAfter": 59.9,
+    "drsAfter": 60.1,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 20,
-    "runsNow": 6
+    "rankNow": 15,
+    "runsNow": 3
   },
   {
     "date": "2026-11-19",
@@ -376,41 +342,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59.9,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 20,
-    "runsNow": 6
-  },
-  {
-    "date": "2026-11-19",
-    "modelId": "dolphin-phi-3b",
-    "key": "dolphin-phi|3b",
-    "name": "dolphin-phi",
-    "params": "3B",
-    "lab": "Hugging Face",
-    "runsAdded": 6,
-    "runsAfter": 6,
-    "drsDay": 59.7,
-    "drsBefore": null,
-    "drsAfter": 59.7,
-    "isNewModel": true,
-    "becameRanked": true,
-    "rankNow": 24,
-    "runsNow": 6
-  },
-  {
-    "date": "2026-11-19",
-    "modelId": "qwen2-5-14b-14b",
-    "key": "qwen2.5:14b|14b",
-    "name": "qwen2.5:14b",
-    "params": "14B",
-    "lab": "Alibaba",
-    "runsAdded": 6,
-    "runsAfter": 6,
-    "drsDay": 59.7,
-    "drsBefore": null,
-    "drsAfter": 59.7,
-    "isNewModel": true,
-    "becameRanked": true,
-    "rankNow": 24,
+    "rankNow": 18,
     "runsNow": 6
   },
   {
@@ -427,8 +359,25 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59.6,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 28,
+    "rankNow": 23,
     "runsNow": 6
+  },
+  {
+    "date": "2026-11-19",
+    "modelId": "cogito-14b-14b",
+    "key": "cogito:14b|14b",
+    "name": "cogito:14b",
+    "params": "14B",
+    "lab": "Deep Cogito",
+    "runsAdded": 3,
+    "runsAfter": 3,
+    "drsDay": 59.2,
+    "drsBefore": null,
+    "drsAfter": 59.2,
+    "isNewModel": true,
+    "becameRanked": true,
+    "rankNow": 33,
+    "runsNow": 3
   },
   {
     "date": "2026-11-19",
@@ -437,15 +386,15 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "name": "lfm3-vl:2b",
     "params": "2B",
     "lab": "Liquid AI",
-    "runsAdded": 6,
-    "runsAfter": 6,
-    "drsDay": 58.9,
+    "runsAdded": 4,
+    "runsAfter": 4,
+    "drsDay": 58.2,
     "drsBefore": null,
-    "drsAfter": 58.9,
+    "drsAfter": 58.2,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 39,
-    "runsNow": 6
+    "rankNow": 40,
+    "runsNow": 4
   },
   {
     "date": "2026-11-19",
@@ -461,7 +410,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 58.1,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 44,
+    "rankNow": 42,
     "runsNow": 6
   },
   {
@@ -478,25 +427,8 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 56.7,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 54,
+    "rankNow": 52,
     "runsNow": 3
-  },
-  {
-    "date": "2026-11-19",
-    "modelId": "vicuna-7b-7b",
-    "key": "vicuna:7b|7b",
-    "name": "vicuna:7b",
-    "params": "7B",
-    "lab": "LMSYS",
-    "runsAdded": 5,
-    "runsAfter": 5,
-    "drsDay": 56.5,
-    "drsBefore": null,
-    "drsAfter": 56.5,
-    "isNewModel": true,
-    "becameRanked": true,
-    "rankNow": 55,
-    "runsNow": 5
   },
   {
     "date": "2026-11-19",
@@ -505,15 +437,15 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "name": "nexusraven:13b",
     "params": "13B",
     "lab": "Nexusflow",
-    "runsAdded": 6,
-    "runsAfter": 6,
-    "drsDay": 42.4,
+    "runsAdded": 4,
+    "runsAfter": 4,
+    "drsDay": 43.3,
     "drsBefore": null,
-    "drsAfter": 42.4,
+    "drsAfter": 43.3,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 68,
-    "runsNow": 6
+    "rankNow": 65,
+    "runsNow": 4
   },
   {
     "date": "2026-11-19",
@@ -529,7 +461,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 37,
+    "rankNow": 34,
     "runsNow": 7
   },
   {
@@ -546,7 +478,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 58.9,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 39,
+    "rankNow": 36,
     "runsNow": 7
   },
   {
@@ -563,7 +495,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 58.6,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 43,
+    "rankNow": 39,
     "runsNow": 5
   },
   {
@@ -580,7 +512,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 58.3,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 42,
+    "rankNow": 38,
     "runsNow": 7
   },
   {
@@ -597,7 +529,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 58,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 47,
+    "rankNow": 45,
     "runsNow": 8
   },
   {
@@ -614,7 +546,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 57.7,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 49,
+    "rankNow": 47,
     "runsNow": 7
   },
   {
@@ -631,7 +563,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 55.2,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 56,
+    "rankNow": 53,
     "runsNow": 8
   },
   {
@@ -641,15 +573,15 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "name": "yarn-mistral:7b",
     "params": "7B",
     "lab": "Mistral AI",
-    "runsAdded": 5,
-    "runsAfter": 6,
-    "drsDay": 48.1,
+    "runsAdded": 4,
+    "runsAfter": 5,
+    "drsDay": 48.7,
     "drsBefore": 54.7,
-    "drsAfter": 49.2,
+    "drsAfter": 49.9,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 66,
-    "runsNow": 6
+    "rankNow": 63,
+    "runsNow": 5
   },
   {
     "date": "2026-11-19",
@@ -665,25 +597,8 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 38.2,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 69,
+    "rankNow": 66,
     "runsNow": 7
-  },
-  {
-    "date": "2026-11-19",
-    "modelId": "falcon3-3b-3b",
-    "key": "falcon3:3b|3b",
-    "name": "falcon3:3b",
-    "params": "3B",
-    "lab": "TII",
-    "runsAdded": 4,
-    "runsAfter": 6,
-    "drsDay": 24.5,
-    "drsBefore": 20.7,
-    "drsAfter": 23.2,
-    "isNewModel": false,
-    "becameRanked": true,
-    "rankNow": 71,
-    "runsNow": 6
   },
   {
     "date": "2026-11-19",
@@ -735,6 +650,23 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "becameRanked": false,
     "rankNow": null,
     "runsNow": 2
+  },
+  {
+    "date": "2026-11-19",
+    "modelId": "vicuna-7b-7b",
+    "key": "vicuna:7b|7b",
+    "name": "vicuna:7b",
+    "params": "7B",
+    "lab": "LMSYS",
+    "runsAdded": 1,
+    "runsAfter": 1,
+    "drsDay": 59.6,
+    "drsBefore": null,
+    "drsAfter": 59.6,
+    "isNewModel": true,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 1
   },
   {
     "date": "2026-11-19",
@@ -795,14 +727,14 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "params": "6B",
     "lab": "01.AI",
     "runsAdded": 1,
-    "runsAfter": 8,
+    "runsAfter": 7,
     "drsDay": 53.6,
-    "drsBefore": 58.2,
-    "drsAfter": 57.7,
+    "drsBefore": 57.6,
+    "drsAfter": 57,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 49,
-    "runsNow": 8
+    "rankNow": 50,
+    "runsNow": 7
   },
   {
     "date": "2026-11-18",
@@ -818,7 +750,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 61.9,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 4,
+    "rankNow": 2,
     "runsNow": 4
   },
   {
@@ -835,7 +767,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 61.4,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 7,
+    "rankNow": 5,
     "runsNow": 4
   },
   {
@@ -852,7 +784,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 60.8,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 11,
+    "rankNow": 9,
     "runsNow": 3
   },
   {
@@ -869,7 +801,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 60.2,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 15,
+    "rankNow": 14,
     "runsNow": 4
   },
   {
@@ -886,7 +818,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 60.1,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 16,
+    "rankNow": 15,
     "runsNow": 7
   },
   {
@@ -903,7 +835,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59.7,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 24,
+    "rankNow": 21,
     "runsNow": 6
   },
   {
@@ -920,7 +852,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59.6,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 28,
+    "rankNow": 23,
     "runsNow": 7
   },
   {
@@ -937,7 +869,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59.4,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 35,
+    "rankNow": 31,
     "runsNow": 3
   },
   {
@@ -954,7 +886,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 37,
+    "rankNow": 34,
     "runsNow": 4
   },
   {
@@ -971,7 +903,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 58.9,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 39,
+    "rankNow": 36,
     "runsNow": 4
   },
   {
@@ -988,7 +920,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 58,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 47,
+    "rankNow": 45,
     "runsNow": 6
   },
   {
@@ -1005,7 +937,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 46.8,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 67,
+    "rankNow": 64,
     "runsNow": 3
   },
   {
@@ -1015,15 +947,15 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "name": "openhermes:latest",
     "params": "7B",
     "lab": "Teknium",
-    "runsAdded": 6,
-    "runsAfter": 7,
-    "drsDay": 61.1,
+    "runsAdded": 5,
+    "runsAfter": 6,
+    "drsDay": 60.8,
     "drsBefore": 61.7,
-    "drsAfter": 61.2,
+    "drsAfter": 60.9,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 9,
-    "runsNow": 7
+    "rankNow": 8,
+    "runsNow": 6
   },
   {
     "date": "2026-11-18",
@@ -1032,15 +964,15 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "name": "yi:6b",
     "params": "6B",
     "lab": "01.AI",
-    "runsAdded": 6,
-    "runsAfter": 7,
-    "drsDay": 59.5,
+    "runsAdded": 5,
+    "runsAfter": 6,
+    "drsDay": 59,
     "drsBefore": 50.8,
-    "drsAfter": 58.2,
+    "drsAfter": 57.6,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 49,
-    "runsNow": 8
+    "rankNow": 50,
+    "runsNow": 7
   },
   {
     "date": "2026-11-18",
@@ -1056,7 +988,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 51.5,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 64,
+    "rankNow": 61,
     "runsNow": 5
   },
   {
@@ -1073,7 +1005,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 70.2,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 2,
+    "rankNow": 1,
     "runsNow": 7
   },
   {
@@ -1124,8 +1056,8 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 65.4,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 1,
-    "runsNow": 5
+    "rankNow": null,
+    "runsNow": 2
   },
   {
     "date": "2026-11-18",
@@ -1192,7 +1124,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 63.9,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 32,
+    "rankNow": 27,
     "runsNow": 7
   },
   {
@@ -1243,7 +1175,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 63.5,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 35,
+    "rankNow": 31,
     "runsNow": 7
   },
   {
@@ -1299,23 +1231,6 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
   },
   {
     "date": "2026-11-18",
-    "modelId": "qwen3-4b-q8-0-4-0b",
-    "key": "qwen3:4b-q8_0|4.0b",
-    "name": "qwen3:4b-q8_0",
-    "params": "4.0B",
-    "lab": "Alibaba",
-    "runsAdded": 1,
-    "runsAfter": 1,
-    "drsDay": 62.7,
-    "drsBefore": null,
-    "drsAfter": 62.7,
-    "isNewModel": true,
-    "becameRanked": false,
-    "rankNow": null,
-    "runsNow": 1
-  },
-  {
-    "date": "2026-11-18",
     "modelId": "granite-code-8b-8b",
     "key": "granite-code:8b|8b",
     "name": "granite-code:8b",
@@ -1328,7 +1243,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 62.6,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 39,
+    "rankNow": 36,
     "runsNow": 7
   },
   {
@@ -1345,8 +1260,8 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 62.4,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 12,
-    "runsNow": 7
+    "rankNow": 9,
+    "runsNow": 6
   },
   {
     "date": "2026-11-18",
@@ -1554,23 +1469,6 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
   },
   {
     "date": "2026-11-18",
-    "modelId": "phi4-mini-3-8b-q8-0-3-8b",
-    "key": "phi4-mini:3.8b-q8_0|3.8b",
-    "name": "phi4-mini:3.8b-q8_0",
-    "params": "3.8B",
-    "lab": "Microsoft",
-    "runsAdded": 1,
-    "runsAfter": 1,
-    "drsDay": 61.1,
-    "drsBefore": null,
-    "drsAfter": 61.1,
-    "isNewModel": true,
-    "becameRanked": false,
-    "rankNow": null,
-    "runsNow": 1
-  },
-  {
-    "date": "2026-11-18",
     "modelId": "smallthinker-3b-3b",
     "key": "smallthinker:3b|3b",
     "name": "smallthinker:3b",
@@ -1617,25 +1515,8 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 60.9,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 28,
+    "rankNow": 23,
     "runsNow": 7
-  },
-  {
-    "date": "2026-11-18",
-    "modelId": "notus-7b-7b",
-    "key": "notus:7b|7b",
-    "name": "notus:7b",
-    "params": "7B",
-    "lab": "Argilla",
-    "runsAdded": 1,
-    "runsAfter": 1,
-    "drsDay": 60.8,
-    "drsBefore": null,
-    "drsAfter": 60.8,
-    "isNewModel": true,
-    "becameRanked": false,
-    "rankNow": null,
-    "runsNow": 1
   },
   {
     "date": "2026-11-18",
@@ -1651,7 +1532,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 60.6,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 20,
+    "rankNow": 18,
     "runsNow": 5
   },
   {
@@ -1775,23 +1656,6 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
   },
   {
     "date": "2026-11-18",
-    "modelId": "orca-mini-7b-7b",
-    "key": "orca-mini:7b|7b",
-    "name": "orca-mini:7b",
-    "params": "7B",
-    "lab": "Pankaj Mathur - Community",
-    "runsAdded": 1,
-    "runsAfter": 1,
-    "drsDay": 59.5,
-    "drsBefore": null,
-    "drsAfter": 59.5,
-    "isNewModel": true,
-    "becameRanked": false,
-    "rankNow": null,
-    "runsNow": 1
-  },
-  {
-    "date": "2026-11-18",
     "modelId": "qwen2-5-3b-instruct-fp16-3b",
     "key": "qwen2.5:3b-instruct-fp16|3b",
     "name": "qwen2.5:3b-instruct-fp16",
@@ -1819,23 +1683,6 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsDay": 59.4,
     "drsBefore": null,
     "drsAfter": 59.4,
-    "isNewModel": true,
-    "becameRanked": false,
-    "rankNow": null,
-    "runsNow": 1
-  },
-  {
-    "date": "2026-11-18",
-    "modelId": "nous-hermes-7b-7b",
-    "key": "nous-hermes:7b|7b",
-    "name": "nous-hermes:7b",
-    "params": "7B",
-    "lab": "Nous Research",
-    "runsAdded": 1,
-    "runsAfter": 1,
-    "drsDay": 59.1,
-    "drsBefore": null,
-    "drsAfter": 59.1,
     "isNewModel": true,
     "becameRanked": false,
     "rankNow": null,
@@ -1877,23 +1724,6 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
   },
   {
     "date": "2026-11-18",
-    "modelId": "qwen2-5-1-5b-instruct-fp16-1-5b",
-    "key": "qwen2.5:1.5b-instruct-fp16|1.5b",
-    "name": "qwen2.5:1.5b-instruct-fp16",
-    "params": "1.5B",
-    "lab": "Alibaba",
-    "runsAdded": 1,
-    "runsAfter": 1,
-    "drsDay": 58.4,
-    "drsBefore": null,
-    "drsAfter": 58.4,
-    "isNewModel": true,
-    "becameRanked": false,
-    "rankNow": null,
-    "runsNow": 1
-  },
-  {
-    "date": "2026-11-18",
     "modelId": "qwen-2-5-coder-3b",
     "key": "Qwen 2.5 Coder|3b",
     "name": "Qwen 2.5 Coder",
@@ -1923,7 +1753,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 57.8,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 43,
+    "rankNow": 39,
     "runsNow": 5
   },
   {
@@ -1938,6 +1768,23 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsDay": 57.7,
     "drsBefore": null,
     "drsAfter": 57.7,
+    "isNewModel": true,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 1
+  },
+  {
+    "date": "2026-11-18",
+    "modelId": "orca-mini-7b-7b",
+    "key": "orca-mini:7b|7b",
+    "name": "orca-mini:7b",
+    "params": "7B",
+    "lab": "Pankaj Mathur - Community",
+    "runsAdded": 1,
+    "runsAfter": 1,
+    "drsDay": 57.5,
+    "drsBefore": null,
+    "drsAfter": 57.5,
     "isNewModel": true,
     "becameRanked": false,
     "rankNow": null,
@@ -1991,7 +1838,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 55.9,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 42,
+    "rankNow": 38,
     "runsNow": 7
   },
   {
@@ -2059,8 +1906,8 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 54.7,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 66,
-    "runsNow": 6
+    "rankNow": 63,
+    "runsNow": 5
   },
   {
     "date": "2026-11-18",
@@ -2093,7 +1940,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 52.9,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 57,
+    "rankNow": 54,
     "runsNow": 7
   },
   {
@@ -2132,23 +1979,6 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
   },
   {
     "date": "2026-11-18",
-    "modelId": "mistrallite-7b-7b",
-    "key": "mistrallite:7b|7b",
-    "name": "mistrallite:7b",
-    "params": "7B",
-    "lab": "MistralLite Team",
-    "runsAdded": 1,
-    "runsAfter": 1,
-    "drsDay": 44.7,
-    "drsBefore": null,
-    "drsAfter": 44.7,
-    "isNewModel": true,
-    "becameRanked": false,
-    "rankNow": null,
-    "runsNow": 1
-  },
-  {
-    "date": "2026-11-18",
     "modelId": "bespoke-minicheck-7b-7b",
     "key": "bespoke-minicheck:7b|7b",
     "name": "bespoke-minicheck:7b",
@@ -2159,23 +1989,6 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsDay": 44,
     "drsBefore": null,
     "drsAfter": 44,
-    "isNewModel": true,
-    "becameRanked": false,
-    "rankNow": null,
-    "runsNow": 1
-  },
-  {
-    "date": "2026-11-18",
-    "modelId": "granite3-guardian-2b-2b",
-    "key": "granite3-guardian:2b|2b",
-    "name": "granite3-guardian:2b",
-    "params": "2B",
-    "lab": "IBM",
-    "runsAdded": 1,
-    "runsAfter": 1,
-    "drsDay": 43.3,
-    "drsBefore": null,
-    "drsAfter": 43.3,
     "isNewModel": true,
     "becameRanked": false,
     "rankNow": null,
@@ -2229,7 +2042,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 36.2,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 69,
+    "rankNow": 66,
     "runsNow": 7
   },
   {
@@ -2268,23 +2081,6 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
   },
   {
     "date": "2026-11-18",
-    "modelId": "falcon3-3b-3b",
-    "key": "falcon3:3b|3b",
-    "name": "falcon3:3b",
-    "params": "3B",
-    "lab": "TII",
-    "runsAdded": 2,
-    "runsAfter": 2,
-    "drsDay": 20.7,
-    "drsBefore": null,
-    "drsAfter": 20.7,
-    "isNewModel": true,
-    "becameRanked": false,
-    "rankNow": 71,
-    "runsNow": 6
-  },
-  {
-    "date": "2026-11-18",
     "modelId": "hermes3-8b-8b",
     "key": "hermes3:8b|8b",
     "name": "hermes3:8b",
@@ -2314,7 +2110,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 56.3,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 47,
+    "rankNow": 45,
     "runsNow": 8
   },
   {
@@ -2331,7 +2127,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 61.3,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 8,
+    "rankNow": 6,
     "runsNow": 4
   },
   {
@@ -2348,24 +2144,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 60.4,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 14,
-    "runsNow": 3
-  },
-  {
-    "date": "2026-11-17",
-    "modelId": "starling-lm-7b-7b",
-    "key": "starling-lm:7b|7b",
-    "name": "starling-lm:7b",
-    "params": "7B",
-    "lab": "Defog.ai",
-    "runsAdded": 3,
-    "runsAfter": 3,
-    "drsDay": 60,
-    "drsBefore": null,
-    "drsAfter": 60,
-    "isNewModel": true,
-    "becameRanked": true,
-    "rankNow": 18,
+    "rankNow": 13,
     "runsNow": 3
   },
   {
@@ -2382,7 +2161,24 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59.5,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 32,
+    "rankNow": 27,
+    "runsNow": 3
+  },
+  {
+    "date": "2026-11-17",
+    "modelId": "starling-lm-7b-7b",
+    "key": "starling-lm:7b|7b",
+    "name": "starling-lm:7b",
+    "params": "7B",
+    "lab": "Defog.ai",
+    "runsAdded": 3,
+    "runsAfter": 3,
+    "drsDay": 59.5,
+    "drsBefore": null,
+    "drsAfter": 59.5,
+    "isNewModel": true,
+    "becameRanked": true,
+    "rankNow": 27,
     "runsNow": 3
   },
   {
@@ -2399,7 +2195,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 58.1,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 44,
+    "rankNow": 42,
     "runsNow": 4
   },
   {
@@ -2416,7 +2212,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 57.2,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 51,
+    "rankNow": 48,
     "runsNow": 4
   },
   {
@@ -2433,7 +2229,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 52.6,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 62,
+    "rankNow": 59,
     "runsNow": 3
   },
   {
@@ -2450,7 +2246,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 60.6,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 13,
+    "rankNow": 12,
     "runsNow": 5
   },
   {
@@ -2467,7 +2263,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 57,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 53,
+    "rankNow": 50,
     "runsNow": 4
   },
   {
@@ -2484,7 +2280,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 53,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 61,
+    "rankNow": 58,
     "runsNow": 5
   },
   {
@@ -2710,23 +2506,6 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
   },
   {
     "date": "2026-11-17",
-    "modelId": "stablelm2-12b-12b",
-    "key": "stablelm2:12b|12b",
-    "name": "stablelm2:12b",
-    "params": "12B",
-    "lab": "Stability AI",
-    "runsAdded": 1,
-    "runsAfter": 1,
-    "drsDay": 50.5,
-    "drsBefore": null,
-    "drsAfter": 50.5,
-    "isNewModel": true,
-    "becameRanked": false,
-    "rankNow": null,
-    "runsNow": 1
-  },
-  {
-    "date": "2026-11-17",
     "modelId": "falcon3-10b-10-3b",
     "key": "falcon3:10b|10.3b",
     "name": "falcon3:10b",
@@ -2756,7 +2535,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 57.2,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 51,
+    "rankNow": 48,
     "runsNow": 10
   },
   {
@@ -2790,7 +2569,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59.7,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 24,
+    "rankNow": 21,
     "runsNow": 3
   },
   {
@@ -2807,7 +2586,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 58.1,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 44,
+    "rankNow": 42,
     "runsNow": 3
   },
   {
@@ -3113,7 +2892,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 28.6,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 61,
+    "rankNow": 58,
     "runsNow": 5
   },
   {
@@ -3555,8 +3334,8 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 50.8,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 49,
-    "runsNow": 8
+    "rankNow": 50,
+    "runsNow": 7
   },
   {
     "date": "2026-11-13",
@@ -3623,7 +3402,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 51.6,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 63,
+    "rankNow": 60,
     "runsNow": 5
   },
   {
@@ -3725,7 +3504,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 60.9,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 53,
+    "rankNow": 50,
     "runsNow": 4
   },
   {
@@ -4082,7 +3861,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 60.3,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 13,
+    "rankNow": 12,
     "runsNow": 5
   },
   {
@@ -4116,7 +3895,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 56.2,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 51,
+    "rankNow": 48,
     "runsNow": 10
   },
   {
@@ -4133,7 +3912,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 51.3,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 65,
+    "rankNow": 62,
     "runsNow": 4
   },
   {
@@ -4337,7 +4116,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 54.9,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 58,
+    "rankNow": 55,
     "runsNow": 5
   },
   {
@@ -4422,7 +4201,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 55.1,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 49,
+    "rankNow": 47,
     "runsNow": 7
   },
   {
@@ -4541,7 +4320,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 53.7,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 47,
+    "rankNow": 45,
     "runsNow": 8
   },
   {
