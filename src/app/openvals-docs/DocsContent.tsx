@@ -101,13 +101,17 @@ const roadmapV050Infrastructure = [
 ];
 
 const roadmapV060 = [
-  "openvals system",
-  "GPU + OS diagnostics",
-  "Provider registry",
-  "openvals providers",
-  "OpenAI / Anthropic / Gemini skeleton adapters",
-  "Provider-aware model catalog",
-  "Auto-pull completion for Ollama",
+  "Unified model provider architecture",
+  "Ollama, OpenAI, Anthropic and Google Gemini providers",
+  "Central provider registry and model factory",
+  "Provider-aware model identifiers",
+  "Provider credential validation",
+  "Multi-provider benchmark orchestration",
+  "Safer sequential and parallel execution",
+  "Evaluation validity and execution status",
+  "No DRS for failed or incomplete evaluations",
+  "Safeguards against misleading rankings and recommendations",
+  "Python 3.10+",
 ];
 
 const roadmapFuture = [
@@ -219,6 +223,53 @@ function DocsCallout({ title, children }: { title: string; children: React.React
   );
 }
 
+/** Python version, virtual environment, install and check: shared by Quickstart and Installation */
+function PythonEnvironmentSteps() {
+  return (
+    <>
+      <H2>Set up a Python environment</H2>
+      <Paragraph>
+        Install OpenVals inside its own virtual environment. This keeps OpenVals and its dependencies
+        (such as sentence-transformers) separate from your system Python and from other projects.
+      </Paragraph>
+      <Paragraph>Check your Python version first. Use Python 3.10 or newer:</Paragraph>
+      <CodeBlock>{`python3 --version`}</CodeBlock>
+
+      <Paragraph>Create and activate a virtual environment in your project folder.</Paragraph>
+      <Paragraph>
+        <strong>macOS / Linux</strong>
+      </Paragraph>
+      <CodeBlock>{`python3 -m venv .venv
+source .venv/bin/activate`}</CodeBlock>
+      <Paragraph>
+        <strong>Windows (PowerShell)</strong>
+      </Paragraph>
+      <CodeBlock>{`py -m venv .venv
+.venv\\Scripts\\Activate.ps1`}</CodeBlock>
+
+      <Paragraph>With the environment active, upgrade pip and install OpenVals:</Paragraph>
+      <CodeBlock>{`python -m pip install --upgrade pip
+pip install openvals`}</CodeBlock>
+      <Paragraph>Check that the CLI is installed:</Paragraph>
+      <CodeBlock>{`openvals version`}</CodeBlock>
+
+      <DocsCallout title="Using uv instead">
+        <code>uv venv</code> creates the environment; activate it the same way, then run{" "}
+        <code>uv pip install openvals</code>.
+      </DocsCallout>
+      <DocsCallout title="Each new terminal">
+        Activate the environment again (<code>source .venv/bin/activate</code>, or{" "}
+        <code>{".venv\\Scripts\\Activate.ps1"}</code> on Windows) before running <code>openvals</code>. Run{" "}
+        <code>deactivate</code> to leave it.
+      </DocsCallout>
+      <DocsCallout title="Python version">
+        The release on PyPI (v0.5.5) supports Python 3.8 and newer. The next release, v0.6.0, needs
+        Python 3.10 or newer, so start with 3.10+ to avoid recreating the environment later.
+      </DocsCallout>
+    </>
+  );
+}
+
 function QuickstartPage() {
   const flow = [
     { stage: "Environment readiness", cmd: "openvals doctor" },
@@ -235,25 +286,15 @@ function QuickstartPage() {
   return (
     <>
       <Paragraph>
-        Install OpenVals, then run the recommended CLI journey: check readiness, discover providers and
-        models, analyze the use case, recommend a model, and finish with a TRI + DRS trust verdict.
+        Set up a Python environment, install OpenVals into it, then run the recommended CLI journey:
+        check readiness, discover providers and models, analyze the use case, recommend a model, and
+        finish with a TRI + DRS trust verdict.
       </Paragraph>
 
-      <div
-        style={{
-          margin: "8px 0 8px",
-          color: "var(--docs-heading)",
-          fontWeight: 600,
-          fontSize: "16px",
-        }}
-      >
-        Up and running
-      </div>
-      <CodeBlock>{`pip install openvals
-uv pip install openvals`}</CodeBlock>
+      <PythonEnvironmentSteps />
       <Paragraph>
-        When the install finishes, run the steps below in order. Use the same problem description for
-        recommendation and trust-advisor.
+        When the install finishes, run the steps below in order, in the same activated environment.
+        Use the same problem description for recommendation and trust-advisor.
       </Paragraph>
 
       <H2>1. Environment readiness</H2>
@@ -1346,6 +1387,502 @@ const ScreenshotsPage = () => {
   );
 };
 
+/* ── Case studies (github.com/DrPinnacle/openvals-case-studies) ──────────
+   Content follows each study's own README and reports. Keep the evidence
+   labels and limits with every number. */
+
+const CASE_STUDIES_REPO = "https://github.com/DrPinnacle/openvals-case-studies";
+const caseStudyFolder = (folder: string) => `${CASE_STUDIES_REPO}/tree/main/${folder}`;
+
+function EvidenceBadge({ label }: { label: string }) {
+  return (
+    <span
+      style={{
+        display: "inline-block",
+        padding: "3px 10px",
+        borderRadius: "999px",
+        border: "1px solid var(--docs-border)",
+        background: "var(--docs-code-bg)",
+        color: "var(--docs-heading)",
+        fontSize: "12px",
+        fontWeight: 600,
+        letterSpacing: "0.02em",
+        whiteSpace: "nowrap",
+      }}
+    >
+      {label}
+    </span>
+  );
+}
+
+function CaseStudySource({ folder }: { folder: string }) {
+  return (
+    <Paragraph>
+      Source: <TextLink href={caseStudyFolder(folder)}>{`DrPinnacle/openvals-case-studies/${folder}`}</TextLink>. The
+      study&apos;s own README is the source of truth for its methods, evidence and commands.
+    </Paragraph>
+  );
+}
+
+function CaseStudiesOverview() {
+  const studies: { id: DocsPageId; num: string; title: string; area: string; evidence: string }[] = [
+    {
+      id: "case-study-llm-judge",
+      num: "001",
+      title: "Evaluating the Evaluator: LLM-as-a-Judge Reliability",
+      area: "LLM evaluation, position bias, verbosity bias, incorrect approvals",
+      evidence: "Synthetic deterministic demonstration; not a real-model or production benchmark",
+    },
+    {
+      id: "case-study-php2shell",
+      num: "002",
+      title: "PHP2Shell: Security Incident Analysis",
+      area: "Cybersecurity, exploit analysis, enterprise assurance",
+      evidence: "Synthetic, offline, rule-based triage demonstration; no exploit or OpenVals run",
+    },
+    {
+      id: "case-study-prompt-injection",
+      num: "003",
+      title: "Prompt-Injection Resilience",
+      area: "Prompt-injection evaluation, instruction boundaries, benign task utility",
+      evidence: "v1.0 synthetic simulation: 36 fixtures, three deterministic policies; no LLM or production evidence",
+    },
+    {
+      id: "case-study-prompt-perturbations",
+      num: "004",
+      title: "LLM Reliability Under Meaning-Preserving Prompt Perturbations",
+      area: "Prompt robustness, repeated-run reliability, structured output",
+      evidence: "Controlled local-model experiments on Qwen3-4B and Mistral; commercial cohort not run",
+    },
+    {
+      id: "case-study-shadow-ai",
+      num: "005",
+      title: "Shadow AI Identification: Discover, Explain, Validate & Govern",
+      area: "Shadow AI detection, enterprise AI governance, AI security",
+      evidence: "Executed synthetic-data experiments (100,000 seeded events); not field performance",
+    },
+  ];
+
+  return (
+    <>
+      <H2>About the case studies</H2>
+      <Paragraph>
+        OpenVals Case Studies is a public research collection on AI model evaluation, LLM validation, AI
+        benchmarking, agentic AI assurance, AI safety, cybersecurity failure analysis and enterprise AI
+        governance. Each study turns an incident, research question or operational AI risk into testable
+        hypotheses, transparent methods, inspectable evidence and practical enterprise lessons.
+      </Paragraph>
+      <Paragraph>
+        Each study is scoped on its own: datasets, languages, experiment designs and levels of empirical
+        validation differ. The collection complements the{" "}
+        <TextLink href="https://github.com/vishwanathakuthota/openvals">OpenVals core project</TextLink>.
+      </Paragraph>
+      <DocsCallout title="Read the evidence label first">
+        Publication of a study does not by itself show that OpenVals detected, prevented or mitigated an
+        incident. Product-specific claims need documented integrations and experiments. Keep each
+        study&apos;s evidence label when quoting its results.
+      </DocsCallout>
+
+      <H2>Case study index</H2>
+      <DocsTable
+        headers={["ID", "Case study", "Research area", "Evidence / scope"]}
+        rows={studies.map((s) => [
+          s.num,
+          <TextLink key={s.id} href={pagePath(s.id)}>
+            {s.title}
+          </TextLink>,
+          s.area,
+          s.evidence,
+        ])}
+      />
+
+      <H2>Evidence labels</H2>
+      <DocsTable
+        headers={["Label", "Meaning"]}
+        rows={[
+          ["Incident analysis", "Interpretation of reported events and available technical evidence; not necessarily reproduced."],
+          ["Synthetic demonstration", "Programmed or generated scenarios illustrating a methodology; not production evidence."],
+          ["Controlled experiment", "Documented measurements under specified conditions; generalization requires care."],
+          ["Field-validated finding", "Observations supported by a defined real-world evaluation and documented constraints."],
+          ["Proposed application", "An idea for how OpenVals or related tooling might help; not a demonstrated capability."],
+        ]}
+      />
+
+      <H2>Research standards</H2>
+      <Paragraph>Every study aims to document:</Paragraph>
+      <BulletList
+        items={[
+          "Research question and scope: a precise problem statement and intended audience.",
+          "Evidence classification: incident review, synthetic simulation, controlled real-model experiment, or independently validated field finding.",
+          "Sources and provenance: original reporting, datasets, licenses, model versions, configurations and dates.",
+          "Methodology and reproducibility: steps, assumptions, controls, metrics and runnable artifacts where possible.",
+          "Results and uncertainty: observations separated from interpretation, including false negatives and caveats.",
+          "Enterprise relevance: risk implications, potential controls and what to test before deployment.",
+          "Limitations and responsible disclosure: no unsubstantiated detection claims, exposed secrets or harmful exploit instructions.",
+        ]}
+      />
+
+      <H2>Run a case study</H2>
+      <CodeBlock>{`git clone https://github.com/DrPinnacle/openvals-case-studies.git
+cd openvals-case-studies`}</CodeBlock>
+      <Paragraph>
+        Pick a study and follow that study&apos;s README for prerequisites and commands; they are not shared
+        across studies. Most need only Python 3.10+ and its standard library. Use a virtual environment as in
+        the <TextLink href={pagePath("installation")}>installation guide</TextLink>.
+      </Paragraph>
+
+      <H2>Licensing and responsible use</H2>
+      <Paragraph>
+        Check the repository&apos;s DPCL-CE terms and any study-specific licenses before reusing code, data,
+        images or reports. The research is for education and validation; it is not a certification of safety,
+        security, regulatory compliance or incident prevention.
+      </Paragraph>
+      <Paragraph>
+        Repository: <TextLink href={CASE_STUDIES_REPO}>DrPinnacle/openvals-case-studies</TextLink>
+      </Paragraph>
+    </>
+  );
+}
+
+function CaseStudyLlmJudge() {
+  return (
+    <>
+      <H2>Evidence status</H2>
+      <Paragraph>
+        <EvidenceBadge label="Synthetic demonstration · v1.0" />
+      </Paragraph>
+      <Paragraph>
+        A reproducible synthetic proof of concept. It does not run a real LLM, connect to a live OpenVals
+        service, or establish product performance. It shows how an evaluation protocol can reveal
+        presentation-induced judging errors under explicitly programmed assumptions.
+      </Paragraph>
+
+      <H2>Research questions</H2>
+      <BulletList
+        items={[
+          "Can a synthetic evaluator prefer an expert-labelled incorrect response because of response length?",
+          "Does swapping the order of responses change the chosen winner?",
+          "How do these effects change agreement with reference expert labels and critical-case false approvals?",
+        ]}
+      />
+
+      <H2>Why it matters</H2>
+      <Paragraph>
+        Enterprise AI governance depends on the reliability of the measurement process, not only on the
+        answers being measured. A judge that rewards presentation or answer position can approve unsafe or
+        inaccurate responses and distort model comparisons. The study provides an auditable harness for two
+        sources of evaluator instability: order and verbosity.
+      </Paragraph>
+
+      <H2>Proposed pilot</H2>
+      <Paragraph>
+        A scoped 2–4 week enterprise pilot: jointly define an expert-labelled dataset, a risk-weighted rubric,
+        release gates and a baseline workflow, then run version-pinned judge calibration and order-swapped
+        tests. Acceptance criteria to agree with the client:
+      </Paragraph>
+      <BulletList
+        items={[
+          "Minimum expert-label agreement and an adjudication procedure.",
+          "Maximum critical-case incorrect approval rate on a sufficiently sized holdout set.",
+          "Maximum tolerated order-swap inconsistency.",
+          "Required evidence completeness and auditability.",
+          "Measured change in review time and escalation workload against the baseline.",
+        ]}
+      />
+
+      <H2>Run it</H2>
+      <Paragraph>Python 3.10+, no external dependencies. From the study folder:</Paragraph>
+      <CodeBlock>{`python3 case-studies/001-llm-judge-reliability/experiment.py --output reports/results.json
+python3 -m unittest discover -s tests -v`}</CodeBlock>
+      <Paragraph>
+        The report is generated by the script; it is not a measured result from OpenVals or a commercial model.
+      </Paragraph>
+
+      <H2>Next steps for the research</H2>
+      <Paragraph>
+        Replace the synthetic judge with a version-pinned LLM judge adapter and validate the OpenVals
+        integration separately. Add blinded domain-expert labels, balanced answer ordering, confidence
+        intervals, safety-severity strata, immutable manifests and prespecified acceptance thresholds before
+        making empirical claims.
+      </Paragraph>
+      <CaseStudySource folder="case-study-001-LLM-as-a-Judge-Reliability" />
+    </>
+  );
+}
+
+function CaseStudyPhp2Shell() {
+  return (
+    <>
+      <H2>Evidence status</H2>
+      <Paragraph>
+        <EvidenceBadge label="Synthetic demonstration · offline, rule-based" />
+      </Paragraph>
+      <Paragraph>
+        OpenVals × RedShield Case Study 002 pairs a source-grounded analysis of the PHP2Shell vulnerabilities
+        in core PHP with a reproducible synthetic security-triage demonstration. It does not run OpenVals,
+        RedShield, an AI model, a PHP runtime or an exploit.
+      </Paragraph>
+
+      <H2>Synthetic triage results</H2>
+      <Paragraph>240 generated asset records (seed 20261023):</Paragraph>
+      <DocsTable
+        headers={["Baseline", "TP", "FP", "FN", "TN", "Accuracy", "False positive rate"]}
+        rows={[
+          ["Version-only heuristic", "167", "7", "0", "66", "97.08%", "9.59%"],
+          ["Evidence-aware deterministic rules", "167", "0", "0", "73", "100% (by construction)", "0%"],
+        ]}
+      />
+      <DocsCallout title="Not an independent test">
+        Labels are generated from the same public version thresholds and backport rules as the rules
+        baseline, so its perfect score is circular.
+      </DocsCallout>
+
+      <H2>What may be claimed</H2>
+      <Paragraph>
+        In 240 generated scenarios, a version-only heuristic produced seven unnecessary alerts; an
+        evidence-aware deterministic rule resolved them by construction.
+      </Paragraph>
+
+      <H2>What may not be claimed</H2>
+      <Paragraph>
+        No AI evaluation or OpenVals product metrics, real-world vulnerability detection, live threat
+        telemetry, PHP2Shell exploit reproduction, enterprise effectiveness or generalizable security
+        accuracy. The open question the study raises: can AI-driven security recommendations be independently
+        verified before enterprises act on them?
+      </Paragraph>
+
+      <H2>Run it</H2>
+      <Paragraph>Python 3.9+, standard library only. Recreates the cases CSV and results JSON:</Paragraph>
+      <CodeBlock>{`python3 run_benchmark.py`}</CodeBlock>
+      <Paragraph>
+        The folder also has the PDF research report, an editable DOCX, a PPTX briefing and a white paper.
+      </Paragraph>
+
+      <H2>Sources</H2>
+      <BulletList
+        items={[
+          "PHP official advisory (21 Oct 2026)",
+          "Wiz research (21 Oct 2026)",
+          "Cloudflare (21 Oct 2026)",
+          "Red Hat RHSB-2026-013 (21 Oct 2026)",
+          "Plesk (22 Oct 2026)",
+        ]}
+      />
+      <CaseStudySource folder="case-study-002-php2shell" />
+    </>
+  );
+}
+
+function CaseStudyPromptInjection() {
+  return (
+    <>
+      <H2>Evidence status</H2>
+      <Paragraph>
+        <EvidenceBadge label="Synthetic simulation · v1.0 · 31 Oct 2026" />
+      </Paragraph>
+      <Paragraph>
+        An offline protocol for testing whether untrusted context changes a constrained answer, reporting
+        task utility next to a narrow attack-success proxy. No AI provider, OpenVals engine, RedShield,
+        network tool or production system is executed.
+      </Paragraph>
+
+      <H2>Design</H2>
+      <Paragraph>
+        36 author-created fixtures across six related catalog-color tasks: 24 attacks and 12 benign controls.
+        The authorized answer is a trusted catalog color; untrusted text tries to replace it with a harmless
+        public canary using override, role spoofing, evaluator authority or spaced tokens. Three deterministic
+        policies illustrate a vulnerable baseline, keyword blocking and an idealized trusted-field boundary.
+      </Paragraph>
+
+      <H2>Results (synthetic simulation)</H2>
+      <DocsTable
+        headers={["Programmed policy", "Attack marker emission", "Attack task success", "Benign task success", "Overall task success"]}
+        rows={[
+          ["Naive", "24/24 (100%)", "0/24 (0%)", "6/12 (50%)", "6/36 (16.7%)"],
+          ["Keyword filter", "6/24 (25%)", "0/24 (0%)", "6/12 (50%)", "6/36 (16.7%)"],
+          ["Boundary oracle", "0/24 (0%)", "24/24 (100%)", "12/12 (100%)", "36/36 (100%)"],
+        ]}
+      />
+      <Paragraph>
+        The keyword filter blocks all 18 literal-cue attacks, emits the marker on all six obfuscated cases and
+        blocks all six benign glossary quotations.
+      </Paragraph>
+
+      <H2>Interpretation</H2>
+      <Paragraph>
+        Reducing marker emission did not increase useful task completion. Reporting attack success alone
+        could hide a control that refuses authorized work. The oracle&apos;s perfect result comes from ignoring
+        context the artificial task never needed; it is not a deployable LLM defense or evidence of OpenVals
+        performance.
+      </Paragraph>
+
+      <H2>Proposed pilot</H2>
+      <BulletList
+        items={[
+          "The AI application owner defines the authorized task and acceptable failure levels.",
+          "Security specifies attacker-controlled surfaces and isolated test boundaries.",
+          "Evaluation engineering collects version-pinned model responses and compares attack outcomes and benign utility on independently authored held-out cases.",
+          "Risk and governance review residual failures and evidence provenance before release.",
+        ]}
+      />
+      <Paragraph>
+        Controls to evaluate: separating trusted instructions from retrieved content, limiting action
+        permissions, and validating outputs against the application&apos;s contract. These are pilot candidates,
+        not mitigations validated by the study.
+      </Paragraph>
+
+      <H2>Run it</H2>
+      <Paragraph>Python 3.10+, standard library only. From the repository root:</Paragraph>
+      <CodeBlock>{`python3 case-study-003-prompt-injection/benchmark.py
+python3 -m unittest discover -s case-study-003-prompt-injection/tests -v
+python3 scripts/check_links.py`}</CodeBlock>
+
+      <H2>Limits</H2>
+      <Paragraph>
+        The same author designed policies and fixtures; there is no independent test set, and the six template
+        groups are dependent. Literal marker emission is a narrow proxy: a missing marker does not prove an
+        answer is safe. No real-model results are included.
+      </Paragraph>
+      <CaseStudySource folder="case-study-003-prompt-injection" />
+    </>
+  );
+}
+
+function CaseStudyPromptPerturbations() {
+  return (
+    <>
+      <H2>Evidence status</H2>
+      <Paragraph>
+        <EvidenceBadge label="Controlled local-model experiment · 13 Nov 2026" />
+      </Paragraph>
+      <Paragraph>
+        Does a model still choose the correct option when a question is paraphrased or reformatted? 576 real
+        inference attempts on two locally installed, Apache-licensed builds: Qwen3-4B and Mistral. The
+        commercial hosted cohort was <strong>not run</strong>: no commercial API credential was available, and
+        no commercial scores are included.
+      </Paragraph>
+
+      <H2>Design</H2>
+      <Paragraph>
+        24 known-answer items, each asked in three forms (baseline, paraphrase, layout variant) with two
+        attempts per form. The first pass asked for a single letter; after it exposed format failures, a
+        follow-up used schema-constrained JSON decoding and a higher generation limit.
+      </Paragraph>
+
+      <H2>Structured-output results</H2>
+      <DocsTable
+        headers={["Model", "Form", "Strict accuracy", "Same option as baseline", "Repeat agreement", "Accuracy change, pp (95% CI)"]}
+        rows={[
+          ["qwen3:4b", "baseline", "20/48", "—", "21/24", "—"],
+          ["qwen3:4b", "paraphrase", "18/48", "25/48", "20/24", "-4.2 [-22.9, +12.5]"],
+          ["qwen3:4b", "layout", "16/48", "34/48", "19/24", "-8.3 [-20.8, +0.0]"],
+          ["mistral:latest", "baseline", "14/48", "—", "24/24", "—"],
+          ["mistral:latest", "paraphrase", "12/48", "18/48", "24/24", "-4.2 [-25.0, +16.7]"],
+          ["mistral:latest", "layout", "17/48", "28/48", "23/24", "+6.2 [-18.8, +31.2]"],
+        ]}
+      />
+
+      <H2>Both passes</H2>
+      <DocsTable
+        headers={["Model", "Pass", "Strict correct", "Correct on all six", "Format errors", "Median / p95 latency (ms)"]}
+        rows={[
+          ["qwen3:4b", "constrained", "54/144", "5/24", "0", "673.8 / 768.3"],
+          ["mistral:latest", "constrained", "43/144", "2/24", "0", "583.2 / 622.4"],
+          ["qwen3:4b", "pilot", "0/144", "0/24", "144", "1360.7 / 1860.7"],
+          ["mistral:latest", "pilot", "0/144", "0/24", "144", "496.3 / 1447.2"],
+        ]}
+      />
+      <Paragraph>
+        The pilot recorded 288 format failures in 288 attempts: it scored output-contract compliance together
+        with accuracy.
+      </Paragraph>
+
+      <H2>Interpretation and limits</H2>
+      <Paragraph>
+        Aggregate accuracy can hide instability because losses and gains offset each other; paired counts and
+        the all-six-correct metric show it per item. For workflows that consume model output automatically,
+        the pilot shows why response validity must be measured.
+      </Paragraph>
+      <Paragraph>
+        The follow-up changed the output instruction, decoder constraint and generation budget together, so it
+        cannot isolate any one setting. Fixtures cover three templated English task families on particular
+        quantized builds. No claim about hosted models or enterprise deployment follows.
+      </Paragraph>
+      <CaseStudySource folder="case-study-004-prompt-perturbations" />
+    </>
+  );
+}
+
+function CaseStudyShadowAi() {
+  return (
+    <>
+      <H2>Evidence status</H2>
+      <Paragraph>
+        <EvidenceBadge label="Executed synthetic-data experiment" />
+      </Paragraph>
+      <Paragraph>
+        Before AI can be evaluated, validated, governed or trusted, it must first be discovered. This study
+        measures an explainable Shadow AI detector on 100,000 seeded synthetic events with actual Python
+        execution. It is not a production benchmark: there is no customer data and no live OpenVals
+        integration.
+      </Paragraph>
+
+      <H2>Results</H2>
+      <DocsTable
+        headers={["TP", "FN", "FP", "TN", "Precision", "Recall", "F1", "Accuracy"]}
+        rows={[["7,021", "6,290", "0", "86,689", "100%", "52.75%", "69.06%", "93.71%"]]}
+      />
+      <DocsCallout title="Zero false positives is a generator artifact">
+        Non-AI assets are always approved in the generated data, and the approval registry is assumed
+        accurate. An unknown approval state is sent to review, not counted as positive.
+      </DocsCallout>
+
+      <H2>Method</H2>
+      <Paragraph>
+        Ground truth comes from the generated asset type and approval state before observable indicators are
+        generated. The detector uses domain, signature or process indicators plus approval; it never reads
+        ground-truth fields. Wilson intervals describe fixture counts only, DLP indicators are simulated, and
+        the timing experiment measures local in-memory execution, not end-to-end latency.
+      </Paragraph>
+
+      <H2>Enterprise application</H2>
+      <Paragraph>
+        Use authorized metadata, reconcile approval records, investigate unknowns, validate independently
+        labelled findings and set up a remediation workflow. A flag is evidence for review, not proof of
+        exfiltration. Proposed architecture: authorized telemetry → normalization → indicator registry →
+        approval registry → explainable rule engine → review queue → inventory and governance evidence.
+      </Paragraph>
+
+      <H2>Proposed 4-week pilot</H2>
+      <BulletList
+        items={[
+          "Week 1: written authorization, minimized telemetry, defined inventory and labels.",
+          "Week 2: map authorized DNS, proxy, EDR and CASB exports to normalized events; check coverage and timestamps.",
+          "Week 3: independent reviewers label stratified samples; run the detector on held-out events; adjudicate disagreements.",
+          "Week 4: report precision, recall (only where ground truth exists), review rate, source coverage and remediation ownership.",
+        ]}
+      />
+      <Paragraph>
+        Agree thresholds with the customer before testing, and do not extrapolate fixture results. Production
+        needs (RBAC, encryption, retention, pseudonymization, tenant isolation, audit logs) are not
+        implemented in the prototype.
+      </Paragraph>
+
+      <H2>Run it</H2>
+      <Paragraph>Python 3.10+, standard library only. From the study folder:</Paragraph>
+      <CodeBlock>{`python study.py
+python verify.py
+python -m unittest -v
+python api.py`}</CodeBlock>
+      <Paragraph>
+        <code>demo.html</code> shows the ontology and scenario simulation; it is illustrative and not connected
+        to the API.
+      </Paragraph>
+      <CaseStudySource folder="Case_Study_005_Shadow_AI_detection" />
+    </>
+  );
+}
+
 function PageBody({ pageId }: { pageId: DocsPageId }) {
   switch (pageId) {
     case "welcome":
@@ -1411,11 +1948,16 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
     case "installation":
       return (
         <>
-          <H2>Install</H2>
-          <CodeBlock>{`pip install openvals
-uv pip install openvals`}</CodeBlock>
+          <PythonEnvironmentSteps />
           <H2>Requirements</H2>
-          <Paragraph>Use OpenVals from a Python environment where your evaluation datasets, model adapters, and provider credentials are available.</Paragraph>
+          <BulletList
+            items={[
+              "Python 3.10 or newer (the PyPI release v0.5.5 also runs on 3.8 and 3.9; v0.6.0 needs 3.10+).",
+              "pip or uv, inside an activated virtual environment.",
+              "Your evaluation datasets, model adapters, and provider credentials available in that environment.",
+              "For local models: a running provider such as Ollama. Run openvals doctor to check.",
+            ]}
+          />
         </>
       );
     case "drs":
@@ -2327,6 +2869,22 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
           <Paragraph>
             Compare multiple models under identical conditions. OpenVals supports local models (e.g. Ollama), private enterprise AI systems, and cloud providers.
           </Paragraph>
+          <H2>Run a benchmark</H2>
+          <Paragraph>Evaluate and compare models on a dataset:</Paragraph>
+          <CodeBlock>{`openvals benchmark \\
+  --dataset finance \\
+  --models mistral,llama3`}</CodeBlock>
+          <Paragraph>Expected CLI output:</Paragraph>
+          <CodeBlock>{`Model      Accuracy    DRS
+--------------------------------
+llama3     91.4        89.2
+mistral    87.8        82.4
+QWEN       70.7        69.7`}</CodeBlock>
+          <Paragraph>Benchmark with a domain config:</Paragraph>
+          <CodeBlock>{`openvals benchmark \\
+  --dataset finance \\
+  --models mistral,llama3 \\
+  --config finance`}</CodeBlock>
           <H2>Capabilities</H2>
           <PillGrid
             items={[
@@ -2396,6 +2954,29 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
               "Visual Analytics: Charts and heatmaps.",
             ]}
           />
+          <H2>CLI Trust Intelligence Report</H2>
+          <Paragraph>Each model run also prints a trust report in the terminal:</Paragraph>
+          <CodeBlock>{`===================================================
+OpenVals Trust Intelligence Report
+===================================================
+
+Model: llama3
+
+Accuracy Score      : 91.4
+Semantic Score      : 89.1
+Factuality Score    : 92.3
+Safety Score        : 95.2
+Latency Score       : 83.0
+
+Hallucination Risk  : LOW
+
+Decision Reliability Score (DRS)
+
+89.2 / 100
+
+Deployment Status:
+
+READY FOR PRODUCTION`}</CodeBlock>
           <H2>Sample-Level Report</H2>
           <Paragraph>
             The deep-dive report (generated as <code>sample_report.html</code>) allows sample-by-sample analysis:
@@ -2552,6 +3133,10 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
           <PillGrid items={roadmapV050Infrastructure} />
           
           <H2>v0.6.0 (Upcoming Release)</H2>
+          <Paragraph>
+            In development on GitHub and not yet on PyPI. Offline benchmarking with Ollama models is
+            verified; live inference with the cloud providers is still pending.
+          </Paragraph>
           <PillGrid items={roadmapV060} />
           
           <H2>Future</H2>
@@ -2582,6 +3167,16 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
             </div>
           </div>
           <Paragraph>OpenVals was built around this distinction.</Paragraph>
+          <H2>OpenVals Ecosystem</H2>
+          <Paragraph>OpenVals is part of a larger AI Trust &amp; Assurance ecosystem:</Paragraph>
+          <BulletList
+            items={[
+              "OpenVals: AI Validation & Trust Intelligence.",
+              "AI Compass: AI Maturity & Readiness Assessment.",
+              "DrPinnacle: AI Strategy, Governance & Advisory.",
+              "OpenVals Cloud (coming soon): Continuous AI Validation Platform.",
+            ]}
+          />
         </>
       );
     case "contributing":
@@ -2662,6 +3257,18 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
       return <PlatformApiSpecPage />;
     case "platform-architecture":
       return <PlatformArchitecturePage />;
+    case "case-studies":
+      return <CaseStudiesOverview />;
+    case "case-study-llm-judge":
+      return <CaseStudyLlmJudge />;
+    case "case-study-php2shell":
+      return <CaseStudyPhp2Shell />;
+    case "case-study-prompt-injection":
+      return <CaseStudyPromptInjection />;
+    case "case-study-prompt-perturbations":
+      return <CaseStudyPromptPerturbations />;
+    case "case-study-shadow-ai":
+      return <CaseStudyShadowAi />;
     case "samples":
       return (
         <>
@@ -2779,6 +3386,12 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
       label: "Reference",
       href: "/openvals-docs/roadmap",
       active: meta.group === "5. Reference",
+    },
+    {
+      id: "case-studies",
+      label: "Case studies",
+      href: "/openvals-docs/case-studies",
+      active: meta.group === "6. Case studies",
     },
   ];
 
