@@ -1,8 +1,10 @@
-import PapersView from "./PapersView";
+import PapersView, { type SearchParams } from "./PapersView";
 
 export const revalidate = 60;
+/** The first visit to a day fetches arXiv's listing, which takes arXiv ~30 s to build */
+export const maxDuration = 300;
 
-/** /papers — the day of the newest paper, like huggingface.co/papers */
-export default function PapersPage() {
-  return <PapersView period="day" periodKeyValue={null} />;
+/** /papers — arXiv's newest Computer Science listing */
+export default async function PapersPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
+  return <PapersView period="day" periodKeyValue={null} searchParams={await searchParams} />;
 }

@@ -14,6 +14,30 @@ export const BLOG_API_URL = (process.env.NEXT_PUBLIC_BLOG_API_URL || "https://de
   "",
 );
 
+/**
+ * Personalized Daily Papers emails: each subscriber picks arXiv subject
+ * classes, OpenVals topics and how often. The backend doesn't store these yet
+ * (docs/papers-subscriptions-backend.md), so the picks are shown and sent only
+ * when NEXT_PUBLIC_PAPERS_SUBSCRIBE_PREFERENCES is "true"; until then the
+ * Daily Papers Subscribe button is the plain blog subscription.
+ */
+export const PAPERS_PREFERENCES_ENABLED = process.env.NEXT_PUBLIC_PAPERS_SUBSCRIBE_PREFERENCES === "true";
+
+/**
+ * Following one author: an email when they post a new paper on arXiv. Needs
+ * the backend too (docs/papers-subscriptions-backend.md), so the Follow button
+ * only shows when NEXT_PUBLIC_FOLLOW_AUTHORS is "true".
+ */
+export const FOLLOW_AUTHORS_ENABLED = process.env.NEXT_PUBLIC_FOLLOW_AUTHORS === "true";
+
+export type PaperPreferences = {
+  /** arXiv subject classes, e.g. ["cs.CR", "cs.CL"]; empty = all */
+  subjects: string[];
+  /** OpenVals topics, e.g. ["Red teaming"]; empty = all */
+  topics: string[];
+  frequency: "daily" | "weekly";
+};
+
 export type SubscribeInput = {
   name: string;
   email: string;
@@ -21,6 +45,11 @@ export type SubscribeInput = {
   role: string;
   /** Spam trap: rendered hidden and always sent empty; bots fill it in. */
   website: string;
+  /** Which emails: the blog (default), Daily Papers, or one author's new papers */
+  list?: "blog" | "papers" | "author";
+  preferences?: PaperPreferences;
+  /** With list "author": the author's name as arXiv lists it */
+  author?: string;
 };
 
 export type SubscribeResult = { ok: true; message: string } | { ok: false; message: string };

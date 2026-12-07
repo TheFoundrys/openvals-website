@@ -9,6 +9,7 @@ import { absoluteUrl, createPageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structuredData";
 import { formatLongDay, periodHref } from "../papersDates";
 import { loadPaper } from "../papersSource";
+import { authorHref } from "../papersLinks";
 import styles from "../papers.module.css";
 
 export const revalidate = 3600;
@@ -59,8 +60,8 @@ export default async function PaperPage({ params }: Params) {
       <Header />
       <main className={styles.pageWrapper}>
         <div className={`${styles.container} ${styles.paperContainer}`}>
-          <Link href={periodHref(submitted, "day")} className={styles.paperBack}>
-            <ArrowLeft size={14} aria-hidden="true" /> Daily Papers · {formatLongDay(submitted)}
+          <Link href={periodHref(paper.listingDay, "day")} className={styles.paperBack}>
+            <ArrowLeft size={14} aria-hidden="true" /> Daily Papers · {formatLongDay(paper.listingDay)}
           </Link>
 
           <h1 className={styles.paperTitle}>{paper.title}</h1>
@@ -78,7 +79,15 @@ export default async function PaperPage({ params }: Params) {
 
           {paper.authors.length > 0 && (
             <p className={styles.paperAuthors}>
-              <span className={styles.paperAuthorsLabel}>Authors:</span> {paper.authors.join(", ")}
+              <span className={styles.paperAuthorsLabel}>Authors:</span>{" "}
+              {paper.authors.map((a, i) => (
+                <span key={`${a}-${i}`}>
+                  {i > 0 && ", "}
+                  <Link href={authorHref(a)} className={styles.paperAuthorLink}>
+                    {a}
+                  </Link>
+                </span>
+              ))}
             </p>
           )}
 

@@ -1,23 +1,18 @@
 /**
- * Daily Papers data, straight from arXiv's API (export.arxiv.org/api/query),
- * fetched live and cached briefly. Nothing comes from any other site.
+ * arXiv API (export.arxiv.org/api/query) for
+ *   - one paper's full record (the /papers/<id> page), and
+ *   - the OpenVals-related papers of the last few listings for
+ *     /papers/feed.json (subject classes in ARXIV_SUBJECTS, OpenVals topic in
+ *     title or abstract, submitted inside the listings' windows).
+ * The Daily Papers lists themselves come from arXiv's listing pages, see
+ * papersListing.ts.
  *
- * A list page asks arXiv for papers that are
- *   - in an AI category (ARXIV_CATEGORIES), and
- *   - have an OpenVals topic word in the title (papersTopics.ts), and
- *   - were submitted in the period (submittedDate, UTC),
- * newest first, PAGE_SIZE at a time. A paper page asks for one id.
- *
- * arXiv provides title, authors, abstract, dates, categories, comments,
- * journal reference, DOI and links. It has no upvotes or thumbnails, so the
- * cards show the submission date and draw the title instead of an image.
- *
- * arXiv asks API users to stay under one request every 3 seconds; the cache
- * (REVALIDATE_SECONDS) keeps traffic to a few requests per page per 5 minutes.
+ * arXiv asks API users to stay under one request every 3 seconds; responses
+ * are cached (REVALIDATE_SECONDS, an hour for paper pages).
  */
 
-import { addDaysToDay, keyStartDay, keyEndDay, type Period } from "./papersDates";
-import { ARXIV_CATEGORIES, arxivTitleQuery, openValsTopics, type OpenValsTopic } from "./papersTopics";
+import { listingDayOf, listingWindow, stepListingDay } from "./papersDates";
+import { ARXIV_CATEGORIES, arxivTopicQuery, openValsTopics, type OpenValsTopic } from "./papersTopics";
 
 export type ResearchPaper = {
   /** arXiv id without version, e.g. "2612.02900" */
@@ -28,7 +23,7 @@ export type ResearchPaper = {
   pdfUrl: string;
   /** First-version submission time (ISO) */
   publishedAt: string;
-  /** YYYY-MM-DD (UTC) of publishedAt; drives the date navigator */
+  /** YYYY-MM-DD of the arXiv listing it was announced in; drives the date navigator */
   day: string;
   authors: string[];
   abstract: string | null;
@@ -43,17 +38,9 @@ export type ResearchPaper = {
   upvotes: null;
 };
 
-export type PapersResult =
-  | { status: "error"; papers: []; total: 0 }
-  | { status: "ok"; papers: ResearchPaper[]; total: number };
-
 const API_URL = "https://export.arxiv.org/api/query";
 const REVALIDATE_SECONDS = 300;
 const FETCH_TIMEOUT_MS = 15000;
-/** Papers per list page ("Load more" fetches the next page) */
-export const PAGE_SIZE = 200;
-/** The newest-papers page looks back this many days for the latest day with papers */
-const LATEST_LOOKBACK_DAYS = 7;
 const ARXIV_ID = /^\d{4}\.\d{4,5}$/;
 const HEADERS = { Accept: "application/atom+xml", "User-Agent": "openvals-website (daily papers)" };
 
@@ -150,12 +137,12 @@ function toPaper(e: ArxivEntry): ResearchPaper {
     url: `https://arxiv.org/abs/${e.id}`,
     pdfUrl: `https://arxiv.org/pdf/${e.id}`,
     publishedAt,
-    day: publishedAt.slice(0, 10),
+    day: listingDayOf(publishedAt),
     authors: e.authors,
     abstract: e.abstract || null,
     thumbnail: null,
     tags: e.categories,
-    topics: openValsTopics(e.title),
+    topics: openValsTopics(e.title, e.abstract),
     source: e.primaryCategory || "arXiv",
     upvotes: null,
   };
@@ -163,49 +150,56 @@ function toPaper(e: ArxivEntry): ResearchPaper {
 
 /* ── List pages ────────────────────────────────────────────────────────── */
 
-/** YYYY-MM-DD → arXiv's YYYYMMDDHHMM */
-const stamp = (day: string, time: "0000" | "2359") => `${day.replace(/-/g, "")}${time}`;
+/** Instant → arXiv's YYYYMMDDHHMM (GMT) */
+const stamp = (t: Date) => t.toISOString().slice(0, 16).replace(/[-T:]/g, "");
 
-function searchQuery(fromDay: string, toDay: string): string {
+function searchQuery(from: Date, to: Date): string {
   const cats = ARXIV_CATEGORIES.map((c) => `cat:${c}`).join(" OR ");
-  return `(${cats}) AND (${arxivTitleQuery()}) AND submittedDate:[${stamp(fromDay, "0000")} TO ${stamp(toDay, "2359")}]`;
+  // The window is [from, to); arXiv's range is inclusive, so end a minute early
+  const end = new Date(to.getTime() - 60_000);
+  return `(${cats}) AND (${arxivTopicQuery()}) AND submittedDate:[${stamp(from)} TO ${stamp(end)}]`;
 }
 
 /**
- * OpenVals-related arXiv papers submitted in one day, ISO week or month,
- * newest first, page `page` (1-based) of PAGE_SIZE. With no key: the most
- * recent day in the last LATEST_LOOKBACK_DAYS that has any (today's
- * submissions only appear once arXiv announces them).
+ * OpenVals-related papers in arXiv's last `count` listings up to `latest`,
+ * newest first (for /papers/feed.json). Throws if arXiv can't be reached.
  */
-export async function loadDailyPapers(period: Period, key: string | null, page = 1): Promise<PapersResult> {
-  try {
-    if (!key) {
-      const today = new Date().toISOString().slice(0, 10);
-      const { entries } = await queryArxiv({
-        search_query: searchQuery(addDaysToDay(today, -LATEST_LOOKBACK_DAYS), today),
-        start: "0",
-        max_results: String(PAGE_SIZE),
-        sortBy: "submittedDate",
-        sortOrder: "descending",
-      });
-      const papers = entries.map(toPaper);
-      const newest = papers[0]?.day;
-      const latest = newest ? papers.filter((p) => p.day === newest) : [];
-      return { status: "ok", papers: latest, total: latest.length };
-    }
+export async function loadRecentListings(latest: string, count: number): Promise<ResearchPaper[]> {
+  const from = listingWindow(stepListingDay(latest, -(count - 1))).from;
+  const { entries } = await queryArxiv({
+    search_query: searchQuery(from, listingWindow(latest).to),
+    start: "0",
+    max_results: "1000",
+    sortBy: "submittedDate",
+    sortOrder: "descending",
+  });
+  return entries.map(toPaper);
+}
 
-    const { total, entries } = await queryArxiv({
-      search_query: searchQuery(keyStartDay(key, period), keyEndDay(key, period)),
-      start: String((Math.max(1, page) - 1) * PAGE_SIZE),
-      max_results: String(PAGE_SIZE),
+/* ── One author (the /papers/authors/<name> page and its feed) ──────────── */
+
+/** Clean an author name from a URL: no quotes, at most 100 characters */
+export function cleanAuthorName(raw: string): string {
+  return raw.replace(/["\\]/g, "").replace(/\s+/g, " ").trim().slice(0, 100);
+}
+
+/**
+ * An author's newest arXiv papers, by exact name (arXiv's au:"First Last").
+ * arXiv has no author ids in its API, so two people with the same name share
+ * one list. Throws if arXiv can't be reached.
+ */
+export async function loadAuthorPapers(name: string, max = 50): Promise<{ total: number; papers: ResearchPaper[] }> {
+  const { total, entries } = await queryArxiv(
+    {
+      search_query: `au:"${name}"`,
+      start: "0",
+      max_results: String(max),
       sortBy: "submittedDate",
       sortOrder: "descending",
-    });
-    return { status: "ok", papers: entries.map(toPaper), total };
-  } catch (error) {
-    console.error("Failed to load daily papers from arXiv", error);
-    return { status: "error", papers: [], total: 0 };
-  }
+    },
+    3600,
+  );
+  return { total, papers: entries.map(toPaper) };
 }
 
 /* ── One paper (the /papers/<id> page) ─────────────────────────────────── */
@@ -218,6 +212,8 @@ export type PaperDetail = {
   abstract: string | null;
   /** First version (ISO) */
   publishedAt: string;
+  /** YYYY-MM-DD of the arXiv listing it was announced in */
+  listingDay: string;
   /** Latest version (ISO), when it differs from the first */
   updatedAt: string | null;
   primaryCategory: string;
@@ -244,6 +240,7 @@ export async function loadPaper(id: string): Promise<PaperDetail | null> {
     authors: e.authors,
     abstract: e.abstract || null,
     publishedAt: new Date(e.published).toISOString(),
+    listingDay: listingDayOf(e.published),
     updatedAt: e.updated && e.updated !== e.published ? new Date(e.updated).toISOString() : null,
     primaryCategory: e.primaryCategory,
     categories: e.categories,
@@ -253,6 +250,6 @@ export async function loadPaper(id: string): Promise<PaperDetail | null> {
     arxivUrl: `https://arxiv.org/abs/${e.id}`,
     pdfUrl: `https://arxiv.org/pdf/${e.id}`,
     htmlUrl: `https://arxiv.org/html/${e.id}`,
-    topics: openValsTopics(e.title),
+    topics: openValsTopics(e.title, e.abstract),
   };
 }

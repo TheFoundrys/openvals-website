@@ -2,7 +2,8 @@
 
 import { useId, useRef, useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2, Mail, X } from "lucide-react";
-import { subscribeToBlog } from "@/lib/blogSubscribe";
+import { PAPERS_PREFERENCES_ENABLED, subscribeToBlog, type PaperPreferences } from "@/lib/blogSubscribe";
+import { ARXIV_SUBJECTS, OPENVALS_TOPICS } from "@/app/papers/papersTopics";
 import styles from "./SubscribeDialog.module.css";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "done"; message: string } | { kind: "error"; message: string };
@@ -11,16 +12,26 @@ type Status = { kind: "idle" } | { kind: "sending" } | { kind: "done"; message: 
  * A "Subscribe" button that opens a modal form posting to the blog
  * subscriptions API. Name, Email, Company and Role are required in the form;
  * `website` is the hidden spam trap and is always sent empty.
+ *
+ * `list="papers"` (Daily Papers) adds personal picks: arXiv subjects, OpenVals
+ * topics and daily or weekly, once PAPERS_PREFERENCES_ENABLED is on.
  */
 export default function SubscribeButton({
   label = "Subscribe",
   className,
   showIcon = false,
+  list = "blog",
+  author,
 }: {
   label?: string;
   className?: string;
   showIcon?: boolean;
+  list?: "blog" | "papers" | "author";
+  /** With list "author": who to follow */
+  author?: string;
 }) {
+  const personalized = list === "papers" && PAPERS_PREFERENCES_ENABLED;
+  const following = list === "author" && Boolean(author);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const ids = useId();
@@ -36,6 +47,13 @@ export default function SubscribeButton({
     const form = e.currentTarget;
     const data = new FormData(form);
     const field = (key: string) => String(data.get(key) ?? "").trim();
+    const preferences: PaperPreferences | undefined = personalized
+      ? {
+          subjects: data.getAll("subjects").map(String),
+          topics: data.getAll("topics").map(String),
+          frequency: data.get("frequency") === "weekly" ? "weekly" : "daily",
+        }
+      : undefined;
     setStatus({ kind: "sending" });
     const result = await subscribeToBlog({
       name: field("name"),
@@ -43,6 +61,8 @@ export default function SubscribeButton({
       company: field("company"),
       role: field("role"),
       website: String(data.get("website") ?? ""),
+      ...(preferences ? { list: "papers" as const, preferences } : {}),
+      ...(following ? { list: "author" as const, author } : {}),
     });
     if (result.ok) {
       form.reset();
@@ -71,7 +91,11 @@ export default function SubscribeButton({
         <div className={styles.panel}>
           <div className={styles.panelHead}>
             <h2 id={`${ids}-title`} className={styles.heading}>
-              Subscribe to the OpenVals blog
+              {following
+                ? `Follow ${author}`
+                : personalized
+                  ? "Subscribe to Daily Papers"
+                  : "Subscribe to the OpenVals blog"}
             </h2>
             <button type="button" className={styles.closeBtn} onClick={close} aria-label="Close">
               <X size={18} aria-hidden="true" />
@@ -90,7 +114,11 @@ export default function SubscribeButton({
           ) : (
             <form className={styles.form} onSubmit={onSubmit}>
               <p className={styles.intro}>
-                Get new OpenVals blog posts on AI assurance, validation and security by email.
+                {following
+                  ? `Get an email when ${author} posts a new paper on arXiv.`
+                  : personalized
+                  ? "Get the arXiv papers you care about by email. Pick subjects and topics, or leave them empty for all of them."
+                  : "Get new OpenVals blog posts on AI assurance, validation and security by email."}
               </p>
 
               <div className={styles.row}>
@@ -123,6 +151,50 @@ export default function SubscribeButton({
                 </label>
               </div>
 
+              {personalized && (
+                <>
+                  <fieldset className={styles.choiceGroup}>
+                    <legend className={styles.fieldLabel}>arXiv subjects</legend>
+                    <div className={styles.choices}>
+                      {ARXIV_SUBJECTS.map((s) => (
+                        <label key={s.code} className={styles.choice}>
+                          <input type="checkbox" name="subjects" value={s.code} className={styles.choiceInput} />
+                          <span>
+                            {s.name} <span className={styles.choiceCode}>({s.code})</span>
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+
+                  <fieldset className={styles.choiceGroup}>
+                    <legend className={styles.fieldLabel}>OpenVals topics</legend>
+                    <div className={styles.choices}>
+                      {OPENVALS_TOPICS.map((t) => (
+                        <label key={t.label} className={styles.choice}>
+                          <input type="checkbox" name="topics" value={t.label} className={styles.choiceInput} />
+                          <span>{t.label}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+
+                  <fieldset className={styles.choiceGroup}>
+                    <legend className={styles.fieldLabel}>How often</legend>
+                    <div className={styles.choicesInline}>
+                      <label className={styles.choice}>
+                        <input type="radio" name="frequency" value="daily" defaultChecked className={styles.choiceInput} />
+                        <span>Daily, with each arXiv listing</span>
+                      </label>
+                      <label className={styles.choice}>
+                        <input type="radio" name="frequency" value="weekly" className={styles.choiceInput} />
+                        <span>Weekly digest</span>
+                      </label>
+                    </div>
+                  </fieldset>
+                </>
+              )}
+
               {/* Spam trap: hidden from people, always sent empty */}
               <input
                 name="website"
@@ -142,10 +214,10 @@ export default function SubscribeButton({
               <button type="submit" className={styles.submitBtn} disabled={status.kind === "sending"}>
                 {status.kind === "sending" ? (
                   <>
-                    <Loader2 size={16} className={styles.spin} aria-hidden="true" /> Subscribing…
+                    <Loader2 size={16} className={styles.spin} aria-hidden="true" /> {following ? "Following…" : "Subscribing…"}
                   </>
                 ) : (
-                  "Subscribe"
+                  following ? "Follow" : "Subscribe"
                 )}
               </button>
               <p className={styles.note}>Unsubscribe any time from the link in each email.</p>

@@ -180,13 +180,10 @@
 }
 
 .byline {
-  display: flex;
-  align-items: center;
   margin: 0;
   font-size: 16px;
   line-height: 24px;
   color: var(--text-muted);
-  white-space: nowrap;
 }
 
 @media (min-width: 1280px) {
@@ -778,11 +775,56 @@ a.cardTag:hover {
 }
 
 /* ── OPENVALS TOPIC FILTERS (above the grid) ── */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: -12px 0 24px;
+}
+
 .topicBar {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  margin: -12px 0 24px;
+}
+
+.listingSummary {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px !important;
+  color: var(--text-muted);
+}
+
+.listingWarning {
+  color: #b45309;
+}
+
+:global(html.dark) .listingWarning {
+  color: #fbbf24;
+}
+
+.subjectSelect {
+  height: 32px;
+  max-width: 100%;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.filterLabel {
+  min-width: 56px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .topicChip {
@@ -822,10 +864,13 @@ a.cardTag:hover {
 
 /* Phones: one scrollable row instead of several wrapped rows */
 @media (max-width: 479px) {
+  .filters {
+    margin: -16px calc(-1 * var(--container-padding)) 20px;
+  }
+
   .topicBar {
     flex-wrap: nowrap;
     overflow-x: auto;
-    margin: -16px calc(-1 * var(--container-padding)) 20px;
     padding: 0 var(--container-padding) 4px;
     scrollbar-width: none;
   }
@@ -834,8 +879,22 @@ a.cardTag:hover {
     display: none;
   }
 
-  .topicChip {
+  .topicChip,
+  .filterLabel {
     flex-shrink: 0;
+  }
+
+  .filterLabel {
+    min-width: 0;
+  }
+
+  .subjectSelect {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .listingSummary {
+    padding: 0 var(--container-padding);
   }
 }
 
@@ -1062,4 +1121,16 @@ a.cardTag:hover {
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
   text-align: center;
+}
+
+/* Author names on a paper page link to the author's papers */
+.paperAuthorLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+
+.paperAuthorLink:hover {
+  text-decoration-color: currentColor;
 }

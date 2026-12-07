@@ -1,4 +1,5 @@
 import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { shortSummary } from "@/lib/feedSummary";
 import { loadBlogItems } from "../blogItems";
 
 /**
@@ -10,19 +11,6 @@ import { loadBlogItems } from "../blogItems";
  * LinkedIn or X redirect from that page to the original.
  */
 export const revalidate = 60;
-
-const FEED_SUMMARY_MAX = 300;
-
-/** First one or two sentences, capped for an email preview */
-function shortSummary(text: string): string {
-  const sentences = text.replace(/…$/, "").match(/[^.!?]+[.!?]+["”’)]?/g);
-  let out = sentences ? sentences.slice(0, 2).join("").trim() : text.trim();
-  if (out.length > FEED_SUMMARY_MAX) {
-    const cut = out.slice(0, FEED_SUMMARY_MAX);
-    out = `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,.;:\s]+$/, "")}…`;
-  }
-  return out;
-}
 
 export async function GET() {
   const posts = await loadBlogItems();

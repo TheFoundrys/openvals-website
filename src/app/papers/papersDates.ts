@@ -71,11 +71,6 @@ export function shiftKey(key: string, period: Period, n: number): string {
   return toDay(d).slice(0, 7);
 }
 
-/** Today's period key in UTC */
-export function todayKey(period: Period): string {
-  return periodKey(new Date().toISOString().slice(0, 10), period);
-}
-
 /* ── URL segments ───────────────────────────────────────────────────── */
 
 export function isoWeekSegment(monday: string): string {
@@ -142,4 +137,102 @@ export function periodTitle(key: string, period: Period): string {
   if (period === "day") return formatLongDay(key);
   if (period === "month") return `${MONTHS_LONG[Number(key.slice(5, 7)) - 1]} ${year}`;
   return `week of ${formatLongDay(key)}`;
+}
+
+/* ── arXiv announcement calendar ───────────────────────────────────────
+   arXiv dates its listings by announcement, not submission
+   (info.arxiv.org/help/availability.html, times US Eastern):
+     Mon 14:00 – Tue 14:00  → announced Tue 20:00 → listing dated Wed
+     Tue 14:00 – Wed 14:00  → Wed 20:00 → Thu
+     Wed 14:00 – Thu 14:00  → Thu 20:00 → Fri
+     Thu 14:00 – Fri 14:00  → Sun 20:00 → Mon
+     Fri 14:00 – Mon 14:00  → Mon 20:00 → Tue
+   No listings on Saturday or Sunday. On a holiday arXiv skips that day's
+   announcement and its submissions roll into the next one.            */
+
+/** Days arXiv defers the evening announcement (from availability.html) */
+const ARXIV_HOLIDAYS = new Set([
+  "2026-01-01", "2026-01-19", "2026-06-19", "2026-07-03", "2026-09-07",
+  "2026-10-12", "2026-11-11", "2026-11-26", "2026-12-25",
+]);
+
+const isWeekday = (day: string) => {
+  const w = parseDay(day).getUTCDay();
+  return w >= 1 && w <= 5;
+};
+/** Weekdays whose 14:00 ET cutoff closes a batch */
+const isCutoffDay = (day: string) => isWeekday(day) && !ARXIV_HOLIDAYS.has(day);
+
+function prevWeekday(day: string): string {
+  let d = addDays(day, -1);
+  while (!isWeekday(d)) d = addDays(d, -1);
+  return d;
+}
+
+function nextWeekday(day: string): string {
+  let d = addDays(day, 1);
+  while (!isWeekday(d)) d = addDays(d, 1);
+  return d;
+}
+
+function prevCutoffDay(day: string): string {
+  let d = addDays(day, -1);
+  while (!isCutoffDay(d)) d = addDays(d, -1);
+  return d;
+}
+
+/** Hours US Eastern is from UTC on `day` (-5 in winter, -4 in summer) */
+function easternOffset(day: string): number {
+  const name =
+    new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", timeZoneName: "shortOffset" })
+      .formatToParts(new Date(`${day}T12:00:00Z`))
+      .find((p) => p.type === "timeZoneName")?.value ?? "GMT-5";
+  return Number(name.replace("GMT", "")) || -5;
+}
+
+/** 14:00 US Eastern on `day`, as a UTC instant */
+function cutoffInstant(day: string): Date {
+  const [y, m, d] = day.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d, 14 - easternOffset(day)));
+}
+
+/** YYYY-MM-DD in US Eastern of instant `t`, shifted by `hours` */
+function easternDay(t: Date, hours = 0): string {
+  const utcDay = t.toISOString().slice(0, 10);
+  return new Date(t.getTime() + (easternOffset(utcDay) + hours) * 3_600_000).toISOString().slice(0, 10);
+}
+
+/** Whether arXiv publishes a listing dated `day` */
+export function isListingDay(day: string): boolean {
+  return isWeekday(day) && isCutoffDay(prevWeekday(day));
+}
+
+/** Submissions in [from, to) make up the listing dated `day` */
+export function listingWindow(day: string): { from: Date; to: Date } {
+  const cutoff = prevWeekday(day);
+  return { from: cutoffInstant(prevCutoffDay(cutoff)), to: cutoffInstant(cutoff) };
+}
+
+/** The listing a paper first appeared in, from its submission time */
+export function listingDayOf(submitted: string | Date): string {
+  const t = new Date(submitted);
+  let c = easternDay(t);
+  while (!isCutoffDay(c) || t >= cutoffInstant(c)) c = addDays(c, 1);
+  return nextWeekday(c);
+}
+
+/** The newest listing already announced (they go out at 20:00 US Eastern) */
+export function latestListingDay(now = new Date()): string {
+  let d = easternDay(now, 4);
+  while (!isListingDay(d)) d = addDays(d, -1);
+  return d;
+}
+
+/** The listing `n` listings before (negative) or after (positive) `day` */
+export function stepListingDay(day: string, n: number): string {
+  let d = day;
+  for (let i = 0; i < Math.abs(n); i++) {
+    do d = addDays(d, Math.sign(n)); while (!isListingDay(d));
+  }
+  return d;
 }

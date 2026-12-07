@@ -5,58 +5,120 @@ import { absoluteUrl } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structuredData";
 import SubscribeButton from "@/components/SubscribeDialog";
 import PapersBrowser from "./PapersBrowser";
-import { loadDailyPapers, PAGE_SIZE } from "./papersSource";
-import { keyStartDay, periodHref, periodKey, periodTitle, shiftKey, todayKey, type Period } from "./papersDates";
+import { loadListingPeriod, LISTING_PAGE_SIZE, type ListingFilters } from "./papersListing";
+import { OPENVALS_TOPICS, type OpenValsTopic } from "./papersTopics";
+import {
+  isListingDay,
+  keyStartDay,
+  latestListingDay,
+  periodHref,
+  periodKey,
+  periodTitle,
+  shiftKey,
+  stepListingDay,
+  type Period,
+} from "./papersDates";
 import styles from "./papers.module.css";
 
+export type SearchParams = Record<string, string | string[] | undefined>;
+
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
+
+/** ?subject=cs.CR&topic=Safety&q=…&page=2 → validated filters and page */
+function readParams(sp: SearchParams): { filters: ListingFilters; page: number } {
+  const subject = one(sp.subject);
+  const topic = one(sp.topic);
+  return {
+    filters: {
+      subject: /^cs\.[A-Z]{2}$/.test(subject) ? subject : null,
+      topic: OPENVALS_TOPICS.some((t) => t.label === topic) ? (topic as OpenValsTopic) : null,
+      q: one(sp.q).trim().slice(0, 250),
+    },
+    page: Math.max(1, Math.floor(Number(one(sp.page))) || 1),
+  };
+}
+
+/** A period URL with the filters (and page) kept in its query string */
+function withQuery(path: string, filters: ListingFilters, page = 1): string {
+  const qs = new URLSearchParams();
+  if (filters.subject) qs.set("subject", filters.subject);
+  if (filters.topic) qs.set("topic", filters.topic);
+  if (filters.q) qs.set("q", filters.q);
+  if (page > 1) qs.set("page", String(page));
+  const str = qs.toString();
+  return str ? `${path}?${str}` : path;
+}
+
 /**
- * Daily Papers for one day, ISO week or month: that period's arXiv papers,
- * most upvoted first (see papersSource.ts). `periodKeyValue` is the period key
- * (see papersDates.ts); null means the newest day, as on huggingface.co/papers.
+ * Daily Papers for one day, ISO week or month: arXiv's Computer Science
+ * listings, every new and cross-listed paper (see papersListing.ts).
+ * `periodKeyValue` is the period key (see papersDates.ts); null means arXiv's
+ * newest listing, as on arxiv.org/list/cs/new. Subject, topic, search and page
+ * come from the query string and are applied to the whole period.
  */
 export default async function PapersView({
   period,
   periodKeyValue,
-  page = 1,
+  searchParams = {},
 }: {
   period: Period;
   periodKeyValue: string | null;
-  page?: number;
+  searchParams?: SearchParams;
 }) {
-  const { status, papers, total } = await loadDailyPapers(period, periodKeyValue, page);
-  const today = todayKey(period);
-  const currentKey = periodKeyValue ?? (papers[0] ? periodKey(papers[0].day, period) : today);
+  const { filters, page } = readParams(searchParams);
+  const latest = latestListingDay();
+  const today = periodKey(latest, period);
+  const currentKey = periodKeyValue ?? today;
+  const result = await loadListingPeriod(period, currentKey, latest, filters, page);
+  const { status, papers, total } = result;
 
-  /* Previous / Next step one day, week or month, like Hugging Face; Next
-     stops at the current period. */
-  const olderKey = shiftKey(currentKey, period, -1);
-  const nextKey = shiftKey(currentKey, period, 1);
+  /* Previous / Next step one listing (arXiv has none on weekends or
+     holidays), week or month; Next stops at the newest listing. Filters
+     carry over. */
+  const olderKey = period === "day" ? stepListingDay(currentKey, -1) : shiftKey(currentKey, period, -1);
+  const nextKey = period === "day" ? stepListingDay(currentKey, 1) : shiftKey(currentKey, period, 1);
   const newerKey = nextKey <= today ? nextKey : undefined;
+  const noListing = period === "day" && !isListingDay(currentKey);
 
   /* Switching tabs keeps you on the same stretch of time */
-  const inPeriod = papers.filter((p) => periodKey(p.day, period) === currentKey);
   const anchorDay = period === "day" ? currentKey : keyStartDay(currentKey, period);
   const tabHrefs: Record<Period, string> = {
-    day: periodHref(periodKey(anchorDay, "day"), "day"),
-    week: periodHref(periodKey(anchorDay, "week"), "week"),
-    month: periodHref(periodKey(anchorDay, "month"), "month"),
+    day: withQuery(periodHref(periodKey(anchorDay, "day"), "day"), filters),
+    week: withQuery(periodHref(periodKey(anchorDay, "week"), "week"), filters),
+    month: withQuery(periodHref(periodKey(anchorDay, "month"), "month"), filters),
   };
 
-  const path = periodKeyValue ? periodHref(currentKey, period) : "/papers";
+  const base = periodHref(currentKey, period);
+  const path = periodKeyValue ? base : "/papers";
+  const href = (f: Partial<ListingFilters>, n = 1) => withQuery(base, { ...filters, ...f }, n);
 
-  /* Big weeks and months come in pages of PAGE_SIZE (?page=2, …) */
-  const pageHref = (n: number) => `${periodHref(currentKey, period)}${n > 1 ? `?page=${n}` : ""}`;
-  const first = (page - 1) * PAGE_SIZE + 1;
+  /* Pages of LISTING_PAGE_SIZE (?page=2, …) */
+  const first = (page - 1) * LISTING_PAGE_SIZE + 1;
   const pager =
-    total > PAGE_SIZE
+    total > LISTING_PAGE_SIZE
       ? {
           from: first,
           to: Math.min(first + papers.length - 1, total),
           total,
-          prevHref: page > 1 ? pageHref(page - 1) : null,
-          nextHref: page * PAGE_SIZE < total ? pageHref(page + 1) : null,
+          prevHref: page > 1 ? href({}, page - 1) : null,
+          nextHref: page * LISTING_PAGE_SIZE < total ? href({}, page + 1) : null,
         }
       : null;
+
+  const filterBar = {
+    filters,
+    listed: result.listed,
+    total,
+    searchAction: base,
+    subjects: result.subjects.map((s) => ({ ...s, href: href({ subject: s.code }) })),
+    allSubjectsHref: href({ subject: null }),
+    topics: result.topics.map((t) => ({ ...t, href: href({ topic: filters.topic === t.label ? null : t.label }) })),
+    allTopicsHref: href({ topic: null }),
+    clearSearchHref: href({ q: "" }),
+    clearAllHref: base,
+    missingDays: result.missingDays,
+  };
+
   const jsonLd = [
     breadcrumbJsonLd([
       { name: "Home", path: "/" },
@@ -69,8 +131,8 @@ export default async function PapersView({
       url: absoluteUrl(path),
       mainEntity: {
         "@type": "ItemList",
-        numberOfItems: inPeriod.length,
-        itemListElement: inPeriod.map((paper, index) => ({
+        numberOfItems: total,
+        itemListElement: papers.slice(0, 50).map((paper, index) => ({
           "@type": "ListItem",
           position: index + 1,
           url: absoluteUrl(`/papers/${paper.id}`),
@@ -92,7 +154,7 @@ export default async function PapersView({
             <span className={styles.subscribeTextLong}>Get new papers in your email inbox</span>
             <span className={styles.subscribeTextShort}>New papers by email</span>
           </span>
-          <SubscribeButton className={styles.subscribeBtn} />
+          <SubscribeButton className={styles.subscribeBtn} list="papers" />
         </div>
         <div className={styles.container}>
           <PapersBrowser
@@ -100,10 +162,12 @@ export default async function PapersView({
             status={status}
             period={period}
             currentKey={currentKey}
-            olderHref={periodHref(olderKey, period)}
-            newerHref={newerKey ? periodHref(newerKey, period) : null}
+            olderHref={withQuery(periodHref(olderKey, period), filters)}
+            newerHref={newerKey ? withQuery(periodHref(newerKey, period), filters) : null}
             tabHrefs={tabHrefs}
             pager={pager}
+            noListing={noListing}
+            filterBar={filterBar}
           />
         </div>
       </main>
