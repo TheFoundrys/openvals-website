@@ -47,16 +47,14 @@
   color: var(--accent);
   padding: 5px 14px;
   border-radius: 9999px;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   margin-bottom: 20px;
   letter-spacing: 0.02em;
 }
 
 .heroTitle {
-  font-size: clamp(34px, 5.5vw, 56px);
-  font-weight: 500;
-  line-height: 1.15;
+  font: var(--font-heading-xxlarge);
   letter-spacing: -0.02em;
   margin-bottom: 18px;
   color: var(--text-main);
@@ -69,7 +67,7 @@
 }
 
 .heroDescription {
-  font-size: clamp(16px, 2vw, 19px);
+  font-size: var(--font-size-body-large);
   color: var(--text-muted);
   max-width: 680px;
   margin: 0 auto 36px;
@@ -97,7 +95,7 @@
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 13.5px;
+  font-size: var(--font-size-body-medium);
   color: #00d4ff;
   overflow-x: auto;
   white-space: nowrap;
@@ -114,7 +112,7 @@
   color: var(--text-main);
   padding: 6px 12px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   cursor: pointer;
   display: inline-flex;
@@ -170,7 +168,7 @@
   border: none;
   outline: none;
   color: var(--text-main);
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   width: 100%;
 }
 
@@ -187,7 +185,7 @@
   color: var(--text-muted);
   padding: 7px 14px;
   border-radius: 9999px;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -264,18 +262,16 @@
 }
 
 .docTitle {
-  font-size: 19px;
-  font-weight: 500;
+  font: var(--font-heading-medium);
   color: var(--text-main);
   margin-bottom: 10px;
-  line-height: 1.3;
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
 .docDescription {
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-muted);
   line-height: 1.55;
   margin-bottom: 20px;
@@ -310,7 +306,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--accent);
   transition: transform 0.15s ease;
@@ -343,14 +339,13 @@
 }
 
 .ctaTitle {
-  font-size: 24px;
-  font-weight: 500;
+  font: var(--font-heading-large);
   color: var(--text-main);
   margin-bottom: 8px;
 }
 
 .ctaDesc {
-  font-size: 15px;
+  font-size: var(--font-size-body-large);
   color: var(--text-muted);
   max-width: 580px;
 }
@@ -362,7 +357,7 @@
   background: var(--accent);
   color: #050505 !important;
   font-weight: 500;
-  font-size: 15px;
+  font-size: var(--font-size-body-medium);
   padding: 12px 24px;
   border-radius: 9px;
   text-decoration: none;
@@ -389,7 +384,7 @@
   color: var(--text-main);
   padding: 8px 16px;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   cursor: pointer;
 }
@@ -433,23 +428,19 @@
 }
 
 .titleIcon {
-  font-size: 28px;
-  line-height: 1;
+  font: var(--font-heading-xlarge);
 }
 
 .pageTitle {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
-  font-weight: 500;
+  font: var(--font-heading-xxlarge);
   letter-spacing: -0.02em;
   color: var(--text-main);
-  line-height: 1.2;
 }
 
 .subtitle {
   margin: 0 0 24px;
-  font-size: var(--text-base);
+  font-size: var(--font-size-body-large);
   line-height: var(--leading-normal);
   color: var(--text-muted);
 }
@@ -491,7 +482,7 @@
   background: transparent;
   color: var(--text-main);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--font-size-body-medium);
   line-height: 1.3;
 }
 
@@ -534,7 +525,7 @@
 
 .sectionHeader {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -607,11 +598,8 @@
 
 .itemTitle {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: 15.5px;
-  font-weight: 500;
+  font: var(--font-heading-small);
   color: var(--text-main);
-  line-height: 1.3;
   letter-spacing: -0.01em;
 }
 
@@ -619,7 +607,7 @@
   margin: 0;
   padding-left: 22px;
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: var(--font-size-body-medium);
   font-weight: 400;
   line-height: 1.5;
   color: var(--text-muted);

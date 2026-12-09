@@ -156,7 +156,7 @@ export default function AIEngineeringAnalyticsPage() {
               variants={STAGGER} 
               style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto" }}
             >
-              <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-large)", marginBottom: "24px" }}>Build the Future with Us.</motion.h2>
+              <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-medium)", marginBottom: "24px" }}>Build the Future with Us.</motion.h2>
               <motion.p variants={FADE_UP} style={{ color: "var(--text-muted)", marginBottom: "40px", fontSize: "var(--font-size-body-large)" }}>
                 Combine engineering excellence with data-driven intelligence to transform your business.
               </motion.p>

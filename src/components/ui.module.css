@@ -4316,7 +4316,7 @@
 
 /* ── Main Headline ── */
 .heroMainHeadline {
-  font: var(--font-display-medium);
+  font: var(--font-display-large);
   letter-spacing: -0.02em;
   margin: 0 0 clamp(10px, 1.5vh, 14px) 0;
   width: 100%;
@@ -5561,7 +5561,6 @@
 
   .heroMainHeadline {
     text-align: left !important;
-    font: var(--font-heading-xlarge) !important;
     letter-spacing: -0.02em !important;
     margin: 0 0 14px 0 !important;
   }
@@ -5746,7 +5745,6 @@
 
   .heroMainHeadline {
     text-align: left;
-    font: var(--font-heading-large);
     letter-spacing: -0.02em;
   }
 
@@ -5967,7 +5965,6 @@
   }
 
   .heroMainHeadline {
-    font: var(--font-heading-medium);
     text-align: left;
   }
 

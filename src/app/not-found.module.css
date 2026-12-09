@@ -56,9 +56,7 @@
 }
 
 .code404 {
-  font-size: clamp(5.5rem, 16vw, 9.5rem);
-  font-weight: 500;
-  line-height: 0.92;
+  font: var(--font-display-large);
   letter-spacing: -0.06em;
   margin: 0;
   background: linear-gradient(135deg, var(--text-main) 0%, #2563eb 45%, #0ea5e9 100%);
@@ -99,15 +97,13 @@
 }
 
 .title {
-  font-size: clamp(1.5rem, 3vw, 2.125rem);
-  font-weight: 500;
-  line-height: 1.2;
+  font: var(--font-heading-xxlarge);
   margin: 0 0 14px;
   max-width: 22ch;
 }
 
 .subtitle {
-  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  font-size: var(--font-size-body-large);
   line-height: 1.65;
   color: var(--text-muted);
   margin: 0 0 22px;
@@ -123,7 +119,7 @@
   border: 1px dashed rgba(37, 99, 235, 0.35);
   background: var(--secondary-bg);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-main);
   margin-bottom: 28px;
   max-width: 100%;
@@ -151,7 +147,7 @@
   gap: 8px;
   padding: 13px 22px;
   border-radius: 10px;
-  font-size: 15px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   text-decoration: none;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
@@ -181,7 +177,7 @@
 }
 
 .quip {
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-muted);
   min-height: 1.4em;
   font-style: italic;
@@ -208,7 +204,7 @@
   padding: 10px 14px;
   border-bottom: 1px solid var(--border);
   background: var(--secondary-bg);
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   color: var(--text-muted);
 }
 
@@ -236,7 +232,7 @@
 .terminalBody {
   padding: 16px 16px 14px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   line-height: 1.55;
   color: var(--text-muted);
   max-height: 220px;
@@ -316,7 +312,7 @@
 }
 
 .metricValue {
-  font-size: 1.25rem;
+  font-size: var(--font-size-heading-medium);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--text-main);
@@ -344,7 +340,7 @@
 }
 
 .radarTitle {
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--text-muted);
@@ -377,7 +373,7 @@
   border: none;
   background: transparent;
   color: #2563eb;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   cursor: pointer;
   padding: 0;
@@ -403,9 +399,7 @@
 
 .gameSpotlightTitle {
   margin: 0 0 10px;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 500;
-  line-height: 1.15;
+  font: var(--font-display-medium);
   letter-spacing: -0.03em;
   background: linear-gradient(120deg, var(--text-main) 0%, #2563eb 55%, #0ea5e9 100%);
   -webkit-background-clip: text;
@@ -415,7 +409,7 @@
 
 .gameSpotlightDesc {
   margin: 0;
-  font-size: clamp(15px, 1.6vw, 17px);
+  font-size: var(--font-size-body-large);
   line-height: 1.6;
   color: var(--text-muted);
 }
@@ -467,7 +461,7 @@
 }
 
 .gameTitleFeatured {
-  font-size: 17px;
+  font: var(--font-heading-small);
   color: #2563eb;
 }
 
@@ -488,26 +482,25 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
-  font-weight: 500;
+  font: var(--font-heading-xsmall);
   color: var(--text-main);
 }
 
 .gameMeta {
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .gameIdle p {
   margin: 0 0 10px;
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   line-height: 1.55;
   color: var(--text-muted);
 }
 
 .gameHint {
-  font-size: 12px !important;
+  font-size: var(--font-size-body-small) !important;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -522,7 +515,7 @@
   border: 1px solid #2563eb;
   background: #2563eb;
   color: #fff;
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -534,7 +527,7 @@
   margin-left: auto;
   margin-right: auto;
   padding: 14px 22px;
-  font-size: 15px;
+  font-size: var(--font-size-body-medium);
   display: flex;
 }
 
@@ -557,7 +550,7 @@
 }
 
 .gameScoreRow {
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--text-main);
 }
@@ -587,7 +580,7 @@
 
 .gameRouteDisplay code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: clamp(14px, 2.5vw, 17px);
+  font-size: var(--font-size-body-large);
   color: var(--text-main);
   word-break: break-all;
 }
@@ -605,7 +598,7 @@
 .gamePrompt,
 .gameFeedback {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   text-align: center;
   color: var(--text-muted);
 }
@@ -629,7 +622,7 @@
   gap: 8px;
   padding: 12px 10px;
   border-radius: 10px;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   cursor: pointer;
   border: 1px solid var(--border);
@@ -671,21 +664,21 @@
 
 .gameEndScore {
   margin: 0;
-  font-size: 2rem;
+  font-size: var(--font-size-heading-xxlarge);
   font-weight: 500;
   color: var(--text-main);
 }
 
 .gameEndRank {
   margin: 4px 0 8px;
-  font-size: 1.125rem;
+  font-size: var(--font-size-body-large);
   font-weight: 500;
   color: #2563eb;
 }
 
 .gameEndDetail {
   margin: 0 0 16px;
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-muted);
   line-height: 1.5;
 }
@@ -704,7 +697,7 @@
   border-radius: 10px;
   border: 1px solid var(--border);
   color: var(--text-main) !important;
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   text-decoration: none;
 }

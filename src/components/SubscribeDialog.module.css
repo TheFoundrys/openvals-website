@@ -11,7 +11,7 @@
   border-radius: 8px;
   background: var(--card-bg);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--text-main);
   cursor: pointer;
@@ -56,9 +56,7 @@
 
 .heading {
   margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.3;
+  font: var(--font-heading-medium);
   color: var(--text-main);
 }
 
@@ -88,7 +86,7 @@
 
 .intro {
   margin: 0 0 4px;
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -114,11 +112,11 @@
   flex-direction: column;
   gap: 6px;
   min-width: 0;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
 }
 
 .fieldLabel {
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--text-main);
 }
@@ -137,7 +135,7 @@
   border-radius: 8px;
   background: var(--primary-bg);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-main);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -163,7 +161,7 @@
   border: 1px solid color-mix(in srgb, #dc2626 35%, transparent);
   border-radius: 8px;
   background: color-mix(in srgb, #dc2626 8%, var(--card-bg));
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   color: #dc2626;
 }
 
@@ -182,7 +180,7 @@
   border-radius: 8px;
   background: var(--text-main);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--primary-bg);
   cursor: pointer;
@@ -200,7 +198,7 @@
 
 .note {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   line-height: 1.4;
   text-align: center;
   color: var(--text-muted);
@@ -221,7 +219,7 @@
 
 .doneText {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--font-size-body-large);
   line-height: 1.5;
   color: var(--text-main);
 }
@@ -280,7 +278,7 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 13px !important;
+  font-size: var(--font-size-body-medium) !important;
   line-height: 1.4;
   color: var(--text-main);
   cursor: pointer;

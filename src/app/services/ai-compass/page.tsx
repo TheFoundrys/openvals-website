@@ -103,7 +103,7 @@ export default function AICompassPage() {
           <div className={styles.layoutShell}>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "80px", alignItems: "center" }}>
               <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={STAGGER}>
-                <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-large)", marginBottom: "32px", letterSpacing: "-0.01em" }}>
+                <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-medium)", marginBottom: "32px", letterSpacing: "-0.01em" }}>
                   What is AI Compass?
                 </motion.h2>
                 <motion.p variants={FADE_UP} style={{ fontSize: "var(--font-size-body-large)", color: "var(--text-muted)", lineHeight: 1.8, marginBottom: "24px" }}>

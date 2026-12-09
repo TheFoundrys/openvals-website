@@ -47,12 +47,12 @@ export default async function BlogIndex() {
         <div className="container" style={{ margin: "0 auto", padding: "0 var(--container-padding)" }}>
           <div style={{ marginBottom: "60px" }}>
             <h1 
-              style={{ fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 1.1, marginBottom: "24px" }}
+              style={{ font: "var(--font-heading-xxlarge)", marginBottom: "24px" }}
               className={styles.sectionTitleHighlighted}
             >
               OpenVals Research <br /><span style={{ color: "var(--accent)" }}>& Blog</span>.
             </h1>
-            <p style={{ color: "var(--text-muted)", fontSize: "18px", maxWidth: "600px" }}>
+            <p style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", maxWidth: "600px" }}>
               Deep-tech insights into AI reliability, prompt injection defense, and model validation.
             </p>
             <div style={{ marginTop: "24px" }}>
@@ -86,9 +86,9 @@ export default async function BlogIndex() {
                 </div>
 
                 <div style={{ padding: "clamp(20px, 4vw, 32px)", flexGrow: 1, display: "flex", flexDirection: "column" }}>
-                  <h3 style={{ fontSize: "24px", fontWeight: 500, marginBottom: "16px", lineHeight: 1.3 }}>{post.title}</h3>
+                  <h2 style={{ font: "var(--font-heading-large)", marginBottom: "16px" }}>{post.title}</h2>
                   <div style={{ marginTop: "auto" }}>
-                    <p style={{ fontSize: "14px", color: "var(--text-muted)", marginBottom: "20px" }}>
+                    <p style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)", marginBottom: "20px" }}>
                       {new Date(post.publishedAt).toLocaleDateString("en-US", {
                         year: "numeric",
                         month: "long",
@@ -96,10 +96,10 @@ export default async function BlogIndex() {
                       })}
                     </p>
                     <div style={{ display: "flex", alignItems: "center", gap: "12px", borderTop: "1px solid var(--border)", paddingTop: "20px" }}>
-                      <div style={{ width: "32px", height: "32px", borderRadius: "50%", overflow: "hidden", background: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "500", fontSize: "12px", color: "#fff" }}>
+                      <div style={{ width: "32px", height: "32px", borderRadius: "50%", overflow: "hidden", background: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "500", fontSize: "var(--font-size-body-small)", color: "#fff" }}>
                         {post.author?.name?.charAt(0) || "O"}
                       </div>
-                      <span style={{ fontSize: "14px", fontWeight: 500 }}>{post.author?.name}</span>
+                      <span style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500 }}>{post.author?.name}</span>
                     </div>
                   </div>
                 </div>

@@ -132,7 +132,7 @@ export default function ServicesPage() {
               variants={STAGGER} 
               style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto" }}
             >
-              <motion.h2 variants={FADE_UP} className={styles.sectionTitleHighlighted} style={{ font: "var(--font-display-large)", marginBottom: "24px" }}>Ready to Validate?</motion.h2>
+              <motion.h2 variants={FADE_UP} className={styles.sectionTitleHighlighted} style={{ font: "var(--font-display-medium)", marginBottom: "24px" }}>Ready to Validate?</motion.h2>
               <motion.p variants={FADE_UP} style={{ color: "var(--text-muted)", marginBottom: "40px", fontSize: "var(--font-size-body-large)" }}>
                 Get a comprehensive audit of your AI model&apos;s safety, security, and performance.
               </motion.p>

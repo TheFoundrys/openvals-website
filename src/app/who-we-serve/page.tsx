@@ -160,7 +160,7 @@ export default function WhoWeServePage() {
                   border: "1px solid rgba(0, 212, 255, 0.2)", 
                   padding: "6px 14px", 
                   borderRadius: "100px",
-                  fontSize: "13px",
+                  fontSize: "var(--font-size-body-medium)",
                   fontWeight: "500",
                   color: "var(--accent)",
                   marginBottom: "24px",
@@ -173,12 +173,12 @@ export default function WhoWeServePage() {
               
               <motion.h1 
                 variants={FADE_UP} 
-                style={{ fontSize: "clamp(42px, 6vw, 68px)", lineHeight: 1.1, marginBottom: "24px", fontWeight: "500" }}
+                style={{ font: "var(--font-display-large)", marginBottom: "24px" }}
                 className={styles.sectionTitleHighlighted}
               >
                 Trusted AI Validation for <span style={{ color: "var(--accent)" }}>Every Domain</span>.
               </motion.h1>
-              <motion.p variants={FADE_UP} style={{ fontSize: "clamp(18px, 1.8vw, 22px)", color: "var(--text-muted)", lineHeight: 1.6 }}>
+              <motion.p variants={FADE_UP} style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--text-muted)", lineHeight: 1.6 }}>
                 OpenVals empowers organizations across industries and engineering disciplines to achieve 
                 trustworthy AI operations, complete regulatory compliance, and immediate bottom-line ROI.
               </motion.p>
@@ -189,8 +189,7 @@ export default function WhoWeServePage() {
               <motion.h2 
                 variants={FADE_UP} 
                 style={{ 
-                  fontSize: "24px", 
-                  fontWeight: "500", 
+                  font: "var(--font-heading-large)", 
                   borderBottom: "1px solid var(--border)", 
                   paddingBottom: "16px",
                   marginBottom: "32px",
@@ -217,8 +216,7 @@ export default function WhoWeServePage() {
               <motion.h2 
                 variants={FADE_UP} 
                 style={{ 
-                  fontSize: "24px", 
-                  fontWeight: "500", 
+                  font: "var(--font-heading-large)", 
                   borderBottom: "1px solid var(--border)", 
                   paddingBottom: "16px",
                   marginBottom: "32px",
@@ -252,10 +250,10 @@ export default function WhoWeServePage() {
             variants={STAGGER} 
             style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto" }}
           >
-            <motion.h2 variants={FADE_UP} className={styles.sectionTitleHighlighted} style={{ fontSize: "clamp(32px, 5vw, 44px)", marginBottom: "20px", fontWeight: "500" }}>
+            <motion.h2 variants={FADE_UP} className={styles.sectionTitleHighlighted} style={{ font: "var(--font-display-medium)", marginBottom: "20px" }}>
               Ready to verify your model?
             </motion.h2>
-            <motion.p variants={FADE_UP} style={{ color: "var(--text-muted)", marginBottom: "36px", fontSize: "18px", lineHeight: "1.6" }}>
+            <motion.p variants={FADE_UP} style={{ color: "var(--text-muted)", marginBottom: "36px", fontSize: "var(--font-size-body-large)", lineHeight: "1.6" }}>
               Run comprehensive validation workflows today and achieve immediate trustworthiness and ROI reports.
             </motion.p>
             <motion.div variants={FADE_UP}>
@@ -302,10 +300,10 @@ function DomainCard({ domain }: { domain: DomainItem }) {
           }}>
             <domain.icon size={20} />
           </div>
-          <h3 style={{ fontSize: "18px", fontWeight: "500", letterSpacing: "-0.01em" }}>{domain.name}</h3>
+          <h3 style={{ font: "var(--font-heading-medium)", letterSpacing: "-0.01em" }}>{domain.name}</h3>
         </div>
         
-        <p style={{ color: "var(--text-muted)", marginBottom: "18px", fontSize: "14px", lineHeight: "1.5" }}>
+        <p style={{ color: "var(--text-muted)", marginBottom: "18px", fontSize: "var(--font-size-body-medium)", lineHeight: "1.5" }}>
           {domain.description}
         </p>
 
@@ -324,7 +322,7 @@ function DomainCard({ domain }: { domain: DomainItem }) {
             <span style={{ display: "flex", alignItems: "center", gap: "4px", fontSize: "var(--font-size-body-small)", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--accent)", fontWeight: "500" }}>
               <TrendingUp size={11} /> Expected ROI
             </span>
-            <p style={{ fontSize: "13px", fontWeight: "500", color: "var(--text-main)", marginTop: "1px" }}>
+            <p style={{ fontSize: "var(--font-size-body-medium)", fontWeight: "500", color: "var(--text-main)", marginTop: "1px" }}>
               {domain.roi}
             </p>
           </div>
@@ -332,7 +330,7 @@ function DomainCard({ domain }: { domain: DomainItem }) {
             <span style={{ display: "flex", alignItems: "center", gap: "4px", fontSize: "var(--font-size-body-small)", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--accent)", fontWeight: "500" }}>
               <ShieldCheck size={11} /> Trustworthy Outcome
             </span>
-            <p style={{ fontSize: "13px", color: "var(--text-muted)", marginTop: "1px", lineHeight: "1.4" }}>
+            <p style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)", marginTop: "1px", lineHeight: "1.4" }}>
               {domain.outcome}
             </p>
           </div>
@@ -345,7 +343,7 @@ function DomainCard({ domain }: { domain: DomainItem }) {
           display: "flex", 
           alignItems: "center", 
           gap: "6px", 
-          fontSize: "13px", 
+          fontSize: "var(--font-size-body-medium)", 
           fontWeight: "500", 
           color: "var(--accent)",
           textDecoration: "none",

@@ -723,10 +723,10 @@ export function FounderProofBand({ compact = false }: { compact?: boolean }) {
           aria-label="Vishwanath Akuthota"
         />
         <div style={{ minWidth: 0, marginTop: "-4px" }}>
-          <h3 style={{ margin: "0 0 8px", fontSize: compact ? "clamp(18px, 3.2vw, 23px)" : "clamp(24px, 4.5vw, 32px)", lineHeight: 1.15 }}>
+          <h3 style={{ margin: "0 0 8px", font: compact ? "var(--font-heading-large)" : "var(--font-heading-xlarge)" }}>
             Research, books, media, and IEEE publications behind the trust layer.
           </h3>
-          <Link href="/vishwanathakuthota" className={styles.textLink} style={{ color: "var(--accent)", fontWeight: 500, display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "14px" }}>
+          <Link href="/vishwanathakuthota" className={styles.textLink} style={{ color: "var(--accent)", fontWeight: 500, display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "var(--font-size-body-medium)" }}>
             View founder profile <ArrowRight size={16} />
           </Link>
         </div>
@@ -753,8 +753,8 @@ export function FounderProofBand({ compact = false }: { compact?: boolean }) {
                 justifyContent: "center",
               }}
             >
-              <div style={{ color: "var(--accent)", fontSize: compact ? "clamp(18px, 3.5vw, 24px)" : "30px", fontWeight: 500, lineHeight: 1 }}>{item.value}</div>
-              <p style={{ margin: "6px 0 0", color: "var(--text-muted)", fontSize: compact ? "var(--font-size-body-small)" : "12.5px", lineHeight: 1.35 }}>{item.label}</p>
+              <div style={{ color: "var(--accent)", fontSize: compact ? "var(--font-size-heading-large)" : "var(--font-size-heading-xlarge)", fontWeight: 500, lineHeight: 1 }}>{item.value}</div>
+              <p style={{ margin: "6px 0 0", color: "var(--text-muted)", fontSize: "var(--font-size-body-small)", lineHeight: 1.35 }}>{item.label}</p>
             </motion.div>
           ))}
         </motion.div>
@@ -774,7 +774,7 @@ export function FounderProofBand({ compact = false }: { compact?: boolean }) {
                   color: "var(--text-main)",
                   fontFamily: "var(--font-serif-main)",
                   fontWeight: 500,
-                  fontSize: compact ? "clamp(18px, 3.2vw, 23px)" : "clamp(22px, 4vw, 26px)",
+                  fontSize: "var(--font-size-heading-large)",
                   opacity: 0.9,
                   cursor: "default",
                   transition: "opacity 0.2s, transform 0.2s",
@@ -842,7 +842,7 @@ export function FounderProofBand({ compact = false }: { compact?: boolean }) {
               style={{
                 color: "var(--text-muted)",
                 fontWeight: 500,
-                fontSize: "12.5px",
+                fontSize: "var(--font-size-body-small)",
                 whiteSpace: "nowrap",
                 userSelect: "none",
               }}
@@ -861,10 +861,10 @@ export function EngagementPackages({ compact = false, featuredPackage }: { compa
     <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={STAGGER} style={{ width: "100%", minWidth: 0 }}>
       <motion.div variants={FADE_UP} style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "20px", marginBottom: "22px", flexWrap: "wrap" }}>
         <div>
-          <div style={{ color: "var(--accent)", fontSize: "var(--font-size-body)", fontWeight: 500, letterSpacing: 0 }}>
+          <div style={{ color: "var(--accent)", fontSize: "var(--font-size-body-large)", fontWeight: 500, letterSpacing: 0 }}>
             Engagement packages
           </div>
-          <h2 style={{ margin: "8px 0 0", fontSize: compact ? "clamp(22px, 4vw, 28px)" : "clamp(28px, 5vw, 42px)", lineHeight: 1.15 }}>
+          <h2 style={{ margin: "8px 0 0", font: "var(--font-display-medium)" }}>
             Start with the right level of AI assurance.
           </h2>
         </div>
@@ -902,23 +902,23 @@ export function EngagementPackages({ compact = false, featuredPackage }: { compa
             >
               <div style={{ display: "flex", justifyContent: "space-between", gap: "14px", alignItems: "flex-start", marginBottom: "16px" }}>
                 <PackageIcon size={compact ? 24 : 30} strokeWidth={1.7} />
-                <span style={{ color: "var(--accent)", fontSize: "12px", fontWeight: 500, lineHeight: 1.2, textAlign: "right" }}>
+                <span style={{ color: "var(--accent)", fontSize: "var(--font-size-body-small)", fontWeight: 500, lineHeight: 1.2, textAlign: "right" }}>
                   {pkg.label}
                 </span>
               </div>
-              <h3 style={{ margin: "0 0 10px", fontSize: compact ? "18px" : "22px", lineHeight: 1.2 }}>{pkg.title}</h3>
-              <p style={{ margin: 0, color: "var(--text-muted)", fontSize: compact ? "13px" : "15px", lineHeight: 1.5 }}>{pkg.desc}</p>
+              <h3 style={{ margin: "0 0 10px", font: compact ? "var(--font-heading-small)" : "var(--font-heading-medium)" }}>{pkg.title}</h3>
+              <p style={{ margin: 0, color: "var(--text-muted)", fontSize: compact ? "var(--font-size-body-medium)" : "var(--font-size-body-large)", lineHeight: 1.5 }}>{pkg.desc}</p>
               {!compact && (
                 <ul style={{ listStyle: "none", padding: 0, margin: "22px 0 0", display: "grid", gap: "10px" }}>
                   {pkg.outcomes.map((outcome) => (
-                    <li key={outcome} style={{ display: "flex", alignItems: "flex-start", gap: "10px", color: "var(--text-main)", fontSize: "14px", lineHeight: 1.4 }}>
+                    <li key={outcome} style={{ display: "flex", alignItems: "flex-start", gap: "10px", color: "var(--text-main)", fontSize: "var(--font-size-body-medium)", lineHeight: 1.4 }}>
                       <CheckCircle2 size={16} style={{ color: "var(--accent)", flex: "0 0 auto", marginTop: "2px" }} />
                       <span>{outcome}</span>
                     </li>
                   ))}
                 </ul>
               )}
-              <div style={{ marginTop: "auto", paddingTop: "14px", borderTop: "1px solid var(--border)", color: "var(--text-muted)", fontSize: "13px", fontWeight: 500 }}>
+              <div style={{ marginTop: "auto", paddingTop: "14px", borderTop: "1px solid var(--border)", color: "var(--text-muted)", fontSize: "var(--font-size-body-medium)", fontWeight: 500 }}>
                 {pkg.duration}
               </div>
             </div>
@@ -972,10 +972,10 @@ export function LeadMagnetCta({ compact = false }: { compact?: boolean }) {
         boxSizing: "border-box",
       }}
     >
-      <motion.h2 variants={FADE_UP} style={{ margin: "0 auto 14px", maxWidth: "760px", fontSize: compact ? "clamp(24px, 5vw, 30px)" : "clamp(30px, 6vw, 46px)", lineHeight: 1.1 }}>
+      <motion.h2 variants={FADE_UP} style={{ margin: "0 auto 14px", maxWidth: "760px", font: "var(--font-display-medium)" }}>
         Book Your AI Trust
       </motion.h2>
-      <motion.p variants={FADE_UP} style={{ margin: "0 auto 26px", maxWidth: "680px", color: "var(--text-muted)", fontSize: compact ? "clamp(14px, 2.5vw, 15px)" : "clamp(15px, 2.8vw, 18px)", lineHeight: 1.6 }}>
+      <motion.p variants={FADE_UP} style={{ margin: "0 auto 26px", maxWidth: "680px", color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.6 }}>
         Get a fast baseline of your model&apos;s reliability, safety, compliance, and deployment risk before you invest in a full validation program.
       </motion.p>
       <motion.div variants={FADE_UP}>
@@ -1014,13 +1014,13 @@ export function ConversionPage({ page }: { page: ConversionPageData }) {
           >
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))", gap: "48px", alignItems: "center" }}>
               <div>
-                <motion.div variants={FADE_UP} style={{ color: "var(--accent)", marginBottom: "20px", display: "flex", alignItems: "center", gap: "10px", fontWeight: 500, fontSize: "var(--font-size-body)", letterSpacing: 0 }}>
+                <motion.div variants={FADE_UP} style={{ color: "var(--accent)", marginBottom: "20px", display: "flex", alignItems: "center", gap: "10px", fontWeight: 500, fontSize: "var(--font-size-body-large)", letterSpacing: 0 }}>
                   <PageIcon size={20} /> {page.eyebrow}
                 </motion.div>
-                <motion.h1 variants={FADE_UP} style={{ fontSize: "clamp(42px, 6vw, 76px)", lineHeight: 1.05, marginBottom: "28px" }}>
+                <motion.h1 variants={FADE_UP} style={{ font: "var(--font-display-large)", marginBottom: "28px" }}>
                   {page.title}
                 </motion.h1>
-                <motion.p variants={FADE_UP} style={{ fontSize: "clamp(18px, 2vw, 23px)", color: "var(--text-muted)", lineHeight: 1.6, marginBottom: "34px" }}>
+                <motion.p variants={FADE_UP} style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--text-muted)", lineHeight: 1.6, marginBottom: "34px" }}>
                   {page.description}
                 </motion.p>
                 <motion.div variants={FADE_UP} style={{ display: "flex", gap: "14px", flexWrap: "wrap" }}>
@@ -1045,8 +1045,8 @@ export function ConversionPage({ page }: { page: ConversionPageData }) {
               >
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", paddingBottom: "18px", borderBottom: "1px solid var(--border)" }}>
                   <div>
-                    <div style={{ color: "var(--text-muted)", fontSize: "13px", fontWeight: 500 }}>OpenVals Assessment</div>
-                    <h2 style={{ margin: "6px 0 0", fontSize: "28px" }}>Trust Score Preview</h2>
+                    <div style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-medium)", fontWeight: 500 }}>OpenVals Assessment</div>
+                    <h2 style={{ margin: "6px 0 0", font: "var(--font-heading-xlarge)" }}>Trust Score Preview</h2>
                   </div>
                   <div style={{ width: "64px", height: "64px", borderRadius: "14px", display: "grid", placeItems: "center", background: "color-mix(in srgb, var(--accent) 12%, transparent)", color: "var(--accent)" }}>
                     <PageIcon size={34} strokeWidth={1.6} />
@@ -1055,14 +1055,14 @@ export function ConversionPage({ page }: { page: ConversionPageData }) {
                 <div style={{ display: "grid", gap: "14px", marginTop: "22px" }}>
                   {page.heroStats.map((stat) => (
                     <div key={stat.label} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "18px", padding: "16px", border: "1px solid var(--border)", borderRadius: "12px", background: "var(--secondary-bg)" }}>
-                      <span style={{ color: "var(--text-muted)", fontSize: "14px", fontWeight: 500 }}>{stat.label}</span>
-                      <strong style={{ color: "var(--accent)", fontSize: "22px", whiteSpace: "nowrap" }}>{stat.value}</strong>
+                      <span style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-medium)", fontWeight: 500 }}>{stat.label}</span>
+                      <strong style={{ color: "var(--accent)", fontSize: "var(--font-size-heading-medium)", whiteSpace: "nowrap" }}>{stat.value}</strong>
                     </div>
                   ))}
                 </div>
                 <div style={{ marginTop: "22px", display: "grid", gap: "12px" }}>
                   {page.outcomes.map((outcome) => (
-                    <div key={outcome} style={{ display: "flex", gap: "10px", color: "var(--text-main)", fontSize: "15px", lineHeight: 1.5 }}>
+                    <div key={outcome} style={{ display: "flex", gap: "10px", color: "var(--text-main)", fontSize: "var(--font-size-body-large)", lineHeight: 1.5 }}>
                       <CheckCircle2 size={18} style={{ color: "var(--accent)", flex: "0 0 auto", marginTop: "2px" }} />
                       <span>{outcome}</span>
                     </div>
@@ -1076,8 +1076,8 @@ export function ConversionPage({ page }: { page: ConversionPageData }) {
         <section className={styles.section} style={{ background: "var(--secondary-bg)", borderTop: "1px solid var(--border)" }}>
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={STAGGER} className={styles.layoutShell}>
             <motion.div variants={FADE_UP} style={{ maxWidth: "720px", marginBottom: "34px" }}>
-              <h2 style={{ fontSize: "clamp(32px, 5vw, 48px)", margin: "0 0 14px" }}>What you get.</h2>
-              <p style={{ margin: 0, color: "var(--text-muted)", fontSize: "18px", lineHeight: 1.6 }}>
+              <h2 style={{ font: "var(--font-display-medium)", margin: "0 0 14px" }}>What you get.</h2>
+              <p style={{ margin: 0, color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.6 }}>
                 Clear, evidence-backed deliverables for technical teams, leadership, customers, and auditors.
               </p>
             </motion.div>
@@ -1088,8 +1088,8 @@ export function ConversionPage({ page }: { page: ConversionPageData }) {
                 return (
                   <motion.div key={feature.title} variants={FADE_UP} className={styles.card} style={{ borderRadius: "12px", height: "100%" }}>
                     <FeatureIcon size={38} strokeWidth={1.6} />
-                    <h3 style={{ fontSize: "24px", margin: "0 0 14px" }}>{feature.title}</h3>
-                    <p style={{ margin: 0, color: "var(--text-muted)", fontSize: "16px", lineHeight: 1.6 }}>{feature.desc}</p>
+                    <h3 style={{ font: "var(--font-heading-large)", margin: "0 0 14px" }}>{feature.title}</h3>
+                    <p style={{ margin: 0, color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.6 }}>{feature.desc}</p>
                   </motion.div>
                 );
               })}
@@ -1099,15 +1099,15 @@ export function ConversionPage({ page }: { page: ConversionPageData }) {
 
         <section className={styles.section}>
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={STAGGER} className={styles.layoutShell}>
-            <motion.h2 variants={FADE_UP} style={{ fontSize: "clamp(32px, 5vw, 48px)", margin: "0 0 34px" }}>
+            <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-medium)", margin: "0 0 34px" }}>
               Engagement workflow.
             </motion.h2>
             <motion.div variants={STAGGER} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 230px), 1fr))", gap: "20px" }}>
               {page.workflow.map((item) => (
                 <motion.div key={item.step} variants={FADE_UP} style={{ borderLeft: "2px solid var(--accent)", paddingLeft: "22px" }}>
-                  <div style={{ color: "var(--accent)", fontSize: "14px", fontWeight: 500, marginBottom: "12px" }}>{item.step}</div>
-                  <h3 style={{ margin: "0 0 8px", fontSize: "20px" }}>{item.title}</h3>
-                  <p style={{ margin: 0, color: "var(--text-muted)", fontSize: "15px", lineHeight: 1.55 }}>{item.desc}</p>
+                  <div style={{ color: "var(--accent)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, marginBottom: "12px" }}>{item.step}</div>
+                  <h3 style={{ margin: "0 0 8px", font: "var(--font-heading-medium)" }}>{item.title}</h3>
+                  <p style={{ margin: 0, color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.55 }}>{item.desc}</p>
                 </motion.div>
               ))}
             </motion.div>

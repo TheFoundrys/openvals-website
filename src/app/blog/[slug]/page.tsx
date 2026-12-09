@@ -239,7 +239,7 @@ export default async function BlogPost({
         <Header />
         <main className={styles.section} style={{ paddingTop: "140px", textAlign: "center" }}>
           <div className="container">
-            <h2 style={{ fontSize: "32px", marginBottom: "20px" }}>Article Not Found</h2>
+            <h2 style={{ font: "var(--font-heading-xxlarge)", marginBottom: "20px" }}>Article Not Found</h2>
             <p style={{ color: "var(--text-muted)", marginBottom: "40px" }}>The research paper you are looking for might have been moved or archived.</p>
             <Link href="/blog" className={styles.button} style={{ background: "var(--accent)", color: "#fff" }}>
               Explore Other Research
@@ -282,7 +282,7 @@ export default async function BlogPost({
       <main className={styles.section} style={{ paddingTop: "clamp(100px, 12vw, 160px)" }}>
         <div className={styles.blogContainer}>
           {/* BREADCRUMBS */}
-          <nav aria-label="Breadcrumb" style={{ marginBottom: "32px", fontSize: "14px", fontWeight: 500 }}>
+          <nav aria-label="Breadcrumb" style={{ marginBottom: "32px", fontSize: "var(--font-size-body-medium)", fontWeight: 500 }}>
             <Link href="/blog" style={{ color: "var(--accent)" }}>Research</Link>
             <span style={{ margin: "0 12px", opacity: 0.3 }}>/</span>
             <span style={{ color: "var(--text-muted)" }}>Article</span>
@@ -290,19 +290,19 @@ export default async function BlogPost({
 
           <header className={styles.blogHeader}>
             {post.analytics?.topic && (
-              <div style={{ color: "var(--accent)", fontSize: "14px", fontWeight: 500, textTransform: "uppercase", letterSpacing: "1px", marginBottom: "12px" }}>
+              <div style={{ color: "var(--accent)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, textTransform: "uppercase", letterSpacing: "1px", marginBottom: "12px" }}>
                 {post.analytics.topic}
               </div>
             )}
             <h1 className={styles.blogTitle}>{post.title}</h1>
 
             <div className={styles.authorRow}>
-              <div style={{ width: "48px", height: "48px", borderRadius: "50%", background: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "16px", fontWeight: "500", color: "#fff" }}>
+              <div style={{ width: "48px", height: "48px", borderRadius: "50%", background: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "var(--font-size-body-large)", fontWeight: "500", color: "#fff" }}>
                 {post.author?.name?.charAt(0) || "O"}
               </div>
               <div>
-                <div style={{ fontSize: "16px", fontWeight: 500 }}>{post.author?.name}</div>
-                <div style={{ fontSize: "14px", color: "var(--text-muted)" }}>
+                <div style={{ fontSize: "var(--font-size-body-large)", fontWeight: 500 }}>{post.author?.name}</div>
+                <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)" }}>
                   {new Date(post.publishedAt).toLocaleDateString("en-US", {
                     year: "numeric",
                     month: "long",
@@ -328,7 +328,7 @@ export default async function BlogPost({
           </article>
 
           <div style={{ marginTop: "60px", paddingTop: "40px", borderTop: "1px solid var(--border)", textAlign: "center" }}>
-            <p style={{ fontSize: "18px", marginBottom: "24px", color: "var(--text-muted)" }}>Interested in securing your AI deployment?</p>
+            <p style={{ fontSize: "var(--font-size-body-large)", marginBottom: "24px", color: "var(--text-muted)" }}>Interested in securing your AI deployment?</p>
             <Link
               id="blog-cta-discuss"
               href="https://calendly.com/vishwanath-akuthota/30min"

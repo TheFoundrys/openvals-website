@@ -65,12 +65,12 @@ export default function Contact() {
                         >
                             <motion.h1
                                 variants={FADE_UP}
-                                style={{ fontSize: "clamp(48px, 8vw, 80px)", margin: "0 0 24px 0", lineHeight: 1.1, color: "var(--text-main)" }}
+                                style={{ font: "var(--font-display-large)", margin: "0 0 24px 0", color: "var(--text-main)" }}
                                 className={styles.sectionTitleHighlighted}
                             >
                                 Say <span style={{ color: "var(--accent)" }}>Hello</span>.
                             </motion.h1>
-                            <motion.p variants={FADE_UP} style={{ fontSize: "clamp(18px, 2vw, 24px)", color: "var(--text-muted)", lineHeight: 1.6, margin: "0 auto 40px" }}>
+                            <motion.p variants={FADE_UP} style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--text-muted)", lineHeight: 1.6, margin: "0 auto 40px" }}>
                                 Whether you&apos;re looking for AI model validation, enterprise partnership, or technical evaluation, we&apos;re here to help. Reach out to us <a href="https://calendly.com/vishwanath-akuthota/30min" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)", textDecoration: "underline" }}>directly</a> or visit one of our global offices.
                             </motion.p>
                             <motion.div 
@@ -102,8 +102,8 @@ export default function Contact() {
                 <section className={styles.section} style={{ backgroundColor: "var(--secondary-bg)" }}>
                     <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-100px" }} variants={STAGGER}>
                         <div style={{ marginBottom: "60px" }}>
-                            <motion.h2 variants={FADE_UP} style={{ fontSize: "clamp(32px, 5vw, 48px)", margin: "0 0 16px 0", color: "var(--text-main)" }}>Our Locations</motion.h2>
-                            <motion.p variants={FADE_UP} style={{ fontSize: "18px", color: "var(--text-muted)", margin: 0 }}>Find us in major cities across the globe.</motion.p>
+                            <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-medium)", margin: "0 0 16px 0", color: "var(--text-main)" }}>Our Locations</motion.h2>
+                            <motion.p variants={FADE_UP} style={{ fontSize: "var(--font-size-body-large)", color: "var(--text-muted)", margin: 0 }}>Find us in major cities across the globe.</motion.p>
                         </div>
 
                         <motion.div className={styles.officeGrid} variants={STAGGER}>

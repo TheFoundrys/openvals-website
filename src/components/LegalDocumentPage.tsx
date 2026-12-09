@@ -33,7 +33,7 @@ export default function LegalDocumentPage({
           <div className={styles.layoutShell}>
           <p
             style={{
-              fontSize: 13,
+              fontSize: "var(--font-size-body-medium)",
               fontWeight: 500,
               letterSpacing: "0.06em",
               textTransform: "uppercase",
@@ -45,15 +45,14 @@ export default function LegalDocumentPage({
           </p>
           <h1
             style={{
-              fontSize: "clamp(36px, 6vw, 52px)",
-              lineHeight: 1.15,
+              font: "var(--font-heading-xxlarge)",
               margin: "0 0 12px",
               color: "var(--text-main)",
             }}
           >
             {title}
           </h1>
-          <p style={{ color: "var(--text-muted)", margin: "0 0 40px", fontSize: 15 }}>
+          <p style={{ color: "var(--text-muted)", margin: "0 0 40px", fontSize: "var(--font-size-body-large)" }}>
             Last updated: {lastUpdated}
           </p>
 
@@ -62,8 +61,7 @@ export default function LegalDocumentPage({
               <article key={section.title}>
                 <h2
                   style={{
-                    fontSize: 20,
-                    fontWeight: 500,
+                    font: "var(--font-heading-medium)",
                     margin: "0 0 12px",
                     color: "var(--text-main)",
                   }}
@@ -74,7 +72,7 @@ export default function LegalDocumentPage({
                   style={{
                     margin: 0,
                     color: "var(--text-muted)",
-                    fontSize: 16,
+                    fontSize: "var(--font-size-body-large)",
                     lineHeight: 1.65,
                   }}
                 >

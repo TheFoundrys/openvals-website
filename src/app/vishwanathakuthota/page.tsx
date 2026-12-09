@@ -179,37 +179,37 @@ export default function VishwanathAkuthota() {
 
                 <motion.div variants={FADE_UP} style={{ display: "flex", flexDirection: "column", gap: "24px", textAlign: "left", alignItems: "flex-start", flex: "1 1 500px", minWidth: "min(100%, 300px)" }}>
                   <div>
-                    <h1 style={{ fontSize: "clamp(32px, 5vw, 48px)", lineHeight: 1.1, marginBottom: "8px" }}>Vishwanath Akuthota</h1>
-                    <p style={{ fontSize: "20px", color: "var(--accent)", fontWeight: 500 }}>Founder</p>
+                    <h1 style={{ font: "var(--font-display-large)", marginBottom: "8px" }}>Vishwanath Akuthota</h1>
+                    <p style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--accent)", fontWeight: 500 }}>Founder</p>
                   </div>
 
-                  <p style={{ fontSize: "18px", color: "var(--text-muted)", lineHeight: 1.6, textAlign: "left", maxWidth: "800px" }}>
+                  <p style={{ fontSize: "var(--font-size-body-large)", color: "var(--text-muted)", lineHeight: 1.6, textAlign: "left", maxWidth: "800px" }}>
                     Vishwanath Akuthota is a distinguished deep-tech entrepreneur and AI architect with over 1.5 decades of experience in Artificial Intelligence, Machine Learning, and Generative AI. He has been at the forefront of building world-class AI products and Large Language Model (LLM) applications.
                   </p>
 
-                  <p style={{ fontSize: "18px", color: "var(--text-muted)", lineHeight: 1.6, textAlign: "left", maxWidth: "800px" }}>
+                  <p style={{ fontSize: "var(--font-size-body-large)", color: "var(--text-muted)", lineHeight: 1.6, textAlign: "left", maxWidth: "800px" }}>
                     His work is characterized by a mission to develop responsible and trustworthy AI systems that align with ethical principles and industry standards.
                   </p>
 
-                  <blockquote style={{ fontSize: "20px", fontStyle: "italic", borderLeft: "4px solid var(--accent)", paddingLeft: "24px", margin: "16px 0", color: "var(--text-main)", textAlign: "left" }}>
+                  <blockquote style={{ fontSize: "var(--font-size-heading-medium)", fontStyle: "italic", borderLeft: "4px solid var(--accent)", paddingLeft: "24px", margin: "16px 0", color: "var(--text-main)", textAlign: "left" }}>
                     &quot;Creating valuable products requires an engineering mindset combined with the precision of a mathematician. Our mission is to build responsible, ethical, and trustworthy AI that empowers humanity.&quot;
                   </blockquote>
 
                   <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "16px", alignItems: "flex-start" }}>
                     <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", justifyContent: "flex-start" }}>
-                      <a href="https://www.linkedin.com/in/vishwanathakuthota/" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 500, color: "var(--text-main)", padding: "8px 12px", background: "var(--primary-bg)", borderRadius: "8px", border: "1px solid var(--border)", fontSize: "13px", transition: "all 0.2s", whiteSpace: "nowrap" }}>
+                      <a href="https://www.linkedin.com/in/vishwanathakuthota/" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 500, color: "var(--text-main)", padding: "8px 12px", background: "var(--primary-bg)", borderRadius: "8px", border: "1px solid var(--border)", fontSize: "var(--font-size-body-medium)", transition: "all 0.2s", whiteSpace: "nowrap" }}>
                         <img src="/logos/linkedin.svg" alt="" aria-hidden="true" style={{ height: "16px", width: "16px" }} /> LinkedIn <ExternalLink size={14} />
                       </a>
-                      <a href="https://x.com/Vishakuthota" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 500, color: "var(--text-main)", padding: "8px 12px", background: "var(--primary-bg)", borderRadius: "8px", border: "1px solid var(--border)", fontSize: "13px", transition: "all 0.2s", whiteSpace: "nowrap" }}>
+                      <a href="https://x.com/Vishakuthota" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 500, color: "var(--text-main)", padding: "8px 12px", background: "var(--primary-bg)", borderRadius: "8px", border: "1px solid var(--border)", fontSize: "var(--font-size-body-medium)", transition: "all 0.2s", whiteSpace: "nowrap" }}>
                         X (Twitter) <ExternalLink size={14} />
                       </a>
-                      <a href="https://github.com/vishwanathakuthota" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 500, color: "var(--text-main)", padding: "8px 12px", background: "var(--primary-bg)", borderRadius: "8px", border: "1px solid var(--border)", fontSize: "13px", transition: "all 0.2s", whiteSpace: "nowrap" }}>
+                      <a href="https://github.com/vishwanathakuthota" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 500, color: "var(--text-main)", padding: "8px 12px", background: "var(--primary-bg)", borderRadius: "8px", border: "1px solid var(--border)", fontSize: "var(--font-size-body-medium)", transition: "all 0.2s", whiteSpace: "nowrap" }}>
                         <img src="/logos/github.svg" alt="" aria-hidden="true" style={{ height: "16px", width: "16px", filter: "invert(var(--icon-invert))" }} /> GitHub <ExternalLink size={14} />
                       </a>
-                      <a href="https://www.researchgate.net/profile/Vishwanath-Akuthota" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 500, color: "var(--text-main)", padding: "8px 12px", background: "var(--primary-bg)", borderRadius: "8px", border: "1px solid var(--border)", fontSize: "13px", transition: "all 0.2s", whiteSpace: "nowrap" }}>
+                      <a href="https://www.researchgate.net/profile/Vishwanath-Akuthota" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 500, color: "var(--text-main)", padding: "8px 12px", background: "var(--primary-bg)", borderRadius: "8px", border: "1px solid var(--border)", fontSize: "var(--font-size-body-medium)", transition: "all 0.2s", whiteSpace: "nowrap" }}>
                         <img src="/logos/researchgate.png" alt="RG" style={{ height: "16px", width: "auto", filter: "invert(var(--icon-invert))" }} /> ResearchGate <ExternalLink size={14} />
                       </a>
-                      <a href="https://scholar.google.com/citations?user=RBRXfMkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 500, color: "var(--text-main)", padding: "8px 12px", background: "var(--primary-bg)", borderRadius: "8px", border: "1px solid var(--border)", fontSize: "13px", transition: "all 0.2s", whiteSpace: "nowrap" }}>
+                      <a href="https://scholar.google.com/citations?user=RBRXfMkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 500, color: "var(--text-main)", padding: "8px 12px", background: "var(--primary-bg)", borderRadius: "8px", border: "1px solid var(--border)", fontSize: "var(--font-size-body-medium)", transition: "all 0.2s", whiteSpace: "nowrap" }}>
                         <img src="/logos/google-scholar.svg" alt="" aria-hidden="true" style={{ height: "16px", width: "16px" }} /> Google Scholar <ExternalLink size={14} />
                       </a>
                     </div>
@@ -220,7 +220,7 @@ export default function VishwanathAkuthota() {
 
               {/* AUTHORED BOOKS */}
               <div>
-                <motion.h3 variants={FADE_UP} style={{ fontSize: "30px", marginBottom: "40px", paddingBottom: "16px", borderBottom: "1px solid var(--border)" }}>Authored Books</motion.h3>
+                <motion.h2 variants={FADE_UP} style={{ font: "var(--font-heading-xlarge)", marginBottom: "40px", paddingBottom: "16px", borderBottom: "1px solid var(--border)" }}>Authored Books</motion.h2>
 
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "24px" }}>
                   {BOOKS.map((book, idx) => (
@@ -247,9 +247,9 @@ export default function VishwanathAkuthota() {
                         <Book size={28} style={{ margin: 0, flexShrink: 0 }} />
                       </div>
                       <div style={{ flex: "1 1 auto", minWidth: 0 }}>
-                        <h4 style={{ fontSize: "20px", marginBottom: "8px" }}>{book.title}</h4>
-                        <p style={{ fontSize: "15px", color: "var(--text-muted)", lineHeight: 1.5, marginBottom: "16px" }}>{book.subtitle}</p>
-                        <span style={{ fontSize: "14px", fontWeight: 500, color: "var(--accent)", display: "flex", alignItems: "center", gap: "6px" }}>View on Amazon <ExternalLink size={14} style={{ margin: 0, flexShrink: 0 }} /></span>
+                        <h3 style={{ font: "var(--font-heading-medium)", marginBottom: "8px" }}>{book.title}</h3>
+                        <p style={{ fontSize: "var(--font-size-body-large)", color: "var(--text-muted)", lineHeight: 1.5, marginBottom: "16px" }}>{book.subtitle}</p>
+                        <span style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--accent)", display: "flex", alignItems: "center", gap: "6px" }}>View on Amazon <ExternalLink size={14} style={{ margin: 0, flexShrink: 0 }} /></span>
                       </div>
                     </motion.a>
                   ))}
@@ -258,7 +258,7 @@ export default function VishwanathAkuthota() {
 
               {/* PUBLISHED RESEARCH */}
               <div>
-                <motion.h3 variants={FADE_UP} style={{ fontSize: "30px", marginBottom: "40px", paddingBottom: "16px", borderBottom: "1px solid var(--border)" }}>IEEE Publication & Research</motion.h3>
+                <motion.h2 variants={FADE_UP} style={{ font: "var(--font-heading-xlarge)", marginBottom: "40px", paddingBottom: "16px", borderBottom: "1px solid var(--border)" }}>IEEE Publication & Research</motion.h2>
 
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "24px" }}>
                   {PUBLICATIONS.map((publication, idx) => (
@@ -285,9 +285,9 @@ export default function VishwanathAkuthota() {
                         <FileText size={28} style={{ margin: 0, flexShrink: 0 }} />
                       </div>
                       <div style={{ flex: "1 1 auto", minWidth: 0 }}>
-                        <h4 style={{ fontSize: "20px", marginBottom: "8px" }}>{publication.title}</h4>
-                        <p style={{ fontSize: "15px", color: "var(--text-muted)", lineHeight: 1.5, marginBottom: "16px" }}>{publication.subtitle}</p>
-                        <span style={{ fontSize: "14px", fontWeight: 500, color: "var(--accent)", display: "flex", alignItems: "center", gap: "6px" }}>View on IEEE Xplore <ExternalLink size={14} style={{ margin: 0, flexShrink: 0 }} /></span>
+                        <h3 style={{ font: "var(--font-heading-medium)", marginBottom: "8px" }}>{publication.title}</h3>
+                        <p style={{ fontSize: "var(--font-size-body-large)", color: "var(--text-muted)", lineHeight: 1.5, marginBottom: "16px" }}>{publication.subtitle}</p>
+                        <span style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--accent)", display: "flex", alignItems: "center", gap: "6px" }}>View on IEEE Xplore <ExternalLink size={14} style={{ margin: 0, flexShrink: 0 }} /></span>
                       </div>
                     </motion.a>
                   ))}
@@ -297,8 +297,8 @@ export default function VishwanathAkuthota() {
               {/* RECOGNITION & MEDIA - HI-VIS REDESIGN */}
               <div style={{ marginTop: "80px" }}>
                 <div style={{ display: "flex", alignItems: "baseline", gap: "20px", marginBottom: "48px", borderBottom: "1px solid var(--border)", paddingBottom: "24px" }}>
-                  <motion.h3 variants={FADE_UP} style={{ fontSize: "36px", margin: 0 }}>Media & Recognition</motion.h3>
-                  <motion.span variants={FADE_UP} style={{ color: "var(--accent)", fontSize: "14px", fontWeight: "500", letterSpacing: "0.1em", textTransform: "uppercase" }}>As seen in</motion.span>
+                  <motion.h2 variants={FADE_UP} style={{ font: "var(--font-heading-xlarge)", margin: 0 }}>Media & Recognition</motion.h2>
+                  <motion.span variants={FADE_UP} style={{ color: "var(--accent)", fontSize: "var(--font-size-body-medium)", fontWeight: "500", letterSpacing: "0.1em", textTransform: "uppercase" }}>As seen in</motion.span>
                 </div>
 
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "24px" }}>
@@ -332,11 +332,11 @@ export default function VishwanathAkuthota() {
                       }}>
                         {item.logoText ? (
                           <div style={{ color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", lineHeight: 1 }}>
-                            <div style={{ fontFamily: item.title === "Forbes" ? "Georgia, serif" : "Arial, sans-serif", fontSize: item.title === "Forbes" ? "54px" : "42px", fontWeight: item.title === "Forbes" ? 800 : 800, letterSpacing: item.title === "Forbes" ? 0 : "-0.04em" }}>
+                            <div style={{ fontFamily: item.title === "Forbes" ? "Georgia, serif" : "Arial, sans-serif", fontSize: "var(--font-size-heading-xxlarge)", fontWeight: item.title === "Forbes" ? 800 : 800, letterSpacing: item.title === "Forbes" ? 0 : "-0.04em" }}>
                               {item.logoText}
                             </div>
                             {item.logoSubtext && (
-                              <div style={{ fontSize: "12px", fontWeight: 500, letterSpacing: "0.02em" }}>
+                              <div style={{ fontSize: "var(--font-size-body-small)", fontWeight: 500, letterSpacing: "0.02em" }}>
                                 {item.logoSubtext}
                               </div>
                             )}
@@ -357,10 +357,10 @@ export default function VishwanathAkuthota() {
                       </div>
 
                       <div style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "10px", flexGrow: 1 }}>
-                        <h4 style={{ fontSize: "20px", fontWeight: "500", color: "var(--text-main)", margin: 0 }}>{item.title}</h4>
-                        <p style={{ fontSize: "15px", color: "var(--text-muted)", lineHeight: "1.5", margin: 0 }}>{item.desc}</p>
+                        <h3 style={{ font: "var(--font-heading-medium)", color: "var(--text-main)", margin: 0 }}>{item.title}</h3>
+                        <p style={{ fontSize: "var(--font-size-body-large)", color: "var(--text-muted)", lineHeight: "1.5", margin: 0 }}>{item.desc}</p>
 
-                        <div style={{ marginTop: "auto", paddingTop: "20px", borderTop: "1px solid var(--border)", display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", fontWeight: "500", color: "var(--accent)" }}>
+                        <div style={{ marginTop: "auto", paddingTop: "20px", borderTop: "1px solid var(--border)", display: "flex", alignItems: "center", gap: "8px", fontSize: "var(--font-size-body-medium)", fontWeight: "500", color: "var(--accent)" }}>
                           View Official Press Release <ExternalLink size={14} style={{ margin: 0 }} />
                         </div>
                       </div>

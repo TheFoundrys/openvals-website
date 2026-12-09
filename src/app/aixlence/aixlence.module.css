@@ -56,17 +56,14 @@
 }
 
 .sectionTitle {
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-heading);
-  font-family: var(--font-serif);
-  line-height: var(--line-height-heading);
+  font: var(--font-display-medium);
   letter-spacing: -0.02em;
   margin-bottom: 18px;
   color: var(--text-main);
 }
 
 .sectionDesc {
-  font-size: clamp(16px, 1.6vw, 19px);
+  font-size: var(--font-size-body-large);
   color: var(--text-muted);
   line-height: 1.68;
 }
@@ -133,7 +130,7 @@
   background: transparent;
   border: 1px solid rgba(37, 99, 235, 0.28);
   color: #2563eb;
-  font-size: 12.5px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -147,17 +144,14 @@
 }
 
 .heroTitle {
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-heading);
-  font-family: var(--font-serif);
-  line-height: var(--line-height-heading);
+  font: var(--font-display-large);
   letter-spacing: -0.02em;
   margin-bottom: 22px;
   color: var(--text-main);
 }
 
 .heroSubtitle {
-  font-size: var(--font-size-body);
+  font-size: var(--font-size-body-large);
   color: var(--text-muted);
   line-height: var(--line-height-body);
   max-width: 860px;
@@ -187,7 +181,7 @@
   border-radius: 10px;
   background: #2563eb;
   color: #ffffff !important;
-  font-size: 15.5px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   border: 1px solid #2563eb;
   transition: all 0.2s ease;
@@ -212,7 +206,7 @@
   border-radius: 10px;
   background: var(--card-bg);
   color: var(--text-main) !important;
-  font-size: 15.5px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   border: 1px solid var(--border);
   transition: all 0.2s ease;
@@ -244,7 +238,7 @@
 }
 
 .whatParagraph {
-  font-size: 16.5px;
+  font-size: var(--font-size-body-large);
   line-height: 1.7;
   color: var(--text-main);
   margin: 0;
@@ -254,7 +248,7 @@
   border-left: 3px solid #2563eb;
   padding-left: 18px;
   margin: 8px 0;
-  font-size: 16px;
+  font-size: var(--font-size-body-large);
   font-style: italic;
   color: var(--text-muted);
   line-height: 1.6;
@@ -266,8 +260,7 @@
 }
 
 .whatAudienceTitle {
-  font-size: 16px;
-  font-weight: 500;
+  font: var(--font-heading-small);
   color: var(--text-main);
   margin-bottom: 16px;
   display: flex;
@@ -285,7 +278,7 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 14.5px;
+  font-size: var(--font-size-body-medium);
   line-height: 1.45;
   color: var(--text-main);
 }
@@ -303,8 +296,7 @@
 }
 
 .challengesTitle {
-  font-size: 24px;
-  font-weight: 500;
+  font: var(--font-heading-large);
   color: var(--text-main);
   margin-bottom: 10px;
 }
@@ -337,7 +329,7 @@
 }
 
 .challengeStreamMarker {
-  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-size: var(--font-size-heading-xxlarge);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -350,15 +342,13 @@
 }
 
 .challengeStreamTitle {
-  font-size: 17px;
-  font-weight: 500;
+  font: var(--font-heading-small);
   color: var(--text-main);
   margin: 0 0 8px;
-  line-height: 1.35;
 }
 
 .challengeStreamText {
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-muted);
   line-height: 1.65;
   margin: 0;
@@ -442,7 +432,7 @@
 
 .workflowDeliverableInline {
   margin: 14px 0 0;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   line-height: 1.5;
   color: var(--text-muted);
   padding-top: 12px;
@@ -460,15 +450,13 @@
 }
 
 .workflowStepTitle {
-  font-size: 18px;
-  font-weight: 500;
+  font: var(--font-heading-medium);
   color: var(--text-main);
   margin: 0;
-  line-height: 1.3;
 }
 
 .workflowStepDesc {
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-muted);
   line-height: 1.6;
   margin: 0;
@@ -494,7 +482,7 @@
 }
 
 .workflowDeliverableText {
-  font-size: 12.5px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   color: var(--text-main);
 }
@@ -547,7 +535,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   line-height: 1.35;
 }
@@ -583,7 +571,7 @@
 }
 
 .pillarNumberPill {
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   color: var(--text-muted);
   background: var(--secondary-bg);
@@ -609,15 +597,13 @@
 }
 
 .pillarTitle6 {
-  font-size: 20px;
-  font-weight: 500;
+  font: var(--font-heading-medium);
   color: var(--text-main);
   margin: 0;
-  line-height: 1.3;
 }
 
 .pillarExactDesc {
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-muted);
   line-height: 1.6;
   margin: 0 0 16px;
@@ -637,7 +623,7 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-main);
   line-height: 1.45;
 }
@@ -702,14 +688,13 @@
 }
 
 .maturityLevelName {
-  font-size: 18px;
-  font-weight: 500;
+  font: var(--font-heading-medium);
   color: var(--text-main);
   margin: 0;
 }
 
 .maturityLevelDef {
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   line-height: 1.45;
   min-height: 38px;
@@ -724,7 +709,7 @@
 }
 
 .maturityLevelMeaningText {
-  font-size: 12.5px;
+  font-size: var(--font-size-body-small);
   color: var(--text-muted);
   line-height: 1.5;
   margin: 0;
@@ -791,7 +776,7 @@
 }
 
 .outputTimelineLabel {
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   line-height: 1.35;
 }
@@ -830,21 +815,19 @@
 }
 
 .outputTitle {
-  font-size: 18px;
-  font-weight: 500;
+  font: var(--font-heading-medium);
   color: var(--text-main);
   margin: 0;
-  line-height: 1.3;
 }
 
 .outputSubtitle {
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   color: #2563eb;
   font-weight: 500;
 }
 
 .outputDesc {
-  font-size: 14.5px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-muted);
   line-height: 1.6;
   margin: 0;
@@ -864,7 +847,7 @@
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-main);
   line-height: 1.45;
 }
@@ -897,7 +880,7 @@
 }
 
 .valueManifestIndex {
-  font-size: 1.5rem;
+  font-size: var(--font-size-heading-large);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -926,15 +909,13 @@
 }
 
 .valueTitle {
-  font-size: 18px;
-  font-weight: 500;
+  font: var(--font-heading-medium);
   color: var(--text-main);
   margin: 0;
-  line-height: 1.35;
 }
 
 .valueText {
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-muted);
   line-height: 1.62;
   margin: 0;
@@ -970,17 +951,14 @@
 }
 
 .finalCtaTitle {
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-heading);
-  font-family: var(--font-serif);
-  line-height: var(--line-height-heading);
+  font: var(--font-display-medium);
   letter-spacing: -0.02em;
   color: var(--text-main);
   margin: 0 0 16px;
 }
 
 .finalCtaDesc {
-  font-size: clamp(16px, 1.8vw, 19px);
+  font-size: var(--font-size-body-large);
   color: var(--text-muted);
   line-height: 1.6;
   max-width: 720px;
@@ -1100,13 +1078,13 @@
 }
 
 .workspaceSidebarLogo {
-  font-size: 15px;
+  font-size: var(--font-size-body-large);
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .workspaceSidebarWorkspace {
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   color: #94a3b8;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -1129,7 +1107,7 @@
   width: 100%;
   padding: 10px 12px;
   border-radius: 10px;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   border: none;
   background: transparent;
@@ -1166,15 +1144,13 @@
 }
 
 .workspaceStageTitle {
-  font-size: 1.125rem;
-  font-weight: 500;
+  font: var(--font-heading-medium);
   color: var(--text-main);
   margin: 0 0 8px;
-  line-height: 1.35;
 }
 
 .workspaceStageBlurb {
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   line-height: 1.65;
   color: var(--text-muted);
   margin: 0 0 12px;
@@ -1184,7 +1160,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: #2563eb;
   text-decoration: none;
@@ -1239,7 +1215,7 @@
 .workspaceBrowserUrl {
   flex: 1;
   min-width: 0;
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   color: var(--text-muted);
   padding: 6px 12px;
   border-radius: 8px;
@@ -1294,7 +1270,7 @@
   border: 1px solid var(--border);
   background: var(--card-bg);
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   cursor: pointer;
   transition: border-color 0.2s, color 0.2s, background 0.2s;
@@ -1324,7 +1300,7 @@
   border: none;
   background: none;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: #2563eb;
   cursor: pointer;
@@ -1366,7 +1342,7 @@
   .workspaceNavGhost {
     width: auto;
     padding: 8px 10px;
-    font-size: 12px;
+    font-size: var(--font-size-body-small);
   }
 
   .workspaceNavGhost {

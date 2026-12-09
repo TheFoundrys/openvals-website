@@ -33,16 +33,16 @@ export default function RadiusPage() {
           <motion.div initial="hidden" animate="show" variants={STAGGER} className={styles.layoutShell} style={{ position: "relative", zIndex: 1 }}>
             
             <div style={{ maxWidth: "1000px", marginBottom: "80px" }}>
-              <motion.div variants={FADE_UP} style={{ color: "var(--accent)", marginBottom: "20px", display: "flex", alignItems: "center", gap: "10px", fontWeight: "500", textTransform: "uppercase", fontSize: "14px", letterSpacing: "0.1em" }}>
+              <motion.div variants={FADE_UP} style={{ color: "var(--accent)", marginBottom: "20px", display: "flex", alignItems: "center", gap: "10px", fontWeight: "500", textTransform: "uppercase", fontSize: "var(--font-size-body-medium)", letterSpacing: "0.1em" }}>
                 <Shield size={20} /> AI-POWERED CYBERSECURITY
               </motion.div>
-              <motion.h1 variants={FADE_UP} style={{ fontSize: "clamp(48px, 6vw, 75px)", lineHeight: 1.1, marginBottom: "32px" }}>
+              <motion.h1 variants={FADE_UP} style={{ font: "var(--font-display-large)", marginBottom: "32px" }}>
                 <span style={{ color: "var(--accent)" }}>Radius</span>.
               </motion.h1>
-              <motion.h2 variants={FADE_UP} style={{ fontSize: "clamp(24px, 3vw, 42px)", fontWeight: 500, color: "var(--text-main)", marginBottom: "24px" }}>
+              <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-medium)", color: "var(--text-main)", marginBottom: "24px" }}>
                 Your Data. Your AI. Your Compute. Your Future.
               </motion.h2>
-              <motion.p variants={FADE_UP} style={{ fontSize: "clamp(18px, 2vw, 24px)", color: "var(--text-muted)", lineHeight: 1.6, maxWidth: "800px" }}>
+              <motion.p variants={FADE_UP} style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--text-muted)", lineHeight: 1.6, maxWidth: "800px" }}>
                 TechOptima&apos;s flagship unified cybersecurity platform. A single, AI-native solution integrating SIEM, XDR, SOAR, and UEBA to predict and neutralize threats in real time.
               </motion.p>
             </div>
@@ -67,14 +67,14 @@ export default function RadiusPage() {
               ].map((item, i) => (
                 <motion.div key={i} variants={FADE_UP} className={styles.card} style={{ backgroundColor: "rgba(255,255,255,0.02)" }}>
                   <div style={{ color: "var(--accent)", marginBottom: "24px" }}><item.icon size={40} /></div>
-                  <h3 style={{ fontSize: "24px", marginBottom: "16px" }}>{item.title}</h3>
-                  <p style={{ color: "var(--text-muted)", fontSize: "16px", lineHeight: "1.6" }}>{item.desc}</p>
+                  <h3 style={{ font: "var(--font-heading-large)", marginBottom: "16px" }}>{item.title}</h3>
+                  <p style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: "1.6" }}>{item.desc}</p>
                 </motion.div>
               ))}
             </div>
 
             <div style={{ marginTop: "120px" }}>
-              <motion.h2 variants={FADE_UP} style={{ fontSize: "40px", marginBottom: "60px", textAlign: "center" }}>Layered Defense Architecture</motion.h2>
+              <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-medium)", marginBottom: "60px", textAlign: "center" }}>Layered Defense Architecture</motion.h2>
               <div className={styles.grid} style={{ gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "24px" }}>
                 {[
                   {
@@ -104,11 +104,11 @@ export default function RadiusPage() {
                   }}>
                     <div style={{ color: "var(--accent)", display: "flex", alignItems: "center", gap: "16px" }}>
                       <layer.icon size={32} />
-                      <h3 style={{ fontSize: "22px", fontWeight: "500" }}>{layer.title}</h3>
+                      <h3 style={{ font: "var(--font-heading-medium)" }}>{layer.title}</h3>
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                       {layer.features.map((feat, idx) => (
-                        <div key={idx} style={{ display: "flex", alignItems: "center", gap: "12px", fontSize: "15px", color: "var(--text-muted)" }}>
+                        <div key={idx} style={{ display: "flex", alignItems: "center", gap: "12px", fontSize: "var(--font-size-body-large)", color: "var(--text-muted)" }}>
                           <CheckCircle size={16} style={{ color: "var(--accent)", flexShrink: 0 }} />
                           {feat}
                         </div>
@@ -121,24 +121,24 @@ export default function RadiusPage() {
 
             <div style={{ marginTop: "120px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "80px", alignItems: "center" }}>
               <motion.div variants={FADE_UP}>
-                <h3 style={{ fontSize: "36px", marginBottom: "24px" }}>Powered by OptGPT</h3>
-                <p style={{ color: "var(--text-muted)", fontSize: "18px", lineHeight: "1.8", marginBottom: "32px" }}>
+                <h2 style={{ font: "var(--font-display-medium)", marginBottom: "24px" }}>Powered by OptGPT</h2>
+                <p style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: "1.8", marginBottom: "32px" }}>
                   Radius is the world&apos;s first cybersecurity platform natively integrated with a private LLM. Using TechOptima&apos;s OptGPT, Radius provides natural language incident investigation, automated report generation, and predictive threat modeling without ever exposing your sensitive data to public AI services.
                 </p>
                 <div style={{ display: "flex", gap: "24px" }}>
                   <div style={{ borderLeft: "2px solid var(--accent)", paddingLeft: "16px" }}>
-                    <div style={{ fontSize: "28px", fontWeight: "500" }}>100%</div>
-                    <div style={{ fontSize: "14px", color: "var(--text-muted)" }}>Data Sovereignty</div>
+                    <div style={{ fontSize: "var(--font-size-heading-xlarge)", fontWeight: "500" }}>100%</div>
+                    <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)" }}>Data Sovereignty</div>
                   </div>
                   <div style={{ borderLeft: "2px solid var(--accent)", paddingLeft: "16px" }}>
-                    <div style={{ fontSize: "28px", fontWeight: "500" }}>Zero</div>
-                    <div style={{ fontSize: "14px", color: "var(--text-muted)" }}>Public Exposure</div>
+                    <div style={{ fontSize: "var(--font-size-heading-xlarge)", fontWeight: "500" }}>Zero</div>
+                    <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)" }}>Public Exposure</div>
                   </div>
                 </div>
               </motion.div>
               <motion.div variants={FADE_UP} style={{ padding: "48px", background: "linear-gradient(135deg, var(--card-bg) 0%, rgba(0,212,255,0.05) 100%)", borderRadius: "32px", border: "1px solid var(--border)", position: "relative", overflow: "hidden" }}>
                  <div style={{ position: "absolute", top: "-20px", right: "-20px", opacity: 0.1 }}><Shield size={200} /></div>
-                 <p style={{ fontSize: "24px", color: "var(--text-main)", fontWeight: "500", lineHeight: 1.5, position: "relative", zIndex: 1 }}>
+                 <p style={{ fontSize: "var(--font-size-heading-large)", color: "var(--text-main)", fontWeight: "500", lineHeight: 1.5, position: "relative", zIndex: 1 }}>
                    &quot;Radius transforms the SOC from a reactive monitor to an autonomous, intelligent defender, neutralizing threats before they even touch your core infrastructure.&quot;
                  </p>
               </motion.div>
@@ -149,8 +149,8 @@ export default function RadiusPage() {
 
         <section className={styles.section} style={{ background: "var(--secondary-bg)", borderTop: "1px solid var(--border)", marginTop: "100px" }}>
             <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={STAGGER} style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto" }}>
-              <motion.h2 variants={FADE_UP} style={{ fontSize: "42px", marginBottom: "24px" }}>Dominate with AI.</motion.h2>
-              <motion.p variants={FADE_UP} style={{ color: "var(--text-muted)", marginBottom: "40px", fontSize: "18px" }}>
+              <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-medium)", marginBottom: "24px" }}>Dominate with AI.</motion.h2>
+              <motion.p variants={FADE_UP} style={{ color: "var(--text-muted)", marginBottom: "40px", fontSize: "var(--font-size-body-large)" }}>
                 Unlock unmatched efficiency with Radius — the AI-powered security solution tailored to boost performance and streamline operations at scale.
               </motion.p>
               <motion.div variants={FADE_UP}>

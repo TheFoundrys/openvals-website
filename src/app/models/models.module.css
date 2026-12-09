@@ -102,7 +102,7 @@
   align-items: baseline;
   gap: 8px;
   margin: 0;
-  font: var(--font-heading-small);
+  font: var(--font-heading-medium);
   letter-spacing: -0.01em;
   color: var(--text-main);
   white-space: nowrap;

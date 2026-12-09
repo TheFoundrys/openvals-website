@@ -39,7 +39,7 @@
 
 .heroKicker {
   display: inline-block;
-  font-size: var(--font-size-body);
+  font-size: var(--font-size-body-large);
   line-height: var(--line-height-body);
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -53,26 +53,23 @@
   flex-direction: column;
   gap: 6px;
   margin: 0 0 18px 0;
+  font: var(--font-display-large);
 }
 
 .heroTitlePrimary {
-  font-size: var(--font-size-heading);
-  font-weight: 500;
-  line-height: var(--line-height-heading);
+  font: var(--font-display-large);
   letter-spacing: -0.02em;
   color: var(--text-main);
 }
 
 .heroTitleSecondary {
-  font-size: var(--font-size-subheading);
-  font-weight: 500;
-  line-height: var(--line-height-subheading);
+  font: var(--font-heading-medium);
   letter-spacing: -0.01em;
   color: var(--text-muted);
 }
 
 .heroLead {
-  font-size: var(--font-size-body);
+  font-size: var(--font-size-body-large);
   color: var(--text-muted);
   line-height: var(--line-height-body);
   margin: 0 0 22px 0;
@@ -91,7 +88,7 @@
 .heroPrinciples li {
   position: relative;
   padding-left: 18px;
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   line-height: 1.45;
   color: var(--text-main);
 }
@@ -119,7 +116,7 @@
   justify-content: center;
   padding: 11px 22px;
   border-radius: 5px;
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   text-decoration: none;
   background: var(--accent);
@@ -133,7 +130,7 @@
 }
 
 .heroCtaGhost {
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--accent);
   text-decoration: none;
@@ -212,7 +209,7 @@
 .layerName {
   flex: 1;
   min-width: 0;
-  font-size: 17px;
+  font-size: var(--font-size-body-large);
   font-weight: 500;
   line-height: 1.2;
   color: var(--text-main);
@@ -220,7 +217,7 @@
 
 .layerTag {
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   line-height: 1;
   color: var(--text-main);
@@ -242,7 +239,7 @@
 
 .layerBlurb {
   margin: 0 0 0 44px;
-  font-size: 13.5px;
+  font-size: var(--font-size-body-medium);
   line-height: 1.55;
   color: var(--text-muted);
 }
@@ -264,9 +261,7 @@
 }
 
 .sectionTitle {
-  font-size: var(--font-size-heading);
-  font-weight: 500;
-  line-height: var(--line-height-heading);
+  font: var(--font-display-medium);
   letter-spacing: -0.02em;
   margin: 0 0 clamp(28px, 4vw, 40px) 0;
   max-width: 28ch;
@@ -323,7 +318,7 @@
 }
 
 .tierName {
-  font-size: var(--font-size-subheading);
+  font-size: var(--font-size-heading-medium);
   line-height: var(--line-height-subheading);
   font-weight: 500;
   margin: 0 0 10px 0;
@@ -331,7 +326,7 @@
 }
 
 .tierDescription {
-  font-size: var(--font-size-body);
+  font-size: var(--font-size-body-large);
   line-height: var(--line-height-body);
   color: var(--text-muted);
   margin: 0 0 20px 0;
@@ -350,7 +345,7 @@
 .tierFeatures li {
   position: relative;
   padding-left: 16px;
-  font-size: 13.5px;
+  font-size: var(--font-size-body-medium);
   line-height: 1.45;
   color: var(--text-main);
 }
@@ -368,7 +363,7 @@
 }
 
 .tierInProgress {
-  font-size: var(--font-size-body);
+  font-size: var(--font-size-body-large);
   line-height: var(--line-height-body);
   color: var(--text-muted);
   margin: 0 0 16px 0;
@@ -389,7 +384,7 @@
 }
 
 .tierFootnote {
-  font-size: 12.5px;
+  font-size: var(--font-size-body-small);
   line-height: 1.5;
   color: var(--text-muted);
   margin: 0 0 18px 0;
@@ -403,7 +398,7 @@
   width: 100%;
   padding: 11px 18px;
   border-radius: 5px;
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   text-decoration: none;
   text-align: center;
@@ -433,7 +428,7 @@
 
 .editionsNote {
   margin: 28px 0 0 0;
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-muted);
   line-height: 1.55;
   max-width: 52ch;
@@ -494,9 +489,7 @@
   padding: 16px;
   text-align: left;
   vertical-align: top;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
+  font: var(--font-heading-xsmall);
   color: var(--text-main);
   background: var(--secondary-bg);
   border-bottom: 1px solid var(--border);
@@ -506,7 +499,7 @@
 .compareTd {
   padding: 16px;
   vertical-align: top;
-  font-size: 13.5px;
+  font-size: var(--font-size-body-medium);
   line-height: 1.55;
   color: var(--text-muted);
   border-bottom: 1px solid var(--border);
@@ -530,16 +523,14 @@
 }
 
 .ctaTitle {
-  font-size: var(--font-size-heading);
-  font-weight: 500;
-  line-height: var(--line-height-heading);
+  font: var(--font-display-medium);
   letter-spacing: -0.02em;
   margin: 0 0 14px 0;
   color: var(--text-main);
 }
 
 .ctaLead {
-  font-size: var(--font-size-body);
+  font-size: var(--font-size-body-large);
   line-height: var(--line-height-body);
   color: var(--text-muted);
   margin: 0 0 24px 0;

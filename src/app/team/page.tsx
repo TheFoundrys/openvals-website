@@ -45,7 +45,7 @@ function BioText({ text }: { text: string }) {
     <div style={{ display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
       <p style={{
         color: "var(--text-muted)",
-        fontSize: "17px",
+        fontSize: "var(--font-size-body-large)",
         lineHeight: 1.7,
         margin: 0,
         maxWidth: "800px",
@@ -63,7 +63,7 @@ function BioText({ text }: { text: string }) {
             fontWeight: 500,
             cursor: "pointer",
             padding: "4px 0",
-            fontSize: "14px",
+            fontSize: "var(--font-size-body-medium)",
             display: "flex",
             alignItems: "center",
             gap: "4px",
@@ -156,17 +156,17 @@ export default function TeamPage() {
             className={styles.layoutShell} style={{ position: "relative", zIndex: 1 }}
           >
             <div style={{ textAlign: "center", marginBottom: "80px" }}>
-              <motion.div variants={FADE_UP} style={{ color: "var(--accent)", marginBottom: "20px", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "500", textTransform: "uppercase", fontSize: "14px", letterSpacing: "0.1em" }}>
+              <motion.div variants={FADE_UP} style={{ color: "var(--accent)", marginBottom: "20px", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontWeight: "500", textTransform: "uppercase", fontSize: "var(--font-size-body-medium)", letterSpacing: "0.1em" }}>
                 <Users size={20} /> OUR TEAM
               </motion.div>
               <motion.h1
                 variants={FADE_UP}
-                style={{ fontSize: "clamp(48px, 8vw, 72px)", lineHeight: 1.1, marginBottom: "24px" }}
+                style={{ font: "var(--font-display-large)", marginBottom: "24px" }}
                 className={styles.sectionTitleHighlighted}
               >
                 The Minds Behind the <br /><span style={{ color: "var(--accent)" }}>Trust Layer</span>.
               </motion.h1>
-              <motion.p variants={FADE_UP} style={{ fontSize: "clamp(18px, 2vw, 22px)", color: "var(--text-muted)", lineHeight: 1.6, maxWidth: "800px", margin: "0 auto" }}>
+              <motion.p variants={FADE_UP} style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--text-muted)", lineHeight: 1.6, maxWidth: "800px", margin: "0 auto" }}>
                 We bring together expertise in deep tech, cybersecurity, and strategic business intelligence to solve the world&apos;s most complex AI reliability challenges.
               </motion.p>
             </div>
@@ -216,8 +216,8 @@ export default function TeamPage() {
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start", textAlign: "left", flex: "1 1 500px", minWidth: "min(100%, 300px)" }}>
                     <div style={{ display: "flex", flexDirection: "column", gap: "4px", alignItems: "flex-start" }}>
-                      <h2 style={{ fontSize: "clamp(28px, 4vw, 36px)", margin: 0, textAlign: "left" }}>{member.name}</h2>
-                      <p style={{ fontSize: "18px", color: "var(--accent)", fontWeight: 500, margin: 0, textAlign: "left" }}>{member.role}</p>
+                      <h2 style={{ font: "var(--font-display-medium)", margin: 0, textAlign: "left" }}>{member.name}</h2>
+                      <p style={{ fontSize: "var(--font-size-body-large)", color: "var(--accent)", fontWeight: 500, margin: 0, textAlign: "left" }}>{member.role}</p>
                     </div>
                     <BioText text={member.bio} />
                   </div>
@@ -229,7 +229,7 @@ export default function TeamPage() {
 
         <section className={styles.section} style={{ textAlign: "center", padding: "100px 20px" }}>
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={FADE_UP} style={{ maxWidth: "600px", margin: "0 auto" }}>
-            <h2 style={{ fontSize: "32px", marginBottom: "24px" }}>Join Our Mission.</h2>
+            <h2 style={{ font: "var(--font-display-medium)", marginBottom: "24px" }}>Join Our Mission.</h2>
             <p style={{ color: "var(--text-muted)", marginBottom: "40px" }}>
               We are always looking for passionate minds to join the OpenVals journey. If you believe you have what it takes to build the future of AI trust, let&apos;s talk.
             </p>

@@ -156,7 +156,7 @@ export default function AIAssuranceDataPage() {
               variants={STAGGER} 
               style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto" }}
             >
-              <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-large)", marginBottom: "24px" }}>Secure Your AI Journey.</motion.h2>
+              <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-medium)", marginBottom: "24px" }}>Secure Your AI Journey.</motion.h2>
               <motion.p variants={FADE_UP} style={{ color: "var(--text-muted)", marginBottom: "40px", fontSize: "var(--font-size-body-large)" }}>
                 Implement the controls and validation needed for long-term AI stability and trust.
               </motion.p>

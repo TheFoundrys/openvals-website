@@ -5,15 +5,14 @@ import styles from "./ui.module.css";
 
 interface LogoProps {
   className?: string;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md";
   font?: "sans" | "serif";
 }
 
 export default function Logo({ className, size = "md", font = "serif" }: LogoProps) {
   const sizeStyles = {
-    sm: { fontSize: "24px" },
-    md: { fontSize: "32px" },
-    lg: { fontSize: "40px" },
+    sm: { fontSize: "var(--font-size-heading-large)" },
+    md: { fontSize: "var(--font-size-heading-xxlarge)" },
   };
 
   // Brand wordmark defaults to Georgia; pass font="sans" for Inter in dense UI chrome.

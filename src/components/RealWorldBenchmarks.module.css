@@ -11,7 +11,7 @@
 
 .eyebrow {
   font-family: var(--font-serif-main);
-  font-size: var(--font-size-body);
+  font-size: var(--font-size-body-large);
   color: var(--text-muted);
   margin-bottom: 12px;
   letter-spacing: 0.01em;
@@ -20,18 +20,15 @@
 }
 
 .headline {
-  font-family: var(--font-serif-main);
-  font-size: clamp(26px, 2.2vw + 6px, 36px);
-  font-weight: 500;
+  font: var(--font-display-medium);
   color: var(--text-main);
-  line-height: 1.15;
   letter-spacing: -0.02em;
   margin: 0 0 16px 0;
 }
 
 .description {
   font-family: var(--font-serif-main);
-  font-size: clamp(14.5px, 1.5vw, 16.5px);
+  font-size: var(--font-size-body-large);
   color: var(--text-muted);
   line-height: 1.65;
   max-width: 920px;
@@ -64,7 +61,7 @@
   gap: 8px;
   padding: 8px 14px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   letter-spacing: 0.02em;
   cursor: pointer;
@@ -210,7 +207,7 @@
 }
 
 .metricOptionLabel {
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   letter-spacing: 0.02em;
   text-transform: none;
@@ -235,7 +232,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--text-muted);
@@ -475,7 +472,7 @@
 }
 
 .modelName {
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 600;
   color: var(--text-main);
   white-space: nowrap;
@@ -559,7 +556,7 @@
 }
 
 .scoreValue {
-  font-size: 13.5px;
+  font-size: var(--font-size-body-medium);
   font-weight: 700;
   color: var(--text-main);
   font-variant-numeric: tabular-nums;
@@ -619,7 +616,7 @@
 }
 
 .drawerMetricVal {
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 600;
   color: var(--text-main);
   font-variant-numeric: tabular-nums;
@@ -633,7 +630,7 @@
   padding: 14px 20px;
   background: var(--card-bg);
   border-top: 1px solid var(--border);
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   color: var(--text-muted);
   gap: 12px;
 }
@@ -702,9 +699,6 @@
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
-  .headline {
-    font-size: clamp(21px, 3.8vw, 26px);
-  }
 
   .controlBar {
     flex-direction: column;
@@ -730,11 +724,11 @@
   }
 
   .modelName {
-    font-size: 12px;
+    font-size: var(--font-size-body-small);
   }
 
   .scoreValue {
-    font-size: 12px;
+    font-size: var(--font-size-body-small);
   }
 
   .expandedDetailsDrawer {
@@ -756,9 +750,6 @@
 }
 
 @media (max-width: 480px) {
-  .headline {
-    font-size: 20px;
-  }
 
   /* Phones: give the model name the free width; the bar becomes a compact
      meter and the 0–100% tick labels (which can't fit) are hidden. */
