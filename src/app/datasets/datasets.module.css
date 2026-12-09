@@ -26,19 +26,14 @@
 
 .pageTitle {
   margin: 0 0 10px;
-  font-family: var(--font-sans);
-  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-  font-weight: 500;
+  font: var(--font-heading-xxlarge);
   letter-spacing: -0.02em;
-  line-height: 1.15;
   color: var(--text-main);
 }
 
 .pageSubtitle {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  line-height: 1.5;
+  font: var(--font-heading-xsmall);
   color: var(--text-muted);
 }
 
@@ -194,7 +189,7 @@
 }
 
 .promoText {
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-muted);
   margin: 0 0 8px 0;
 }
@@ -203,7 +198,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: #2563eb;
   text-decoration: none;
@@ -222,14 +217,13 @@
 }
 
 .emptyTitle {
-  font-size: 15px;
-  font-weight: 500;
+  font: var(--font-heading-small);
   color: var(--text-main);
   margin: 0 0 6px 0;
 }
 
 .emptySubtitle {
-  font-size: 13px;
+  font: var(--font-heading-xsmall);
   color: var(--text-muted);
   margin: 0 0 16px 0;
 }
@@ -240,7 +234,7 @@
   border: none;
   padding: 8px 18px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   cursor: pointer;
 }
@@ -294,19 +288,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: var(--font-size-body-large);
   font-weight: 500;
 }
 
 .modalTitle {
-  font-size: 17px;
-  font-weight: 500;
+  font: var(--font-heading-small);
   color: var(--text-main);
   margin: 0 0 4px 0;
 }
 
 .modalSubtitle {
-  font-size: 13px;
+  font: var(--font-heading-xsmall);
   color: var(--text-muted);
   margin: 0;
 }
@@ -358,7 +351,7 @@
 }
 
 .statValue {
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--text-main);
 }
@@ -374,7 +367,7 @@
 }
 
 .modalSectionTitle {
-  font-size: 12.5px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   color: var(--text-main);
   margin: 0;
@@ -383,7 +376,7 @@
 }
 
 .modalSectionText {
-  font-size: 13.5px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-muted);
   line-height: 1.5;
   margin: 0;
@@ -393,7 +386,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   background: var(--secondary-bg);
   border: 1px solid var(--border);
   padding: 14px 16px;
@@ -427,7 +420,7 @@
   color: #ffffff;
   padding: 10px 18px;
   border-radius: 8px;
-  font-size: 13.5px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   text-decoration: none;
   transition: background-color 0.15s ease;
@@ -450,16 +443,14 @@
   align-items: baseline;
   gap: 8px;
   margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: var(--control-h);
+  font: var(--font-heading-small);
   letter-spacing: -0.01em;
   color: var(--text-main);
   white-space: nowrap;
 }
 
 .listCount {
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   font-weight: 400;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
@@ -499,7 +490,7 @@
   outline: none;
   background: transparent;
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-main);
 }
 
@@ -522,7 +513,7 @@
   border: none;
   background: transparent;
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-muted);
   cursor: pointer;
   white-space: nowrap;
@@ -580,7 +571,7 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--card-bg);
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-muted);
   transition: border-color 0.15s ease;
 }
@@ -703,10 +694,7 @@
   gap: 8px;
   min-width: 0;
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 24px;
+  font: var(--font-heading-small);
   letter-spacing: -0.01em;
 }
 
@@ -750,7 +738,7 @@
   row-gap: 2px;
   min-width: 0;
   padding-left: 32px;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   line-height: 22px;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
@@ -827,7 +815,7 @@
 
 .listFooterRange {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -853,7 +841,7 @@
   border-radius: 6px;
   background: transparent;
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--text-muted);
   cursor: pointer;
@@ -878,7 +866,7 @@
 
 .paginationEllipsis {
   padding: 0 4px;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-muted);
 }
 
@@ -892,7 +880,7 @@
   border-radius: 6px;
   background: transparent;
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--text-muted);
   cursor: pointer;
@@ -916,7 +904,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -935,7 +923,7 @@
   background: var(--card-bg);
   appearance: none;
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--text-main);
   cursor: pointer;
@@ -1000,7 +988,7 @@
   border-radius: 6px;
   background: transparent;
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--text-muted);
   cursor: pointer;
@@ -1024,7 +1012,7 @@
   border: none;
   background: transparent;
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--accent-light);
   cursor: pointer;
@@ -1061,13 +1049,12 @@
 
 .filterSectionTitle {
   margin: 0;
-  font-size: 13px;
-  font-weight: 600;
+  font: var(--font-heading-xsmall);
   color: var(--text-main);
 }
 
 .filterSectionValue {
-  font-size: 12px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
@@ -1093,7 +1080,7 @@
   border-radius: 9999px;
   background: var(--card-bg);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   color: var(--text-main);
   cursor: pointer;
@@ -1287,7 +1274,7 @@
 .modalSlug {
   margin: 0 0 4px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: var(--font-size-body-small);
   color: var(--text-muted);
   overflow-wrap: anywhere;
 }
@@ -1302,7 +1289,7 @@
   border-radius: 8px;
   background: var(--card-bg);
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--text-main);
   cursor: pointer;
@@ -1334,7 +1321,7 @@
   border-radius: 8px;
   background: var(--card-bg);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--text-main);
   cursor: pointer;
@@ -1438,8 +1425,7 @@
 
 .drawerTitle {
   margin: 0;
-  font-size: 16px;
-  font-weight: 600;
+  font: var(--font-heading-small);
 }
 
 .drawerCloseBtn {
@@ -1487,7 +1473,7 @@
   background: var(--text-main);
   color: var(--primary-bg);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--font-size-body-medium);
   font-weight: 600;
   cursor: pointer;
 }
