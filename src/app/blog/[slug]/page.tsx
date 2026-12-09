@@ -17,6 +17,45 @@ import { getLocalBlogPost, localBlogPosts, toBlogSlug } from "../localPosts";
 
 export const revalidate = 60; // Revalidate every minute
 
+type HeadingLevel = 2 | 3 | 4 | 5 | 6;
+
+// The post title is the page's only h1. Headings inside the body are
+// renumbered from h2 (CMS levels ranked in use, then never more than one
+// level below the heading before), so a post has no second h1 and no
+// skipped level. See docs/typography.md.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function bodyHeadingLevels(body: any): Map<string, HeadingLevel> {
+  const blocks = Array.isArray(body) ? body : [];
+  const levelOf = (block: { style?: string }) => {
+    const m = /^h([1-6])$/.exec(block?.style || "");
+    return m ? Number(m[1]) : 0;
+  };
+  const ranks = [...new Set(blocks.map(levelOf).filter(Boolean))].sort((x, y) => x - y);
+  const levels = new Map<string, HeadingLevel>();
+  let previous = 1;
+  for (const block of blocks) {
+    const level = levelOf(block);
+    if (!level || !block._key) continue;
+    const ranked = 2 + ranks.indexOf(level);
+    const next = Math.min(6, ranked, previous + 1) as HeadingLevel;
+    levels.set(block._key, next);
+    previous = next;
+  }
+  return levels;
+}
+
+function portableComponents(levels: Map<string, HeadingLevel>) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const Heading = ({ children, value }: any) => {
+    const Tag = `h${levels.get(value?._key) ?? 2}` as "h2";
+    return <Tag>{children}</Tag>;
+  };
+  return {
+    ...components,
+    block: { h1: Heading, h2: Heading, h3: Heading, h4: Heading, h5: Heading, h6: Heading },
+  };
+}
+
 const components = {
   types: {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -285,7 +324,7 @@ export default async function BlogPost({
           </header>
 
           <article className={styles.articleBody}>
-            <PortableText value={post.body} components={components} />
+            <PortableText value={post.body} components={portableComponents(bodyHeadingLevels(post.body))} />
           </article>
 
           <div style={{ marginTop: "60px", paddingTop: "40px", borderTop: "1px solid var(--border)", textAlign: "center" }}>

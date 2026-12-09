@@ -3115,11 +3115,8 @@
 }
 
 .blogTitle {
-  font-size: clamp(32px, 7vw, 64px);
-  line-height: 1.1;
+  font: var(--font-heading-xxlarge);
   margin-bottom: 32px;
-  font-weight: 500;
-  font-family: var(--font-serif-main);
 }
 
 .authorRow {
@@ -3133,8 +3130,7 @@
 }
 
 .articleBody {
-  font-size: 18px;
-  line-height: 1.6;
+  font: var(--font-body-large);
   color: var(--text-main);
 }
 
@@ -3167,17 +3163,12 @@
   margin-top: 3rem;
   margin-bottom: 1.5rem;
   color: var(--text-main);
-  font-weight: 500;
-  line-height: 1.2;
-  font-family: var(--font-serif-main);
-  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .articleBody h1,
 .articleBody h2 {
-  font-size: var(--font-size-heading);
-  line-height: var(--line-height-heading);
+  font: var(--font-heading-large);
 }
 
 .articleBody h2 {
@@ -3186,12 +3177,14 @@
   margin-top: 4rem;
 }
 
-.articleBody h3,
+.articleBody h3 {
+  font: var(--font-heading-medium);
+}
+
 .articleBody h4,
 .articleBody h5,
 .articleBody h6 {
-  font-size: var(--font-size-subheading);
-  line-height: var(--line-height-subheading);
+  font: var(--font-heading-small);
 }
 
 .articleBody p {
@@ -3235,8 +3228,7 @@
   }
 
   .articleBody {
-    font-size: 17px;
-    line-height: 1.45;
+    font: var(--font-body-large);
   }
 
   .authorRow {

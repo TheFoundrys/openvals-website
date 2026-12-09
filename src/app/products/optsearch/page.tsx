@@ -33,17 +33,18 @@ export default function OptSearchPage() {
           <motion.div initial="hidden" animate="show" variants={STAGGER} className={styles.layoutShell} style={{ position: "relative", zIndex: 1 }}>
             
             <div style={{ maxWidth: "800px", marginBottom: "80px" }}>
-              <motion.div variants={FADE_UP} style={{ color: "var(--accent)", marginBottom: "20px", display: "flex", alignItems: "center", gap: "10px", fontWeight: "500", textTransform: "uppercase", fontSize: "14px", letterSpacing: "0.1em" }}>
+              <motion.div variants={FADE_UP} style={{ color: "var(--accent)", marginBottom: "20px", display: "flex", alignItems: "center", gap: "10px", fontWeight: "500", textTransform: "uppercase", fontSize: "var(--font-size-body-medium)", letterSpacing: "0.1em" }}>
                 <Search size={20} /> AI RETRIEVAL
               </motion.div>
-              <motion.h1 variants={FADE_UP} style={{ fontSize: "clamp(48px, 6vw, 75px)", lineHeight: 1.1, marginBottom: "32px" }}>
+              <motion.h1 variants={FADE_UP} style={{ font: "var(--font-display-large)", marginBottom: "32px" }}>
                 Opt<span style={{ color: "var(--accent)" }}>Search</span>.
               </motion.h1>
-              <motion.p variants={FADE_UP} style={{ fontSize: "clamp(18px, 2vw, 24px)", color: "var(--text-muted)", lineHeight: 1.6 }}>
+              <motion.p variants={FADE_UP} style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--text-muted)", lineHeight: 1.6 }}>
                 Privacy-centric, real-time AI search and knowledge retrieval engine for secure enterprise data access.
               </motion.p>
             </div>
 
+            <h2 className="sr-only">Highlights</h2>
             <div className={styles.grid} style={{ gap: "32px" }}>
               {[
                 { 
@@ -64,14 +65,14 @@ export default function OptSearchPage() {
               ].map((item, i) => (
                 <motion.div key={i} variants={FADE_UP} className={styles.card} style={{ backgroundColor: "rgba(255,255,255,0.02)" }}>
                   <div style={{ color: "var(--accent)", marginBottom: "24px" }}><item.icon size={40} /></div>
-                  <h3 style={{ fontSize: "24px", marginBottom: "16px" }}>{item.title}</h3>
-                  <p style={{ color: "var(--text-muted)", fontSize: "16px", lineHeight: "1.6" }}>{item.desc}</p>
+                  <h3 style={{ font: "var(--font-heading-large)", marginBottom: "16px" }}>{item.title}</h3>
+                  <p style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: "1.6" }}>{item.desc}</p>
                 </motion.div>
               ))}
             </div>
 
             <div style={{ marginTop: "120px" }}>
-              <motion.h2 variants={FADE_UP} style={{ fontSize: "40px", marginBottom: "40px" }}>Key Features</motion.h2>
+              <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-medium)", marginBottom: "40px" }}>Key Features</motion.h2>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "40px", alignItems: "center" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
                   {[
@@ -80,14 +81,14 @@ export default function OptSearchPage() {
                     "Support for 100+ document formats.",
                     "Low-latency response times (under 100ms)."
                   ].map((label, i) => (
-                    <motion.div key={i} variants={FADE_UP} style={{ display: "flex", gap: "16px", alignItems: "center", fontSize: "18px" }}>
+                    <motion.div key={i} variants={FADE_UP} style={{ display: "flex", gap: "16px", alignItems: "center", fontSize: "var(--font-size-body-large)" }}>
                       <CheckCircle style={{ color: "var(--accent)" }} />
                       <span style={{ color: "var(--text-main)" }}>{label}</span>
                     </motion.div>
                   ))}
                 </div>
                 <div style={{ padding: "48px", background: "var(--secondary-bg)", borderRadius: "24px", border: "1px solid var(--border)" }}>
-                   <p style={{ fontSize: "24px", color: "var(--text-muted)", fontStyle: "italic", lineHeight: 1.5 }}>
+                   <p style={{ fontSize: "var(--font-size-heading-large)", color: "var(--text-muted)", fontStyle: "italic", lineHeight: 1.5 }}>
                      &quot;OptSearch enables organizations to find exactly what they need within seconds, while keeping sensitive data under lock and key.&quot;
                    </p>
                 </div>
@@ -99,8 +100,8 @@ export default function OptSearchPage() {
 
         <section className={styles.section} style={{ background: "var(--secondary-bg)", borderTop: "1px solid var(--border)", marginTop: "100px" }}>
             <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={STAGGER} style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto" }}>
-              <motion.h2 variants={FADE_UP} style={{ fontSize: "42px", marginBottom: "24px" }}>Start Searching Privately.</motion.h2>
-              <motion.p variants={FADE_UP} style={{ color: "var(--text-muted)", marginBottom: "40px", fontSize: "18px" }}>
+              <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-medium)", marginBottom: "24px" }}>Start Searching Privately.</motion.h2>
+              <motion.p variants={FADE_UP} style={{ color: "var(--text-muted)", marginBottom: "40px", fontSize: "var(--font-size-body-large)" }}>
                 Transform your enterprise knowledge into a powerful, secure internal search engine.
               </motion.p>
               <motion.div variants={FADE_UP}>

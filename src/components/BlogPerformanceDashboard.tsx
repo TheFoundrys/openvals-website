@@ -40,7 +40,7 @@ export default function BlogPerformanceDashboard({ slug, analytics }: Props) {
 
   return (
     <div id="performance-dashboard" style={{ marginTop: "80px", padding: "32px", background: "rgba(0,0,0,0.03)", borderRadius: "24px", border: "1px solid var(--border)", display: "none" }}>
-      <h3 style={{ fontSize: "18px", marginBottom: "20px", color: "var(--accent)" }}>Post Performance (Internal)</h3>
+      <h2 style={{ font: "var(--font-heading-medium)", marginBottom: "20px", color: "var(--accent)" }}>Post Performance (Internal)</h2>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: "20px" }}>
         <div>
           <div style={{ fontSize: "12px", color: "var(--text-muted)", textTransform: "uppercase" }}>Views</div>

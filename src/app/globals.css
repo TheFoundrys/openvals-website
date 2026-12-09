@@ -843,6 +843,20 @@ canvas {
   box-sizing: border-box;
 }
 
+/* Visually hidden, still read by screen readers (e.g. a section h2 that
+   keeps the heading outline in order without a visible title). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .container {
   width: 100%;
   max-width: var(--layout-max-width);
