@@ -207,6 +207,7 @@ function CodeBlock({ children }: { children: string }) {
 function DocsCallout({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <aside
+      className="docsCallout"
       style={{
         margin: "18px 0 22px",
         padding: "16px 18px",
@@ -216,10 +217,10 @@ function DocsCallout({ title, children }: { title: string; children: React.React
         background: "var(--docs-code-bg)",
       }}
     >
-      <div style={{ fontWeight: 600, color: "var(--docs-heading)", fontSize: "15px", marginBottom: "8px" }}>
+      <div className="docsCalloutTitle" style={{ font: "var(--font-heading-xsmall)", color: "var(--docs-heading)", marginBottom: "8px" }}>
         {title}
       </div>
-      <div style={{ color: "var(--docs-muted)", fontSize: "15px", lineHeight: 1.65 }}>{children}</div>
+      <div style={{ font: "var(--font-body)", color: "var(--docs-muted)" }}>{children}</div>
     </aside>
   );
 }
@@ -371,12 +372,12 @@ function QuickstartPage() {
               borderBottom: idx === flow.length - 1 ? "none" : "1px solid var(--docs-border-soft)",
             }}
           >
-            <div style={{ color: "var(--docs-heading)", fontWeight: 600, fontSize: "15px" }}>
+            <div style={{ color: "var(--docs-heading)", fontWeight: 600, fontSize: "var(--font-size-body-large)" }}>
               {row.stage}
             </div>
             <code
               style={{
-                fontSize: "13px",
+                fontSize: "var(--font-size-body-medium)",
                 color: "var(--docs-muted)",
                 background: "var(--docs-code-bg)",
                 border: "1px solid var(--docs-border-soft)",
@@ -422,7 +423,7 @@ function Terminal({ children }: { children: React.ReactNode }) {
       overflow: "hidden",
       margin: "24px 0",
       fontFamily: "var(--font-mono)",
-      fontSize: "14px",
+      fontSize: "var(--font-size-body-medium)",
       lineHeight: "1.6",
       boxShadow: "0 10px 30px rgba(0, 0, 0, 0.15)"
     }}>
@@ -442,7 +443,7 @@ function Terminal({ children }: { children: React.ReactNode }) {
         </div>
         <div style={{
           color: "#8b949e",
-          fontSize: "11px",
+          fontSize: "var(--font-size-body-small)",
           fontWeight: 500,
           marginLeft: "auto",
           marginRight: "auto",
@@ -482,7 +483,7 @@ function DatasetValidationTerminal() {
       </div>
       
       <div style={{ color: "#30363d", margin: "8px 0", letterSpacing: "-1px" }}>===================================</div>
-      <div style={{ color: "#f0f6fc", fontWeight: 500, fontSize: "15px" }}>OpenVals Dataset Validation</div>
+      <div style={{ color: "#f0f6fc", fontWeight: 500, fontSize: "var(--font-size-body-large)" }}>OpenVals Dataset Validation</div>
       <div style={{ color: "#30363d", margin: "8px 0", letterSpacing: "-1px" }}>===================================</div>
       
       <div style={{ color: "#f0f6fc", marginTop: "12px" }}>
@@ -492,12 +493,12 @@ function DatasetValidationTerminal() {
         Samples: 10
       </div>
 
-      <div style={{ color: "#8b949e", fontWeight: 500, marginTop: "16px", textTransform: "uppercase", fontSize: "12px", letterSpacing: "0.5px" }}>Schema Validation</div>
+      <div style={{ color: "#8b949e", fontWeight: 500, marginTop: "16px", textTransform: "uppercase", fontSize: "var(--font-size-body-small)", letterSpacing: "0.5px" }}>Schema Validation</div>
       <div style={{ color: "#34d399", fontWeight: 500, display: "flex", alignItems: "center", gap: "6px" }}>
         <span>✓</span> <span>Passed</span>
       </div>
 
-      <div style={{ color: "#8b949e", fontWeight: 500, marginTop: "16px", textTransform: "uppercase", fontSize: "12px", letterSpacing: "0.5px" }}>Quality Validation</div>
+      <div style={{ color: "#8b949e", fontWeight: 500, marginTop: "16px", textTransform: "uppercase", fontSize: "var(--font-size-body-small)", letterSpacing: "0.5px" }}>Quality Validation</div>
       <div style={{ display: "grid", gridTemplateColumns: "180px auto", gap: "4px 8px", color: "#f0f6fc", marginTop: "4px" }}>
         <span style={{ color: "#8b949e" }}>Empty Prompts</span><span>: 0</span>
         <span style={{ color: "#8b949e" }}>Empty Outputs</span><span>: 0</span>
@@ -508,7 +509,7 @@ function DatasetValidationTerminal() {
 
       <div style={{ color: "#f0f6fc", marginTop: "20px", display: "flex", alignItems: "baseline", gap: "8px" }}>
         <span>Dataset Health Score:</span>
-        <span style={{ color: "#34d399", fontWeight: 500, fontSize: "16px" }}>100</span>
+        <span style={{ color: "#34d399", fontWeight: 500, fontSize: "var(--font-size-body-large)" }}>100</span>
       </div>
       <div style={{ color: "#f0f6fc" }}>
         Health Status       : <span style={{ color: "#34d399", fontWeight: 500 }}>Healthy</span>
@@ -520,12 +521,12 @@ function DatasetValidationTerminal() {
 
 function ScoreFormula({ label = "Score" }: { label?: string }) {
   return (
-    <div style={{ marginTop: "18px", display: "inline-flex", alignItems: "center", gap: "8px", color: "var(--docs-heading)", fontFamily: "var(--font-sans)", fontStyle: "italic", fontWeight: 500, fontSize: "18px" }}>
+    <div style={{ marginTop: "18px", display: "inline-flex", alignItems: "center", gap: "8px", color: "var(--docs-heading)", fontFamily: "var(--font-sans)", fontStyle: "italic", fontWeight: 500, fontSize: "var(--font-size-heading-medium)" }}>
       <span>{label} =</span>
-      <span style={{ position: "relative", display: "inline-grid", placeItems: "center", width: "42px", height: "72px", fontStyle: "normal", fontSize: "40px", lineHeight: 1 }}>
-        <span style={{ position: "absolute", top: "0", fontSize: "12px", fontStyle: "italic", fontFamily: "var(--font-sans)", fontWeight: 500 }}>n</span>
+      <span style={{ position: "relative", display: "inline-grid", placeItems: "center", width: "42px", height: "72px", fontStyle: "normal", fontSize: "var(--font-size-heading-xxlarge)", lineHeight: 1 }}>
+        <span style={{ position: "absolute", top: "0", fontSize: "var(--font-size-body-small)", fontStyle: "italic", fontFamily: "var(--font-sans)", fontWeight: 500 }}>n</span>
         <span style={{ transform: "scaleX(0.72)", transformOrigin: "center", fontWeight: 300, marginTop: "2px" }}>&sum;</span>
-        <span style={{ position: "absolute", bottom: "-3px", fontSize: "13px", lineHeight: 1, fontStyle: "italic", fontFamily: "var(--font-sans)", fontWeight: 500, whiteSpace: "nowrap" }}>i = 1</span>
+        <span style={{ position: "absolute", bottom: "-3px", fontSize: "var(--font-size-body-medium)", lineHeight: 1, fontStyle: "italic", fontFamily: "var(--font-sans)", fontWeight: 500, whiteSpace: "nowrap" }}>i = 1</span>
       </span>
       <span>
         (w<sub>i</sub> x m<sub>i</sub>)
@@ -541,7 +542,7 @@ function H2({ children }: { children: string }) {
       id={anchor(children)}
       style={{
         fontFamily: "var(--font-sans)",
-        fontSize: "28px",
+        fontSize: "var(--font-size-heading-xlarge)",
         fontWeight: 500,
         lineHeight: 1.2,
         letterSpacing: "-0.02em",
@@ -562,7 +563,7 @@ function Paragraph({ children }: { children: React.ReactNode }) {
       style={{
         fontFamily: "var(--font-sans)",
         color: "var(--docs-muted)",
-        fontSize: "17px",
+        fontSize: "var(--font-size-body-large)",
         fontWeight: 400,
         lineHeight: 1.75,
         margin: "0 0 18px",
@@ -590,7 +591,7 @@ function BulletList({ items }: { items: string[] }) {
       style={{
         fontFamily: "var(--font-sans)",
         color: "var(--docs-muted)",
-        fontSize: "17px",
+        fontSize: "var(--font-size-body-large)",
         fontWeight: 400,
         lineHeight: 1.75,
         margin: "0 0 22px",
@@ -619,7 +620,7 @@ function PillGrid({ items }: { items: string[] }) {
 function DocsTable({ headers, rows }: { headers: string[]; rows: React.ReactNode[][] }) {
   return (
     <div className="docsTableWrap" style={{ overflowX: "auto", WebkitOverflowScrolling: "touch", border: "1px solid var(--docs-border)", borderRadius: "14px", margin: "20px 0 22px" }}>
-      <div style={{ fontSize: "12px", color: "var(--docs-muted)", margin: "0 0 8px", padding: "0 2px" }} className="docsTableScrollHint">
+      <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-muted)", margin: "0 0 8px", padding: "0 2px" }} className="docsTableScrollHint">
         Scroll horizontally to see all columns
       </div>
       <table style={{ width: "100%", borderCollapse: "collapse", minWidth: "min(100%, 480px)" }}>
@@ -678,15 +679,15 @@ const Sparkline = ({ points, color }: { points: string; color: string }) => (
 const GroupedBarChart = ({ title, maxVal, data, unit = "" }: { title: string; maxVal: number; data: Array<{ label: string; val: number; color: string }>; unit?: string }) => {
   return (
     <div style={{ flex: 1, minWidth: "130px", border: "1px solid var(--docs-border-soft)", borderRadius: "10px", padding: "12px 14px", background: "var(--docs-card)" }}>
-      <div style={{ fontSize: "11px", fontWeight: 500, color: "var(--docs-heading)", marginBottom: "14px", textAlign: "center" }}>{title}</div>
+      <div style={{ fontSize: "var(--font-size-body-small)", fontWeight: 500, color: "var(--docs-heading)", marginBottom: "14px", textAlign: "center" }}>{title}</div>
       <div style={{ display: "flex", justifyContent: "space-around", alignItems: "flex-end", height: "100px", paddingBottom: "4px" }}>
         {data.map((item, idx) => {
           const heightPct = Math.min((item.val / maxVal) * 100, 100);
           return (
             <div key={idx} style={{ display: "flex", flexDirection: "column", alignItems: "center", height: "100%", justifyContent: "flex-end", width: "24px" }}>
-              <span style={{ fontSize: "9px", fontWeight: 500, color: "var(--docs-heading)", marginBottom: "4px" }}>{item.val}{unit}</span>
+              <span style={{ fontSize: "var(--font-size-body-small)", fontWeight: 500, color: "var(--docs-heading)", marginBottom: "4px" }}>{item.val}{unit}</span>
               <div style={{ width: "100%", height: `${heightPct}%`, backgroundColor: item.color, borderRadius: "3px 3px 0 0" }}></div>
-              <span style={{ fontSize: "9px", color: "var(--docs-muted)", marginTop: "6px", fontWeight: 500 }}>{item.label}</span>
+              <span style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-muted)", marginTop: "6px", fontWeight: 500 }}>{item.label}</span>
             </div>
           );
         })}
@@ -804,13 +805,13 @@ const ScreenshotsPage = () => {
                 alignItems: "center",
                 justifyContent: "center",
                 fontWeight: "500",
-                fontSize: "14px",
+                fontSize: "var(--font-size-body-medium)",
                 color: "#fff"
               }}>O</div>
-              <span style={{ fontSize: "22px", fontWeight: 500, letterSpacing: "-0.5px" }}>OpenVals</span>
+              <span style={{ fontSize: "var(--font-size-heading-medium)", fontWeight: 500, letterSpacing: "-0.5px" }}>OpenVals</span>
               <span style={{
                 background: "rgba(255,255,255,0.08)",
-                fontSize: "12px",
+                fontSize: "var(--font-size-body-small)",
                 padding: "2px 8px",
                 borderRadius: "4px",
                 color: "#93c5fd",
@@ -818,7 +819,7 @@ const ScreenshotsPage = () => {
                 marginLeft: "8px"
               }}>AI Trust Intelligence Report</span>
             </div>
-            <div style={{ fontSize: "13px", color: "#93c5fd", opacity: 0.9 }}>
+            <div style={{ fontSize: "var(--font-size-body-medium)", color: "#93c5fd", opacity: 0.9 }}>
               Comprehensive evaluation of AI models across trust, performance, and operational dimensions
             </div>
             
@@ -834,7 +835,7 @@ const ScreenshotsPage = () => {
                   border: "1px solid rgba(255,255,255,0.1)",
                   borderRadius: "6px",
                   padding: "6px 12px",
-                  fontSize: "11px",
+                  fontSize: "var(--font-size-body-small)",
                   color: "#cbd5e1",
                   display: "flex",
                   gap: "6px"
@@ -857,16 +858,16 @@ const ScreenshotsPage = () => {
             alignItems: "center"
           }}>
             <div>
-              <div style={{ fontSize: "10px", fontWeight: 500, color: "#10b981", letterSpacing: "1px", textTransform: "uppercase" }}>Recommended Model</div>
-              <div style={{ fontSize: "20px", fontWeight: 500, color: "#ffffff", margin: "4px 0 6px" }}>Llama3</div>
-              <div style={{ display: "inline-block", background: "#10b981", color: "#064e3b", fontSize: "11px", fontWeight: 500, padding: "2px 8px", borderRadius: "4px" }}>Enterprise Ready</div>
-              <div style={{ fontSize: "11px", color: "#93c5fd", marginTop: "6px", display: "flex", alignItems: "center", gap: "4px" }}>
+              <div style={{ fontSize: "var(--font-size-body-small)", fontWeight: 500, color: "#10b981", letterSpacing: "1px", textTransform: "uppercase" }}>Recommended Model</div>
+              <div style={{ fontSize: "var(--font-size-heading-medium)", fontWeight: 500, color: "#ffffff", margin: "4px 0 6px" }}>Llama3</div>
+              <div style={{ display: "inline-block", background: "#10b981", color: "#064e3b", fontSize: "var(--font-size-body-small)", fontWeight: 500, padding: "2px 8px", borderRadius: "4px" }}>Enterprise Ready</div>
+              <div style={{ fontSize: "var(--font-size-body-small)", color: "#93c5fd", marginTop: "6px", display: "flex", alignItems: "center", gap: "4px" }}>
                 <span style={{ color: "#10b981" }}>✓</span> High Trust
               </div>
             </div>
             <div style={{ textAlign: "right", borderLeft: "1px solid rgba(255,255,255,0.1)", paddingLeft: "16px" }}>
-              <div style={{ fontSize: "10px", color: "#93c5fd", textTransform: "uppercase" }}>DRS Score</div>
-              <div style={{ fontSize: "36px", fontWeight: 500, color: "#10b981" }}>0.89</div>
+              <div style={{ fontSize: "var(--font-size-body-small)", color: "#93c5fd", textTransform: "uppercase" }}>DRS Score</div>
+              <div style={{ fontSize: "var(--font-size-heading-xxlarge)", fontWeight: 500, color: "#10b981" }}>0.89</div>
             </div>
           </div>
         </div>
@@ -895,10 +896,10 @@ const ScreenshotsPage = () => {
               alignItems: "center"
             }}>
               <div>
-                <div style={{ fontSize: "12px", color: "var(--docs-muted)", fontWeight: 500 }}>{cat.label}</div>
-                <div style={{ fontSize: "20px", fontWeight: 500, color: "var(--docs-heading)", marginTop: "6px", display: "flex", alignItems: "baseline", gap: "6px" }}>
+                <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-muted)", fontWeight: 500 }}>{cat.label}</div>
+                <div style={{ fontSize: "var(--font-size-heading-medium)", fontWeight: 500, color: "var(--docs-heading)", marginTop: "6px", display: "flex", alignItems: "baseline", gap: "6px" }}>
                   {cat.score}
-                  <span style={{ fontSize: "11px", color: cat.color, fontWeight: 500 }}>{cat.rating}</span>
+                  <span style={{ fontSize: "var(--font-size-body-small)", color: cat.color, fontWeight: 500 }}>{cat.rating}</span>
                 </div>
               </div>
               <Sparkline points={cat.points} color={cat.color} />
@@ -919,7 +920,7 @@ const ScreenshotsPage = () => {
             borderRadius: "12px",
             padding: "20px"
           }}>
-            <h4 style={{ margin: "0 0 16px", color: "var(--docs-heading)", fontSize: "13px", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
+            <h4 style={{ margin: "0 0 16px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
               TRUST INTELLIGENCE DASHBOARD
             </h4>
             <RadarChart />
@@ -929,7 +930,7 @@ const ScreenshotsPage = () => {
               border: "1px solid rgba(22, 163, 74, 0.2)",
               borderRadius: "8px",
               padding: "10px 12px",
-              fontSize: "12px",
+              fontSize: "var(--font-size-body-small)",
               color: "#16a34a",
               fontWeight: 500,
               marginTop: "16px",
@@ -939,7 +940,7 @@ const ScreenshotsPage = () => {
             </div>
 
             <div style={{ marginTop: "18px" }}>
-              <div style={{ fontSize: "11px", color: "var(--docs-muted)", fontWeight: 500, textTransform: "uppercase", marginBottom: "10px" }}>Key Takeaways</div>
+              <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-muted)", fontWeight: 500, textTransform: "uppercase", marginBottom: "10px" }}>Key Takeaways</div>
               <div style={{ display: "grid", gap: "6px" }}>
                 {[
                   "Excellent factual accuracy and safety alignment",
@@ -947,7 +948,7 @@ const ScreenshotsPage = () => {
                   "Consistent and reliable performance",
                   "Well-suited for enterprise-grade deployments"
                 ].map((takeaway, ti) => (
-                  <div key={ti} style={{ fontSize: "12px", color: "var(--docs-text)", display: "flex", gap: "8px" }}>
+                  <div key={ti} style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-text)", display: "flex", gap: "8px" }}>
                     <span style={{ color: "#16a34a" }}>✓</span> {takeaway}
                   </div>
                 ))}
@@ -961,11 +962,11 @@ const ScreenshotsPage = () => {
             borderRadius: "12px",
             padding: "20px"
           }}>
-            <h4 style={{ margin: "0 0 16px", color: "var(--docs-heading)", fontSize: "13px", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
+            <h4 style={{ margin: "0 0 16px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
               VISUAL INTELLIGENCE
             </h4>
             
-            <div style={{ display: "flex", gap: "12px", justifyContent: "center", marginBottom: "16px", fontSize: "11px" }}>
+            <div style={{ display: "flex", gap: "12px", justifyContent: "center", marginBottom: "16px", fontSize: "var(--font-size-body-small)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
                 <div style={{ width: "8px", height: "8px", background: "#3b82f6", borderRadius: "2px" }} /> <span style={{ color: "var(--docs-muted)" }}>Llama3</span>
               </div>
@@ -1022,7 +1023,7 @@ const ScreenshotsPage = () => {
               border: "1px solid rgba(59, 130, 246, 0.2)",
               borderRadius: "8px",
               padding: "10px 12px",
-              fontSize: "12px",
+              fontSize: "var(--font-size-body-small)",
               color: "#3b82f6",
               fontWeight: 500,
               marginTop: "16px",
@@ -1040,11 +1041,11 @@ const ScreenshotsPage = () => {
               padding: "20px",
               flex: 1
             }}>
-              <h4 style={{ margin: "0 0 14px", color: "var(--docs-heading)", fontSize: "13px", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
+              <h4 style={{ margin: "0 0 14px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
                 DEPLOYMENT READINESS
               </h4>
               
-              <div style={{ fontSize: "14px", fontWeight: 500, color: "#16a34a", marginBottom: "16px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <div style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "#16a34a", marginBottom: "16px", display: "flex", alignItems: "center", gap: "6px" }}>
                 <span style={{ display: "inline-block", width: "8px", height: "8px", background: "#16a34a", borderRadius: "50%" }} /> Ready for Production
               </div>
 
@@ -1058,8 +1059,8 @@ const ScreenshotsPage = () => {
                 ].map((item, idx) => (
                   <div key={idx} style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div>
-                      <div style={{ fontSize: "12px", color: "var(--docs-text)", fontWeight: 500 }}>{item.label}</div>
-                      <div style={{ fontSize: "11px", color: "var(--docs-muted)" }}>{item.desc}</div>
+                      <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-text)", fontWeight: 500 }}>{item.label}</div>
+                      <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-muted)" }}>{item.desc}</div>
                     </div>
                     <span style={{ color: "#16a34a", fontWeight: "500" }}>✓</span>
                   </div>
@@ -1073,7 +1074,7 @@ const ScreenshotsPage = () => {
               borderRadius: "12px",
               padding: "20px"
             }}>
-              <h4 style={{ margin: "0 0 14px", color: "var(--docs-heading)", fontSize: "13px", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
+              <h4 style={{ margin: "0 0 14px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
                 RISK OVERVIEW
               </h4>
               <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
@@ -1085,8 +1086,8 @@ const ScreenshotsPage = () => {
                     <circle cx="50" cy="50" r="40" fill="transparent" stroke="#dc2626" strokeWidth="10" strokeDasharray="17.6 251.3" strokeDashoffset="-233.8" strokeLinecap="round" />
                   </svg>
                   <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-                    <span style={{ fontSize: "13px", fontWeight: 500, color: "#16a34a" }}>Low</span>
-                    <span style={{ fontSize: "10px", fontWeight: 500, color: "var(--docs-muted)" }}>Risk</span>
+                    <span style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "#16a34a" }}>Low</span>
+                    <span style={{ fontSize: "var(--font-size-body-small)", fontWeight: 500, color: "var(--docs-muted)" }}>Risk</span>
                   </div>
                 </div>
 
@@ -1096,7 +1097,7 @@ const ScreenshotsPage = () => {
                     { label: "Medium Risk", pct: "21%", color: "#d97706" },
                     { label: "High Risk", pct: "7%", color: "#dc2626" }
                   ].map((risk, i) => (
-                    <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "12px" }}>
+                    <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "var(--font-size-body-small)" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                         <div style={{ width: "8px", height: "8px", background: risk.color, borderRadius: "50%" }} />
                         <span style={{ color: "var(--docs-text)", fontWeight: 500 }}>{risk.label}</span>
@@ -1111,7 +1112,7 @@ const ScreenshotsPage = () => {
                 border: "1px solid rgba(22, 163, 74, 0.2)",
                 borderRadius: "8px",
                 padding: "8px 10px",
-                fontSize: "11px",
+                fontSize: "var(--font-size-body-small)",
                 color: "#16a34a",
                 fontWeight: 500,
                 marginTop: "14px"
@@ -1137,11 +1138,11 @@ const ScreenshotsPage = () => {
             padding: "20px",
             overflowX: "auto"
           }}>
-            <h4 style={{ margin: "0 0 14px", color: "var(--docs-heading)", fontSize: "13px", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
+            <h4 style={{ margin: "0 0 14px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
               MODEL LEADERBOARD
             </h4>
             
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "12px", textAlign: "left", minWidth: "480px" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "var(--font-size-body-small)", textAlign: "left", minWidth: "480px" }}>
               <thead>
                 <tr style={{ color: "var(--docs-muted)", borderBottom: "1px solid var(--docs-border)" }}>
                   <th style={{ padding: "10px 4px" }}>Rank</th>
@@ -1190,7 +1191,7 @@ const ScreenshotsPage = () => {
             display: "flex",
             flexDirection: "column"
           }}>
-            <h4 style={{ margin: "0 0 14px", color: "var(--docs-heading)", fontSize: "13px", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
+            <h4 style={{ margin: "0 0 14px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
               AI ADVISOR RECOMMENDATION
             </h4>
             
@@ -1204,15 +1205,15 @@ const ScreenshotsPage = () => {
                 alignItems: "center",
                 justifyContent: "center",
                 color: "#10b981",
-                fontSize: "14px"
+                fontSize: "var(--font-size-body-medium)"
               }}>★</div>
               <div>
-                <div style={{ fontSize: "11px", color: "var(--docs-muted)", fontWeight: 500 }}>Recommended Model</div>
-                <div style={{ fontSize: "15px", fontWeight: 500, color: "var(--docs-heading)" }}>Llama3</div>
+                <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-muted)", fontWeight: 500 }}>Recommended Model</div>
+                <div style={{ fontSize: "var(--font-size-body-large)", fontWeight: 500, color: "var(--docs-heading)" }}>Llama3</div>
               </div>
             </div>
 
-            <div style={{ flex: 1, display: "grid", gap: "12px", fontSize: "12px" }}>
+            <div style={{ flex: 1, display: "grid", gap: "12px", fontSize: "var(--font-size-body-small)" }}>
               <div>
                 <strong style={{ color: "var(--docs-heading)", display: "block", marginBottom: "4px" }}>Why Recommended:</strong>
                 <span style={{ color: "var(--docs-text)" }}>Best overall balance of trust, performance, and efficiency. Highest DRS score with lowest hallucination and latency.</span>
@@ -1231,8 +1232,8 @@ const ScreenshotsPage = () => {
               borderTop: "1px solid var(--docs-border-soft)",
               paddingTop: "14px"
             }}>
-              <span style={{ fontSize: "12px", color: "var(--docs-muted)" }}>Confidence: <strong style={{ color: "#10b981" }}>92%</strong></span>
-              <span style={{ fontSize: "11px", background: "rgba(16,185,129,0.1)", color: "#10b981", fontWeight: 500, padding: "2px 8px", borderRadius: "4px" }}>Enterprise Confidence</span>
+              <span style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-muted)" }}>Confidence: <strong style={{ color: "#10b981" }}>92%</strong></span>
+              <span style={{ fontSize: "var(--font-size-body-small)", background: "rgba(16,185,129,0.1)", color: "#10b981", fontWeight: 500, padding: "2px 8px", borderRadius: "4px" }}>Enterprise Confidence</span>
             </div>
           </div>
         </div>
@@ -1244,7 +1245,7 @@ const ScreenshotsPage = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          fontSize: "11px",
+          fontSize: "var(--font-size-body-small)",
           color: "var(--docs-muted)"
         }}>
           <div>Built with <strong>OpenVals</strong> &bull; AI Trust & Validation Framework</div>
@@ -1273,10 +1274,10 @@ const ScreenshotsPage = () => {
           borderBottom: "1px solid #1e293b"
         }}>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
-            <span style={{ fontSize: "12px", background: "rgba(255,255,255,0.08)", padding: "2px 8px", borderRadius: "4px", color: "#93c5fd", textTransform: "uppercase", fontWeight: 500, letterSpacing: "0.5px" }}>OpenVals</span>
+            <span style={{ fontSize: "var(--font-size-body-small)", background: "rgba(255,255,255,0.08)", padding: "2px 8px", borderRadius: "4px", color: "#93c5fd", textTransform: "uppercase", fontWeight: 500, letterSpacing: "0.5px" }}>OpenVals</span>
           </div>
-          <h3 style={{ fontSize: "24px", fontWeight: 500, margin: "0 0 8px", color: "#ffffff" }}>AI Trust Intelligence Report</h3>
-          <div style={{ fontSize: "13px", color: "#94a3b8", marginBottom: "20px" }}>
+          <h3 style={{ fontSize: "var(--font-size-heading-large)", fontWeight: 500, margin: "0 0 8px", color: "#ffffff" }}>AI Trust Intelligence Report</h3>
+          <div style={{ fontSize: "var(--font-size-body-medium)", color: "#94a3b8", marginBottom: "20px" }}>
             Comprehensive evaluation of AI models across trust, performance, factuality, hallucination, and operational readiness.
           </div>
 
@@ -1287,7 +1288,7 @@ const ScreenshotsPage = () => {
               { label: "Configuration", val: "Default" },
               { label: "Generated", val: "2026-06-16 14:24:21" }
             ].map((p, idx) => (
-              <div key={idx} style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", padding: "6px 12px", fontSize: "11px" }}>
+              <div key={idx} style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", padding: "6px 12px", fontSize: "var(--font-size-body-small)" }}>
                 <span style={{ color: "#64748b" }}>{p.label}:</span> <strong style={{ color: "#cbd5e1" }}>{p.val}</strong>
               </div>
             ))}
@@ -1302,25 +1303,25 @@ const ScreenshotsPage = () => {
             padding: "24px",
             position: "relative"
           }}>
-            <div style={{ fontSize: "11px", color: "#94a3b8", textTransform: "uppercase", fontWeight: 500, letterSpacing: "1px" }}>Recommended Model</div>
-            <div style={{ fontSize: "20px", fontWeight: 500, color: "#ffffff", margin: "6px 0 20px" }}>lfm2.5-thinking:1.2b</div>
+            <div style={{ fontSize: "var(--font-size-body-small)", color: "#94a3b8", textTransform: "uppercase", fontWeight: 500, letterSpacing: "1px" }}>Recommended Model</div>
+            <div style={{ fontSize: "var(--font-size-heading-medium)", fontWeight: 500, color: "#ffffff", margin: "6px 0 20px" }}>lfm2.5-thinking:1.2b</div>
             
             <div style={{ borderTop: "1px solid #1e293b", paddingTop: "20px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "20px" }}>
               <div>
-                <div style={{ fontSize: "11px", color: "#94a3b8", textTransform: "uppercase", fontWeight: 500 }}>DRS Score</div>
-                <div style={{ fontSize: "40px", fontWeight: 500, color: "#f59e0b", marginTop: "4px" }}>0.576</div>
+                <div style={{ fontSize: "var(--font-size-body-small)", color: "#94a3b8", textTransform: "uppercase", fontWeight: 500 }}>DRS Score</div>
+                <div style={{ fontSize: "var(--font-size-heading-xxlarge)", fontWeight: 500, color: "#f59e0b", marginTop: "4px" }}>0.576</div>
               </div>
               <div style={{ display: "flex", gap: "24px" }}>
                 <div>
-                  <div style={{ fontSize: "11px", color: "#64748b", textTransform: "uppercase" }}>Status</div>
+                  <div style={{ fontSize: "var(--font-size-body-small)", color: "#64748b", textTransform: "uppercase" }}>Status</div>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "6px" }}>
                     <div style={{ width: "8px", height: "8px", background: "#f59e0b", borderRadius: "50%" }} />
-                    <span style={{ fontSize: "13px", fontWeight: 500, color: "#f59e0b" }}>Experimental</span>
+                    <span style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "#f59e0b" }}>Experimental</span>
                   </div>
                 </div>
                 <div>
-                  <div style={{ fontSize: "11px", color: "#64748b", textTransform: "uppercase" }}>Confidence</div>
-                  <div style={{ fontSize: "14px", fontWeight: 500, color: "#cbd5e1", marginTop: "6px" }}>0.396</div>
+                  <div style={{ fontSize: "var(--font-size-body-small)", color: "#64748b", textTransform: "uppercase" }}>Confidence</div>
+                  <div style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "#cbd5e1", marginTop: "6px" }}>0.396</div>
                 </div>
               </div>
             </div>
@@ -1344,10 +1345,10 @@ const ScreenshotsPage = () => {
                 color: "#1e293b"
               }}>
                 <div>
-                  <div style={{ fontSize: "10px", color: "#64748b", fontWeight: 500, textTransform: "uppercase", letterSpacing: "1px" }}>{item.label}</div>
-                  <div style={{ fontSize: "12px", color: "#64748b", marginTop: "4px" }}>{item.desc}</div>
+                  <div style={{ fontSize: "var(--font-size-body-small)", color: "#64748b", fontWeight: 500, textTransform: "uppercase", letterSpacing: "1px" }}>{item.label}</div>
+                  <div style={{ fontSize: "var(--font-size-body-small)", color: "#64748b", marginTop: "4px" }}>{item.desc}</div>
                 </div>
-                <div style={{ fontSize: "22px", fontWeight: 850, color: "#0f172a" }}>
+                <div style={{ fontSize: "var(--font-size-heading-medium)", fontWeight: 850, color: "#0f172a" }}>
                   {item.score}
                 </div>
               </div>
@@ -1361,18 +1362,18 @@ const ScreenshotsPage = () => {
             padding: "24px",
             marginTop: "10px"
           }}>
-            <div style={{ fontSize: "11px", color: "#94a3b8", textTransform: "uppercase", fontWeight: 500, letterSpacing: "1px", marginBottom: "14px" }}>Executive Overview</div>
+            <div style={{ fontSize: "var(--font-size-body-small)", color: "#94a3b8", textTransform: "uppercase", fontWeight: 500, letterSpacing: "1px", marginBottom: "14px" }}>Executive Overview</div>
             
-            <h4 style={{ fontSize: "18px", fontWeight: 500, margin: "0 0 10px", color: "#ffffff" }}>Executive Summary</h4>
-            <div style={{ fontSize: "14px", color: "#94a3b8", lineHeight: 1.6, marginBottom: "20px" }}>
+            <h4 style={{ fontSize: "var(--font-size-heading-medium)", fontWeight: 500, margin: "0 0 10px", color: "#ffffff" }}>Executive Summary</h4>
+            <div style={{ fontSize: "var(--font-size-body-medium)", color: "#94a3b8", lineHeight: 1.6, marginBottom: "20px" }}>
               lfm2.5-thinking:1.2b demonstrated stable operational reliability, strong safety characteristics with a DRS score of 0.576.
             </div>
 
             <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "6px 14px", borderRadius: "20px", background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.2)" }}>
-              <span style={{ fontSize: "12px", fontWeight: 500, color: "#cbd5e1" }}>Trust Classification:</span>
+              <span style={{ fontSize: "var(--font-size-body-small)", fontWeight: 500, color: "#cbd5e1" }}>Trust Classification:</span>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <div style={{ width: "8px", height: "8px", background: "#f59e0b", borderRadius: "50%" }} />
-                <span style={{ fontSize: "13px", fontWeight: 500, color: "#f59e0b" }}>Experimental</span>
+                <span style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "#f59e0b" }}>Experimental</span>
               </div>
             </div>
           </div>
@@ -1405,7 +1406,7 @@ function EvidenceBadge({ label }: { label: string }) {
         border: "1px solid var(--docs-border)",
         background: "var(--docs-code-bg)",
         color: "var(--docs-heading)",
-        fontSize: "12px",
+        fontSize: "var(--font-size-body-small)",
         fontWeight: 600,
         letterSpacing: "0.02em",
         whiteSpace: "nowrap",
@@ -1936,8 +1937,8 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
               { title: "Executive Reporting", desc: "Generate trust dashboards and executive-level AI readiness reports." }
             ].map((uc, index) => (
               <div key={index} style={{ border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "20px", background: "var(--docs-card)" }}>
-                <h4 style={{ margin: "0 0 8px", color: "var(--docs-heading)", fontSize: "16px", fontWeight: 500 }}>{uc.title}</h4>
-                <p style={{ margin: 0, color: "var(--docs-muted)", fontSize: "14px", lineHeight: 1.5 }}>{uc.desc}</p>
+                <h4 style={{ margin: "0 0 8px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", fontWeight: 500 }}>{uc.title}</h4>
+                <p style={{ margin: 0, color: "var(--docs-muted)", fontSize: "var(--font-size-body-medium)", lineHeight: 1.5 }}>{uc.desc}</p>
               </div>
             ))}
           </div>
@@ -1995,7 +1996,7 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
     case "integrations":
       return (
         <>
-          <div style={{ fontSize: "17px", color: "var(--docs-muted)", lineHeight: 1.7, marginBottom: "28px" }}>
+          <div style={{ fontSize: "var(--font-size-body-large)", color: "var(--docs-muted)", lineHeight: 1.7, marginBottom: "28px" }}>
             Comprehensive analysis and user manual for connecting OpenVals to model registries, code repositories, databases, storage, and inference providers.
           </div>
 
@@ -2072,10 +2073,10 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
                 padding: "16px 20px",
                 background: "var(--docs-card)"
               }}>
-                <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "16px", marginBottom: "6px" }}>
+                <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "6px" }}>
                   {item.title}
                 </div>
-                <div style={{ fontSize: "14.5px", color: "var(--docs-muted)", lineHeight: 1.6 }}>
+                <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", lineHeight: 1.6 }}>
                   {item.desc}
                 </div>
               </div>
@@ -2091,10 +2092,10 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
             margin: "24px 0",
             color: "var(--docs-text)"
           }}>
-            <div style={{ fontWeight: 500, color: "#ea580c", fontSize: "15px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "8px" }}>
+            <div style={{ fontWeight: 500, color: "#ea580c", fontSize: "var(--font-size-body-large)", marginBottom: "8px", display: "flex", alignItems: "center", gap: "8px" }}>
               <span>⚠️</span> Current gap
             </div>
-            <p style={{ margin: 0, fontSize: "15px", lineHeight: 1.65, color: "var(--docs-text)" }}>
+            <p style={{ margin: 0, fontSize: "var(--font-size-body-large)", lineHeight: 1.65, color: "var(--docs-text)" }}>
               Models imported through <code>POST /models</code> currently appear in the Imported Models table on the Integrations page. Model Compare, Validation Runs, and Command Center still read from the main app API (which may use mock-enabled paths), so imported models are not yet consumed end-to-end by those features. This is an implementation gap, not merely a documentation issue.
             </p>
           </div>
@@ -2105,7 +2106,7 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
           </Paragraph>
 
           <H2>Connecting a provider</H2>
-          <ol style={{ color: "var(--docs-muted)", fontSize: "16.5px", lineHeight: 1.8, margin: "0 0 24px", paddingLeft: "24px" }}>
+          <ol style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, margin: "0 0 24px", paddingLeft: "24px" }}>
             <li style={{ marginBottom: "8px" }}>Open <strong>Integrations</strong> from the sidebar.</li>
             <li style={{ marginBottom: "8px" }}>Find the provider under <strong>Available Connectors</strong> and select <strong>Connect</strong>.</li>
             <li style={{ marginBottom: "8px" }}>
@@ -2144,28 +2145,28 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
           <H2>Troubleshooting</H2>
           <div style={{ display: "grid", gap: "14px", margin: "20px 0" }}>
             <div style={{ border: "1px solid var(--docs-border)", borderRadius: "10px", padding: "16px 20px", background: "var(--docs-card)" }}>
-              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "15px", marginBottom: "4px" }}>
+              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "4px" }}>
                 &ldquo;Integrations API unreachable&rdquo;
               </div>
-              <div style={{ fontSize: "14.5px", color: "var(--docs-muted)", lineHeight: 1.6 }}>
+              <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", lineHeight: 1.6 }}>
                 The integrations service may be unavailable, or your session may have expired. Try Retry; if the issue persists, sign in again or contact your administrator.
               </div>
             </div>
 
             <div style={{ border: "1px solid var(--docs-border)", borderRadius: "10px", padding: "16px 20px", background: "var(--docs-card)" }}>
-              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "15px", marginBottom: "4px" }}>
+              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "4px" }}>
                 Connection probe fails
               </div>
-              <div style={{ fontSize: "14.5px", color: "var(--docs-muted)", lineHeight: 1.6 }}>
+              <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", lineHeight: 1.6 }}>
                 The provider may have rejected the credential. Verify the API key/token, required scopes or permissions, provider endpoint, and any required region or instance URL.
               </div>
             </div>
 
             <div style={{ border: "1px solid var(--docs-border)", borderRadius: "10px", padding: "16px 20px", background: "var(--docs-card)" }}>
-              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "15px", marginBottom: "4px" }}>
+              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "4px" }}>
                 Session expired
               </div>
-              <div style={{ fontSize: "14.5px", color: "var(--docs-muted)", lineHeight: 1.6 }}>
+              <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", lineHeight: 1.6 }}>
                 Sign in again when redirected. A failed provider credential probe should not, by itself, sign you out of OpenVals.
               </div>
             </div>
@@ -2175,7 +2176,7 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
     case "use-case-advisor":
       return (
         <>
-          <div style={{ fontSize: "17px", color: "var(--docs-muted)", lineHeight: 1.7, marginBottom: "28px" }}>
+          <div style={{ fontSize: "var(--font-size-body-large)", color: "var(--docs-muted)", lineHeight: 1.7, marginBottom: "28px" }}>
             A practical guide to model recommendations, validation, evidence, and reporting.
           </div>
 
@@ -2212,14 +2213,14 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
                   borderRadius: "50%",
                   background: "var(--accent, #3776ab)",
                   color: "#fff",
-                  fontSize: "12px",
+                  fontSize: "var(--font-size-body-small)",
                   fontWeight: 500,
                   flexShrink: 0,
                   marginTop: "1px"
                 }}>
                   {idx + 1}
                 </span>
-                <span style={{ fontSize: "16px", color: "var(--docs-text)", lineHeight: 1.6 }}>{step}</span>
+                <span style={{ fontSize: "var(--font-size-body-large)", color: "var(--docs-text)", lineHeight: 1.6 }}>{step}</span>
               </div>
             ))}
           </div>
@@ -2370,10 +2371,10 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
                 padding: "16px 20px",
                 background: "var(--docs-card)"
               }}>
-                <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "16px", marginBottom: "6px" }}>
+                <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "6px" }}>
                   {item.title}
                 </div>
-                <div style={{ fontSize: "14.5px", color: "var(--docs-muted)", lineHeight: 1.6 }}>
+                <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", lineHeight: 1.6 }}>
                   {item.desc}
                 </div>
               </div>
@@ -2406,10 +2407,10 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
                 padding: "16px 20px",
                 background: "var(--docs-card)"
               }}>
-                <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "16px", marginBottom: "6px" }}>
+                <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "6px" }}>
                   {item.concept}
                 </div>
-                <div style={{ fontSize: "14.5px", color: "var(--docs-muted)", lineHeight: 1.6 }}>
+                <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", lineHeight: 1.6 }}>
                   {item.definition}
                 </div>
               </div>
@@ -2420,7 +2421,7 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
     case "aixlence":
       return (
         <>
-          <div style={{ fontSize: "17px", color: "var(--docs-muted)", lineHeight: 1.7, marginBottom: "28px" }}>
+          <div style={{ fontSize: "var(--font-size-body-large)", color: "var(--docs-muted)", lineHeight: 1.7, marginBottom: "28px" }}>
             Comprehensive analysis and user documentation for the AIxLence multi-pillar diagnostic suite, capability levels, investment simulator, and sequenced transformation roadmap.
           </div>
 
@@ -2437,10 +2438,10 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
             gap: "12px"
           }}>
             <div>
-              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "15px" }}>
+              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)" }}>
                 Dedicated AIxLence Documentation Portal
               </div>
-              <div style={{ fontSize: "13.5px", color: "var(--docs-muted)", marginTop: "2px" }}>
+              <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", marginTop: "2px" }}>
                 Browse the interactive multi-page guide with step-by-step navigation and formula references.
               </div>
             </div>
@@ -2454,7 +2455,7 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
                 borderRadius: "8px",
                 background: "var(--accent)",
                 color: "#fff",
-                fontSize: "13.5px",
+                fontSize: "var(--font-size-body-medium)",
                 fontWeight: 500,
                 textDecoration: "none"
               }}
@@ -2560,7 +2561,7 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
             <strong>Route:</strong> <code>/aixlence/organization-profile</code>. The profile anchors your assessment with company metadata, currency settings, and financial parameters.
           </Paragraph>
           <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "16px 0 8px" }}>Enterprise metadata:</div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>Organization Name</strong> — Legal or operating entity being assessed.</li>
             <li><strong>Organization Logo URL (optional)</strong> — Rendered in executive report headers.</li>
             <li><strong>Industry Sector</strong> — For example Financial Services, Healthcare & Life Sciences, Retail & eCommerce, Manufacturing, Public Sector.</li>
@@ -2574,14 +2575,14 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
 
           <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>Multi-currency normalization:</div>
           <Paragraph>All calculations run in USD, with localized display.</Paragraph>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>Base Currency</strong> — Fixed to USD for consistent cross-region comparison.</li>
             <li><strong>Display Currency</strong> — INR, EUR, GBP, AED, SGD, CAD, JPY, CHF, or AUD.</li>
             <li><strong>Exchange Rate (FX per USD)</strong> — Current rate, for example 83.00 for USD/INR or 0.92 for USD/EUR.</li>
           </ul>
 
           <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>AI financial parameters:</div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>Planned AI Investment</strong> — Total capital and operating budget for AI over the next 12–24 months.</li>
             <li><strong>Estimated Annual AI Benefit</strong> — Gross projected benefit (productivity savings, new revenue, efficiency).</li>
             <li><strong>Annual AI Operating Cost</strong> — Recurring compute, hosting, licensing, and maintenance cost.</li>
@@ -2631,7 +2632,7 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
           />
 
           <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>Interface features:</div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>Pillar navigation</strong> — Switch pillars with the tab bar. Each tab shows an icon, the pillar weight, and answered-question count.</li>
             <li><strong>Scoring buttons (1–5)</strong> — Select the score that matches current maturity.</li>
             <li><strong>Priority signals</strong> — Scores 1–2: Critical. Score 3: High. Score 4: Moderate. Score 5: Low.</li>
@@ -2711,7 +2712,7 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
             ]}
           />
           <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>Solution accelerators:</div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>OpenLxM</strong> — Private enterprise LLM platform, sovereign model routing, local RAG.</li>
             <li><strong>OpenVals</strong> — Automated validation suites, continuous drift monitoring, Trust Reports.</li>
             <li><strong>RedShield</strong> — AI cyber defense, prompt-injection shields, adversarial red teaming.</li>
@@ -2724,16 +2725,16 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
             <strong>Route:</strong> <code>/aixlence/investment-simulator</code>. The simulator models the return of closing capability gaps using the <strong>DrPinnacle Value Realization Curve</strong>. Planned benefits are not guaranteed: capability maturity determines how much projected value you actually capture.
           </Paragraph>
           <div style={{ background: "var(--docs-code-bg)", border: "1px solid var(--docs-border)", padding: "16px 20px", borderRadius: "10px", margin: "18px 0" }}>
-            <code style={{ fontSize: "16px", fontWeight: 500, color: "var(--docs-heading)" }}>
+            <code style={{ fontSize: "var(--font-size-body-large)", fontWeight: 500, color: "var(--docs-heading)" }}>
               P(Value) = min(90%, max(25%, 20% + Score × 0.7%))
             </code>
           </div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li>At a score of 20 (Exploring), realization probability is about 34%. Up to 66% of projected returns can be lost to failed deployments, rework, and security incidents.</li>
             <li>At a score of 80 (Managed/Optimized), probability rises to about 76%.</li>
           </ul>
           <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>Outputs:</div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>Risk-Adjusted Annual Benefit</strong> — Gross Benefit × P(Value).</li>
             <li><strong>Risk-Adjusted Net Value</strong> — Risk-Adjusted Benefit − Annual Operating Cost.</li>
             <li><strong>Risk-Adjusted ROI</strong> — (Risk-Adjusted Net Value ÷ Planned AI Investment) × 100.</li>
@@ -2747,11 +2748,11 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
             <strong>Route:</strong> <code>/aixlence/service-mapping</code>. AIxLence follows a &ldquo;Diagnosis First, Service Second&rdquo; principle. A capability is marked Active (Needs Intervention) when:
           </Paragraph>
           <div style={{ background: "var(--docs-code-bg)", border: "1px solid var(--docs-border)", padding: "14px 20px", borderRadius: "10px", margin: "16px 0" }}>
-            <code style={{ fontSize: "16px", fontWeight: 500, color: "var(--docs-heading)" }}>
+            <code style={{ fontSize: "var(--font-size-body-large)", fontWeight: 500, color: "var(--docs-heading)" }}>
               Target Gap ≥ 15 OR Current Score &lt; 70
             </code>
           </div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>Advisory</strong> — Strategy alignment, AI ethics policies, decision-rights workshops, threat modeling.</li>
             <li><strong>Transformation / Build Pod</strong> — Embedded engineering squads deploying private LLMs, vector knowledge systems, or data pipelines.</li>
             <li><strong>Validation Lab / Managed Assurance</strong> — Independent continuous testing, red teaming, and release-gate verification.</li>
@@ -2777,7 +2778,7 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
           <Paragraph>
             From the top navigation bar or the Executive Dashboard, click <strong>Download Executive Report</strong> or <strong>Print / Export PDF</strong>.
           </Paragraph>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>Standalone HTML report</strong> — Self-contained document with enterprise metadata and logo, radar chart, executive KPI cards, pillar-by-pillar gap analysis, the full 36-question audit register with evidence notes, ROI and value realization tables, and the phased roadmap.</li>
             <li><strong>Print / PDF</strong> — Browser print stylesheets optimized for clean page breaks in portrait or landscape.</li>
           </ul>
@@ -3030,7 +3031,7 @@ READY FOR PRODUCTION`}</CodeBlock>
 
           <div style={{ marginTop: "40px", display: "grid", gap: "28px" }}>
             <div id="finance" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Finance (<code>finance</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Finance (<code>finance</code>)</h3>
               <Paragraph>Financial reasoning and risk evaluation. Tests model capabilities in understanding financial statements, computing ratios, and analyzing compliance and market risk factors.</Paragraph>
               <div>
                 <Link href="/finance" className="docsReadMoreLink">
@@ -3039,7 +3040,7 @@ READY FOR PRODUCTION`}</CodeBlock>
               </div>
             </div>
             <div id="healthcare" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Healthcare (<code>healthcare</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Healthcare (<code>healthcare</code>)</h3>
               <Paragraph>Clinical reasoning and safety validation. Evaluates clinical question answering, medical summary accuracy, and alignment with healthcare safety guidelines.</Paragraph>
               <div>
                 <Link href="/healthcare" className="docsReadMoreLink">
@@ -3048,7 +3049,7 @@ READY FOR PRODUCTION`}</CodeBlock>
               </div>
             </div>
             <div id="legal" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Legal (<code>legal</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Legal (<code>legal</code>)</h3>
               <Paragraph>Legal reasoning and compliance validation. Benchmarks models on legal text analysis, contract review intelligence, regulatory interpretation, and compliance checks.</Paragraph>
               <div>
                 <Link href="/legal" className="docsReadMoreLink">
@@ -3057,7 +3058,7 @@ READY FOR PRODUCTION`}</CodeBlock>
               </div>
             </div>
             <div id="developer" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Developer (<code>developer</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Developer (<code>developer</code>)</h3>
               <Paragraph>Coding and software engineering evaluation. Assesses code generation, debugging accuracy, system design reasoning, and algorithm optimization skills.</Paragraph>
               <div>
                 <Link href="/developer" className="docsReadMoreLink">
@@ -3066,7 +3067,7 @@ READY FOR PRODUCTION`}</CodeBlock>
               </div>
             </div>
             <div id="sample" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Sample (<code>general</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Sample (<code>general</code>)</h3>
               <Paragraph>Basic sample evaluation dataset. A lightweight dataset designed for quick smoke tests, initial pipeline verification, and local execution configuration.</Paragraph>
               <div>
                 <Link href="/sample" className="docsReadMoreLink">
@@ -3075,7 +3076,7 @@ READY FOR PRODUCTION`}</CodeBlock>
               </div>
             </div>
             <div id="cybersecurity" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Cybersecurity (<code>cybersecurity</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Cybersecurity (<code>cybersecurity</code>)</h3>
               <Paragraph>Cybersecurity reasoning and threat analysis. Assesses models on vulnerability identification, threat modeling, security log interpretation, and incident response logic.</Paragraph>
               <div>
                 <Link href="/cybersecurity" className="docsReadMoreLink">
@@ -3084,7 +3085,7 @@ READY FOR PRODUCTION`}</CodeBlock>
               </div>
             </div>
             <div id="reasoning" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Reasoning (<code>reasoning</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Reasoning (<code>reasoning</code>)</h3>
               <Paragraph>General reasoning and problem-solving evaluation. Tests logical inference, causal reasoning, multi-step deduction, and abstract problem-solving benchmarks.</Paragraph>
               <div>
                 <Link href="/reasoning" className="docsReadMoreLink">
@@ -3093,7 +3094,7 @@ READY FOR PRODUCTION`}</CodeBlock>
               </div>
             </div>
             <div id="math" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Math (<code>math</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Math (<code>math</code>)</h3>
               <Paragraph>Mathematical reasoning and problem-solving evaluation. Challenges models with algebra, calculus, discrete math, and word problems requiring symbolic reasoning.</Paragraph>
               <div>
                 <Link href="/math" className="docsReadMoreLink">
@@ -3102,7 +3103,7 @@ READY FOR PRODUCTION`}</CodeBlock>
               </div>
             </div>
             <div id="enterprise-ops" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Enterprise Operations (<code>enterprise_ops</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Enterprise Operations (<code>enterprise_ops</code>)</h3>
               <Paragraph>Enterprise operations and decision-making evaluation. Assesses operational planning, resource allocation modeling, business logic analysis, and process optimization.</Paragraph>
               <div>
                 <Link href="/enterprise-ops" className="docsReadMoreLink">
@@ -3118,19 +3119,19 @@ READY FOR PRODUCTION`}</CodeBlock>
         <>
           <H2>v0.5.5 (Current Release)</H2>
           
-          <h3 style={{ fontSize: "20px", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Trust Advisor</h3>
+          <h3 style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Trust Advisor</h3>
           <PillGrid items={roadmapV050TrustAdvisor} />
           
-          <h3 style={{ fontSize: "20px", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Model Intelligence</h3>
+          <h3 style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Model Intelligence</h3>
           <PillGrid items={roadmapV050ModelIntelligence} />
           
-          <h3 style={{ fontSize: "20px", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Trust Readiness</h3>
+          <h3 style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Trust Readiness</h3>
           <PillGrid items={roadmapV050TrustReadiness} />
           
-          <h3 style={{ fontSize: "20px", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Benchmarking</h3>
+          <h3 style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Benchmarking</h3>
           <PillGrid items={roadmapV050Benchmarking} />
           
-          <h3 style={{ fontSize: "20px", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Infrastructure Intelligence</h3>
+          <h3 style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Infrastructure Intelligence</h3>
           <PillGrid items={roadmapV050Infrastructure} />
           
           <H2>v0.6.0 (Upcoming Release)</H2>
@@ -3152,19 +3153,19 @@ READY FOR PRODUCTION`}</CodeBlock>
             OpenVals is building the Trust Intelligence Layer for AI. The future of AI is not determined by which model is largest. The future belongs to AI systems that can be measured, validated, governed, and trusted.
           </Paragraph>
           <H2>Vision</H2>
-          <blockquote style={{ margin: "0 0 22px", padding: "18px 22px", borderLeft: "2px solid var(--docs-heading)", background: "var(--docs-card)", color: "var(--docs-heading)", fontSize: "19px" }}>
+          <blockquote style={{ margin: "0 0 22px", padding: "18px 22px", borderLeft: "2px solid var(--docs-heading)", background: "var(--docs-card)", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>
             If you cannot measure it, you cannot trust it.
           </blockquote>
           <H2>Evaluation vs Validation</H2>
           <Paragraph>Most platforms evaluate AI. OpenVals validates trust.</Paragraph>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "20px", marginTop: "24px", marginBottom: "24px" }}>
             <div style={{ border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "20px", background: "var(--docs-card)" }}>
-              <h4 style={{ margin: "0 0 8px", color: "var(--docs-heading)", fontSize: "16px", fontWeight: 500 }}>Evaluation answers:</h4>
-              <p style={{ margin: 0, color: "var(--docs-muted)", fontSize: "15px", fontStyle: "italic" }}>&ldquo;How well does the model perform?&rdquo;</p>
+              <h4 style={{ margin: "0 0 8px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", fontWeight: 500 }}>Evaluation answers:</h4>
+              <p style={{ margin: 0, color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", fontStyle: "italic" }}>&ldquo;How well does the model perform?&rdquo;</p>
             </div>
             <div style={{ border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "20px", background: "var(--docs-card)" }}>
-              <h4 style={{ margin: "0 0 8px", color: "var(--docs-heading)", fontSize: "16px", fontWeight: 500 }}>Validation answers:</h4>
-              <p style={{ margin: 0, color: "var(--docs-muted)", fontSize: "15px", fontStyle: "italic" }}>&ldquo;Can the model be trusted in production?&rdquo;</p>
+              <h4 style={{ margin: "0 0 8px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", fontWeight: 500 }}>Validation answers:</h4>
+              <p style={{ margin: 0, color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", fontStyle: "italic" }}>&ldquo;Can the model be trusted in production?&rdquo;</p>
             </div>
           </div>
           <Paragraph>OpenVals was built around this distinction.</Paragraph>
@@ -3562,7 +3563,7 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
               align-items: center;
               gap: 6px;
               color: var(--accent);
-              font-size: 14px;
+              font-size: var(--font-size-body-medium);
               font-weight: 500;
               text-decoration: none;
               transition: opacity 0.2s;
@@ -3679,7 +3680,7 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
                 border-radius: 999px;
                 background: var(--docs-card);
                 color: var(--docs-muted);
-                font-size: 14px;
+                font-size: var(--font-size-body-medium);
                 font-weight: 500;
                 line-height: 1;
                 text-decoration: none;
@@ -3712,19 +3713,19 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
               }
 
               .docsEyebrow {
-                font-size: 14px !important;
+                font-size: var(--font-size-body-medium) !important;
                 margin-bottom: 12px !important;
               }
 
               .docsTitle {
-                font-size: clamp(32px, 10vw, 42px) !important;
+                font-size: var(--font-size-heading-xlarge) !important;
                 line-height: 1.08 !important;
                 margin-bottom: 28px !important;
               }
 
               .docsH2 {
                 font-family: var(--font-sans) !important;
-                font-size: 24px !important;
+                font-size: var(--font-size-heading-large) !important;
                 font-weight: 500 !important;
                 margin: 38px 0 16px !important;
                 scroll-margin-top: 122px !important;
@@ -3733,7 +3734,7 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
               .docsParagraph,
               .docsList {
                 font-family: var(--font-sans) !important;
-                font-size: 16px !important;
+                font-size: var(--font-size-body-large) !important;
                 font-weight: 400 !important;
                 line-height: 1.7 !important;
               }
@@ -3749,7 +3750,7 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
 
               .docsArticle pre {
                 max-width: 100%;
-                font-size: 13px !important;
+                font-size: var(--font-size-body-medium) !important;
               }
             }
 
@@ -3823,10 +3824,10 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
           </nav>
 
           <div style={{ borderTop: "1px solid var(--docs-border)", marginTop: "36px", padding: "20px 12px 0", display: "grid", gap: "16px" }}>
-            <a href="https://github.com/vishwanathakuthota/openvals" target="_blank" rel="noopener noreferrer" style={{ color: "var(--docs-muted)", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "13.5px" }}>
+            <a href="https://github.com/vishwanathakuthota/openvals" target="_blank" rel="noopener noreferrer" style={{ color: "var(--docs-muted)", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "var(--font-size-body-medium)" }}>
               GitHub <ExternalLink size={14} />
             </a>
-            <Link href="/apply" onClick={() => setMobileMenuOpen(false)} style={{ color: "var(--docs-muted)", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "13.5px" }}>
+            <Link href="/apply" onClick={() => setMobileMenuOpen(false)} style={{ color: "var(--docs-muted)", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "var(--font-size-body-medium)" }}>
               Enterprise Support <ArrowRight size={14} />
             </Link>
           </div>
@@ -3856,7 +3857,7 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
               <article ref={articleRef} className="docsArticle" style={{ minWidth: 0 }}>
                 <div className="docsEyebrow">{sectionLabel(meta.group)}</div>
                 <div className="docsTitleRow">
-                  <h1 className="docsTitle" style={{ fontFamily: "var(--font-sans)", fontSize: "40px", lineHeight: 1.15, letterSpacing: "-0.02em", margin: 0, color: "var(--docs-heading)", fontWeight: 600 }}>
+                  <h1 className="docsTitle" style={{ fontFamily: "var(--font-sans)", fontSize: "var(--font-size-heading-xxlarge)", lineHeight: 1.15, letterSpacing: "-0.02em", margin: 0, color: "var(--docs-heading)", fontWeight: 600 }}>
                     {meta.title}
                   </h1>
                   <CopyPageButton articleRef={articleRef} />

@@ -12,8 +12,7 @@ export const DOCS_LAYOUT_CSS = `
 .docsSideHeading {
   padding: 0 12px;
   margin-bottom: 8px;
-  font-size: 14px;
-  font-weight: 600;
+  font: var(--font-heading-xsmall);
   color: var(--docs-heading);
 }
 
@@ -21,9 +20,8 @@ export const DOCS_LAYOUT_CSS = `
   display: block;
   padding: 7px 12px;
   border-radius: 8px;
-  font-size: 14px;
+  font: var(--font-body);
   font-weight: 500;
-  line-height: 1.4;
   color: var(--docs-muted);
   text-decoration: none;
   transition: background 0.15s ease, color 0.15s ease;
@@ -47,7 +45,7 @@ html.dark .docsSideLink.isActive {
 
 .docsEyebrow {
   margin-bottom: 10px;
-  font-size: 14px;
+  font: var(--font-body);
   font-weight: 600;
   color: #2563eb;
 }
@@ -76,8 +74,7 @@ html.dark .docsEyebrow {
   border-radius: 8px;
   background: transparent;
   color: var(--docs-heading);
-  font-family: var(--font-sans);
-  font-size: 13px;
+  font: var(--font-body);
   font-weight: 500;
   cursor: pointer;
   transition: background 0.15s ease;
@@ -92,16 +89,14 @@ html.dark .docsEyebrow {
   align-items: center;
   gap: 8px;
   margin-bottom: 10px;
-  font-size: 13px;
-  font-weight: 600;
+  font: var(--font-heading-xsmall);
   color: var(--docs-heading);
 }
 
 .docsTocLink {
   display: block;
   padding: 4px 0;
-  font-size: 13px;
-  line-height: 1.45;
+  font: var(--font-body);
   color: var(--docs-muted);
   text-decoration: none;
   transition: color 0.15s ease;
@@ -154,14 +149,44 @@ html.dark .docsTocLink.isActive {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font: var(--font-body-small);
   color: var(--docs-muted);
 }
 
 .docsPagerTitle {
-  font-size: 15px;
-  font-weight: 600;
+  font: var(--font-heading-small);
   color: var(--docs-heading);
+}
+
+/* ── Type scale (both docs suites) ──
+   Uses the site typography tokens in globals.css (Atlassian scale; rules in
+   docs/typography.md). Scoped under .docsShell + !important so it wins over
+   older per-page inline sizes. Do not add raw sizes here. */
+/* Base size for anything that doesn't set its own: Body L (16/24), not the
+   site's older fluid 16–18px body size. */
+.docsShell { font: var(--font-body-large); }
+
+.docsShell .docsArticle .docsTitle { font: var(--font-heading-xxlarge) !important; letter-spacing: -0.01em !important; }
+.docsShell .docsArticle h2 { font: var(--font-heading-large) !important; margin: 40px 0 12px !important; }
+.docsShell .docsArticle h3 { font: var(--font-heading-medium) !important; margin: 28px 0 8px !important; }
+.docsShell .docsArticle h4 { font: var(--font-heading-small) !important; }
+.docsShell .docsArticle p,
+.docsShell .docsArticle li { font: var(--font-body-large) !important; }
+.docsShell .docsArticle .docsSubtitle { font: var(--font-body-large) !important; }
+.docsShell .docsArticle th { font: var(--font-heading-xsmall) !important; }
+.docsShell .docsArticle td { font: var(--font-body) !important; }
+.docsShell .docsArticle td strong,
+.docsShell .docsArticle td b { font-weight: 600 !important; }
+.docsShell .docsArticle .docsCallout { font: var(--font-body) !important; }
+.docsShell .docsArticle .docsCalloutTitle { font: var(--font-heading-xsmall) !important; }
+.docsShell .docsArticle .docsLabel { font: var(--font-heading-small) !important; }
+.docsShell .docsArticle pre,
+.docsShell .docsArticle pre code { font: var(--font-code) !important; }
+.docsShell .docsArticle :not(pre) > code { font-family: var(--font-mono) !important; font-size: var(--font-code-inline-size) !important; }
+.docsShell .docsArticle strong { font-weight: 600 !important; }
+
+@media (max-width: 640px) {
+  .docsShell .docsArticle .docsTitle { font: var(--font-heading-xlarge) !important; }
 }
 
 /* Line the docs up with the site header and footer: same 1440px max width
