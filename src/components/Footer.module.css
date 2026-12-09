@@ -5,7 +5,7 @@
   border-top: 1px solid var(--border);
   color: var(--text-muted);
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
+  font-size: var(--font-size-body-medium);
   font-weight: 400;
   line-height: 1.5;
   width: 100%;
@@ -41,7 +41,7 @@
 }
 
 .footerLogo {
-  font-size: 20px !important;
+  font-size: var(--font-size-heading-medium) !important;
 }
 
 .footerMetaRow {
@@ -55,7 +55,7 @@
 
 .copyright {
   color: var(--text-muted);
-  font-size: var(--text-sm);
+  font-size: var(--font-size-body-medium);
   font-weight: 400;
   line-height: 1.5;
   margin: 0;
@@ -64,7 +64,7 @@
 
 .metaLink {
   color: var(--text-muted);
-  font-size: var(--text-sm);
+  font-size: var(--font-size-body-medium);
   font-weight: 400;
   line-height: 1.5;
   text-decoration: none;
@@ -144,7 +144,7 @@
 
 .aboutNavLink {
   color: var(--text-muted);
-  font-size: var(--text-sm);
+  font-size: var(--font-size-body-medium);
   font-weight: 400;
   line-height: 1.5;
   text-decoration: none;

@@ -499,7 +499,7 @@ export default function Header() {
             <Link
               href="/aixlence"
               onClick={() => setIsMenuOpen(false)}
-              style={{ display: "flex", alignItems: "center", fontSize: "16px", fontWeight: 500, color: "var(--text-main)" }}
+              style={{ display: "flex", alignItems: "center", fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}
             >
               <span>AIxLence</span>
             </Link>
@@ -507,7 +507,7 @@ export default function Header() {
             <Link
               href="/models"
               onClick={() => setIsMenuOpen(false)}
-              style={{ display: "flex", alignItems: "center", fontSize: "16px", fontWeight: 500, color: "var(--text-main)" }}
+              style={{ display: "flex", alignItems: "center", fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}
             >
               <span>Models</span>
             </Link>
@@ -515,7 +515,7 @@ export default function Header() {
             <Link
               href="/datasets"
               onClick={() => setIsMenuOpen(false)}
-              style={{ display: "flex", alignItems: "center", fontSize: "16px", fontWeight: 500, color: "var(--text-main)" }}
+              style={{ display: "flex", alignItems: "center", fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}
             >
               <span>Datasets</span>
             </Link>
@@ -523,7 +523,7 @@ export default function Header() {
             <Link
               href="/papers"
               onClick={() => setIsMenuOpen(false)}
-              style={{ display: "flex", alignItems: "center", fontSize: "16px", fontWeight: 500, color: "var(--text-main)" }}
+              style={{ display: "flex", alignItems: "center", fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}
             >
               <span>Daily Papers</span>
             </Link>
@@ -531,7 +531,7 @@ export default function Header() {
             <Link
               href="/blog"
               onClick={() => setIsMenuOpen(false)}
-              style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "16px", fontWeight: 500, color: "var(--text-main)" }}
+              style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}
             >
               <span>Research &amp; Blog</span>
             </Link>
@@ -539,27 +539,27 @@ export default function Header() {
             {/* <Link
               href="/spaces"
               onClick={() => setIsMenuOpen(false)}
-              style={{ display: "flex", alignItems: "center", fontSize: "16px", fontWeight: 500, color: "var(--text-main)" }}
+              style={{ display: "flex", alignItems: "center", fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}
             >
               <span>Spaces</span>
             </Link> */}
 
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-              <div style={{ display: "flex", alignItems: "center", fontSize: "16px", fontWeight: 500, color: "var(--text-main)" }}>
+              <div style={{ display: "flex", alignItems: "center", fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}>
                 <span>Docs</span>
               </div>
               <div style={{ paddingLeft: "28px", display: "flex", flexDirection: "column", gap: "10px", marginTop: "4px" }}>
                 <Link
                   href="/openvals-docs"
                   onClick={() => setIsMenuOpen(false)}
-                  style={{ fontSize: "14.5px", color: pathname?.startsWith("/openvals-docs") ? "#3b82f6" : "var(--text-muted)" }}
+                  style={{ fontSize: "var(--font-size-body-medium)", color: pathname?.startsWith("/openvals-docs") ? "#3b82f6" : "var(--text-muted)" }}
                 >
                   OpenVals Docs
                 </Link>
                 <Link
                   href="/aixlence-docs"
                   onClick={() => setIsMenuOpen(false)}
-                  style={{ fontSize: "14.5px", color: pathname?.startsWith("/aixlence-docs") ? "#3b82f6" : "var(--text-muted)" }}
+                  style={{ fontSize: "var(--font-size-body-medium)", color: pathname?.startsWith("/aixlence-docs") ? "#3b82f6" : "var(--text-muted)" }}
                 >
                   AIxLence Docs
                 </Link>
@@ -569,7 +569,7 @@ export default function Header() {
             <Link
               href="/pricing"
               onClick={() => setIsMenuOpen(false)}
-              style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "16px", fontWeight: 500, color: "var(--text-main)" }}
+              style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}
             >
               <span>Pricing</span>
             </Link>
@@ -579,7 +579,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsMenuOpen(false)}
-              style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "16px", fontWeight: 500, color: "var(--text-main)" }}
+              style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}
             >
               <span>Community</span>
             </a>
@@ -588,15 +588,15 @@ export default function Header() {
             {/* <Link
               href="/book-a-demo"
               onClick={() => setIsMenuOpen(false)}
-              style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "16px", fontWeight: 500, color: "var(--text-main)" }}
+              style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}
             >
               <span>Book A Demo</span>
             </Link> */}
             {/* <div style={{ borderTop: "1px solid var(--border)", paddingTop: "14px", marginTop: "6px", display: "flex", flexDirection: "column", gap: "12px" }}>
-              <div style={{ fontSize: "12px", fontWeight: 500, textTransform: "uppercase", color: "var(--accent)", letterSpacing: "0.08em" }}>
+              <div style={{ fontSize: "var(--font-size-body-small)", fontWeight: 500, textTransform: "uppercase", color: "var(--accent)", letterSpacing: "0.08em" }}>
                 Solutions & Insights
               </div>
-              <Link href="/book-a-demo" onClick={() => setIsMenuOpen(false)} style={{ fontSize: "15px", color: "var(--text-muted)" }}>
+              <Link href="/book-a-demo" onClick={() => setIsMenuOpen(false)} style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)" }}>
                 Book a Demo
               </Link>
               

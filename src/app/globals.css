@@ -594,9 +594,9 @@ body {
 
 body {
   font-family: var(--font-sans) !important;
-  font-size: var(--text-base);
+  font-size: var(--font-size-body-large);
   font-weight: var(--weight-regular);
-  line-height: var(--leading-normal);
+  line-height: 1.5;
   letter-spacing: var(--tracking-normal);
   font-synthesis: none;
   font-feature-settings: "cv11", "ss03";
@@ -606,51 +606,38 @@ body {
 
 /* ---------- 5. Text styles ---------------------------------------------- */
 
+/* Default heading sizes follow the scale (docs/typography.md): each level is
+   a step below the one above it. */
 h1,
 .text-display {
-  font-family: var(--font-display);
-  font-size: var(--font-size-heading);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-tight);
+  font: var(--font-heading-xxlarge);
   letter-spacing: var(--tracking-display);
   color: inherit;
 }
 
 h2,
 .text-h2 {
-  font-family: var(--font-sans);
-  font-size: var(--font-size-heading);
-  font-weight: var(--weight-semibold);
-  line-height: 1.25;
+  font: var(--font-heading-large);
   letter-spacing: var(--tracking-h2);
   color: inherit;
 }
 
 h3,
 .text-h3 {
-  font-family: var(--font-sans);
-  font-size: var(--text-xl);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-snug);
+  font: var(--font-heading-medium);
   letter-spacing: var(--tracking-h3);
   color: inherit;
 }
 
 h4,
 .text-h4 {
-  font-family: var(--font-sans);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
-  line-height: 1.4;
+  font: var(--font-heading-small);
   color: inherit;
 }
 
 h5,
 h6 {
-  font-family: var(--font-sans);
-  font-size: var(--text-base);
-  font-weight: var(--weight-semibold);
-  line-height: 1.4;
+  font: var(--font-heading-xsmall);
   color: inherit;
 }
 
@@ -659,12 +646,16 @@ li,
 dd,
 dt,
 blockquote,
-figcaption,
+figcaption {
+  font-size: var(--font-size-body-large);
+  line-height: 1.5;
+}
+
 label,
 td,
 th {
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-body);
+  font-size: var(--font-size-body-medium);
+  line-height: 1.43;
 }
 
 /* Long-form measure only — not every marketing label/li */
@@ -676,36 +667,30 @@ th {
 
 small,
 .text-small {
-  font-size: var(--text-sm);
+  font-size: var(--font-size-body-medium);
   line-height: 1.5;
   letter-spacing: var(--tracking-small);
 }
 
 .text-caption {
-  font-size: var(--text-xs);
+  font-size: var(--font-size-body-small);
   font-weight: var(--weight-medium);
   line-height: 1.5;
   letter-spacing: var(--tracking-small);
 }
 
 .text-heading {
-  font-size: var(--font-size-heading);
-  line-height: var(--line-height-heading);
-  font-weight: var(--font-weight-heading);
+  font: var(--font-heading-large);
   letter-spacing: var(--tracking-h2);
 }
 
 .text-subheading {
-  font-size: var(--font-size-subheading);
-  line-height: var(--line-height-subheading);
-  font-weight: var(--font-weight-heading);
+  font: var(--font-heading-medium);
   letter-spacing: var(--tracking-h3);
 }
 
 .text-body {
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-body);
-  font-weight: var(--font-weight-body);
+  font: var(--font-body-large);
 }
 
 button,
@@ -715,7 +700,7 @@ textarea,
 label,
 .text-label {
   font-family: inherit;
-  font-size: var(--text-sm);
+  font-size: var(--font-size-body-medium);
   font-weight: var(--weight-medium);
   line-height: var(--leading-none);
 }
@@ -730,7 +715,7 @@ pre,
 samp,
 .text-mono {
   font-family: var(--font-mono);
-  font-size: 0.9em;
+  font-size: var(--font-code-inline-size);
 }
 
 .tabular,
