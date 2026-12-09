@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { ExternalLink, ArrowRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ExternalLink, ArrowRight, ArrowLeft, Copy, Check, AlignLeft } from "lucide-react";
 import Link from "next/link";
 import CopyableCodeBlock from "./CopyableCodeBlock";
 import {
@@ -3352,9 +3352,81 @@ READY FOR PRODUCTION`}</CodeBlock>
   }
 }
 
+/** "1. Start here" → "Start here" */
+function sectionLabel(title: string) {
+  return title.replace(/^\d+\.\s*/, "");
+}
+
 export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
   const meta = docsPageMeta[pageId];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeHeading, setActiveHeading] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const contentRef = useRef<HTMLElement>(null);
+  const articleRef = useRef<HTMLElement>(null);
+
+  // Previous / next page, in sidebar order.
+  const orderedPages = navSections.flatMap((section) => section.items);
+  const pageIndex = orderedPages.findIndex((item) => item.id === pageId);
+  const prevPage = pageIndex > 0 ? orderedPages[pageIndex - 1] : null;
+  const nextPage = pageIndex >= 0 && pageIndex < orderedPages.length - 1 ? orderedPages[pageIndex + 1] : null;
+
+  // Highlight the "On this page" entry for the section being read.
+  useEffect(() => {
+    const scroller = contentRef.current;
+    if (!scroller) return;
+    const ids = meta.onThisPage.map(anchor);
+    const update = () => {
+      const top = scroller.getBoundingClientRect().top + 96;
+      let current: string | null = ids[0] ?? null;
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= top) current = id;
+      }
+      if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 4) current = ids[ids.length - 1] ?? current;
+      setActiveHeading(current);
+    };
+    update();
+    scroller.addEventListener("scroll", update, { passive: true });
+    return () => scroller.removeEventListener("scroll", update);
+  }, [pageId, meta.onThisPage]);
+
+  // Keep the current page visible in the sidebar (e.g. case studies near the bottom).
+  useEffect(() => {
+    const link = document.querySelector<HTMLElement>(".docsSidebar .docsSideLink.isActive");
+    const sidebar = link?.closest<HTMLElement>(".docsSidebar");
+    if (!link || !sidebar) return;
+    const linkBox = link.getBoundingClientRect();
+    const sideBox = sidebar.getBoundingClientRect();
+    if (linkBox.top < sideBox.top || linkBox.bottom > sideBox.bottom) {
+      sidebar.scrollTop += linkBox.top - sideBox.top - sideBox.height / 3;
+    }
+  }, [pageId]);
+
+  async function copyPage() {
+    const text = articleRef.current?.innerText;
+    if (!text) return;
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch {
+      // Clipboard API blocked (no permission or not focused): fall back to a hidden textarea.
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      ok = document.execCommand("copy");
+      area.remove();
+    }
+    if (ok) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    }
+  }
 
   const openvalsTabs: DocsTabItem[] = [
     {
@@ -3501,6 +3573,177 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
               overflow: hidden;
             }
 
+            /* ── Layout skeleton (sidebar, page header, contents panel, pager) ── */
+            .docsSideHeading {
+              padding: 0 12px;
+              margin-bottom: 8px;
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--docs-heading);
+            }
+
+            .docsSideLink {
+              display: block;
+              padding: 7px 12px;
+              border-radius: 8px;
+              font-size: 14px;
+              font-weight: 500;
+              line-height: 1.4;
+              color: var(--docs-muted);
+              text-decoration: none;
+              transition: background 0.15s ease, color 0.15s ease;
+            }
+
+            .docsSideLink:hover {
+              background: var(--docs-code-bg);
+              color: var(--docs-heading);
+            }
+
+            .docsSideLink.isActive {
+              background: rgba(59, 130, 246, 0.1);
+              color: #2563eb;
+              font-weight: 600;
+            }
+
+            html.dark .docsSideLink.isActive {
+              background: rgba(59, 130, 246, 0.16);
+              color: #93c5fd;
+            }
+
+            .docsEyebrow {
+              margin-bottom: 10px;
+              font-size: 14px;
+              font-weight: 600;
+              color: #2563eb;
+            }
+
+            html.dark .docsEyebrow {
+              color: #93c5fd;
+            }
+
+            .docsTitleRow {
+              display: flex;
+              align-items: flex-start;
+              justify-content: space-between;
+              gap: 16px;
+              margin-bottom: 32px;
+            }
+
+            .docsCopyPage {
+              flex-shrink: 0;
+              display: inline-flex;
+              align-items: center;
+              gap: 6px;
+              height: 32px;
+              margin-top: 6px;
+              padding: 0 12px;
+              border: 1px solid var(--docs-border);
+              border-radius: 8px;
+              background: transparent;
+              color: var(--docs-heading);
+              font-family: var(--font-sans);
+              font-size: 13px;
+              font-weight: 500;
+              cursor: pointer;
+              transition: background 0.15s ease;
+            }
+
+            .docsCopyPage:hover {
+              background: var(--docs-code-bg);
+            }
+
+            .docsTocTitle {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              margin-bottom: 10px;
+              font-size: 13px;
+              font-weight: 600;
+              color: var(--docs-heading);
+            }
+
+            .docsTocLink {
+              display: block;
+              padding: 4px 0;
+              font-size: 13px;
+              line-height: 1.45;
+              color: var(--docs-muted);
+              text-decoration: none;
+              transition: color 0.15s ease;
+            }
+
+            .docsTocLink:hover {
+              color: var(--docs-heading);
+            }
+
+            .docsTocLink.isActive {
+              color: #2563eb;
+              font-weight: 500;
+            }
+
+            html.dark .docsTocLink.isActive {
+              color: #93c5fd;
+            }
+
+            .docsPager {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 16px;
+              margin-top: 56px;
+              padding-top: 28px;
+              border-top: 1px solid var(--docs-border);
+            }
+
+            .docsPagerLink {
+              display: flex;
+              flex-direction: column;
+              gap: 4px;
+              padding: 14px 16px;
+              border: 1px solid var(--docs-border);
+              border-radius: 10px;
+              text-decoration: none;
+              transition: border-color 0.15s ease, background 0.15s ease;
+            }
+
+            .docsPagerLink:hover {
+              border-color: #3b82f6;
+              background: var(--docs-code-bg);
+            }
+
+            .docsPagerLink.isNext {
+              text-align: right;
+              align-items: flex-end;
+            }
+
+            .docsPagerHint {
+              display: inline-flex;
+              align-items: center;
+              gap: 6px;
+              font-size: 12px;
+              color: var(--docs-muted);
+            }
+
+            .docsPagerTitle {
+              font-size: 15px;
+              font-weight: 600;
+              color: var(--docs-heading);
+            }
+
+            @media (max-width: 640px) {
+              .docsTitleRow {
+                flex-direction: column;
+                gap: 12px;
+              }
+
+              .docsCopyPage {
+                margin-top: 0;
+              }
+
+              .docsPager {
+                grid-template-columns: 1fr;
+              }
+            }
+
             .docsSidebar {
               height: 100% !important;
               overflow-y: auto !important;
@@ -3617,7 +3860,7 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
               .docsSidebar {
                 display: none !important;
                 position: fixed !important;
-                top: 0 !important;
+                top: 118px !important; /* below the site header (70px) and docs bar (48px) */
                 left: 0 !important;
                 bottom: 0 !important;
                 width: min(86vw, 320px) !important;
@@ -3628,6 +3871,12 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
 
               .docsSidebar.isOpen {
                 display: block !important;
+              }
+
+              @media (max-width: 767px) {
+                .docsSidebar {
+                  top: 108px !important; /* the site header is 60px tall here */
+                }
               }
 
               .docsGlobalHeaderRow1,
@@ -3759,7 +4008,7 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
       />
 
       {/* Main split: Sidebar + Article */}
-      <div className="docsBodyGrid" style={{ display: "grid", gridTemplateColumns: "290px minmax(0, 1fr)", flex: 1, minHeight: 0, height: "calc(100vh - 96px)", overflow: "hidden" }}>
+      <div className="docsBodyGrid" style={{ display: "grid", gridTemplateColumns: "288px minmax(0, 1fr)", flex: 1, minHeight: 0, height: "calc(100vh - 96px)", overflow: "hidden" }}>
         {mobileMenuOpen && (
           <button
             type="button"
@@ -3778,13 +4027,13 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
         )}
         <aside
           className={`docsSidebar${mobileMenuOpen ? " isOpen" : ""}`}
-          style={{ height: "100%", overflowY: "auto", borderRight: "1px solid var(--docs-border)", padding: "28px 24px", background: "var(--docs-panel)" }}
+          style={{ height: "100%", overflowY: "auto", borderRight: "1px solid var(--docs-border)", padding: "24px 16px 28px", background: "var(--docs-panel)" }}
         >
-          <nav style={{ display: "grid", gap: "32px" }}>
+          <nav style={{ display: "grid", gap: "24px" }}>
             {navSections.map((section) => (
               <div key={section.title}>
-                <div style={{ color: "var(--docs-heading)", fontFamily: "var(--font-sans)", fontSize: "13px", fontWeight: 500, marginBottom: "14px", textTransform: "uppercase", letterSpacing: "0.05em" }}>{section.title}</div>
-                <div style={{ borderLeft: "1px solid var(--docs-border)", display: "grid", gap: "12px" }}>
+                <div className="docsSideHeading">{sectionLabel(section.title)}</div>
+                <div style={{ display: "grid", gap: "2px" }}>
                   {section.items.map((item) => {
                     const active = item.id === pageId;
                     return (
@@ -3792,17 +4041,8 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
                         key={item.id}
                         href={pagePath(item.id)}
                         onClick={() => setMobileMenuOpen(false)}
-                        style={{
-                          color: active ? "var(--docs-heading)" : "var(--docs-muted)",
-                          textDecoration: "none",
-                          fontFamily: "var(--font-sans)",
-                          fontSize: "14.5px",
-                          paddingLeft: "16px",
-                          borderLeft: active ? "2px solid #3b82f6" : "2px solid transparent",
-                          marginLeft: "-1px",
-                          fontWeight: active ? 500 : 400,
-                          transition: "color 0.15s ease",
-                        }}
+                        aria-current={active ? "page" : undefined}
+                        className={`docsSideLink${active ? " isActive" : ""}`}
                       >
                         {item.label}
                       </Link>
@@ -3823,7 +4063,7 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
           </div>
         </aside>
 
-        <section key={pageId} className="docsContent" style={{ height: "100%", overflowY: "auto", minWidth: 0, padding: "0 0 96px 0", WebkitOverflowScrolling: "touch" }}>
+        <section key={pageId} ref={contentRef} className="docsContent" style={{ height: "100%", overflowY: "auto", minWidth: 0, padding: "0 0 96px 0", WebkitOverflowScrolling: "touch" }}>
           <nav className="docsMobileNav" aria-label="Docs navigation">
             {navSections.flatMap((section) =>
               section.items.map((item) => {
@@ -3842,34 +4082,53 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
             )}
           </nav>
 
-          <div className="docsPageWrap" style={{ maxWidth: "1120px", margin: "0 auto", padding: "48px 48px 96px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 200px", gap: "40px", alignItems: "start" }}>
-            <article className="docsArticle" style={{ minWidth: 0 }}>
-              <div className="docsEyebrow" style={{ color: "var(--docs-muted)", marginBottom: "14px", fontFamily: "var(--font-sans)", fontSize: "14px", fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.05em" }}>{meta.group}</div>
-              <h1 className="docsTitle" style={{ fontFamily: "var(--font-sans)", fontSize: "40px", lineHeight: 1.15, letterSpacing: "-0.02em", margin: "0 0 32px", color: "var(--docs-heading)", fontWeight: 500 }}>
-                {meta.title}
-              </h1>
-              <PageBody pageId={pageId} />
-            </article>
-            <aside className="docsToc" aria-label="On this page" style={{ position: "sticky", top: "24px", paddingTop: "8px" }}>
-              <div style={{ fontFamily: "var(--font-sans)", fontSize: "12px", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", color: "var(--docs-heading)", marginBottom: "12px" }}>
-                On this page
+          <div className="docsPageWrap" style={{ maxWidth: "1180px", margin: "0 auto", padding: "40px 48px 96px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 240px", gap: "56px", alignItems: "start" }}>
+            <div style={{ minWidth: 0, width: "100%", maxWidth: "760px", justifySelf: "center" }}>
+              <article ref={articleRef} className="docsArticle" style={{ minWidth: 0 }}>
+                <div className="docsEyebrow">{sectionLabel(meta.group)}</div>
+                <div className="docsTitleRow">
+                  <h1 className="docsTitle" style={{ fontFamily: "var(--font-sans)", fontSize: "40px", lineHeight: 1.15, letterSpacing: "-0.02em", margin: 0, color: "var(--docs-heading)", fontWeight: 600 }}>
+                    {meta.title}
+                  </h1>
+                  <button type="button" className="docsCopyPage" onClick={copyPage} aria-live="polite">
+                    {copied ? <Check size={14} /> : <Copy size={14} />}
+                    {copied ? "Copied" : "Copy page"}
+                  </button>
+                </div>
+                <PageBody pageId={pageId} />
+              </article>
+
+              {(prevPage || nextPage) && (
+                <nav className="docsPager" aria-label="Previous and next page">
+                  {prevPage ? (
+                    <Link href={pagePath(prevPage.id)} className="docsPagerLink">
+                      <span className="docsPagerHint"><ArrowLeft size={13} /> Previous</span>
+                      <span className="docsPagerTitle">{prevPage.label}</span>
+                    </Link>
+                  ) : <span />}
+                  {nextPage ? (
+                    <Link href={pagePath(nextPage.id)} className="docsPagerLink isNext">
+                      <span className="docsPagerHint">Next <ArrowRight size={13} /></span>
+                      <span className="docsPagerTitle">{nextPage.label}</span>
+                    </Link>
+                  ) : <span />}
+                </nav>
+              )}
+            </div>
+
+            <aside className="docsToc" aria-label="On this page" style={{ position: "sticky", top: "24px", paddingTop: "4px" }}>
+              <div className="docsTocTitle">
+                <AlignLeft size={14} /> On this page
               </div>
-              <nav style={{ display: "grid", gap: "8px", borderLeft: "1px solid var(--docs-border)", paddingLeft: "12px" }}>
-                {meta.onThisPage.map((item) => (
-                  <a
-                    key={item}
-                    href={`#${anchor(item)}`}
-                    style={{
-                      fontFamily: "var(--font-sans)",
-                      fontSize: "13px",
-                      lineHeight: 1.4,
-                      color: "var(--docs-muted)",
-                      textDecoration: "none",
-                    }}
-                  >
-                    {item}
-                  </a>
-                ))}
+              <nav style={{ display: "grid", gap: "2px" }}>
+                {meta.onThisPage.map((item) => {
+                  const id = anchor(item);
+                  return (
+                    <a key={item} href={`#${id}`} className={`docsTocLink${activeHeading === id ? " isActive" : ""}`}>
+                      {item}
+                    </a>
+                  );
+                })}
               </nav>
             </aside>
           </div>

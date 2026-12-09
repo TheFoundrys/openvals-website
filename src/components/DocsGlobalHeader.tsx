@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Menu, X } from "lucide-react";
-import Logo from "./Logo";
+import Header from "./Header";
 import DocsProductSwitcher from "./DocsProductSwitcher";
 import DocsTopNavTabs, { DocsTabItem } from "./DocsTopNavTabs";
 
@@ -20,76 +20,65 @@ export default function DocsGlobalHeader({
   isMobileMenuOpen = false,
 }: DocsGlobalHeaderProps) {
   return (
-    <header
-      className="docsGlobalHeader"
-      style={{
-        position: "sticky",
-        top: 0,
-        zIndex: 50,
-        width: "100%",
-        background: "var(--docs-header, rgba(255, 255, 255, 0.94))",
-        backdropFilter: "blur(14px)",
-      }}
-    >
-      {/* ROW 1: Brand Logo + Product Switcher Pill */}
-      <div
-        className="docsGlobalHeaderRow1"
+    <>
+      {/* The site's normal header (fixed, with its own spacer), as on every other page. */}
+      <Header />
+
+      <header
+        className="docsGlobalHeader"
         style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          height: "54px",
-          padding: "0 28px",
-          borderBottom: "1px solid var(--docs-border-soft, #e2e8f0)",
+          position: "sticky",
+          top: 0,
+          zIndex: 50,
+          width: "100%",
+          background: "var(--docs-header, rgba(255, 255, 255, 0.94))",
+          backdropFilter: "blur(14px)",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-          <div style={{ color: "var(--docs-heading, #0f172a)", lineHeight: 1 }}>
-            <Logo size="sm" />
+        {/* Docs bar: product switcher, section tabs and the sidebar toggle on small screens */}
+        <div
+          className="docsGlobalHeaderRow2"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "16px",
+            height: "48px",
+            padding: "0 28px",
+            borderBottom: "1px solid var(--docs-border-soft, #e2e8f0)",
+          }}
+        >
+          {onToggleMobileMenu && (
+            <button
+              type="button"
+              onClick={onToggleMobileMenu}
+              aria-label={isMobileMenuOpen ? "Close docs menu" : "Open docs menu"}
+              className="docsMobileMenuBtn"
+              style={{
+                flexShrink: 0,
+                alignItems: "center",
+                justifyContent: "center",
+                width: "34px",
+                height: "34px",
+                borderRadius: "6px",
+                border: "1px solid var(--docs-border, rgba(255, 255, 255, 0.15))",
+                background: "var(--docs-card, #121420)",
+                color: "var(--docs-heading, #ffffff)",
+                cursor: "pointer",
+              }}
+            >
+              {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          )}
+
+          <div style={{ flexShrink: 0 }}>
+            <DocsProductSwitcher currentSuite={currentSuite} />
           </div>
 
-          <DocsProductSwitcher currentSuite={currentSuite} />
+          <div style={{ minWidth: 0, flex: 1, overflowX: "auto", scrollbarWidth: "none", display: "flex", alignItems: "center", height: "100%" }}>
+            <DocsTopNavTabs tabs={tabs} />
+          </div>
         </div>
-
-        {/* Mobile Menu Toggle Button */}
-        {onToggleMobileMenu && (
-          <button
-            type="button"
-            onClick={onToggleMobileMenu}
-            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-            className="docsMobileMenuBtn"
-            style={{
-              alignItems: "center",
-              justifyContent: "center",
-              width: "34px",
-              height: "34px",
-              borderRadius: "6px",
-              border: "1px solid var(--docs-border, rgba(255, 255, 255, 0.15))",
-              background: "var(--docs-card, #121420)",
-              color: "var(--docs-heading, #ffffff)",
-              cursor: "pointer",
-            }}
-          >
-            {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
-        )}
-      </div>
-
-      {/* ROW 2: Horizontal section tabs */}
-      <div
-        className="docsGlobalHeaderRow2"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          height: "42px",
-          padding: "0 28px",
-          borderBottom: "1px solid var(--docs-border-soft, #e2e8f0)",
-          overflowX: "auto",
-          scrollbarWidth: "none",
-        }}
-      >
-        <DocsTopNavTabs tabs={tabs} />
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

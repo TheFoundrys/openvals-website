@@ -1120,7 +1120,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
               .docsSidebar {
                 display: none !important;
                 position: fixed !important;
-                top: 0 !important;
+                top: 118px !important; /* below the site header (70px) and docs bar (48px) */
                 left: 0 !important;
                 bottom: 0 !important;
                 width: min(86vw, 320px) !important;
@@ -1131,6 +1131,12 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
 
               .docsSidebar.isOpen {
                 display: block !important;
+              }
+
+              @media (max-width: 767px) {
+                .docsSidebar {
+                  top: 108px !important; /* the site header is 60px tall here */
+                }
               }
 
               .docsGlobalHeaderRow1,
