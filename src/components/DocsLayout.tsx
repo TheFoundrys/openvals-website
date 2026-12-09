@@ -164,6 +164,50 @@ html.dark .docsTocLink.isActive {
   color: var(--docs-heading);
 }
 
+/* Line the docs up with the site header and footer: same 1440px max width
+   and side padding (--container-padding). The gutter is the space from the
+   window edge to where the header's logo starts. */
+.docsShell {
+  --docs-gutter: max(var(--container-padding), calc((100vw - var(--layout-max-width)) / 2 + var(--container-padding)));
+}
+
+@media (min-width: 861px) {
+  .docsGlobalHeaderRow2 {
+    padding-left: var(--docs-gutter) !important;
+    padding-right: var(--docs-gutter) !important;
+  }
+
+  .docsBodyGrid {
+    grid-template-columns: calc(var(--docs-gutter) + 264px) minmax(0, 1fr) !important;
+  }
+
+  .docsSidebar {
+    padding-left: var(--docs-gutter) !important;
+    padding-right: 16px !important;
+  }
+
+  .docsPageWrap {
+    max-width: none !important;
+    margin: 0 !important;
+    padding-left: 48px !important;
+    padding-right: var(--docs-gutter) !important;
+  }
+}
+
+/* Small screens: the same side padding as the site header. */
+@media (max-width: 860px) {
+  .docsShell .docsGlobalHeaderRow2,
+  .docsShell .docsMobileNav {
+    padding-left: var(--container-padding) !important;
+    padding-right: var(--container-padding) !important;
+  }
+
+  .docsShell .docsPageWrap {
+    padding-left: var(--container-padding) !important;
+    padding-right: var(--container-padding) !important;
+  }
+}
+
 @media (max-width: 1100px) {
   .docsPageWrap {
     grid-template-columns: minmax(0, 1fr) !important;
