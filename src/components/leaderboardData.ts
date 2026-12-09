@@ -32,13 +32,13 @@ export interface LeaderboardRow {
 }
 
 export const LEADERBOARD_META = {
-  "version": "2026.12.08",
-  "date": "DEC 8, 2026",
-  "previousVersion": "2026.11.24",
+  "version": "2026.12.09",
+  "date": "DEC 9, 2026",
+  "previousVersion": "2026.12.08",
   "minRuns": 3,
   "rankedCount": 53,
-  "preliminaryCount": 229,
-  "totalModels": 282,
+  "preliminaryCount": 232,
+  "totalModels": 285,
   "tierCount": 4
 } as const;
 
@@ -754,7 +754,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "20047 ms",
     "rank": 31,
     "tier": 1,
-    "previousRank": 30,
+    "previousRank": 31,
     "isNew": false
   },
   {
