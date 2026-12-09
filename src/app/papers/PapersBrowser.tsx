@@ -360,11 +360,11 @@ export function PaperCard({ paper }: { paper: ResearchPaper }) {
           )}
 
           <div className={styles.cardText}>
-            <h3 className={styles.cardTitle}>
+            <h2 className={styles.cardTitle}>
               <Link href={href} className={styles.cardTitleLink}>
                 {paper.title}
               </Link>
-            </h3>
+            </h2>
             <div className={styles.cardMeta}>
               {paper.source ? (
                 <span className={styles.sourceChip} title={paper.source}>

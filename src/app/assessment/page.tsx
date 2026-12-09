@@ -417,10 +417,10 @@ DIMENSION RATINGS:
                   transition={{ duration: 0.3 }}
                 >
                   <div style={{ textAlign: "center", marginBottom: "48px" }}>
-                    <h1 style={{ fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1.1, marginBottom: "18px", color: "var(--text-main)" }}>
+                    <h1 style={{ font: "var(--font-heading-xxlarge)", marginBottom: "18px", color: "var(--text-main)" }}>
                       AI Trust Readiness Assessment
                     </h1>
-                    <p style={{ color: "var(--text-muted)", fontSize: "18px", maxWidth: "720px", margin: "0 auto", lineHeight: 1.6 }}>
+                    <p style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", maxWidth: "720px", margin: "0 auto", lineHeight: 1.6 }}>
                       Evaluate your organization’s capabilities to deploy, secure, validate, and govern AI systems in production. Get an instant 0–100 Trust Score and Executive Risk Profile.
                     </p>
                   </div>
@@ -430,8 +430,8 @@ DIMENSION RATINGS:
                     {/* Welcome Context */}
                     <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "24px", padding: "32px", borderRadius: "18px", border: "1px solid var(--border)", background: "var(--secondary-bg)" }}>
                       <div>
-                        <h3 style={{ fontSize: "22px", marginBottom: "18px" }}>About AITRA Assessment</h3>
-                        <p style={{ color: "var(--text-muted)", fontSize: "15px", lineHeight: 1.6, marginBottom: "20px" }}>
+                        <h2 style={{ font: "var(--font-heading-medium)", marginBottom: "18px" }}>About AITRA Assessment</h2>
+                        <p style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.6, marginBottom: "20px" }}>
                           This framework measures maturity across 6 strategic pillars: Strategy, Data Readiness, Validation, Security, Compliance, and Live Operations.
                         </p>
 
@@ -441,8 +441,8 @@ DIMENSION RATINGS:
                               <ClockIcon />
                             </div>
                             <div>
-                              <strong style={{ display: "block", fontSize: "14px" }}>10–15 Minutes</strong>
-                              <span style={{ fontSize: "13px", color: "var(--text-muted)" }}>Fast but thorough self-assessment</span>
+                              <strong style={{ display: "block", fontSize: "var(--font-size-body-medium)" }}>10–15 Minutes</strong>
+                              <span style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)" }}>Fast but thorough self-assessment</span>
                             </div>
                           </div>
 
@@ -451,8 +451,8 @@ DIMENSION RATINGS:
                               <TrendingUp size={16} />
                             </div>
                             <div>
-                              <strong style={{ display: "block", fontSize: "14px" }}>Normalized Scoring</strong>
-                              <span style={{ fontSize: "13px", color: "var(--text-muted)" }}>Comprehensive score mapped 0–100</span>
+                              <strong style={{ display: "block", fontSize: "var(--font-size-body-medium)" }}>Normalized Scoring</strong>
+                              <span style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)" }}>Comprehensive score mapped 0–100</span>
                             </div>
                           </div>
 
@@ -461,14 +461,14 @@ DIMENSION RATINGS:
                               <Award size={16} />
                             </div>
                             <div>
-                              <strong style={{ display: "block", fontSize: "14px" }}>Executive Report</strong>
-                              <span style={{ fontSize: "13px", color: "var(--text-muted)" }}>Includes a 5-dimension AI Trust Radar</span>
+                              <strong style={{ display: "block", fontSize: "var(--font-size-body-medium)" }}>Executive Report</strong>
+                              <span style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)" }}>Includes a 5-dimension AI Trust Radar</span>
                             </div>
                           </div>
                         </div>
                       </div>
 
-                      <div style={{ borderTop: "1px solid var(--border)", paddingTop: "18px", fontSize: "13px", color: "var(--text-muted)", display: "flex", alignItems: "center", gap: "8px" }}>
+                      <div style={{ borderTop: "1px solid var(--border)", paddingTop: "18px", fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)", display: "flex", alignItems: "center", gap: "8px" }}>
                         <Lock size={14} style={{ color: "var(--accent)" }} />
                         <span>Data is protected and processed under OpenVals trust agreements.</span>
                       </div>
@@ -477,9 +477,9 @@ DIMENSION RATINGS:
                     {/* Assessment Action Card */}
                     <div style={{ padding: "36px", borderRadius: "18px", border: "1px solid var(--border)", background: "var(--card-bg)", boxShadow: "var(--shadow)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
                       <div>
-                        <h3 style={{ fontSize: "22px", marginBottom: "18px", color: "var(--text-main)" }}>Ready to Begin Your Assessment?</h3>
+                        <h2 style={{ font: "var(--font-heading-medium)", marginBottom: "18px", color: "var(--text-main)" }}>Ready to Begin Your Assessment?</h2>
                         
-                        <div style={{ display: "flex", flexDirection: "column", gap: "16px", color: "var(--text-muted)", fontSize: "15px", lineHeight: "1.7" }}>
+                        <div style={{ display: "flex", flexDirection: "column", gap: "16px", color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: "1.7" }}>
                           <p style={{ margin: 0 }}>
                             Create your free OpenVals account to evaluate your models across strategic pillars including data readiness, model security, and regulatory compliance.
                           </p>
@@ -495,7 +495,7 @@ DIMENSION RATINGS:
                           target="_blank"
                           rel="noopener noreferrer"
                           className={`${styles.button} ${styles.primary}`}
-                          style={{ width: "100%", padding: "14px", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontSize: "15px", fontWeight: 500, textDecoration: "none" }}
+                          style={{ width: "100%", padding: "14px", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", fontSize: "var(--font-size-body-large)", fontWeight: 500, textDecoration: "none" }}
                         >
                           Start Free Assessment <ArrowRight size={18} />
                         </a>
@@ -518,13 +518,13 @@ DIMENSION RATINGS:
                   {/* Progress Header */}
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", marginBottom: "14px" }}>
                     <div>
-                      <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--accent)", fontSize: "13px", fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "4px" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--accent)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "4px" }}>
                         {React.createElement(pillars[step - 1].icon, { size: 16 })}
                         <span>Pillar {step} of 6</span>
                       </div>
-                      <h2 style={{ fontSize: "28px", margin: 0 }}>{pillars[step - 1].title}</h2>
+                      <h1 style={{ font: "var(--font-heading-xxlarge)", margin: 0 }}>{pillars[step - 1].title}</h1>
                     </div>
-                    <span style={{ fontSize: "14px", color: "var(--text-muted)", fontWeight: 500 }}>
+                    <span style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)", fontWeight: 500 }}>
                       Question {((step - 1) * 5) + 1} to {step * 5} of 30
                     </span>
                   </div>
@@ -545,7 +545,7 @@ DIMENSION RATINGS:
                     />
                   </div>
 
-                  <p style={{ color: "var(--text-muted)", fontSize: "15px", marginBottom: "32px", lineHeight: 1.6 }}>
+                  <p style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", marginBottom: "32px", lineHeight: 1.6 }}>
                     {pillars[step - 1].description}
                   </p>
 
@@ -566,7 +566,7 @@ DIMENSION RATINGS:
                             transition: "all 0.2s ease"
                           }}
                         >
-                          <div style={{ fontSize: "16px", fontWeight: 500, marginBottom: "16px", color: "var(--text-main)", display: "flex", gap: "8px" }}>
+                          <div style={{ fontSize: "var(--font-size-body-large)", fontWeight: 500, marginBottom: "16px", color: "var(--text-main)", display: "flex", gap: "8px" }}>
                             <span>{q.id}.</span>
                             <span>{q.text}</span>
                           </div>
@@ -591,7 +591,7 @@ DIMENSION RATINGS:
                                     background: active ? "rgba(59, 130, 246, 0.08)" : "var(--secondary-bg)",
                                     color: active ? "var(--accent)" : "var(--text-muted)",
                                     fontWeight: active ? 700 : 500,
-                                    fontSize: "14px",
+                                    fontSize: "var(--font-size-body-medium)",
                                     cursor: "pointer",
                                     transition: "all 0.2s ease",
                                     outline: "none"
@@ -618,7 +618,7 @@ DIMENSION RATINGS:
                         background: "var(--card-bg)",
                         color: "var(--text-main)",
                         fontWeight: 500,
-                        fontSize: "14px",
+                        fontSize: "var(--font-size-body-medium)",
                         display: "flex",
                         alignItems: "center",
                         gap: "8px",
@@ -635,7 +635,7 @@ DIMENSION RATINGS:
                       style={{
                         padding: "12px 24px",
                         fontWeight: 500,
-                        fontSize: "14px",
+                        fontSize: "var(--font-size-body-medium)",
                         display: "flex",
                         alignItems: "center",
                         gap: "8px",
@@ -659,11 +659,11 @@ DIMENSION RATINGS:
                   ref={resultsRef}
                 >
                   <div style={{ textAlign: "center", marginBottom: "40px" }} className="no-print">
-                    <span style={{ color: "var(--accent)", fontSize: "13px", fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.1em", display: "block", marginBottom: "8px" }}>
+                    <span style={{ color: "var(--accent)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.1em", display: "block", marginBottom: "8px" }}>
                       OpenVals Executive Report
                     </span>
-                    <h1 style={{ fontSize: "36px", margin: "0 0 10px" }}>AI Trust Readiness Score</h1>
-                    <p style={{ color: "var(--text-muted)", fontSize: "15px" }}>
+                    <h1 style={{ font: "var(--font-heading-xxlarge)", margin: "0 0 10px" }}>AI Trust Readiness Score</h1>
+                    <p style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-large)" }}>
                       Prepared for <strong>{leadData.name}</strong> at <strong>{leadData.eduBackground}</strong> • {new Date().toLocaleDateString()}
                     </p>
                   </div>
@@ -675,7 +675,7 @@ DIMENSION RATINGS:
 
                       {/* Gauge Card */}
                       <div style={{ padding: "24px 28px", borderRadius: "18px", border: "1px solid var(--border)", background: "var(--card-bg)", textAlign: "center", boxShadow: "var(--shadow)", position: "relative", overflow: "hidden" }}>
-                        <div style={{ color: "var(--text-muted)", fontSize: "13px", fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "16px" }}>
+                        <div style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "16px" }}>
                           AI Trust Score
                         </div>
 
@@ -707,28 +707,28 @@ DIMENSION RATINGS:
                             />
                           </svg>
                           <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-                            <span style={{ fontSize: "36px", fontWeight: 500, color: "var(--text-main)", lineHeight: 1 }}>
+                            <span style={{ fontSize: "var(--font-size-heading-xxlarge)", fontWeight: 500, color: "var(--text-main)", lineHeight: 1 }}>
                               {getNormalizedScore()}
                             </span>
-                            <span style={{ fontSize: "13px", color: "var(--text-muted)", fontWeight: 500, marginTop: "2px" }}>
+                            <span style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)", fontWeight: 500, marginTop: "2px" }}>
                               / 100
                             </span>
                           </div>
                         </div>
 
                         {/* Risk Level Banner */}
-                        <div style={{ padding: "12px", borderRadius: "8px", backgroundColor: riskDetails.bg, color: scoreColor, fontWeight: 500, fontSize: "16px", marginBottom: "12px", display: "inline-block" }}>
+                        <div style={{ padding: "12px", borderRadius: "8px", backgroundColor: riskDetails.bg, color: scoreColor, fontWeight: 500, fontSize: "var(--font-size-body-large)", marginBottom: "12px", display: "inline-block" }}>
                           {riskDetails.title}
                         </div>
 
-                        <p style={{ margin: 0, color: "var(--text-muted)", fontSize: "14px", lineHeight: 1.5 }}>
+                        <p style={{ margin: 0, color: "var(--text-muted)", fontSize: "var(--font-size-body-medium)", lineHeight: 1.5 }}>
                           {riskDetails.desc}
                         </p>
                       </div>
 
                       {/* Radar Chart Card */}
                       <div style={{ padding: "24px", borderRadius: "18px", border: "1px solid var(--border)", background: "var(--card-bg)", boxShadow: "var(--shadow)", textAlign: "center" }}>
-                        <div style={{ color: "var(--text-muted)", fontSize: "13px", fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "16px" }}>
+                        <div style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "16px" }}>
                           AI Trust Radar (v2)
                         </div>
 
@@ -805,7 +805,7 @@ DIMENSION RATINGS:
                           </svg>
                         </div>
 
-                        <p style={{ margin: 0, color: "var(--text-muted)", fontSize: "12px", lineHeight: 1.4 }}>
+                        <p style={{ margin: 0, color: "var(--text-muted)", fontSize: "var(--font-size-body-small)", lineHeight: 1.4 }}>
                           Risk-Adjusted Trust Score (v2 Weighted): <strong style={{ color: "var(--text-main)" }}>{dims.overallWeighted}/100</strong>
                         </p>
                       </div>
@@ -817,9 +817,9 @@ DIMENSION RATINGS:
 
                       {/* Dimension Breakdown Cards */}
                       <div style={{ padding: "24px 28px", borderRadius: "18px", border: "1px solid var(--border)", background: "var(--card-bg)", boxShadow: "var(--shadow)" }}>
-                        <h3 style={{ fontSize: "18px", marginBottom: "18px", display: "flex", alignItems: "center", gap: "8px" }}>
+                        <h2 style={{ font: "var(--font-heading-medium)", marginBottom: "18px", display: "flex", alignItems: "center", gap: "8px" }}>
                           <TrendingUp size={18} style={{ color: "var(--accent)" }} /> Pillar Breakdown
-                        </h3>
+                        </h2>
 
                         <div style={{ display: "grid", gap: "12px" }}>
                           {[
@@ -832,9 +832,9 @@ DIMENSION RATINGS:
                             <div key={d.name} style={{ padding: "14px", border: "1px solid var(--border)", borderRadius: "10px", background: "var(--secondary-bg)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                                 {React.createElement(d.icon, { size: 16, style: { color: "var(--accent)" } })}
-                                <span style={{ fontSize: "14px", fontWeight: 500 }}>{d.name}</span>
+                                <span style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500 }}>{d.name}</span>
                               </div>
-                              <span style={{ fontSize: "15px", fontWeight: 500, color: d.score >= 80 ? "#22C55E" : d.score >= 60 ? "#06B6D4" : d.score >= 40 ? "#EAB308" : "#EF4444" }}>
+                              <span style={{ fontSize: "var(--font-size-body-large)", fontWeight: 500, color: d.score >= 80 ? "#22C55E" : d.score >= 60 ? "#06B6D4" : d.score >= 40 ? "#EAB308" : "#EF4444" }}>
                                 {d.score}%
                               </span>
                             </div>
@@ -845,10 +845,10 @@ DIMENSION RATINGS:
                       {/* Strengths & Gaps Card */}
                       <div style={{ padding: "24px 28px", borderRadius: "18px", border: "1px solid var(--border)", background: "var(--card-bg)", boxShadow: "var(--shadow)", display: "grid", gridTemplateColumns: "1fr", gap: "20px" }}>
                         <div>
-                          <h4 style={{ fontSize: "15px", fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.05em", color: "#22C55E", margin: "0 0 10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                          <h3 style={{ font: "var(--font-heading-small)", textTransform: "uppercase", letterSpacing: "0.05em", color: "#22C55E", margin: "0 0 10px", display: "flex", alignItems: "center", gap: "6px" }}>
                             <CheckCircle2 size={16} /> Top Strengths
-                          </h4>
-                          <ul style={{ margin: 0, paddingLeft: "18px", color: "var(--text-muted)", fontSize: "14px", display: "flex", flexDirection: "column", gap: "6px" }}>
+                          </h3>
+                          <ul style={{ margin: 0, paddingLeft: "18px", color: "var(--text-muted)", fontSize: "var(--font-size-body-medium)", display: "flex", flexDirection: "column", gap: "6px" }}>
                             {getStrengthsAndGaps().strengths.map((str, i) => (
                               <li key={i}><strong>{str}</strong></li>
                             ))}
@@ -856,10 +856,10 @@ DIMENSION RATINGS:
                         </div>
 
                         <div style={{ borderTop: "1px solid var(--border)", paddingTop: "16px" }}>
-                          <h4 style={{ fontSize: "15px", fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.05em", color: "#EF4444", margin: "0 0 10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                          <h3 style={{ font: "var(--font-heading-small)", textTransform: "uppercase", letterSpacing: "0.05em", color: "#EF4444", margin: "0 0 10px", display: "flex", alignItems: "center", gap: "6px" }}>
                             <AlertTriangle size={16} /> Priority Gaps
-                          </h4>
-                          <ul style={{ margin: 0, paddingLeft: "18px", color: "var(--text-muted)", fontSize: "14px", display: "flex", flexDirection: "column", gap: "6px" }}>
+                          </h3>
+                          <ul style={{ margin: 0, paddingLeft: "18px", color: "var(--text-muted)", fontSize: "var(--font-size-body-medium)", display: "flex", flexDirection: "column", gap: "6px" }}>
                             {getStrengthsAndGaps().gaps.map((gap, i) => (
                               <li key={i}><strong>{gap}</strong></li>
                             ))}
@@ -869,9 +869,9 @@ DIMENSION RATINGS:
 
                       {/* Recommended Services Card */}
                       <div style={{ padding: "24px 28px", borderRadius: "18px", border: "1px solid var(--border)", background: "var(--card-bg)", boxShadow: "var(--shadow)" }}>
-                        <h3 style={{ fontSize: "18px", marginBottom: "18px", color: "var(--text-main)" }}>
+                        <h2 style={{ font: "var(--font-heading-medium)", marginBottom: "18px", color: "var(--text-main)" }}>
                           Recommended OpenVals Services
-                        </h3>
+                        </h2>
 
                         <div style={{ display: "grid", gap: "12px" }}>
                           {[
@@ -907,12 +907,12 @@ DIMENSION RATINGS:
                               <span style={{ position: "absolute", top: "14px", right: "14px", fontSize: "var(--font-size-body-small)", fontWeight: 500, textTransform: "uppercase", padding: "3px 8px", borderRadius: "20px", background: srv.badge === "Recommended" ? "color-mix(in srgb, var(--accent) 15%, transparent)" : "var(--border)", color: srv.badge === "Recommended" ? "var(--accent)" : "var(--text-muted)" }}>
                                 {srv.badge}
                               </span>
-                              <h4 style={{ margin: "0 0 6px", fontSize: "15px", fontWeight: 500 }}>{srv.title}</h4>
-                              <p style={{ margin: "0 0 12px", fontSize: "13px", color: "var(--text-muted)", lineHeight: 1.4 }}>{srv.desc}</p>
+                              <h3 style={{ margin: "0 0 6px", font: "var(--font-heading-small)" }}>{srv.title}</h3>
+                              <p style={{ margin: "0 0 12px", fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)", lineHeight: 1.4 }}>{srv.desc}</p>
                               <a
                                 href={srv.href}
                                 className={`${styles.button} ${styles.secondary}`}
-                                style={{ padding: "6px 12px", fontSize: "12px", borderRadius: "6px" }}
+                                style={{ padding: "6px 12px", fontSize: "var(--font-size-body-small)", borderRadius: "6px" }}
                               >
                                 Learn More
                               </a>
@@ -934,7 +934,7 @@ DIMENSION RATINGS:
                             background: "var(--card-bg)",
                             color: "var(--text-main)",
                             fontWeight: 500,
-                            fontSize: "14px",
+                            fontSize: "var(--font-size-body-medium)",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
@@ -955,7 +955,7 @@ DIMENSION RATINGS:
                             flex: 1.5,
                             minWidth: "180px",
                             padding: "12px 20px",
-                            fontSize: "14px",
+                            fontSize: "var(--font-size-body-medium)",
                             fontWeight: 500,
                             display: "flex",
                             alignItems: "center",
@@ -971,18 +971,18 @@ DIMENSION RATINGS:
                       {/* CRM Submission Sync Status */}
                       <div className="no-print" style={{ textAlign: "center", minHeight: "20px" }}>
                         {submitting && (
-                          <div style={{ fontSize: "13px", color: "var(--text-muted)", display: "flex", alignItems: "center", gap: "8px", justifyContent: "center" }}>
+                          <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)", display: "flex", alignItems: "center", gap: "8px", justifyContent: "center" }}>
                             <RefreshCw size={14} style={{ animation: "spin 2s linear infinite" }} />
                             <span>Registering diagnostic report in CRM...</span>
                           </div>
                         )}
                         {crmStatus === "success" && (
-                          <div style={{ fontSize: "13px", color: "#22C55E", fontWeight: 500 }}>
+                          <div style={{ fontSize: "var(--font-size-body-medium)", color: "#22C55E", fontWeight: 500 }}>
                             ✓ Report registered successfully with OpenVals.
                           </div>
                         )}
                         {crmStatus === "error" && (
-                          <div style={{ fontSize: "13px", color: "#EF4444", fontWeight: 500 }}>
+                          <div style={{ fontSize: "var(--font-size-body-medium)", color: "#EF4444", fontWeight: 500 }}>
                             ⚠ CRM Sync offline. Please download or print your report.
                           </div>
                         )}
@@ -991,7 +991,7 @@ DIMENSION RATINGS:
                       <div style={{ display: "flex", justifyContent: "center", marginTop: "10px" }} className="no-print">
                         <button
                           onClick={resetAssessment}
-                          style={{ background: "none", border: "none", color: "var(--text-muted)", textDecoration: "underline", fontSize: "13px", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}
+                          style={{ background: "none", border: "none", color: "var(--text-muted)", textDecoration: "underline", fontSize: "var(--font-size-body-medium)", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}
                         >
                           <RefreshCw size={12} /> Retake Assessment
                         </button>
