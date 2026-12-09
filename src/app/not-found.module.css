@@ -308,7 +308,7 @@
 }
 
 .metricLabel {
-  font-size: 10px;
+  font-size: var(--font-size-body-small);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-muted);

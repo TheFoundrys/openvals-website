@@ -353,7 +353,7 @@ export default function VishwanathAkuthota() {
                             }}
                           />
                         )}
-                        <div style={{ position: "absolute", top: "12px", right: "12px", background: "var(--accent)", color: "white", fontSize: "10px", fontWeight: "500", padding: "4px 8px", borderRadius: "4px", textTransform: "uppercase" }}>Feature</div>
+                        <div style={{ position: "absolute", top: "12px", right: "12px", background: "var(--accent)", color: "white", fontSize: "var(--font-size-body-small)", fontWeight: "500", padding: "4px 8px", borderRadius: "4px", textTransform: "uppercase" }}>Feature</div>
                       </div>
 
                       <div style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "10px", flexGrow: 1 }}>

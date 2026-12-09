@@ -573,7 +573,7 @@
   align-items: center;
   gap: 2px;
   font-family: inherit;
-  font-size: 11px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   color: var(--text-muted);
   background: rgba(255, 255, 255, 0.06);
@@ -667,7 +667,7 @@
 }
 
 .headerSearchDropdownSection {
-  font-size: 11px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -707,12 +707,12 @@
 }
 
 .headerSearchItemDesc {
-  font-size: 11px;
+  font-size: var(--font-size-body-small);
   color: var(--text-muted);
 }
 
 .headerSearchItemBadge {
-  font-size: 10px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   text-transform: uppercase;
   padding: 2px 6px;
@@ -864,7 +864,7 @@
 }
 
 .dropdownSectionLabel {
-  font-size: 11px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   text-transform: none;
   letter-spacing: 0.02em;
@@ -1572,7 +1572,7 @@
 
 .heroEyebrowText {
   font-family: var(--font-serif-main);
-  font-size: 11px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -2729,7 +2729,7 @@
   }
 
   .trustStatLabel {
-    font-size: 10px;
+    font-size: var(--font-size-body-small);
     letter-spacing: 0.14em;
     margin-top: 4px;
   }
@@ -2811,7 +2811,7 @@
 
   .trustMarqueeItem {
     padding: 8px 20px;
-    font-size: 10.5px;
+    font-size: var(--font-size-body-small);
     letter-spacing: 0.14em;
   }
 
@@ -2836,7 +2836,7 @@
 
   .founderAction {
     padding: 0 6px;
-    font-size: 11.5px;
+    font-size: var(--font-size-body-small);
     gap: 4px;
   }
 }
@@ -3032,7 +3032,7 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 20px;
-  font-size: 11px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.15em;
@@ -4281,7 +4281,7 @@
   gap: 8px;
   padding: 5px 14px;
   border-radius: 5px;
-  font-size: 11.5px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -5215,7 +5215,7 @@
 }
 
 .referenceCardDesc {
-  font-size: 11.5px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   line-height: 1.2;
   color: #64748b;
@@ -5347,7 +5347,7 @@
 }
 
 .heroStatLabelText {
-  font-size: clamp(10px, 0.82vw, 11.5px) !important;
+  font-size: var(--font-size-body-small) !important;
   font-weight: 400;
   font-family: var(--font-serif-main);
   letter-spacing: 0.02em;
@@ -5542,7 +5542,7 @@
   }
 
   .heroStatLabelText {
-    font-size: clamp(10px, 0.82vw, 11.5px) !important;
+    font-size: var(--font-size-body-small) !important;
     font-weight: 500 !important;
     font-family: var(--font-serif-main);
     white-space: nowrap !important;
@@ -5579,7 +5579,7 @@
   .heroEyebrowBadge {
     margin-left: 0 !important;
     margin-right: auto !important;
-    font-size: 11px !important;
+    font-size: var(--font-size-body-small) !important;
     padding: 4px 12px !important;
   }
 
@@ -5710,11 +5710,11 @@
   }
 
   .referenceCardTitle {
-    font-size: 11.5px !important;
+    font-size: var(--font-size-body-small) !important;
   }
 
   .referenceCardDesc {
-    font-size: 9.5px !important;
+    font-size: var(--font-size-body-small) !important;
   }
 
   .referenceIconBox {
@@ -5765,7 +5765,7 @@
   .heroEyebrowBadge {
     margin-left: 0;
     margin-right: auto;
-    font-size: 11px;
+    font-size: var(--font-size-body-small);
     padding: 4px 10px;
   }
 
@@ -5889,12 +5889,12 @@
   }
 
   .referenceCardTitle {
-    font-size: 11px;
+    font-size: var(--font-size-body-small);
     line-height: 1.15;
   }
 
   .referenceCardDesc {
-    font-size: 9px;
+    font-size: var(--font-size-body-small);
     line-height: 1.15;
   }
 
@@ -5975,7 +5975,7 @@
   }
 
   .heroStatLabelText {
-    font-size: 11px !important;
+    font-size: var(--font-size-body-small) !important;
     white-space: nowrap !important;
     text-align: center !important;
     line-height: 1.25 !important;
@@ -5986,7 +5986,7 @@
 /* 4. ULTRA-COMPACT MOBILE (max-width: 360px) */
 @media (max-width: 360px) {
   .heroEyebrowBadge {
-    font-size: 9.5px;
+    font-size: var(--font-size-body-small);
     padding: 3px 8px;
     margin-left: 0;
     margin-right: auto;
@@ -6020,7 +6020,7 @@
 
   .heroToggleOption {
     padding: 6px 8px;
-    font-size: 11.5px;
+    font-size: var(--font-size-body-small);
     flex: 1;
     text-align: center;
   }
@@ -6082,11 +6082,11 @@
   }
 
   .referenceCardTitle {
-    font-size: 9.5px;
+    font-size: var(--font-size-body-small);
   }
 
   .referenceCardDesc {
-    font-size: 7.5px;
+    font-size: var(--font-size-body-small);
   }
 
   .referenceIconBox {
@@ -6167,7 +6167,7 @@
   }
 
   .heroStatLabelText {
-    font-size: 10px !important;
+    font-size: var(--font-size-body-small) !important;
     font-weight: 500 !important;
     font-family: var(--font-serif-main);
     white-space: nowrap !important;
@@ -6246,7 +6246,7 @@
   }
 
   .heroStatLabelText {
-    font-size: 11.5px !important;
+    font-size: var(--font-size-body-small) !important;
   }
 }
 
@@ -6265,6 +6265,6 @@
   }
 
   .heroStatLabelText {
-    font-size: 10.5px !important;
+    font-size: var(--font-size-body-small) !important;
   }
 }

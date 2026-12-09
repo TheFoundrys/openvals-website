@@ -904,7 +904,7 @@ DIMENSION RATINGS:
                                 position: "relative"
                               }}
                             >
-                              <span style={{ position: "absolute", top: "14px", right: "14px", fontSize: "10px", fontWeight: 500, textTransform: "uppercase", padding: "3px 8px", borderRadius: "20px", background: srv.badge === "Recommended" ? "color-mix(in srgb, var(--accent) 15%, transparent)" : "var(--border)", color: srv.badge === "Recommended" ? "var(--accent)" : "var(--text-muted)" }}>
+                              <span style={{ position: "absolute", top: "14px", right: "14px", fontSize: "var(--font-size-body-small)", fontWeight: 500, textTransform: "uppercase", padding: "3px 8px", borderRadius: "20px", background: srv.badge === "Recommended" ? "color-mix(in srgb, var(--accent) 15%, transparent)" : "var(--border)", color: srv.badge === "Recommended" ? "var(--accent)" : "var(--text-muted)" }}>
                                 {srv.badge}
                               </span>
                               <h4 style={{ margin: "0 0 6px", fontSize: "15px", fontWeight: 500 }}>{srv.title}</h4>

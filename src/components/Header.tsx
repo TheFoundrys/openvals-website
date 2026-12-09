@@ -337,7 +337,7 @@ export default function Header() {
                       </div>
                       {pathname?.startsWith("/openvals-docs") && <Check size={14} style={{ color: "#3b82f6", flexShrink: 0, strokeWidth: 2.4 }} />}
                     </div>
-                    <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "2px", whiteSpace: "normal" }}>
+                    <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--text-muted)", marginTop: "2px", whiteSpace: "normal" }}>
                       AI evaluation, DRS & benchmarking
                     </div>
                   </Link>
@@ -356,7 +356,7 @@ export default function Header() {
                       </div>
                       {pathname?.startsWith("/aixlence-docs") && <Check size={14} style={{ color: "#3b82f6", flexShrink: 0, strokeWidth: 2.4 }} />}
                     </div>
-                    <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "2px", whiteSpace: "normal" }}>
+                    <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--text-muted)", marginTop: "2px", whiteSpace: "normal" }}>
                       Readiness diagnostics & roadmap
                     </div>
                   </Link>

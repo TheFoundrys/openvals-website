@@ -37,7 +37,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 11.5px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -432,7 +432,7 @@
 
 .workflowStationPhase {
   display: block;
-  font-size: 11px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -451,7 +451,7 @@
 
 .workflowDeliverableInline .workflowDeliverableLabel {
   display: block;
-  font-size: 11px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -486,7 +486,7 @@
 }
 
 .workflowDeliverableLabel {
-  font-size: 11px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   color: #2563eb;
   text-transform: uppercase;
@@ -553,7 +553,7 @@
 }
 
 .pillarNavIndex {
-  font-size: 11px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -693,7 +693,7 @@
 }
 
 .maturityLevelPill {
-  font-size: 11px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -716,7 +716,7 @@
 }
 
 .maturityLevelMeaningLabel {
-  font-size: 11px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   color: var(--text-muted);
   text-transform: uppercase;

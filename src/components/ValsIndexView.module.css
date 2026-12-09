@@ -32,7 +32,7 @@
   padding: 10px 24px;
   background-color: var(--card-bg);
   border-bottom: 1px solid var(--border);
-  font-size: 11px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -89,7 +89,7 @@
   background: var(--secondary-bg);
   border: 1px solid var(--border);
   border-radius: 6px;
-  font-size: 11px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   color: #38bdf8;
   cursor: pointer;
@@ -125,7 +125,7 @@
   background: rgba(16, 185, 129, 0.08);
   border: 1px solid rgba(16, 185, 129, 0.25);
   border-radius: 999px;
-  font-size: 11px;
+  font-size: var(--font-size-body-small);
   font-weight: 600;
   letter-spacing: 0.08em;
   color: #10b981;
@@ -168,7 +168,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 11px;
+  font-size: var(--font-size-body-small);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -186,7 +186,7 @@
   background: var(--secondary-bg);
   border: 1px solid var(--border);
   color: var(--text-muted);
-  font-size: 10.5px;
+  font-size: var(--font-size-body-small);
 }
 
 .versionDropdown {
@@ -198,7 +198,7 @@
   border-radius: 6px;
   background: var(--secondary-bg);
   color: var(--text-main);
-  font-size: 10.5px;
+  font-size: var(--font-size-body-small);
   font-weight: 600;
 }
 
@@ -283,7 +283,7 @@
 }
 
 .segmentTag {
-  font-size: 9.5px;
+  font-size: var(--font-size-body-small);
   font-weight: 600;
   padding: 1.5px 6px;
   border-radius: 4px;
@@ -480,13 +480,13 @@
     flex: 1;
     justify-content: center;
     padding: 8px 10px;
-    font-size: 11px;
+    font-size: var(--font-size-body-small);
   }
 
 
   .showingCount {
     margin-top: 4px;
-    font-size: 10.5px;
+    font-size: var(--font-size-body-small);
   }
 
 
@@ -646,7 +646,7 @@
 }
 
 .labCount {
-  font-size: 11px;
+  font-size: var(--font-size-body-small);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }

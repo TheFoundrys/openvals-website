@@ -321,7 +321,7 @@ function DomainCard({ domain }: { domain: DomainItem }) {
           gap: "10px"
         }}>
           <div>
-            <span style={{ display: "flex", alignItems: "center", gap: "4px", fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--accent)", fontWeight: "500" }}>
+            <span style={{ display: "flex", alignItems: "center", gap: "4px", fontSize: "var(--font-size-body-small)", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--accent)", fontWeight: "500" }}>
               <TrendingUp size={11} /> Expected ROI
             </span>
             <p style={{ fontSize: "13px", fontWeight: "500", color: "var(--text-main)", marginTop: "1px" }}>
@@ -329,7 +329,7 @@ function DomainCard({ domain }: { domain: DomainItem }) {
             </p>
           </div>
           <div style={{ borderTop: "1px solid rgba(255, 255, 255, 0.04)", paddingTop: "8px" }}>
-            <span style={{ display: "flex", alignItems: "center", gap: "4px", fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--accent)", fontWeight: "500" }}>
+            <span style={{ display: "flex", alignItems: "center", gap: "4px", fontSize: "var(--font-size-body-small)", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--accent)", fontWeight: "500" }}>
               <ShieldCheck size={11} /> Trustworthy Outcome
             </span>
             <p style={{ fontSize: "13px", color: "var(--text-muted)", marginTop: "1px", lineHeight: "1.4" }}>

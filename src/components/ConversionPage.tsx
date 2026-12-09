@@ -754,7 +754,7 @@ export function FounderProofBand({ compact = false }: { compact?: boolean }) {
               }}
             >
               <div style={{ color: "var(--accent)", fontSize: compact ? "clamp(18px, 3.5vw, 24px)" : "30px", fontWeight: 500, lineHeight: 1 }}>{item.value}</div>
-              <p style={{ margin: "6px 0 0", color: "var(--text-muted)", fontSize: compact ? "11.5px" : "12.5px", lineHeight: 1.35 }}>{item.label}</p>
+              <p style={{ margin: "6px 0 0", color: "var(--text-muted)", fontSize: compact ? "var(--font-size-body-small)" : "12.5px", lineHeight: 1.35 }}>{item.label}</p>
             </motion.div>
           ))}
         </motion.div>

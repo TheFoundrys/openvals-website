@@ -96,7 +96,7 @@
   padding: 0;
   background: var(--secondary-bg);
   border-bottom: 1px solid var(--border);
-  font-size: 11.5px;
+  font-size: var(--font-size-body-small);
   font-weight: 600;
   color: var(--text-muted);
   text-align: left;
@@ -229,7 +229,7 @@ th[aria-sort="descending"] .sortButton {
 
 .params {
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: var(--font-size-body-small);
   font-weight: 500;
   padding: 1px 5px;
   border-radius: 4px;
@@ -240,7 +240,7 @@ th[aria-sort="descending"] .sortButton {
 
 .frontierTag {
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: var(--font-size-body-small);
   font-weight: 600;
   padding: 1px 7px;
   border-radius: 999px;
@@ -253,7 +253,7 @@ th[aria-sort="descending"] .sortButton {
 }
 
 .ci {
-  font-size: 11.5px;
+  font-size: var(--font-size-body-small);
   color: var(--text-muted);
 }
 
@@ -424,7 +424,7 @@ th[aria-sort="descending"] .sortButton {
 }
 
 .table thead th {
-  font-size: 11.5px;
+  font-size: var(--font-size-body-small);
 }
 
 .search,
