@@ -2310,16 +2310,15 @@
   border-color: var(--accent);
 }
 
+.card h3,
 .card h4 {
-  font-size: var(--font-size-subheading);
-  line-height: var(--line-height-subheading);
+  font: var(--font-heading-medium);
   margin-bottom: 12px;
 }
 
 .card p {
   color: var(--text-muted);
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-body);
+  font: var(--font-body);
 }
 
 .card svg {

@@ -64,8 +64,8 @@ export default function AICompassSection() {
         variants={STAGGER}
       >
         <div style={{ textAlign: "center", marginBottom: "80px" }}>
-          <motion.h2 variants={FADE_UP} style={{ fontSize: "clamp(32px, 5vw, 56px)", marginBottom: "24px" }}>Guiding Innovation,<br /><span style={{ color: "var(--accent)" }}>Securing Intelligence.</span></motion.h2>
-          <motion.p variants={FADE_UP} style={{ maxWidth: "800px", margin: "0 auto", color: "var(--text-muted)", fontSize: "18px", lineHeight: "1.7", fontStyle: "italic" }}>
+          <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-large)", marginBottom: "24px" }}>Guiding Innovation,<br /><span style={{ color: "var(--accent)" }}>Securing Intelligence.</span></motion.h2>
+          <motion.p variants={FADE_UP} style={{ maxWidth: "800px", margin: "0 auto", color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: "1.7", fontStyle: "italic" }}>
             &quot;AI Compass is a comprehensive consulting framework designed by OpenVals to guide organizations through the complexities of AI adoption and integration. It ensures that AI initiatives are not only strategically aligned but also deliver measurable and sustainable results.&quot;
           </motion.p>
         </div>
@@ -87,15 +87,15 @@ export default function AICompassSection() {
               <div style={{ color: "var(--accent)", marginBottom: "20px" }}>
                 <pillar.icon size={28} />
               </div>
-              <h3 style={{ fontSize: "18px", fontWeight: "500", marginBottom: "12px", color: "var(--text-main)" }}>{pillar.title}</h3>
-              <p style={{ color: "var(--text-muted)", fontSize: "14px", lineHeight: "1.6", flexGrow: 1 }}>{pillar.desc}</p>
+              <h3 style={{ font: "var(--font-heading-medium)", marginBottom: "12px", color: "var(--text-main)" }}>{pillar.title}</h3>
+              <p style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-medium)", lineHeight: "1.6", flexGrow: 1 }}>{pillar.desc}</p>
             </motion.div>
           ))}
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 400px), 1fr))", gap: "60px", alignItems: "center" }}>
           <motion.div variants={FADE_UP}>
-            <h3 style={{ fontSize: "32px", marginBottom: "32px" }}>Why AI Compass?</h3>
+            <h3 style={{ font: "var(--font-heading-xxlarge)", marginBottom: "32px" }}>Why AI Compass?</h3>
             <p style={{ color: "var(--text-muted)", marginBottom: "40px", lineHeight: "1.8" }}>
               AI projects fail when companies leap directly into implementation without understanding readiness or strategic alignment.
               AI Compass fills this gap by delivering clarity and confidence.
@@ -110,8 +110,8 @@ export default function AICompassSection() {
                 <div key={i} style={{ display: "flex", gap: "16px" }}>
                   <div style={{ flexShrink: 0, marginTop: "4px", color: "var(--accent)" }}><CheckCircle2 size={18} /></div>
                   <div>
-                    <h4 style={{ fontSize: "16px", fontWeight: "500", marginBottom: "4px" }}>{benefit.title}</h4>
-                    <p style={{ fontSize: "14px", color: "var(--text-muted)" }}>{benefit.desc}</p>
+                    <h4 style={{ font: "var(--font-heading-small)", marginBottom: "4px" }}>{benefit.title}</h4>
+                    <p style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)" }}>{benefit.desc}</p>
                   </div>
                 </div>
               ))}
@@ -128,7 +128,7 @@ export default function AICompassSection() {
               boxShadow: "0 20px 40px rgba(0,0,0,0.1)"
             }}
           >
-            <h3 style={{ fontSize: "24px", marginBottom: "32px", textAlign: "center" }}>Who Should Use AI Compass?</h3>
+            <h3 style={{ font: "var(--font-heading-large)", marginBottom: "32px", textAlign: "center" }}>Who Should Use AI Compass?</h3>
             <div style={{ display: "grid", gap: "24px" }}>
               {[
                 { role: "Business Leaders & Executives", detail: "Aiming for strategic growth and competitive advantage.", icon: Award },
@@ -138,8 +138,8 @@ export default function AICompassSection() {
                 <div key={i} style={{ display: "flex", gap: "20px", alignItems: "flex-start", padding: "20px", background: "var(--secondary-bg)", borderRadius: "16px", border: "1px solid var(--border)" }}>
                   <div style={{ color: "var(--accent)" }}><user.icon size={24} /></div>
                   <div>
-                    <h4 style={{ fontSize: "18px", fontWeight: "500", marginBottom: "4px" }}>{user.role}</h4>
-                    <p style={{ fontSize: "14px", color: "var(--text-muted)" }}>{user.detail}</p>
+                    <h4 style={{ font: "var(--font-heading-medium)", marginBottom: "4px" }}>{user.role}</h4>
+                    <p style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)" }}>{user.detail}</p>
                   </div>
                 </div>
               ))}

@@ -8,7 +8,7 @@ export default function FAQsPage() {
     <>
       <Header />
       <main style={{ position: "relative" }}>
-        <FAQSection wide />
+        <FAQSection wide asPageTitle />
       </main>
       <Footer />
     </>

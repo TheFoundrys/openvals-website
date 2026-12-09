@@ -33,7 +33,7 @@ const FAQ_DATA: FAQEntry[] = [
             paddingLeft: "20px",
             color: "var(--text-muted)",
             lineHeight: 1.6,
-            fontSize: "16px",
+            fontSize: "var(--font-size-body-large)",
           }}
         >
           <li>Is it accurate? (Validation)</li>
@@ -106,12 +106,15 @@ function FAQItem({
   answer,
   isOpen,
   onClick,
+  headingTag,
 }: {
+  headingTag: "h2" | "h3";
   question: string;
   answer: ReactNode;
   isOpen: boolean;
   onClick: () => void;
 }) {
+  const QuestionHeading = headingTag;
   return (
     <div
       style={{
@@ -122,9 +125,9 @@ function FAQItem({
       onClick={onClick}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "16px", flexWrap: "nowrap", width: "100%" }}>
-        <h4 style={{ margin: 0, fontSize: "18px", fontWeight: 500, color: "var(--text-main)", flex: 1, paddingRight: "8px" }}>
+        <QuestionHeading style={{ margin: 0, font: "var(--font-heading-small)", color: "var(--text-main)", flex: 1, paddingRight: "8px" }}>
           {question}
-        </h4>
+        </QuestionHeading>
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.3 }}
@@ -145,7 +148,7 @@ function FAQItem({
             style={{ overflow: "hidden" }}
           >
             <motion.div
-              style={{ color: "var(--text-muted)", lineHeight: "1.6", fontSize: "16px" }}
+              style={{ color: "var(--text-muted)", lineHeight: "1.6", fontSize: "var(--font-size-body-large)" }}
             >
               {typeof answer === "string" ? <p style={{ margin: 0 }}>{answer}</p> : answer}
             </motion.div>
@@ -156,8 +159,15 @@ function FAQItem({
   );
 }
 
-export default function FAQSection({ wide = false }: { wide?: boolean }) {
+/**
+ * `asPageTitle`: the FAQ title is the page's h1 (the /faqs page). Elsewhere it
+ * is a section h2, so the page keeps one h1; questions sit one level below.
+ */
+export default function FAQSection({ wide = false, asPageTitle = false }: { wide?: boolean; asPageTitle?: boolean }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const Title = asPageTitle ? motion.h1 : motion.h2;
+  const subHeading = asPageTitle ? "h2" : "h3";
+  const StillHeading = subHeading;
 
   return (
     <section style={{
@@ -170,20 +180,20 @@ export default function FAQSection({ wide = false }: { wide?: boolean }) {
         style={wide ? { width: "auto" } : { maxWidth: "800px" }}
       >
         <div style={{ textAlign: "center", marginBottom: "60px" }}>
-          <motion.h1
+          <Title
             initial={{ opacity: 1, y: 0 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            style={{ fontSize: "clamp(32px, 5vw, 48px)", marginBottom: "16px", fontWeight: 500 }}
+            style={{ font: asPageTitle ? "var(--font-display-large)" : "var(--font-display-medium)", marginBottom: "16px" }}
           >
             Frequently Asked Questions
-          </motion.h1>
+          </Title>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            style={{ color: "var(--text-muted)", fontSize: "18px" }}
+            style={{ color: "var(--text-muted)", font: "var(--font-body-large)" }}
           >
             Everything you need to know about our validation process.
           </motion.p>
@@ -200,6 +210,7 @@ export default function FAQSection({ wide = false }: { wide?: boolean }) {
               key={index}
               question={faq.question}
               answer={faq.answer}
+              headingTag={subHeading}
               isOpen={openIndex === index}
               onClick={() => setOpenIndex(openIndex === index ? null : index)}
             />
@@ -220,7 +231,7 @@ export default function FAQSection({ wide = false }: { wide?: boolean }) {
             border: "1px solid var(--border)"
           }}
         >
-          <h4 style={{ marginBottom: "12px", fontSize: "20px" }}>Still have questions?</h4>
+          <StillHeading style={{ marginBottom: "12px", font: "var(--font-heading-medium)" }}>Still have questions?</StillHeading>
           <p style={{ color: "var(--text-muted)", marginBottom: "24px" }}>
             Our team is ready to help you navigate the complexities of AI validation.
           </p>

@@ -62,17 +62,18 @@ export default function ServicesPage() {
             <div style={{ maxWidth: "800px", marginBottom: "80px" }}>
               <motion.h1 
                 variants={FADE_UP} 
-                style={{ fontSize: "clamp(48px, 8vw, 84px)", lineHeight: 1, marginBottom: "32px" }}
+                style={{ font: "var(--font-display-large)", marginBottom: "32px" }}
                 className={styles.sectionTitleHighlighted}
               >
                 Our <span style={{ color: "var(--accent)" }}>Services</span>.
               </motion.h1>
-              <motion.p variants={FADE_UP} style={{ fontSize: "clamp(18px, 2vw, 24px)", color: "var(--text-muted)", lineHeight: 1.6 }}>
+              <motion.p variants={FADE_UP} style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--text-muted)", lineHeight: 1.6 }}>
                 OpenVals provides end-to-end validation, security, and assurance for enterprise AI systems. 
                 We move beyond simple benchmarking to adversarial-first testing.
               </motion.p>
             </div>
 
+            <h2 className="sr-only">All services</h2>
             <div className={styles.grid} style={{ gap: "32px", gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))" }}>
               {SERVICES.map((service, i) => (
                 <motion.div 
@@ -92,11 +93,11 @@ export default function ServicesPage() {
                   <div style={{ color: "var(--accent)", marginBottom: "32px" }}>
                     <service.icon size={40} />
                   </div>
-                  <h3 style={{ fontSize: "28px", fontWeight: "500", marginBottom: "20px", minHeight: "76px" }}>{service.title}</h3>
-                  <p style={{ color: "var(--text-muted)", marginBottom: "32px", fontSize: "16px", lineHeight: "1.7", minHeight: "82px" }}>{service.desc}</p>
+                  <h3 style={{ font: "var(--font-heading-xlarge)", marginBottom: "20px", minHeight: "76px" }}>{service.title}</h3>
+                  <p style={{ color: "var(--text-muted)", marginBottom: "32px", fontSize: "var(--font-size-body-large)", lineHeight: "1.7", minHeight: "82px" }}>{service.desc}</p>
                   
                   <div style={{ borderTop: "1px solid var(--border)", paddingTop: "32px", marginTop: "auto" }}>
-                    <h4 style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.15em", color: "var(--accent)", marginBottom: "16px" }}>Capabilities</h4>
+                    <h4 style={{ fontSize: "var(--font-size-body-small)", textTransform: "uppercase", letterSpacing: "0.15em", color: "var(--accent)", marginBottom: "16px" }}>Capabilities</h4>
                     <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                       {service.features.map((feature, idx) => (
                         <div
@@ -106,7 +107,7 @@ export default function ServicesPage() {
                             gridTemplateColumns: "20px 1fr",
                             alignItems: "start",
                             columnGap: "12px",
-                            fontSize: "14px",
+                            fontSize: "var(--font-size-body-medium)",
                             lineHeight: "1.45",
                             color: "var(--text-main)"
                           }}
@@ -131,8 +132,8 @@ export default function ServicesPage() {
               variants={STAGGER} 
               style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto" }}
             >
-              <motion.h2 variants={FADE_UP} className={styles.sectionTitleHighlighted} style={{ fontSize: "clamp(32px, 5vw, 48px)", marginBottom: "24px" }}>Ready to Validate?</motion.h2>
-              <motion.p variants={FADE_UP} style={{ color: "var(--text-muted)", marginBottom: "40px", fontSize: "18px" }}>
+              <motion.h2 variants={FADE_UP} className={styles.sectionTitleHighlighted} style={{ font: "var(--font-display-large)", marginBottom: "24px" }}>Ready to Validate?</motion.h2>
+              <motion.p variants={FADE_UP} style={{ color: "var(--text-muted)", marginBottom: "40px", fontSize: "var(--font-size-body-large)" }}>
                 Get a comprehensive audit of your AI model&apos;s safety, security, and performance.
               </motion.p>
               <motion.div variants={FADE_UP}>

@@ -44,9 +44,7 @@ export default function AIAssurancePage() {
           <AmbientGrid />
           <motion.div initial="hidden" animate="show" variants={STAGGER} className={styles.layoutShell} style={{ textAlign: "center", position: "relative", zIndex: 10 }}>
             <motion.h1 variants={FADE_UP} style={{ 
-              fontSize: "clamp(32px, 6vw, 72px)", 
-              fontWeight: 400, 
-              lineHeight: 1.2, 
+              font: "var(--font-display-large)", 
               letterSpacing: "-0.02em",
               marginBottom: "20px",
               color: "var(--text-main)"
@@ -56,7 +54,7 @@ export default function AIAssurancePage() {
             </motion.h1>
 
             <motion.p variants={FADE_UP} style={{ 
-              fontSize: "clamp(18px, 1.5vw, 20px)", 
+              fontSize: "var(--font-size-heading-medium)", 
               color: "var(--text-muted)", 
               lineHeight: 1.6, 
               maxWidth: "700px", 
@@ -77,8 +75,8 @@ export default function AIAssurancePage() {
         <section className={styles.section} style={{ background: "var(--secondary-bg)", borderTop: "1px solid var(--border)" }}>
           <div style={{ maxWidth: "1000px", margin: "0 auto", textAlign: "center" }}>
             <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={STAGGER}>
-              <motion.h2 variants={FADE_UP} style={{ fontSize: "32px", fontWeight: 500, marginBottom: "24px" }}>Overview</motion.h2>
-              <motion.p variants={FADE_UP} style={{ fontSize: "18px", color: "var(--text-muted)", lineHeight: 1.8 }}>
+              <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-medium)", marginBottom: "24px" }}>Overview</motion.h2>
+              <motion.p variants={FADE_UP} style={{ fontSize: "var(--font-size-body-large)", color: "var(--text-muted)", lineHeight: 1.8 }}>
                 AI Assurance focuses on trust, governance, and security. It ensures that AI systems operate safely, 
                 fairly, and in compliance with regulations, protecting both the organization and its users.
               </motion.p>
@@ -89,15 +87,15 @@ export default function AIAssurancePage() {
         {/* WHAT WE DO */}
         <section className={styles.section}>
           <div className={styles.layoutShell}>
-            <h2 style={{ fontSize: "36px", fontWeight: 500, textAlign: "center", marginBottom: "48px" }}>What We Do</h2>
+            <h2 style={{ font: "var(--font-display-medium)", textAlign: "center", marginBottom: "48px" }}>What We Do</h2>
             <div className={styles.grid} style={{ gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "24px" }}>
               {whatWeDo.map((item, i) => (
                 <div key={i} style={{ padding: "32px", background: "var(--secondary-bg)", borderRadius: "20px", border: "1px solid var(--border)", position: "relative" }}>
                    <div style={{ width: "48px", height: "48px", borderRadius: "12px", background: "rgba(59, 130, 246, 0.12)", display: "grid", placeItems: "center", color: "var(--accent)", marginBottom: "20px" }}>
                      <item.icon size={24} strokeWidth={2.5} />
                    </div>
-                   <h4 style={{ fontSize: "20px", fontWeight: 500, marginBottom: "12px" }}>{item.title}</h4>
-                   <p style={{ color: "var(--text-muted)", fontSize: "15px", lineHeight: 1.6 }}>{item.desc}</p>
+                   <h3 style={{ font: "var(--font-heading-medium)", marginBottom: "12px" }}>{item.title}</h3>
+                   <p style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.6 }}>{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -108,7 +106,7 @@ export default function AIAssurancePage() {
         <section className={styles.section} style={{ background: "var(--secondary-bg)" }}>
           <div className={styles.layoutShell} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "40px" }}>
             <div style={{ padding: "40px", background: "var(--primary-bg)", borderRadius: "24px", border: "1px solid var(--border)" }}>
-              <h3 style={{ fontSize: "24px", fontWeight: 500, marginBottom: "24px", display: "flex", alignItems: "center", gap: "10px" }}>
+              <h3 style={{ font: "var(--font-heading-large)", marginBottom: "24px", display: "flex", alignItems: "center", gap: "10px" }}>
                 <Eye size={24} color="var(--accent)" /> Key Capabilities
               </h3>
               <ul style={{ listStyle: "none", padding: 0, display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -119,14 +117,14 @@ export default function AIAssurancePage() {
                   "Risk & Compliance Audits",
                   "Cybersecurity for AI"
                 ].map((cap, i) => (
-                  <li key={i} style={{ display: "flex", alignItems: "center", gap: "12px", fontSize: "16px", color: "var(--text-muted)" }}>
+                  <li key={i} style={{ display: "flex", alignItems: "center", gap: "12px", fontSize: "var(--font-size-body-large)", color: "var(--text-muted)" }}>
                     <CheckCircle2 color="var(--accent)" size={18} /> {cap}
                   </li>
                 ))}
               </ul>
             </div>
             <div style={{ padding: "40px", background: "var(--primary-bg)", borderRadius: "24px", border: "1px solid var(--border)" }}>
-              <h3 style={{ fontSize: "24px", fontWeight: 500, marginBottom: "24px", display: "flex", alignItems: "center", gap: "10px" }}>
+              <h3 style={{ font: "var(--font-heading-large)", marginBottom: "24px", display: "flex", alignItems: "center", gap: "10px" }}>
                 <ShieldCheck size={24} color="var(--accent)" /> Outcomes
               </h3>
               <ul style={{ listStyle: "none", padding: 0, display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -136,7 +134,7 @@ export default function AIAssurancePage() {
                   "Reduced ethical risks",
                   "Improved transparency"
                 ].map((out, i) => (
-                  <li key={i} style={{ display: "flex", alignItems: "center", gap: "12px", fontSize: "16px", color: "var(--text-muted)" }}>
+                  <li key={i} style={{ display: "flex", alignItems: "center", gap: "12px", fontSize: "var(--font-size-body-large)", color: "var(--text-muted)" }}>
                     <CheckCircle2 color="var(--accent)" size={18} /> {out}
                   </li>
                 ))}
@@ -148,7 +146,7 @@ export default function AIAssurancePage() {
         {/* USE CASES */}
         <section className={styles.section}>
           <div className={styles.layoutShell}>
-            <h2 style={{ fontSize: "36px", fontWeight: 500, textAlign: "center", marginBottom: "48px" }}>Use Cases</h2>
+            <h2 style={{ font: "var(--font-display-medium)", textAlign: "center", marginBottom: "48px" }}>Use Cases</h2>
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "16px" }}>
               {[
                 "AI Risk Audits",
@@ -167,8 +165,8 @@ export default function AIAssurancePage() {
         {/* CTA */}
         <section className={styles.section} style={{ background: "var(--accent)", color: "#fff", textAlign: "center" }}>
            <div style={{ maxWidth: "800px", margin: "0 auto" }}>
-              <h2 style={{ fontSize: "36px", fontWeight: 500, marginBottom: "20px", color: "#fff" }}>Ready to build trust in your AI?</h2>
-              <p style={{ fontSize: "18px", marginBottom: "32px", opacity: 0.9 }}>
+              <h2 style={{ font: "var(--font-display-medium)", marginBottom: "20px", color: "#fff" }}>Ready to build trust in your AI?</h2>
+              <p style={{ fontSize: "var(--font-size-body-large)", marginBottom: "32px", opacity: 0.9 }}>
                 Ensure your systems are secure and compliant with TechOptima Assurance.
               </p>
               <Link href="/apply" className={styles.button} style={{ background: "#fff", color: "var(--accent)", fontWeight: 500 }}>
