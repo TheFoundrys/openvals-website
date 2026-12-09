@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
+import { CopyPageButton, DOCS_LAYOUT_CSS, DocsPager, DocsToc, useActiveHeading, useSidebarActiveInView } from "@/components/DocsLayout";
 import DocsGlobalHeader from "@/components/DocsGlobalHeader";
 import { DocsTabItem } from "@/components/DocsTopNavTabs";
 
@@ -918,6 +919,23 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
 export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlenceDocsPageId }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const meta = aixlencePageMeta[pageId] || aixlencePageMeta.overview;
+  const contentRef = useRef<HTMLElement>(null);
+  const articleRef = useRef<HTMLElement>(null);
+
+  // "On this page" comes from the page's own section headings.
+  const [headings, setHeadings] = useState<{ id: string; label: string }[]>([]);
+  useEffect(() => {
+    const found = Array.from(articleRef.current?.querySelectorAll<HTMLHeadingElement>("h2[id]") ?? []).map((h) => ({
+      id: h.id,
+      label: h.textContent?.trim() ?? "",
+    }));
+    setHeadings(found);
+  }, [pageId]);
+  const activeHeading = useActiveHeading(contentRef, headings.map((h) => h.id), pageId);
+  useSidebarActiveInView(pageId);
+
+  const pagerLabel = (id?: AIxlenceDocsPageId) =>
+    id ? (aixlenceNavSections.flatMap((section) => section.items).find((item) => item.id === id)?.label ?? aixlencePageMeta[id]?.title ?? "") : "";
 
   const currentSection = meta.group;
   const aixlenceTabs: DocsTabItem[] = [
@@ -1037,6 +1055,8 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
             .docsShell * {
               box-sizing: border-box;
             }
+
+            ${DOCS_LAYOUT_CSS}
 
             .docsBodyGrid {
               flex: 1;
@@ -1240,7 +1260,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
         />
 
         {/* MAIN BODY GRID: Sidebar + Content */}
-        <div className="docsBodyGrid" style={{ display: "grid", gridTemplateColumns: "290px minmax(0, 1fr)", flex: 1, minHeight: 0, height: "calc(100vh - 96px)", overflow: "hidden" }}>
+        <div className="docsBodyGrid" style={{ display: "grid", gridTemplateColumns: "288px minmax(0, 1fr)", flex: 1, minHeight: 0, height: "calc(100vh - 96px)", overflow: "hidden" }}>
           {mobileMenuOpen && (
             <button
               type="button"
@@ -1264,28 +1284,17 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
               height: "100%",
               overflowY: "auto",
               borderRight: "1px solid var(--docs-border)",
-              padding: "28px 24px 40px",
+              padding: "24px 16px 40px",
               background: "var(--docs-panel)",
             }}
           >
 
           {/* Navigation Sections */}
-          <nav style={{ display: "grid", gap: "28px" }}>
+          <nav style={{ display: "grid", gap: "24px" }}>
             {aixlenceNavSections.map((section) => (
               <div key={section.title}>
-                <div
-                  style={{
-                    color: "var(--docs-heading)",
-                    fontSize: "13px",
-                    fontWeight: 500,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.06em",
-                    marginBottom: "12px",
-                  }}
-                >
-                  {section.title}
-                </div>
-                <div style={{ borderLeft: "1px solid var(--docs-border)", display: "grid", gap: "12px" }}>
+                <div className="docsSideHeading">{section.title}</div>
+                <div style={{ display: "grid", gap: "2px" }}>
                   {section.items.map((item) => {
                     const active = item.id === pageId;
                     return (
@@ -1293,16 +1302,8 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
                         key={item.id}
                         href={aixlencePagePath(item.id)}
                         onClick={() => setMobileMenuOpen(false)}
-                        style={{
-                          color: active ? "var(--docs-heading)" : "var(--docs-muted)",
-                          textDecoration: "none",
-                          fontSize: "14.5px",
-                          fontWeight: active ? 700 : 500,
-                          paddingLeft: "16px",
-                          borderLeft: active ? "2px solid #3b82f6" : "2px solid transparent",
-                          marginLeft: "-1px",
-                          transition: "all 0.15s ease",
-                        }}
+                        aria-current={active ? "page" : undefined}
+                        className={`docsSideLink${active ? " isActive" : ""}`}
                       >
                         {item.label}
                       </Link>
@@ -1318,7 +1319,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
             style={{
               borderTop: "1px solid var(--docs-border)",
               marginTop: "36px",
-              paddingTop: "20px",
+              padding: "20px 12px 0",
               display: "grid",
               gap: "12px",
             }}
@@ -1355,6 +1356,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
         {/* CONTENT AREA */}
         <section
           key={pageId}
+          ref={contentRef}
           className="docsContent"
           style={{
             height: "100%",
@@ -1384,124 +1386,34 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
             )}
           </nav>
 
-          {/* Page Article Content */}
-          <div
-            className="docsPageWrap"
-            style={{
-              maxWidth: "960px",
-              margin: "0 auto",
-              padding: "48px 48px 96px",
-            }}
-          >
-            <article className="docsArticle" style={{ minWidth: 0 }}>
-              <div
-                className="docsEyebrow"
-                style={{
-                  color: "var(--accent)",
-                  marginBottom: "12px",
-                  fontSize: "14px",
-                  fontWeight: 500,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.08em",
-                }}
-              >
-                {meta.group}
-              </div>
-
-              <h1
-                className="docsTitle"
-                style={{
-                  fontSize: "38px",
-                  lineHeight: 1.15,
-                  fontWeight: 500,
-                  margin: "0 0 16px",
-                  color: "var(--docs-heading)",
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                {meta.title}
-              </h1>
-
-              {meta.subtitle && (
-                <div
-                  style={{
-                    fontSize: "18px",
-                    color: "var(--docs-muted)",
-                    lineHeight: 1.6,
-                    marginBottom: "36px",
-                    borderBottom: "1px solid var(--docs-border-soft)",
-                    paddingBottom: "24px",
-                  }}
-                >
-                  {meta.subtitle}
+          {/* Page: article + "On this page" */}
+          <div className="docsPageWrap" style={{ maxWidth: "1180px", margin: "0 auto", padding: "40px 48px 96px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 240px", gap: "56px", alignItems: "start" }}>
+            <div style={{ minWidth: 0, width: "100%", maxWidth: "760px", justifySelf: "center" }}>
+              <article ref={articleRef} className="docsArticle" style={{ minWidth: 0 }}>
+                <div className="docsEyebrow">{meta.group}</div>
+                <div className="docsTitleRow" style={{ marginBottom: meta.subtitle ? "12px" : undefined }}>
+                  <h1 className="docsTitle" style={{ fontSize: "40px", lineHeight: 1.15, fontWeight: 600, margin: 0, color: "var(--docs-heading)", letterSpacing: "-0.02em" }}>
+                    {meta.title}
+                  </h1>
+                  <CopyPageButton articleRef={articleRef} />
                 </div>
-              )}
 
-              <PageBody pageId={pageId} />
+                {meta.subtitle && (
+                  <p className="docsSubtitle" style={{ fontSize: "18px", color: "var(--docs-muted)", lineHeight: 1.6, margin: "0 0 36px" }}>
+                    {meta.subtitle}
+                  </p>
+                )}
 
-              {/* Prev / Next Pagination */}
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  borderTop: "1px solid var(--docs-border)",
-                  marginTop: "64px",
-                  paddingTop: "32px",
-                  gap: "16px",
-                  flexWrap: "wrap",
-                }}
-              >
-                {meta.prev ? (
-                  <Link
-                    href={aixlencePagePath(meta.prev)}
-                    style={{
-                      display: "inline-flex",
-                      flexDirection: "column",
-                      alignItems: "flex-start",
-                      textDecoration: "none",
-                      padding: "14px 18px",
-                      border: "1px solid var(--docs-border)",
-                      borderRadius: "10px",
-                      background: "var(--docs-card)",
-                      minWidth: "200px",
-                    }}
-                  >
-                    <span style={{ fontSize: "12px", color: "var(--docs-muted)", fontWeight: 500 }}>
-                      &larr; Previous
-                    </span>
-                    <span style={{ fontSize: "14.5px", color: "var(--docs-heading)", fontWeight: 500, marginTop: "4px" }}>
-                      {aixlencePageMeta[meta.prev]?.title?.replace(/^Step \d+: /, "") || "Previous Step"}
-                    </span>
-                  </Link>
-                ) : <div />}
+                <PageBody pageId={pageId} />
+              </article>
 
-                {meta.next ? (
-                  <Link
-                    href={aixlencePagePath(meta.next)}
-                    style={{
-                      display: "inline-flex",
-                      flexDirection: "column",
-                      alignItems: "flex-end",
-                      textDecoration: "none",
-                      padding: "14px 18px",
-                      border: "1px solid var(--docs-border)",
-                      borderRadius: "10px",
-                      background: "var(--docs-card)",
-                      minWidth: "200px",
-                      marginLeft: "auto",
-                    }}
-                  >
-                    <span style={{ fontSize: "12px", color: "var(--docs-muted)", fontWeight: 500 }}>
-                      Next &rarr;
-                    </span>
-                    <span style={{ fontSize: "14.5px", color: "var(--docs-heading)", fontWeight: 500, marginTop: "4px" }}>
-                      {aixlencePageMeta[meta.next]?.title?.replace(/^Step \d+: /, "") || "Next Step"}
-                    </span>
-                  </Link>
-                ) : <div />}
-              </div>
-            </article>
+              <DocsPager
+                prev={meta.prev ? { href: aixlencePagePath(meta.prev), label: pagerLabel(meta.prev) } : null}
+                next={meta.next ? { href: aixlencePagePath(meta.next), label: pagerLabel(meta.next) } : null}
+              />
+            </div>
+
+            <DocsToc items={headings} activeId={activeHeading} />
           </div>
         </section>
       </div>
