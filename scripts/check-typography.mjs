@@ -7,8 +7,9 @@
  *   CSS:  font: var(--font-body-large);
  *   TSX:  style={{ font: "var(--font-heading-large)" }}
  *
- * This script counts raw font sizes (a `font-size:` / `fontSize:` whose value
- * is not a var(--…), inherit or a relative em) in every file under src/, and
+ * This script counts raw font sizes in every file under src/: a `font-size:` /
+ * `fontSize:` whose value is not a size token (or a ternary between tokens,
+ * inherit, 1em), and a `font:` shorthand that is not a --font-* token. It
  * compares each file with scripts/typography-baseline.json, the count that was
  * there when the tokens were introduced.
  *
@@ -33,6 +34,14 @@ const ALLOWED_VALUE =
 
 const CSS_FONT_SIZE = /(^|[;{\s])font-size\s*:\s*([^;}\n]+)/g;
 const JS_FONT_SIZE = /\bfontSize\s*:\s*([^,}\n]+)/g;
+// The font shorthand can carry a size too (`font: 600 13px/1.2 Inter`): only
+// a --font-* token (or inherit) is allowed there.
+const CSS_FONT_SHORTHAND = /(^|[;{\s])font\s*:\s*([^;}\n]+)/g;
+const JS_FONT_SHORTHAND = /\bfont\s*:\s*((?:"[^"\n]*"|'[^'\n]*'|`[^`\n]*`|[^,;}\n])+)/g;
+const SHORTHAND_ALLOWED = /^\s*["'`]?\s*(var\(--font-[\w-]+\)|inherit|unset|initial)\s*["'`]?\s*(!important)?\s*$/;
+const isShorthandAllowed = (value) =>
+  SHORTHAND_ALLOWED.test(value) ||
+  (/\?/.test(value) && [...value.matchAll(/(["'`])(.*?)\1/g)].every((m) => SHORTHAND_ALLOWED.test(m[2])));
 
 function walk(dir, files = []) {
   for (const name of readdirSync(dir)) {
@@ -43,13 +52,22 @@ function walk(dir, files = []) {
   return files;
 }
 
+// A JS expression that only chooses between tokens is fine too, e.g.
+//   fontSize: compact ? "var(--font-size-body-medium)" : "var(--font-size-body-large)"
+function isAllowed(value) {
+  if (ALLOWED_VALUE.test(value)) return true;
+  if (!/\?/.test(value)) return false;
+  const literals = [...value.matchAll(/(["'`])(.*?)\1/g)].map((m) => m[2]);
+  return literals.length > 0 && literals.every((l) => ALLOWED_VALUE.test(l));
+}
+
 function countRawSizes(text, ext) {
   let count = 0;
   const lines = [];
   const scan = (regex, valueIndex) => {
     for (const match of text.matchAll(regex)) {
       const value = match[valueIndex];
-      if (ALLOWED_VALUE.test(value)) continue;
+      if (isAllowed(value)) continue;
       count += 1;
       lines.push(text.slice(0, match.index).split("\n").length);
     }
@@ -57,6 +75,16 @@ function countRawSizes(text, ext) {
   // CSS rules can also live in template strings inside .tsx files.
   scan(CSS_FONT_SIZE, 2);
   if (ext !== ".css") scan(JS_FONT_SIZE, 1);
+  const scanShorthand = (regex, valueIndex) => {
+    for (const match of text.matchAll(regex)) {
+      if (isShorthandAllowed(match[valueIndex])) continue;
+      count += 1;
+      lines.push(text.slice(0, match.index).split("\n").length);
+    }
+  };
+  // In .tsx the JS pattern also covers CSS in template strings (it stops at ";").
+  if (ext === ".css") scanShorthand(CSS_FONT_SHORTHAND, 2);
+  else scanShorthand(JS_FONT_SHORTHAND, 1);
   return { count, lines };
 }
 
