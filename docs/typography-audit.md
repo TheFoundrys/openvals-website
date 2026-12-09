@@ -107,6 +107,41 @@ Run `npm run lint:type -- --report` for the full, current list.
 - **Guard:** `npm run lint` now runs `scripts/check-typography.mjs`, which fails when any file gains a raw font size. The baseline only goes down.
 - **Migration tool:** `scripts/migrate-font-sizes.mjs` moves a file's raw px sizes to the nearest step on the scale.
 
+## Rest of the site (follow-up)
+
+The plan below has been carried out on the whole Next.js app in `src/`:
+
+- **No text under 12px.** Every size below 12px became Body S. SVG chart labels
+  (`fontSize="10"`/`"11px"`) became 12, and `sub`/`sup` no longer shrink below 12px.
+- **One `h1` per page, no skipped levels.** Blog posts (10 `h1`s) now renumber the
+  article's headings from `h2`; /blog, /papers, products, solutions, /services,
+  /assessment (each quiz step has its own `h1`), /faqs, /services/*, /compass
+  (had no `h1`), /services/ai-compass (had two), /vishwanathakuthota and the
+  Blindwink certificate page are in order.
+- **No inverted levels.** /redshield, /aixlence, /about, /contact, /vals-index,
+  /pricing and the home page: each heading level is now smaller than the one above,
+  at 1440px and 375px. /models and /datasets filter titles went from 13px to 14px.
+  (Their `h1` was already visible on this branch.)
+- **Shared pieces.** Header and footer links are Body M (14), badges Body S (12).
+  `ui.module.css` and the global defaults in `globals.css` (`body`, `h1`–`h6`,
+  `p`, `small`, form controls, `code`) are on the tokens; the default `h1`/`h2` used
+  to be the same size.
+- **Titles.** Landing-page heroes use `--font-display-large`, landing section titles
+  `--font-display-medium`; app, docs and blog titles `--font-heading-xxlarge`.
+- **Guard.** The baseline is empty: 0 raw sizes in `src/`. The check now also
+  counts sizes written in the `font:` shorthand.
+
+Left as is, on purpose:
+
+- The legacy variables (`--text-*`, `--font-size-body`, `--font-size-heading`,
+  `--font-size-subheading`) are still defined in `globals.css` but nothing in
+  `src/` sets a font size with them any more. They can be deleted once no
+  outside code depends on them.
+- Uppercase labels (rule 8) and letter-spacing were not changed; that is a
+  separate pass.
+- Some marketing body copy that was 18px is now 16px (Body L), and 15px buttons
+  and links are 14px (Body M).
+
 ## Plan for the rest of the site
 
 1. **Accessibility bugs first.** Raise all text below 12px to 12px. Fix the 10 `h1`s on blog posts, the skipped heading levels, and the missing `h1`s.

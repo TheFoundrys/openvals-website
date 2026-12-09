@@ -22,10 +22,12 @@ The tokens live in `src/app/globals.css`. The gap report that led to this is in
 <div style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 600 }}>…</div>
 ```
 
-`npm run lint` runs `scripts/check-typography.mjs`, which fails if any file gains
-a raw `font-size` / `fontSize`. Older files are listed in
-`scripts/typography-baseline.json` with the count they had; that count can only
-go down.
+`npm run lint` runs `scripts/check-typography.mjs`, which fails if any file has
+a raw `font-size` / `fontSize`, or a `font:` shorthand that is not a `--font-*`
+token (`font: 600 13px/1.2 Inter` counts as raw). A choice between two tokens is
+fine: `fontSize: compact ? "var(--font-size-body-medium)" : "var(--font-size-body-large)"`.
+The whole site is migrated, so `scripts/typography-baseline.json` is empty and
+any raw size fails the check.
 
 ## Tokens
 
@@ -67,6 +69,13 @@ For stats, totals and scores. Not for chart labels or legends (use body small).
 section titles on landing pages. Atlassian has no display sizes. Never use them in
 docs or product UI.
 
+- `--font-display-large` is for the page's `h1` only (plus a decorative number,
+  like the 404). A section `h2` uses `--font-display-medium`, so it is always a
+  step below the hero.
+- The display tokens are already fluid. Don't add media queries that shrink a
+  display title on phones: that is how section titles ended up bigger than the
+  page title.
+
 ### Size-only companions
 
 `--font-size-heading-xxlarge … --font-size-heading-medium`,
@@ -82,6 +91,10 @@ They are not on the scale and the lint treats them as raw sizes.
 ## Rules (from Atlassian)
 
 1. **One `h1` per page**, then `h2`, `h3` in order. Don't skip levels (no `h1` → `h3`).
+   A grid of cards right under the `h1` gets a section `h2`; if it has no visible
+   title, use `<h2 className="sr-only">…</h2>` (defined in `globals.css`).
+   Shared sections that can be a page's top block take a prop for their level
+   (see `FAQSection`'s `asPageTitle`). Blog posts renumber CMS headings from `h2`.
 2. **Levels must look different**: two to four steps apart (title 32, section 24,
    sub-section 20). A lower level is never the same size as, or bigger than, a higher one.
 3. **Headings are never smaller than the body text** next to them, and at most
