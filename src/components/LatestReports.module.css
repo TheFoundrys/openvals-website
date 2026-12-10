@@ -1,8 +1,15 @@
+/* Latest Reports — model registry on the homepage.
+   Type uses the homepage's four sizes only: 32 title, 20 card DRS, 16 content, 12 labels. */
+
 .reportsContainer {
   width: 100%;
   margin-top: clamp(16px, 2.5vh, 28px);
   position: relative;
-  font-family: var(--font-serif-main);
+  --rank-w: 72px;
+  --model-w: 280px;
+  --drs-w: 128px;
+  --row-hover: color-mix(in srgb, var(--text-main) 5%, var(--card-bg));
+  --chip-bg: color-mix(in srgb, var(--text-main) 6%, var(--card-bg));
 }
 
 .headerSection {
@@ -13,1224 +20,572 @@
   font: var(--font-heading-xxlarge);
   color: var(--text-main);
   letter-spacing: -0.015em;
-  margin: 0 0 10px 0;
+  margin: 0 0 8px;
 }
 
 .subtitle {
-  font-family: var(--font-serif-main);
-  font-size: var(--font-size-body-large);
+  font: var(--font-body-large);
   color: var(--text-muted);
-  line-height: var(--line-height-body);
   margin: 0;
-  font-weight: 400;
 }
 
-/* Tab Carousel Bar */
-.carouselBar {
+/* ── Toolbar ─────────────────────────────── */
+.toolbar {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
-  width: 100%;
-}
-
-.navArrowBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 4px;
-  background: var(--secondary-bg);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: all 0.2s;
-  flex-shrink: 0;
-}
-
-.navArrowBtn:hover {
-  color: var(--text-main);
-  border-color: var(--text-muted);
-  background: var(--card-bg);
-}
-
-.tabList {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding: 4px 0;
-  flex: 1;
-}
-
-.tabList::-webkit-scrollbar {
-  display: none;
-}
-
-.tabPill {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  padding: 6px 13px;
-  border-radius: 4px;
-  font-size: var(--font-size-body-large);
-  line-height: 1.3;
-  font-weight: 500;
-  color: var(--text-muted);
-  background: transparent;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-}
-
-.tabPill:hover {
-  color: var(--text-main);
-  background: var(--secondary-bg);
-}
-
-.tabPillActive {
-  background: var(--secondary-bg) !important;
-  color: var(--text-main) !important;
-  border: 1px solid var(--border) !important;
-  font-weight: 500;
-}
-
-/* Top bar with count & search filter */
-.filterRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-  gap: 16px;
   flex-wrap: wrap;
-}
-
-.reportHeadline {
-  font: var(--font-heading-medium);
-  font-variant-numeric: tabular-nums;
-  color: var(--text-main);
-  letter-spacing: -0.015em;
-  margin: 0;
-}
-
-.filterControlsRight {
-  display: flex;
   align-items: center;
   gap: 12px;
-  flex-wrap: wrap;
+  margin-bottom: 16px;
 }
 
-.toggleGroup {
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--chip-bg);
+}
+
+.segment {
   display: inline-flex;
   align-items: center;
-  background: var(--secondary-bg);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 2px;
-}
-
-.toggleBtn {
-  padding: 4px 10px;
-  font-size: var(--font-size-body-large);
-  line-height: 1.3;
-  font-weight: 500;
-  border-radius: 3px;
-  border: none;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
   background: transparent;
   color: var(--text-muted);
-  cursor: pointer;
-  transition: all 0.15s ease;
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-}
-
-.toggleBtnActive {
-  background: var(--card-bg) !important;
-  color: var(--text-main) !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  font-size: var(--font-size-body-large);
   font-weight: 500;
+  cursor: pointer;
 }
 
-.searchBoxWrap {
+.segment[aria-pressed="true"] {
+  background: var(--card-bg);
+  color: var(--text-main);
+  box-shadow: 0 0 0 1px var(--border), 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.segmentCount {
+  font-size: var(--font-size-body-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.searchBox {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--secondary-bg);
+  flex: 1 1 260px;
+  max-width: 420px;
+  height: 44px;
+  padding: 0 14px;
   border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--card-bg);
+  color: var(--text-muted);
+}
+
+.searchBox input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-main);
+  font-size: var(--font-size-body-large);
+}
+
+.searchBox:focus-within,
+.labSelect:focus-visible,
+.segment:focus-visible,
+.pageBtn:focus-visible,
+.pageSize select:focus-visible {
+  outline: 2px solid var(--accent-light, var(--accent));
+  outline-offset: 2px;
+}
+
+.labSelectWrap {
+  margin-left: auto;
+}
+
+.labSelect {
   width: 220px;
 }
 
-.searchBoxWrap input {
-  background: transparent;
-  border: none;
-  outline: none;
+.labSelect,
+.pageSize select {
+  height: 44px;
+  padding: 0 36px 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--card-bg);
   color: var(--text-main);
   font-size: var(--font-size-body-large);
-  width: 100%;
-  font-family: var(--font-serif-main);
-}
-
-.searchBoxWrap input::placeholder {
-  color: var(--text-muted);
-}
-
-.paramBadge {
-  font-size: var(--font-size-body-small);
-  line-height: 1.3;
   font-weight: 500;
-  padding: 1px 5px;
-  border-radius: 3px;
-  background: rgba(2, 132, 199, 0.1);
-  color: #0284c7;
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  flex-shrink: 0;
+  cursor: pointer;
 }
 
-.sizeBadge {
-  font-size: var(--font-size-body-small);
-  line-height: 1.3;
-  font-weight: 500;
-  color: var(--text-muted);
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  flex-shrink: 0;
-}
-
-.runsBadge {
-  font-size: var(--font-size-body-small);
-  line-height: 1.3;
-  font-weight: 500;
-  padding: 1px 4px;
-  border-radius: 3px;
-  background: var(--secondary-bg);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  flex-shrink: 0;
-}
-
-/* Evaluation Card */
+/* ── Card ────────────────────────────────── */
 .reportCard {
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 12px;
   background: var(--card-bg);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
   overflow: hidden;
+}
+
+.tableScroll {
+  max-height: 720px;
+  overflow: auto;
+  overscroll-behavior-x: contain;
+}
+
+.table {
   width: 100%;
-}
-
-.cardTopBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 18px;
-  border-bottom: 1px solid var(--border);
-  background: var(--secondary-bg);
-  flex-wrap: wrap;
-  gap: 12px;
-  position: relative;
-  z-index: 20;
-}
-
-.legendList {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.legendItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-sans);
-  font-size: var(--font-size-body-small);
-  line-height: 1.3;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-  text-transform: none;
-}
-
-.legendSquare {
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  display: inline-block;
-}
-
-.valsLogoBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 500;
-  font-size: var(--font-size-body-small);
-  letter-spacing: 0.06em;
-  color: #10b981;
-}
-
-/* Desktop Table Layout */
-.tableResponsiveWrapper {
-  width: 100%;
-  max-height: 560px;
-  overflow-x: hidden !important;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  position: relative;
-  background-color: var(--card-bg);
-  margin-top: -1px;
-}
-
-.tableResponsiveWrapper::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-.tableResponsiveWrapper::-webkit-scrollbar-track {
-  background: var(--secondary-bg);
-}
-
-.tableResponsiveWrapper::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 3px;
-}
-
-.reportTable {
-  width: 100%;
+  min-width: 1304px;
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
-  font-family: var(--font-serif-main);
-  text-align: left;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Mobile cards wrapper - hidden on desktop */
-.mobileCardsWrapper {
-  display: none !important;
-}
+.colRank { width: var(--rank-w); }
+.colModel { width: var(--model-w); }
+.colDrs { width: var(--drs-w); }
+.colMetric { width: 104px; }
+.colDate { width: 96px; }
 
-/* Sticky Headers */
-.superHeaderRow {
-  height: 32px;
-  margin: 0;
-  padding: 0;
-}
-
-.superHeaderRow th {
-  font: var(--font-body-small);
-  font-weight: 600;
+/* Header: the whole thead sticks, on a solid background, so no row shows above the first one */
+.table thead {
   position: sticky;
   top: 0;
-  z-index: 12;
-  height: 32px;
-  box-sizing: border-box;
-  padding: 6px 8px;
-  line-height: 1.3;
-  letter-spacing: 0;
-  text-transform: none;
+  z-index: 3;
+}
+
+.table th {
+  background: var(--card-bg);
+  color: var(--text-muted);
+  font-size: var(--font-size-body-small);
+  font-weight: 600;
+  line-height: 16px;
+  text-align: right;
+  white-space: nowrap;
+  padding: 0 16px 10px;
+}
+
+.groupRow th {
+  padding-top: 12px;
+  padding-bottom: 4px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.headRow th {
   border-bottom: 1px solid var(--border);
-  background-color: var(--card-bg) !important;
+  cursor: help;
+}
+
+.headRow th.stickyModel {
+  cursor: default;
+}
+
+.groupStart {
+  border-left: 1px solid var(--border);
+}
+
+.alignLeft {
+  text-align: left !important;
+}
+
+/* Sticky identity columns for sideways scrolling */
+.stickyRank,
+.stickyModel,
+.stickyDrs {
+  position: sticky;
+  z-index: 1;
+  background: var(--card-bg);
+}
+
+.stickyRank { left: 0; }
+.stickyModel { left: var(--rank-w); }
+.stickyDrs {
+  left: calc(var(--rank-w) + var(--model-w));
+  box-shadow: 1px 0 0 var(--border);
+}
+
+.table thead .stickyRank,
+.table thead .stickyModel,
+.table thead .stickyDrs {
+  z-index: 4;
+}
+
+/* ── Rows ────────────────────────────────── */
+.table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-main);
+  font-size: var(--font-size-body-large);
+  line-height: 24px;
   vertical-align: middle;
-  box-shadow: 0 -8px 0 0 var(--card-bg);
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+.row:last-child td {
+  border-bottom: 0;
+}
+
+.rowLink {
+  cursor: pointer;
+}
+
+.row:hover td,
+.row:focus-within td {
+  background: var(--row-hover);
+}
+
+.num,
+.date {
+  text-align: right;
   white-space: nowrap;
 }
 
-.groupHeaderBenchmarks {
+.date {
   color: var(--text-muted);
-  vertical-align: bottom !important;
-  padding-left: 10px !important;
-  padding-bottom: 4px !important;
-  background-color: var(--card-bg) !important;
-  border-bottom: none !important;
-  box-shadow: 0 -8px 0 0 var(--card-bg);
+  font-size: var(--font-size-body-small) !important;
 }
 
-.groupHeaderBenchmarksSub {
-  position: sticky;
-  top: 31px;
-  z-index: 11;
-  height: 34px;
-  box-sizing: border-box;
-  background-color: var(--card-bg) !important;
-  border-bottom: 2px solid var(--border) !important;
-  box-shadow: 0 -2px 0 0 var(--card-bg), 0 4px 6px -2px rgba(0, 0, 0, 0.12);
+.rankNumber {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-.groupHeaderPerformance {
-  text-align: center;
-  color: #0284c7;
-  border-left: 1px solid var(--border);
-  border-right: 1px solid var(--border);
-  background-color: var(--card-bg) !important;
-  background-image: linear-gradient(rgba(2, 132, 199, 0.08), rgba(2, 132, 199, 0.08)) !important;
-  box-shadow: 0 -8px 0 0 var(--card-bg);
-}
-
-.groupHeaderTrust {
-  text-align: center;
-  color: #10b981;
-  border-right: 1px solid var(--border);
-  background-color: var(--card-bg) !important;
-  background-image: linear-gradient(rgba(16, 185, 129, 0.08), rgba(16, 185, 129, 0.08)) !important;
-  box-shadow: 0 -8px 0 0 var(--card-bg);
-}
-
-.groupHeaderRankings {
+.table .stickyRank {
   text-align: right;
+}
+
+.prelimBadge {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
   color: var(--text-muted);
-  vertical-align: bottom !important;
-  padding-right: 10px !important;
-  padding-bottom: 4px !important;
-  background-color: var(--card-bg) !important;
-  border-bottom: none !important;
-  box-shadow: 0 -8px 0 0 var(--card-bg);
+  font-size: var(--font-size-body-small);
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
 }
 
-.groupHeaderRankingsSub {
-  position: sticky;
-  top: 31px;
-  z-index: 11;
-  height: 34px;
-  box-sizing: border-box;
-  background-color: var(--card-bg) !important;
-  border-bottom: 2px solid var(--border) !important;
-  box-shadow: 0 -2px 0 0 var(--card-bg), 0 4px 6px -2px rgba(0, 0, 0, 0.12);
+.modelName {
+  display: block;
+  color: var(--text-main);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  border-radius: 4px;
 }
 
-/* Sub-header row */
-.subHeaderRow {
-  height: 34px;
+a.modelName:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a.modelName:focus-visible {
+  outline: 2px solid var(--accent-light, var(--accent));
+  outline-offset: 2px;
+}
+
+.modelMeta {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: var(--font-size-body-small);
+  line-height: 16px;
+}
+
+/* DRS: the headline score, coloured by band */
+.drs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 88px;
+}
+
+.drsValue {
+  font-size: var(--font-size-body-large);
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--drs-color);
+}
+
+.drsTrack {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.drsFill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--drs-color);
+}
+
+.drs_good { --drs-color: var(--score-good); }
+.drs_fair { --drs-color: var(--score-fair); }
+.drs_weak { --drs-color: var(--score-weak); }
+
+.drsLarge {
+  max-width: none;
+  align-items: flex-end;
+}
+
+.drsLarge .drsValue {
+  font-size: var(--font-size-heading-medium);
+  line-height: 24px;
+}
+
+.drsLarge .drsTrack {
+  width: 72px;
+}
+
+.emptyCell,
+.emptyCard {
+  padding: 32px 16px !important;
+  text-align: center !important;
+  color: var(--text-muted) !important;
+}
+
+/* ── Phone card list ─────────────────────── */
+.cardList {
+  display: none;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
-.subHeaderRow th {
-  font: var(--font-body-small);
-  font-weight: 600;
-  position: sticky;
-  top: 31px;
-  z-index: 11;
-  height: auto;
-  min-height: 34px;
-  box-sizing: border-box;
-  padding: 6px 6px;
-  line-height: 1.3;
-  letter-spacing: 0;
-  color: var(--text-muted);
-  text-transform: none;
-  border-bottom: 2px solid var(--border);
-  background-color: var(--secondary-bg) !important;
-  box-shadow: 0 -2px 0 0 var(--secondary-bg), 0 4px 6px -2px rgba(0, 0, 0, 0.12);
-  vertical-align: middle;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.cardList > li + li {
+  border-top: 1px solid var(--border);
 }
 
-.subPerfTh {
-  text-align: right;
-  border-left: 1px solid var(--border);
-  background-color: var(--secondary-bg) !important;
+.card {
+  display: block;
+  padding: 16px;
+  color: var(--text-main);
+  text-decoration: none;
 }
 
-.subTrustTh {
-  text-align: right;
-  border-left: 1px solid var(--border);
-  background-color: var(--secondary-bg) !important;
+a.card:hover {
+  background: var(--row-hover);
 }
 
-.drsHeader {
-  color: #10b981 !important;
+a.card:focus-visible {
+  outline: 2px solid var(--accent-light, var(--accent));
+  outline-offset: -2px;
 }
 
-/* Table Body */
-.tableDataRow {
-  transition: background-color 0.15s ease;
-}
-
-.tableDataRow:hover {
-  background-color: var(--secondary-bg);
-}
-
-.tableDataRow td {
-  padding: 8px 6px;
-  vertical-align: middle;
-  font-size: var(--font-size-body-large);
-  border-bottom: 1px solid var(--border);
-  box-sizing: border-box;
-}
-
-/* Model Name with Category indicator */
-.modelCell {
+.cardTop {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-sans);
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cardIdentity {
+  min-width: 0;
+}
+
+.cardRank {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text-muted);
+  font-size: var(--font-size-body-large);
+}
+
+.cardName {
+  display: block;
   font-size: var(--font-size-body-large);
   font-weight: 500;
-  color: var(--text-main);
-  white-space: nowrap;
-  padding-left: 4px;
-  min-width: 0;
-  overflow: hidden;
+  line-height: 24px;
+  overflow-wrap: anywhere;
 }
 
-.modelNameText {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-width: 0;
-  flex: 1 1 auto;
-}
-
-.modelCategoryIndicator {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.modelIconWrap {
-  width: 14px;
-  height: 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-.modelTag {
-  font-family: var(--font-sans);
-  font-size: var(--font-size-body-small);
-  line-height: 1.3;
-  font-weight: 500;
-  color: var(--text-muted);
-  margin-left: 2px;
-  opacity: 0.75;
-  flex-shrink: 0;
-}
-
-/* Metrics Data Cells */
-.numCell {
-  text-align: right;
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--font-size-body-large);
-  font-weight: 400;
-  color: var(--text-main);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Accuracy Cell with micro bar */
-.accuracyCellWrapper {
+.cardDrs {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 2px;
-  width: 100%;
+  flex: 0 0 auto;
 }
 
-.accuracyScore {
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-  color: var(--text-main);
-  display: inline-flex;
-  align-items: baseline;
-  gap: 2px;
-  font-size: var(--font-size-body-large);
+.cardMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
 }
 
-.stdDev {
+.cardMetrics dd {
+  margin: 0;
+}
+
+.cardMetricLabel {
+  display: block;
+  color: var(--text-muted);
   font-size: var(--font-size-body-small);
-  font-weight: 400;
-  color: var(--text-muted);
+  line-height: 16px;
 }
 
-.microBarTrack {
-  width: 100%;
-  max-width: 44px;
-  min-width: 20px;
-  height: 3.5px;
-  background: var(--border);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.microBarFill {
-  height: 100%;
-  border-radius: 2px;
-}
-
-/* DRS Highlight Cell */
-.drsCell {
-  text-align: right;
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  font-weight: 400;
+.cardMetricValue {
   font-size: var(--font-size-body-large);
-  color: #10b981;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.rankingsCell {
-  text-align: right;
-  font-family: var(--font-sans);
+  line-height: 24px;
   font-variant-numeric: tabular-nums;
-  font-size: var(--font-size-body-large);
-  font-weight: 400;
-  color: var(--text-main);
-  padding-right: 10px !important;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-/* Date of the latest evaluation */
-.groupHeaderDate {
-  text-align: right;
-  color: var(--text-muted);
-  vertical-align: bottom !important;
-  padding-right: 6px !important;
-  padding-bottom: 4px !important;
-  background-color: var(--card-bg) !important;
-  border-bottom: none !important;
-  box-shadow: 0 -8px 0 0 var(--card-bg);
-}
-
-.dateCell,
-.tableDataRow td.dateCell {
-  text-align: right;
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--font-size-body-small);
-  font-weight: 400;
-  color: var(--text-muted);
-  padding-right: 6px !important;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Below the run threshold: muted, not a rank */
-.rankingsCellPrelim {
-  color: var(--text-muted);
-  font-weight: 400;
-}
-
-/* Footer of Report */
-.cardFooter {
+/* ── Pagination and footer ───────────────── */
+.pagination {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 20px;
-  border-top: 1px solid var(--border);
-  background: var(--card-bg);
-  font-size: var(--font-size-body-small);
-  color: var(--text-muted);
-}
-
-.summaryInfo {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 400;
-}
-
-.infoCircle {
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  border: 1.2px solid var(--text-muted);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--font-size-body-small);
-  font-style: italic;
-  font-family: var(--font-serif-main);
-}
-
-.viewModelLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 500;
-  letter-spacing: normal;
-  color: var(--text-main);
-  text-transform: none;
-  font-size: var(--font-size-body-small);
-  transition: color 0.2s;
-}
-
-.viewModelLink:hover {
-  color: var(--accent);
-}
-
-.viewModelLink svg {
-  transition: transform 0.2s ease;
-}
-
-.viewModelLink:hover svg {
-  transform: translate(2px, -2px);
-}
-
-@media (max-width: 1100px) {
-  .superHeaderRow th {
-    padding: 5px 4px;
-    letter-spacing: 0;
-  }
-
-  .subHeaderRow th {
-    padding: 5px 3px;
-    letter-spacing: 0;
-  }
-
-  .tableDataRow td {
-    padding: 7px 3px;
-    font-size: var(--font-size-body-large);
-  }
-
-  .modelCell {
-    font-size: var(--font-size-body-large);
-    gap: 3px;
-    padding-left: 2px;
-  }
-
-  .paramBadge {
-    font-size: var(--font-size-body-small);
-    padding: 1px 2px;
-  }
-
-  .sizeBadge {
-    font-size: var(--font-size-body-small);
-  }
-
-  .numCell,
-  .drsCell,
-  .rankingsCell,
-  .accuracyScore {
-    font-size: var(--font-size-body-large);
-  }
-
-  .microBarTrack {
-    max-width: 30px;
-    min-width: 16px;
-  }
-}
-
-@media (max-width: 768px) {
-
-  .reportsContainer {
-    margin-top: 36px;
-  }
-
-  .carouselBar {
-    gap: 6px;
-    margin-bottom: 16px;
-  }
-
-  .navArrowBtn {
-    width: 28px;
-    height: 28px;
-  }
-
-  .tabPill {
-    padding: 5px 10px;
-    font-size: var(--font-size-body-large);
-  }
-
-  .filterRow {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-
-  .reportHeadline {
-    font: var(--font-heading-medium);
-  }
-
-  .filterControlsRight {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    gap: 10px;
-  }
-
-  .toggleGroup {
-    width: 100%;
-    display: flex;
-  }
-
-  .toggleBtn {
-    flex: 1;
-    text-align: center;
-    padding: 6px 8px;
-    font-size: var(--font-size-body-large);
-    white-space: nowrap;
-  }
-
-  .searchBoxWrap {
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .cardTopBar {
-    padding: 10px 14px;
-  }
-
-  /* Hide horizontal table on mobile */
-  .tableResponsiveWrapper {
-    display: none !important;
-  }
-
-  /* Show mobile cards - 100% width, zero horizontal scroll */
-  .mobileCardsWrapper {
-    display: flex !important;
-    flex-direction: column;
-    width: 100%;
-    max-height: 560px;
-    overflow-y: auto;
-    overflow-x: hidden !important;
-    -webkit-overflow-scrolling: touch;
-    padding: 10px;
-    gap: 10px;
-    box-sizing: border-box;
-    background-color: var(--card-bg);
-  }
-
-  .mobileCardsWrapper::-webkit-scrollbar {
-    width: 5px;
-  }
-
-  .mobileCardsWrapper::-webkit-scrollbar-track {
-    background: var(--secondary-bg);
-  }
-
-  .mobileCardsWrapper::-webkit-scrollbar-thumb {
-    background: var(--border);
-    border-radius: 3px;
-  }
-
-  .mobileModelCard {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 12px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    box-sizing: border-box;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .mobileModelCard:hover {
-    background: var(--secondary-bg);
-    border-color: rgba(16, 185, 129, 0.3);
-  }
-
-  .mobileCardHeader {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .mobileModelIdentity {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    flex: 1;
-    min-width: 0;
-  }
-
-  .mobileModelName {
-    font-family: var(--font-serif-main);
-    font-weight: 500;
-    font-size: var(--font-size-body-large);
-    color: var(--text-main);
-    word-break: break-word;
-  }
-
-  .mobileRankBadge {
-    font-family: var(--font-serif-main);
-    font-size: var(--font-size-body-small);
-    font-weight: 500;
-    color: #10b981;
-    background: rgba(16, 185, 129, 0.1);
-    border: 1px solid rgba(16, 185, 129, 0.25);
-    border-radius: 4px;
-    padding: 2px 7px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  /* Below the run threshold: neutral, not a rank */
-  .mobileRankBadgePrelim {
-    color: var(--text-muted);
-    background: var(--secondary-bg);
-    border-color: var(--border);
-  }
-
-  .mobileAccuracySection {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 6px 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .mobileAccuracyLabelRow {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-size: var(--font-size-body-small);
-  }
-
-  .mobileMetricLabel {
-    font-size: var(--font-size-body-small);
-    font-weight: 400;
-    text-transform: none;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-  }
-
-  .mobileAccuracyValue {
-    font-family: var(--font-serif-main);
-    font-size: var(--font-size-body-large);
-    font-weight: 500;
-    color: var(--text-main);
-  }
-
-  .mobileMicroBarTrack {
-    width: 100%;
-    height: 5px;
-    background: var(--secondary-bg);
-    border-radius: 3px;
-    overflow: hidden;
-  }
-
-  .mobileMicroBarFill {
-    height: 100%;
-    border-radius: 3px;
-    transition: width 0.3s ease;
-  }
-
-  .mobileMetricsGrid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px 10px;
-  }
-
-  .mobileMetricItem {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .mobileGridLabel {
-    font-size: var(--font-size-body-small);
-    text-transform: none;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-    font-weight: 400;
-  }
-
-  .mobileGridValue {
-    font-family: var(--font-serif-main);
-    font-size: var(--font-size-body-large);
-    font-weight: 400;
-    color: var(--text-main);
-    white-space: nowrap;
-  }
-
-  .drsHighlight {
-    color: #10b981 !important;
-    font-weight: 500;
-  }
-
-  .mobileEmptyState {
-    text-align: center;
-    padding: 30px 14px;
-    color: var(--text-muted);
-    font-size: var(--font-size-body-large);
-  }
-
-  .cardFooter {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px 14px;
-  }
-
-  .viewModelLink {
-    align-self: flex-end;
-  }
-}
-
-@media (max-width: 480px) {
-
-  .toggleBtn {
-    font-size: var(--font-size-body-large);
-    padding: 6px 4px;
-  }
-
-  .mobileMetricsGrid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px 6px;
-  }
-}
-
-/* =========================================================================
-   PAGINATION CONTROLS
-   ========================================================================= */
-
-.paginationBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 20px;
-  background: var(--card-bg);
-  border-top: 1px solid var(--border);
   flex-wrap: wrap;
-  gap: 14px;
-  box-sizing: border-box;
-}
-
-.paginationInfo {
-  font-size: var(--font-size-body-small);
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  white-space: nowrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
 }
 
-.paginationRange {
-  color: var(--text-main);
-  font-weight: 500;
+.pageRange {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-body-small);
+  font-variant-numeric: tabular-nums;
 }
 
-.paginationNav {
-  display: inline-flex;
+.pageControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.pageSize select {
+  height: 36px;
+  padding-right: 28px;
+}
+
+.pageNav {
+  display: flex;
   align-items: center;
   gap: 4px;
-  flex-wrap: wrap;
 }
 
 .pageBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 34px;
-  height: 34px;
+  min-width: 36px;
+  height: 36px;
   padding: 0 8px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--secondary-bg);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
   color: var(--text-main);
   font-size: var(--font-size-body-large);
   font-weight: 500;
-  cursor: pointer;
-  transition: all 0.15s ease;
   font-variant-numeric: tabular-nums;
-  flex-shrink: 0;
-  box-sizing: border-box;
+  cursor: pointer;
 }
 
 .pageBtn:hover:not(:disabled) {
-  border-color: #10b981;
-  background: var(--card-bg);
+  background: var(--row-hover);
 }
 
-.pageBtnActive {
-  background: #10b981 !important;
-  border-color: #10b981 !important;
-  color: #ffffff !important;
-  font-weight: 500;
+.pageBtn[aria-current="page"] {
+  border-color: var(--border);
+  background: var(--chip-bg);
+  font-weight: 700;
 }
 
 .pageBtn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
+  opacity: 0.4;
+  cursor: default;
 }
 
-.pageEllipsis {
+.pageGap {
   padding: 0 4px;
   color: var(--text-muted);
-  font-size: var(--font-size-body-small);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.pageSizeSelector {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--font-size-body-small);
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.pageSizeSelect {
-  padding: 5px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--secondary-bg);
-  color: var(--text-main);
   font-size: var(--font-size-body-large);
+}
+
+.cardFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--secondary-bg);
+  color: var(--text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.cardFooter p {
+  margin: 0;
+  font-size: var(--font-size-body-small);
+}
+
+.methodLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-main);
+  font-size: var(--font-size-body-small);
   font-weight: 500;
-  cursor: pointer;
-  outline: none;
 }
 
-/* Tablet & Mobile Pagination */
-@media (max-width: 768px) {
-  .paginationBar {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 14px 12px;
-    width: 100%;
-  }
+.methodLink:hover {
+  text-decoration: underline;
+}
 
-  .paginationInfo {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-    font-size: var(--font-size-body-small);
-  }
-
-  .paginationNav {
-    width: 100%;
-    max-width: 100%;
-    justify-content: center;
-    flex-wrap: nowrap;
-    gap: 4px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    padding: 2px 0;
-  }
-
-  .paginationNav::-webkit-scrollbar {
+/* ── Phones: card list instead of the table ── */
+@media (max-width: 767px) {
+  .tableScroll {
     display: none;
   }
 
-  .pageBtn {
-    min-width: 32px;
-    height: 32px;
-    padding: 0 4px;
-    font-size: var(--font-size-body-large);
-    flex-shrink: 0;
+  .cardList {
+    display: block;
   }
 
-  .pageEllipsis {
-    padding: 0 2px;
-    font-size: var(--font-size-body-small);
-    flex-shrink: 0;
+  .labSelectWrap {
+    margin-left: 0;
+    flex: 1 1 auto;
   }
 
-  .pageSizeSelector {
+  .labSelect {
     width: 100%;
+  }
+
+  .segmented {
+    width: 100%;
+  }
+
+  .segment {
+    flex: 1;
     justify-content: center;
+  }
+
+  .searchBox {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .pagination {
+    justify-content: center;
+  }
+
+  .pageRange {
+    width: 100%;
     text-align: center;
-    font-size: var(--font-size-body-small);
-  }
-
-  .pageSizeSelect {
-    font-size: var(--font-size-body-large);
-    padding: 4px 8px;
-    height: 30px;
-  }
-}
-
-/* Standard Mobile (<= 480px, e.g. 425px) */
-@media (max-width: 480px) {
-  .paginationBar {
-    gap: 10px;
-    padding: 12px 8px;
-  }
-
-  .paginationInfo {
-    font-size: var(--font-size-body-small);
-  }
-
-  .paginationNav {
-    gap: 3px;
-  }
-
-  .pageBtn {
-    min-width: 28px;
-    width: 28px;
-    height: 30px;
-    padding: 0 2px;
-    font-size: var(--font-size-body-large);
-    border-radius: 5px;
-  }
-
-  .pageEllipsis {
-    padding: 0 1px;
-    font-size: var(--font-size-body-small);
-  }
-
-  .pageSizeSelector {
-    font-size: var(--font-size-body-small);
-    gap: 6px;
-  }
-
-  .pageSizeSelect {
-    font-size: var(--font-size-body-large);
-    padding: 3px 6px;
-    height: 28px;
-  }
-}
-
-/* Compact Mobile (<= 380px, e.g. 320px, 360px, 375px) */
-@media (max-width: 380px) {
-  /* Hide the outer first («) and last (») jump buttons on small mobile so the 9 controls fit seamlessly without overflow */
-  .paginationNav > .pageBtn:first-child,
-  .paginationNav > .pageBtn:last-child {
-    display: none;
-  }
-
-  .paginationNav {
-    gap: 2.5px;
-  }
-
-  .pageBtn {
-    min-width: 26px;
-    width: 26px;
-    height: 28px;
-    font-size: var(--font-size-body-large);
-    border-radius: 4px;
   }
 }

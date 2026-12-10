@@ -156,6 +156,9 @@
   --logo-blend-mode: multiply;
   --featured-logo-filter: grayscale(1) brightness(0);
   --featured-logo-hover-filter: none;
+  --score-good: #047857;
+  --score-fair: #b45309;
+  --score-weak: #b91c1c;
 
   /* ── Docs Suite Design Tokens (Light Mode Default) ── */
   --docs-bg: #ffffff;
@@ -319,6 +322,9 @@
     --logo-blend-mode: screen;
     --featured-logo-filter: grayscale(1) brightness(0) invert(1);
     --featured-logo-hover-filter: grayscale(1) brightness(0) invert(1);
+    --score-good: #34d399;
+    --score-fair: #fbbf24;
+    --score-weak: #f87171;
 
     /* ── Docs Suite Design Tokens (Dark Mode) ── */
     --docs-bg: #07090e;
@@ -416,6 +422,9 @@ html.dark {
   --logo-blend-mode: screen;
   --featured-logo-filter: grayscale(1) brightness(0) invert(1);
   --featured-logo-hover-filter: grayscale(1) brightness(0) invert(1);
+  --score-good: #34d399;
+  --score-fair: #fbbf24;
+  --score-weak: #f87171;
 
   /* ── Docs Suite Design Tokens (html.dark) ── */
   --docs-bg: #07090e;
@@ -507,6 +516,9 @@ html.light {
   --logo-blend-mode: multiply;
   --featured-logo-filter: grayscale(1) brightness(0);
   --featured-logo-hover-filter: none;
+  --score-good: #047857;
+  --score-fair: #b45309;
+  --score-weak: #b91c1c;
 
   /* ── Docs Suite Design Tokens (Light Mode Default) ── */
   --docs-bg: #ffffff;
