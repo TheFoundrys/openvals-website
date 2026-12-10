@@ -88,6 +88,20 @@ the same sizes without weight or line height, for when weight is set separately.
 `--font-size-subheading` are older fluid sizes (for example 16–18px for body).
 They are not on the scale and the lint treats them as raw sizes.
 
+## How many sizes a page uses
+
+Pick from these sets, not the whole scale. A size that does the same job as one
+already on the page is dropped.
+
+- **Landing pages:** 56 title (`--font-display-large`) / 44 sections (`--font-display-medium`) /
+  20 cards and sub-sections (`--font-heading-medium`) / 16 or 14 text / 12 meta.
+- **App, docs and blog:** 32 title (`--font-heading-xxlarge`) / 20 or 24 sections /
+  16 sub-sections and card titles / 16 or 14 text / 12 meta.
+- Stat numbers, pull quotes and card titles use the sub-section size (20 on landing
+  pages). Use weight or the accent colour for emphasis, not another size.
+- A lead paragraph is never bigger than the section headings on its page. Labels
+  (dates, tags, counts, badges) are 12px and muted, smaller than what they label.
+
 ## Rules (from Atlassian)
 
 1. **One `h1` per page**, then `h2`, `h3` in order. Don't skip levels (no `h1` → `h3`).

@@ -142,6 +142,90 @@ Left as is, on purpose:
 - Some marketing body copy that was 18px is now 16px (Body L), and 15px buttons
   and links are 14px (Body M).
 
+## Fewer sizes, clear hierarchy (per page)
+
+After the move onto tokens, each page was cut down to a few steps of the scale, so
+every level does one job:
+
+| Page type | Title (`h1`) | Section (`h2`) | Sub-section / card (`h3`) | Text | Meta |
+|---|---|---|---|---|---|
+| Landing / marketing | 56 (display L) | 44 (display M) | 20 | 16 reading, 14 in components; hero lead may be 20 regular | 12 |
+| App, docs, blog | 32 | 20 or 24 | 16 | 16 reading, 14 in components | 12 |
+
+Measured in the browser at 1440px, inside `<main>`: distinct font sizes of visible
+text, the heading sizes, and the most-used size for paragraph and table text. "Before" is the
+site before this work (commit `5d4e03a`); "after" is this branch. At 375px every
+page has 3 to 6 sizes and no heading level is as big as the one above it.
+
+| Page | Sizes | h1 | h2 | h3 | Body |
+|---|---|---|---|---|---|
+| / | 18 → **6** | 36 → 56 | 36/28/30 → 44 | 28/23/18 → 20/16 | 12 → 12 |
+| /about | 9 → **5** | 84 → 56 | 48/54 → 44 | 48 → 20 | 18 → 16 |
+| /aixlence | 15 → **6** | 48 → 56 | 48 → 44 | 24/18/20 → 20 | 14 → 14 |
+| /apply | 4 → **3** | 56 → 56 | – → – | – → – | 18 → 16 |
+| /assessment | 6 → **4** | 64 → 32 | – → 20 | 22 → – | 18 → 16 |
+| /auth/login | 6 → **4** | 48 → 32 | – → – | – → – | 18 → 16 |
+| /blog | 5 → **5** | 64 → 32 | – → 24 | 24 → – | 14 → 14 |
+| /blog/[post] | 6 → **4** | 64/48 → 32 | – → 24 | – → – | 18 → 16 |
+| /book-a-demo | 13 → **6** | 54 → 56 | 24/38 → 44/20 | 17 → 16 | 14.5 → 14 |
+| /buckets | 8 → **5** | 36 → 32 | 16 → 20 | 13/15 → 16/14 | 15 → 14 |
+| /compass | 6 → **5** | – → 56 | 56 → 44 | 18/32/24 → 20/16 | 14 → 14 |
+| /contact | 7 → **6** | 80 → 56 | 48 → 44 | 48 → 20 | 18 → 16 |
+| /datasets | 8 → **5** | 36 → 32 | 16 → 20 | 13/15 → 16/14 | 15 → 14 |
+| /docs | 5 → **4** | 34.5 → 32 | 15.5 → 16 | – → – | 13.5 → 14 |
+| /enterprise | 12 → **6** | 56 → 56 | 22/20/34 → 44 | 15 → 20 | 13.5 → 14 |
+| /faqs | 3 → **3** | 48 → 56 | – → 20 | – → – | 18 → 16 |
+| /healthcare | 15 → **6** | 76 → 56 | 28/48/42/46 → 44 | 24/20/22 → 20 | 15 → 16 |
+| /ai-security | 15 → **6** | 76 → 56 | 28/48/42/46 → 44 | 24/20/22 → 20 | 15 → 16 |
+| /methodology | 14 → **6** | 48 → 32 | 30 → 24 | 15/17/16 → 16 | 18 → 14 |
+| /models | 10 → **5** | 36 → 32 | 16 → 20 | 13/15 → 16/14 | 14 → 14 |
+| /openlxm | 9 → **6** | 48 → 56 | 50 → 44 | 19 → 20 | 14 → 14 |
+| /openvals | 13 → **6** | 48 → 56 | 46/38 → 44 | 21 → 20 | 14.5 → 14 |
+| /openvals-index | 11 → **5** | 36 → 32 | 32 → 24 | 16 → 16 | 13 → 14 |
+| /papers | 5 → **5** | 30 → 32 | – → 20 | 18 → – | 14 → 14 |
+| /papers/[id] | 4 → **5** | 36 → 32 | 15 → 20 | – → – | 15 → 16 |
+| /pricing | 10 → **6** | 48 → 56 | 48 → 44 | 21 → 20 | 13.5 → 14 |
+| /privacy | 5 → **4** | 52 → 32 | 20 → 20 | – → – | 15 → 16 |
+| /products/onecrm | 10 → **5** | 75 → 56 | 38/36 → 44 | 24 → 20 | 16 → 16 |
+| /products/optgpt | 8 → **5** | 75 → 56 | 40/42 → 44 | 24 → 20 | 16 → 16 |
+| /products/radius | 11 → **5** | 75 → 56 | 42/40 → 44 | 24/22/36 → 20 | 18 → 16 |
+| /redshield | 9 → **6** | 48 → 56 | 50 → 44 | 19 → 20 | 14 → 14 |
+| /research | 6 → **5** | 64 → 56 | 22 → 20 | 17 → 16 | 20 → 16 |
+| /services | 9 → **6** | 84 → 56 | 48 → 44 | 28 → 20 | 16 → 16 |
+| /services/ai-assurance | 8 → **5** | 72 → 56 | 32/36 → 44 | 24 → 20 | 18 → 16 |
+| /services/ai-assurance-data | 7 → **5** | 72 → 56 | 36/48 → 44 | – → 20 | 18 → 14 |
+| /services/ai-compass | 12 → **6** | 72/48 → 56 | 48/40/42 → 44 | 22 → 20 | 15 → 16 |
+| /services/aixlence | 15 → **6** | 48 → 56 | 48 → 44 | 24/18/20 → 20 | 14 → 14 |
+| /solutions/ai-red-teaming | 15 → **6** | 76 → 56 | 28/48/42/46 → 44 | 24/20/22 → 20 | 15 → 16 |
+| /solutions/ai-security | 9 → **6** | 75 → 56 | 36/42 → 44 | 24 → 20 | 16 → 16 |
+| /spaces | 12 → **5** | 26 → 32 | 17/18 → 20 | 16.5 → 16 | 12.5 → 12 |
+| /team | 8 → **5** | 72 → 56 | 36/32 → 44 | – → – | 17 → 16 |
+| /vals-index | 11 → **5** | 36 → 32 | 32 → 24 | 16 → 16 | 13 → 14 |
+| /vishwanathakuthota | 10 → **7** | 48 → 56 | – → 44 | 30/36 → 20 | 15 → 16 |
+| /who-we-serve | 9 → **6** | 68 → 56 | 24/44 → 44 | 18 → 20 | 13 → 14 |
+| 404 page | 8 → **6** | 64 → 56 | 24 → 24 | – → – | 18 → 16 |
+| **Average** | 9.3 → **5.3** | | | | |
+
+Information-hierarchy fixes made along the way:
+
+- Card titles, pull quotes and stat numbers that were 24 to 32px next to 20px
+  sub-headings are now 20. Stats keep their emphasis through weight and accent colour,
+  and their labels stay 12px muted (home, /openvals, products, conversion pages).
+- /research: the lead paragraph (20) was as big as the section headings (20); it is now 16.
+- /enterprise: section titles were 20 and 34 on the same page; all are now 44.
+  The deployment cards are 20, under them.
+- /who-we-serve and the founder profile: section titles were 24 and 28, smaller
+  than or equal to other content; they are now 44.
+- /contact and every `.section` card: a global `.section h3` rule made card titles 28;
+  they are now 20.
+- Conversion pages: the "Trust Score Preview" panel title was an `h2` at 28 inside the hero.
+  It is now a plain bold label, because it labels a mock-up and is not a section.
+- FAQ questions (16, the same as the answers) and paper sections ("Abstract", 16)
+  are now 20, so they stand above the text they introduce.
+
+Left on purpose: the founder profile's press "logos" are text wordmarks at 32, and
+the 404 page's site logo is 24. Both are brand marks, not text levels.
+
 ## Plan for the rest of the site
 
 1. **Accessibility bugs first.** Raise all text below 12px to 12px. Fix the 10 `h1`s on blog posts, the skipped heading levels, and the missing `h1`s.
