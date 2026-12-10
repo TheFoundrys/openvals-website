@@ -864,7 +864,7 @@ export function EngagementPackages({ compact = false, featuredPackage }: { compa
           <div style={{ color: "var(--accent)", fontSize: "var(--font-size-body-large)", fontWeight: 500, letterSpacing: 0 }}>
             Engagement packages
           </div>
-          <h2 style={{ margin: "8px 0 0", font: "var(--font-display-medium)" }}>
+          <h2 style={{ margin: "8px 0 0", font: compact ? "var(--font-heading-xxlarge)" : "var(--font-display-medium)" }}>
             Start with the right level of AI assurance.
           </h2>
         </div>
@@ -972,7 +972,7 @@ export function LeadMagnetCta({ compact = false }: { compact?: boolean }) {
         boxSizing: "border-box",
       }}
     >
-      <motion.h2 variants={FADE_UP} style={{ margin: "0 auto 14px", maxWidth: "760px", font: "var(--font-display-medium)" }}>
+      <motion.h2 variants={FADE_UP} style={{ margin: "0 auto 14px", maxWidth: "760px", font: compact ? "var(--font-heading-xxlarge)" : "var(--font-display-medium)" }}>
         Book Your AI Trust
       </motion.h2>
       <motion.p variants={FADE_UP} style={{ margin: "0 auto 26px", maxWidth: "680px", color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.6 }}>

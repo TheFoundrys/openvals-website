@@ -20,7 +20,7 @@
 }
 
 .headline {
-  font: var(--font-display-medium);
+  font: var(--font-heading-xxlarge);
   color: var(--text-main);
   letter-spacing: -0.02em;
   margin: 0 0 16px 0;

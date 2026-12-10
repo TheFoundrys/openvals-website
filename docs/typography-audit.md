@@ -240,14 +240,14 @@ The homepage uses four text levels. The levels are visual only; the tags stay se
 
 | Level | Token | Size | Used for |
 |---|---|---|---|
-| Heading | `--font-display-medium` | 44, fluid to 32 | hero title and every section title |
+| Heading | `--font-heading-xxlarge` | 32/700, all widths | hero title and every section title |
 | Subheading | `--font-heading-medium` | 20/700 | card titles, press wordmarks, hero lead line, stat numbers, header logo |
 | Content | `--font-body-large` | 16, 400 (500 for controls) | paragraphs, intros, buttons, chips, filters, table cells, model names, terminal, nav |
 | Sub-content | `--font-body-small` | 12, 400 (500 badges, 600 table headers) | stat labels, meta, badges, axis labels, table headers, logo-strip label, footer links |
 
 Emphasis comes from weight and colour, not size.
 
-The check collects the computed font size of every visible text node and input on `/`. It returns exactly 12, 16, 20 and the heading size at 375, 768, 1440 and 1600px.
+The check collects the computed font size of every visible text node and input on `/`. It returns exactly 12, 16, 20 and 32 at 375, 768 and 1440px. No title overflows at 375px.
 
 The shared header and footer keep their sizes on other pages. On the homepage they are overridden under `.snapContainer` (header) and `[data-home]` (footer).
 

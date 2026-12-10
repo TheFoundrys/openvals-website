@@ -10,7 +10,7 @@
 }
 
 .title {
-  font: var(--font-display-medium);
+  font: var(--font-heading-xxlarge);
   color: var(--text-main);
   letter-spacing: -0.015em;
   margin: 0 0 10px 0;

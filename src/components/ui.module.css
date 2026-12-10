@@ -4316,7 +4316,7 @@
 
 /* ── Main Headline ── */
 .heroMainHeadline {
-  font: var(--font-display-medium);
+  font: var(--font-heading-xxlarge);
   letter-spacing: -0.02em;
   margin: 0 0 clamp(10px, 1.5vh, 14px) 0;
   width: 100%;
