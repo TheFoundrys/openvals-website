@@ -78,7 +78,7 @@
   white-space: nowrap;
   padding: 6px 13px;
   border-radius: 4px;
-  font-size: var(--font-size-body-small);
+  font-size: var(--font-size-body-medium);
   line-height: 1.3;
   font-weight: 500;
   color: var(--text-muted);
@@ -113,8 +113,8 @@
 }
 
 .reportHeadline {
-  font-variant-numeric: tabular-nums;
   font: var(--font-heading-medium);
+  font-variant-numeric: tabular-nums;
   color: var(--text-main);
   letter-spacing: -0.015em;
   margin: 0;
@@ -138,7 +138,7 @@
 
 .toggleBtn {
   padding: 4px 10px;
-  font-size: var(--font-size-body-small);
+  font-size: var(--font-size-body-medium);
   line-height: 1.3;
   font-weight: 500;
   border-radius: 3px;
@@ -174,7 +174,7 @@
   border: none;
   outline: none;
   color: var(--text-main);
-  font-size: var(--font-size-body-small);
+  font-size: var(--font-size-body-medium);
   width: 100%;
   font-family: var(--font-serif-main);
 }
@@ -331,17 +331,15 @@
 }
 
 .superHeaderRow th {
+  font: var(--font-heading-xxsmall);
   position: sticky;
   top: 0;
   z-index: 12;
   height: 32px;
   box-sizing: border-box;
   padding: 6px 8px;
-  font-family: var(--font-sans);
-  font-size: var(--font-size-body-small);
   line-height: 1.3;
-  font-weight: 500;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   text-transform: none;
   border-bottom: 1px solid var(--border);
   background-color: var(--card-bg) !important;
@@ -422,6 +420,7 @@
 }
 
 .subHeaderRow th {
+  font: var(--font-heading-xxsmall);
   position: sticky;
   top: 31px;
   z-index: 11;
@@ -429,11 +428,8 @@
   min-height: 34px;
   box-sizing: border-box;
   padding: 6px 6px;
-  font-family: var(--font-sans);
-  font-size: var(--font-size-body-small);
   line-height: 1.3;
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  letter-spacing: 0;
   color: var(--text-muted);
   text-transform: none;
   border-bottom: 2px solid var(--border);
@@ -473,7 +469,7 @@
 .tableDataRow td {
   padding: 8px 6px;
   vertical-align: middle;
-  font-size: var(--font-size-body-small);
+  font-size: var(--font-size-body-medium);
   border-bottom: 1px solid var(--border);
   box-sizing: border-box;
 }
@@ -484,7 +480,7 @@
   align-items: center;
   gap: 6px;
   font-family: var(--font-sans);
-  font-size: var(--font-size-body-small);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--text-main);
   white-space: nowrap;
@@ -536,8 +532,8 @@
   text-align: right;
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
-  font-size: var(--font-size-body-small);
-  font-weight: 500;
+  font-size: var(--font-size-body-medium);
+  font-weight: 400;
   color: var(--text-main);
   white-space: nowrap;
   overflow: hidden;
@@ -561,12 +557,12 @@
   display: inline-flex;
   align-items: baseline;
   gap: 2px;
-  font-size: var(--font-size-body-small);
+  font-size: var(--font-size-body-medium);
 }
 
 .stdDev {
   font-size: var(--font-size-body-small);
-  font-weight: 500;
+  font-weight: 400;
   color: var(--text-muted);
 }
 
@@ -590,8 +586,8 @@
   text-align: right;
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
-  font-weight: 500;
-  font-size: var(--font-size-body-small);
+  font-weight: 400;
+  font-size: var(--font-size-body-medium);
   color: #10b981;
   white-space: nowrap;
   overflow: hidden;
@@ -602,8 +598,8 @@
   text-align: right;
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
-  font-size: var(--font-size-body-small);
-  font-weight: 500;
+  font-size: var(--font-size-body-medium);
+  font-weight: 400;
   color: var(--text-main);
   padding-right: 10px !important;
   white-space: nowrap;
@@ -623,12 +619,13 @@
   box-shadow: 0 -8px 0 0 var(--card-bg);
 }
 
-.dateCell {
+.dateCell,
+.tableDataRow td.dateCell {
   text-align: right;
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
   font-size: var(--font-size-body-small);
-  font-weight: 500;
+  font-weight: 400;
   color: var(--text-muted);
   padding-right: 6px !important;
   white-space: nowrap;
@@ -658,7 +655,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .infoCircle {
@@ -701,23 +698,21 @@
 @media (max-width: 1100px) {
   .superHeaderRow th {
     padding: 5px 4px;
-    font-size: var(--font-size-body-small);
-    letter-spacing: 0.02em;
+    letter-spacing: 0;
   }
 
   .subHeaderRow th {
     padding: 5px 3px;
-    font-size: var(--font-size-body-small);
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
   }
 
   .tableDataRow td {
     padding: 7px 3px;
-    font-size: var(--font-size-body-small);
+    font-size: var(--font-size-body-medium);
   }
 
   .modelCell {
-    font-size: var(--font-size-body-small);
+    font-size: var(--font-size-body-medium);
     gap: 3px;
     padding-left: 2px;
   }
@@ -733,10 +728,9 @@
 
   .numCell,
   .drsCell,
-  .dateCell,
   .rankingsCell,
   .accuracyScore {
-    font-size: var(--font-size-body-small);
+    font-size: var(--font-size-body-medium);
   }
 
   .microBarTrack {
@@ -763,7 +757,7 @@
 
   .tabPill {
     padding: 5px 10px;
-    font-size: var(--font-size-body-small);
+    font-size: var(--font-size-body-medium);
   }
 
   .filterRow {
@@ -792,7 +786,7 @@
     flex: 1;
     text-align: center;
     padding: 6px 8px;
-    font-size: var(--font-size-body-small);
+    font-size: var(--font-size-body-medium);
     white-space: nowrap;
   }
 
@@ -917,7 +911,7 @@
 
   .mobileMetricLabel {
     font-size: var(--font-size-body-small);
-    font-weight: 500;
+    font-weight: 400;
     text-transform: none;
     letter-spacing: 0.04em;
     color: var(--text-muted);
@@ -961,13 +955,13 @@
     text-transform: none;
     letter-spacing: 0.04em;
     color: var(--text-muted);
-    font-weight: 500;
+    font-weight: 400;
   }
 
   .mobileGridValue {
     font-family: var(--font-serif-main);
-    font-size: var(--font-size-body-small);
-    font-weight: 500;
+    font-size: var(--font-size-body-medium);
+    font-weight: 400;
     color: var(--text-main);
     white-space: nowrap;
   }
@@ -999,7 +993,7 @@
 @media (max-width: 480px) {
 
   .toggleBtn {
-    font-size: var(--font-size-body-small);
+    font-size: var(--font-size-body-medium);
     padding: 6px 4px;
   }
 
@@ -1037,7 +1031,7 @@
 
 .paginationRange {
   color: var(--text-main);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .paginationNav {
@@ -1058,7 +1052,7 @@
   border: 1px solid var(--border);
   background: var(--secondary-bg);
   color: var(--text-main);
-  font-size: var(--font-size-body-small);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -1076,7 +1070,7 @@
   background: #10b981 !important;
   border-color: #10b981 !important;
   color: #ffffff !important;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .pageBtn:disabled {
@@ -1109,7 +1103,7 @@
   border: 1px solid var(--border);
   background: var(--secondary-bg);
   color: var(--text-main);
-  font-size: var(--font-size-body-small);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   cursor: pointer;
   outline: none;
@@ -1153,7 +1147,7 @@
     min-width: 32px;
     height: 32px;
     padding: 0 4px;
-    font-size: var(--font-size-body-small);
+    font-size: var(--font-size-body-medium);
     flex-shrink: 0;
   }
 
@@ -1171,7 +1165,7 @@
   }
 
   .pageSizeSelect {
-    font-size: var(--font-size-body-small);
+    font-size: var(--font-size-body-medium);
     padding: 4px 8px;
     height: 30px;
   }
@@ -1197,7 +1191,7 @@
     width: 28px;
     height: 30px;
     padding: 0 2px;
-    font-size: var(--font-size-body-small);
+    font-size: var(--font-size-body-medium);
     border-radius: 5px;
   }
 
@@ -1212,7 +1206,7 @@
   }
 
   .pageSizeSelect {
-    font-size: var(--font-size-body-small);
+    font-size: var(--font-size-body-medium);
     padding: 3px 6px;
     height: 28px;
   }
@@ -1234,7 +1228,7 @@
     min-width: 26px;
     width: 26px;
     height: 28px;
-    font-size: var(--font-size-body-small);
+    font-size: var(--font-size-body-medium);
     border-radius: 4px;
   }
 }

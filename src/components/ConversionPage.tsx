@@ -753,7 +753,7 @@ export function FounderProofBand({ compact = false }: { compact?: boolean }) {
                 justifyContent: "center",
               }}
             >
-              <div style={{ color: "var(--accent)", fontSize: "var(--font-size-heading-medium)", fontWeight: 500, lineHeight: 1 }}>{item.value}</div>
+              <div style={{ color: "var(--accent)", font: "var(--font-metric-small)" }}>{item.value}</div>
               <p style={{ margin: "6px 0 0", color: "var(--text-muted)", fontSize: "var(--font-size-body-small)", lineHeight: 1.35 }}>{item.label}</p>
             </motion.div>
           ))}
@@ -906,7 +906,7 @@ export function EngagementPackages({ compact = false, featuredPackage }: { compa
                   {pkg.label}
                 </span>
               </div>
-              <h3 style={{ margin: "0 0 10px", font: compact ? "var(--font-heading-small)" : "var(--font-heading-medium)" }}>{pkg.title}</h3>
+              <h3 style={{ margin: "0 0 10px", font: "var(--font-heading-medium)" }}>{pkg.title}</h3>
               <p style={{ margin: 0, color: "var(--text-muted)", fontSize: compact ? "var(--font-size-body-medium)" : "var(--font-size-body-large)", lineHeight: 1.5 }}>{pkg.desc}</p>
               {!compact && (
                 <ul style={{ listStyle: "none", padding: 0, margin: "22px 0 0", display: "grid", gap: "10px" }}>
@@ -918,7 +918,7 @@ export function EngagementPackages({ compact = false, featuredPackage }: { compa
                   ))}
                 </ul>
               )}
-              <div style={{ marginTop: "auto", paddingTop: "14px", borderTop: "1px solid var(--border)", color: "var(--text-muted)", fontSize: "var(--font-size-body-medium)", fontWeight: 500 }}>
+              <div style={{ marginTop: "auto", paddingTop: "14px", borderTop: "1px solid var(--border)", color: "var(--text-muted)", fontSize: "var(--font-size-body-small)" }}>
                 {pkg.duration}
               </div>
             </div>

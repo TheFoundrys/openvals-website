@@ -918,8 +918,8 @@
 }
 
 .dropdownMegaTitleCentered {
-  color: var(--text-main);
   font: var(--font-heading-medium);
+  color: var(--text-main);
   text-align: center;
 }
 
@@ -936,8 +936,8 @@
 }
 
 .dropdownMegaTitle {
-  color: var(--text-main);
   font: var(--font-heading-medium);
+  color: var(--text-main);
   margin-bottom: 6px;
 }
 
@@ -1679,8 +1679,8 @@
 }
 
 .heroHeading {
-  text-align: left;
   font: var(--font-display-large);
+  text-align: left;
   margin-top: 0;
   margin-bottom: 24px;
   width: 100%;
@@ -2310,8 +2310,8 @@
 }
 
 .card p {
-  color: var(--text-muted);
   font: var(--font-body);
+  color: var(--text-muted);
 }
 
 .card svg {
@@ -2857,20 +2857,20 @@
 
 .trustedLabel {
   text-align: center;
-  font-size: var(--font-size-body-medium);
+  font-size: var(--font-size-body-small);
   text-transform: none;
   letter-spacing: 0.02em;
   color: var(--text-muted);
   margin-bottom: 30px;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .trustedLabelCompact {
-  font-size: var(--font-size-body-medium) !important;
+  font-size: var(--font-size-body-small) !important;
   letter-spacing: 0.02em !important;
   margin-bottom: 8px !important;
   opacity: 0.88;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .logoContainer {
@@ -3634,8 +3634,8 @@
   }
 
   .heroHeading {
-    text-align: left !important;
     font: var(--font-display-medium) !important;
+    text-align: left !important;
     margin-bottom: 16px !important;
   }
 
@@ -4617,7 +4617,7 @@
   border-radius: 6px;
   padding: 3px 10px;
   font-family: var(--font-serif-main);
-  font-size: var(--font-size-body-small);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: #94a3b8;
   cursor: pointer;
@@ -4663,28 +4663,24 @@
 }
 
 .terminalCodeLine {
+  font: var(--font-code);
   display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
   flex: 1;
-  font-family: var(--font-serif-main);
-  font-size: var(--font-size-body-large);
-  font-weight: 500;
   margin: 0;
   padding: 0;
 }
 
 .terminalPromptSign {
   color: rgba(255, 255, 255, 0.45);
-  font-weight: 500;
   user-select: none;
   flex-shrink: 0;
 }
 
 .terminalCodeText {
   color: rgba(255, 255, 255, 0.92);
-  font-weight: 500;
   letter-spacing: 0.01em;
   white-space: nowrap;
   overflow: hidden;
@@ -5300,10 +5296,7 @@
 }
 
 .heroStatValueText {
-  font-size: var(--font-size-body-large) !important;
-  font-weight: 400;
-  font-family: var(--font-serif-main);
-  line-height: 1.25;
+  font: var(--font-metric-small) !important;
   white-space: nowrap;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -5324,8 +5317,7 @@
 
 .heroStatLabelText {
   font-size: var(--font-size-body-small) !important;
-  font-weight: 400;
-  font-family: var(--font-serif-main);
+  font-weight: 400 !important;
   letter-spacing: 0.02em;
   text-transform: none;
   line-height: 1.25;
@@ -5511,16 +5503,10 @@
     text-align: center !important;
   }
 
-  .heroStatValueText {
-    font-size: var(--font-size-body-large) !important;
-    font-weight: 500 !important;
-    font-family: var(--font-serif-main);
-  }
 
   .heroStatLabelText {
     font-size: var(--font-size-body-small) !important;
-    font-weight: 500 !important;
-    font-family: var(--font-serif-main);
+    font-weight: 400 !important;
     white-space: nowrap !important;
     line-height: 1.25 !important;
   }
@@ -5939,11 +5925,8 @@
   }
 
   .heroStatValueText {
-    font-size: var(--font-size-body-large) !important;
-    font-weight: 500 !important;
     white-space: nowrap !important;
     text-align: center !important;
-    line-height: 1.25 !important;
   }
 
   .heroStatLabelText {
@@ -5952,6 +5935,7 @@
     text-align: center !important;
     line-height: 1.25 !important;
     color: #64748b !important;
+    font-weight: 400 !important;
   }
 }
 
@@ -6001,7 +5985,6 @@
   }
 
   .terminalCodeText {
-    font-size: var(--font-size-body-small);
   }
 
   .sphereContainerWrap {
@@ -6130,17 +6113,13 @@
   }
 
   .heroStatValueText {
-    font-size: var(--font-size-body-medium) !important;
-    font-weight: 500 !important;
-    font-family: var(--font-serif-main);
     white-space: nowrap !important;
     text-align: center !important;
   }
 
   .heroStatLabelText {
     font-size: var(--font-size-body-small) !important;
-    font-weight: 500 !important;
-    font-family: var(--font-serif-main);
+    font-weight: 400 !important;
     white-space: nowrap !important;
     text-align: center !important;
     color: #64748b !important;
@@ -6212,12 +6191,10 @@
     gap: 4px !important;
   }
 
-  .heroStatValueText {
-    font-size: var(--font-size-body-large) !important;
-  }
 
   .heroStatLabelText {
     font-size: var(--font-size-body-small) !important;
+    font-weight: 400 !important;
   }
 }
 
@@ -6231,11 +6208,9 @@
     padding: 12px 4px !important;
   }
 
-  .heroStatValueText {
-    font-size: var(--font-size-body-medium) !important;
-  }
 
   .heroStatLabelText {
     font-size: var(--font-size-body-small) !important;
+    font-weight: 400 !important;
   }
 }

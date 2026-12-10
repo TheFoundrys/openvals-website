@@ -787,13 +787,10 @@ main
     [class*="tierDescription"],
     [class*="heroLead"],
     [class*="ctaLead"],
-    [class*="metricPrefix"],
     [class*="tooltipLab"],
     [class*="cardExcerpt"],
     [class*="reportExcerpt"],
-    [class*="legendItem"],
     [class*="tierInProgress"],
-    [class*="stdDev"],
     [class*="heroKicker"],
     [class*="mobileEmptyState"]
   ) {

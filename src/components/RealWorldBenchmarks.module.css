@@ -15,7 +15,7 @@
   color: var(--text-muted);
   margin-bottom: 12px;
   letter-spacing: 0.01em;
-  font-weight: 400;
+  font-weight: 500;
   line-height: var(--line-height-body);
 }
 
@@ -61,7 +61,7 @@
   gap: 8px;
   padding: 8px 14px;
   border-radius: 8px;
-  font-size: var(--font-size-body-small);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   letter-spacing: 0.02em;
   cursor: pointer;
@@ -88,7 +88,7 @@
 .metricPrefix {
   color: var(--text-muted);
   font-weight: 500;
-  font-size: var(--font-size-body-small);
+  font-size: var(--font-size-body-medium);
   letter-spacing: 0.02em;
 }
 
@@ -101,7 +101,7 @@
 
 .metricTriggerLabel {
   color: var(--text-main);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .metricChevron {
@@ -149,7 +149,7 @@
 
 .metricDropdownHeader {
   font-size: var(--font-size-body-small);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -185,7 +185,7 @@
 
 .metricOptionActive .metricOptionLabel {
   color: #10b981;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .metricOptionIcon {
@@ -207,7 +207,7 @@
 }
 
 .metricOptionLabel {
-  font-size: var(--font-size-body-small);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   letter-spacing: 0.02em;
   text-transform: none;
@@ -233,7 +233,7 @@
   align-items: center;
   gap: 14px;
   font-size: var(--font-size-body-small);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.04em;
   color: var(--text-muted);
   flex-wrap: wrap;
@@ -254,7 +254,7 @@
   border: 1px solid rgba(16, 185, 129, 0.25);
   border-radius: 6px;
   color: #10b981;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.06em;
   font-size: var(--font-size-body-small);
   transition: all 0.15s ease;
@@ -281,7 +281,7 @@
 
 .dateLabel {
   color: var(--text-muted);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.04em;
   font-size: var(--font-size-body-small);
 }
@@ -305,7 +305,7 @@
 
 .viewModeBtn {
   font-family: var(--font-serif-main);
-  font-size: var(--font-size-body-small);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   padding: 5px 10px;
   border-radius: 6px;
@@ -325,7 +325,7 @@
   background: var(--card-bg);
   color: var(--text-main);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 1px var(--border);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* =========================================================================
@@ -343,14 +343,13 @@
 
 /* Table Column Headers */
 .chartTableHeader {
+  font: var(--font-heading-xxsmall);
   display: grid;
   grid-template-columns: minmax(200px, 320px) 1fr 100px;
   align-items: center;
   padding: 14px 20px;
   background: var(--secondary-bg);
   border-bottom: 1px solid var(--border);
-  font-size: var(--font-size-body-small);
-  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-muted);
@@ -372,7 +371,7 @@
 
 .headerTick {
   font-size: var(--font-size-body-small);
-  font-weight: 500;
+  font-weight: 400;
   color: var(--text-muted);
   opacity: 0.7;
 }
@@ -431,7 +430,7 @@
 
 .rankBadge {
   font-size: var(--font-size-body-small);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-muted);
   width: 26px;
   flex-shrink: 0;
@@ -441,7 +440,6 @@
 
 .rankTop3 {
   color: #10b981;
-  font-weight: 700;
 }
 
 .modelIconWrap {
@@ -473,7 +471,7 @@
 
 .modelName {
   font-size: var(--font-size-body-medium);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-main);
   white-space: nowrap;
   overflow: hidden;
@@ -498,6 +496,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-weight: 400;
 }
 
 /* Middle: Horizontal Bar Track & Fill (SINGLE COLOR: EMERALD) */
@@ -557,7 +556,7 @@
 
 .scoreValue {
   font-size: var(--font-size-body-medium);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text-main);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
@@ -609,7 +608,7 @@
 
 .drawerMetricLabel {
   font-size: var(--font-size-body-small);
-  font-weight: 600;
+  font-weight: 500;
   text-transform: uppercase;
   color: var(--text-muted);
   letter-spacing: 0.04em;
@@ -617,7 +616,7 @@
 
 .drawerMetricVal {
   font-size: var(--font-size-body-medium);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-main);
   font-variant-numeric: tabular-nums;
 }
@@ -639,7 +638,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .inlineLink {
@@ -676,11 +675,11 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--text-main);
   text-transform: none;
-  font-size: var(--font-size-body-small);
+  font-size: var(--font-size-body-medium);
   transition: all 0.2s;
   white-space: nowrap;
 }
@@ -714,7 +713,6 @@
   .chartTableHeader {
     grid-template-columns: 140px 1fr 70px;
     padding: 10px 12px;
-    font-size: var(--font-size-body-small);
   }
 
   .rowMainContent {
@@ -723,13 +721,6 @@
     gap: 10px;
   }
 
-  .modelName {
-    font-size: var(--font-size-body-small);
-  }
-
-  .scoreValue {
-    font-size: var(--font-size-body-small);
-  }
 
   .expandedDetailsDrawer {
     padding: 10px 12px;
@@ -772,7 +763,7 @@
 .scoreCi {
   margin-left: 4px;
   font-size: var(--font-size-body-small);
-  font-weight: 500;
+  font-weight: 400;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -782,7 +773,7 @@
 .rankChangeNew {
   margin-left: 6px;
   font-size: var(--font-size-body-small);
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -796,6 +787,7 @@
 
 .rankChangeNew {
   color: var(--accent-light);
+  font-weight: 500;
 }
 
 @media (max-width: 480px) {
@@ -808,7 +800,7 @@
 .drsRankHint {
   margin-left: 6px;
   font-size: var(--font-size-body-small);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }

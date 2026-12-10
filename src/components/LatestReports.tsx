@@ -330,14 +330,14 @@ export default function LatestReports() {
               <tr className={styles.superHeaderRow}>
                 <th
                   className={styles.groupHeaderBenchmarks}
-                  style={{ width: "22%" }}
+                  style={{ width: "21%" }}
                 >
                   Models
                 </th>
                 <th colSpan={3} className={styles.groupHeaderPerformance} style={{ width: "24%" }}>
                   Performance
                 </th>
-                <th colSpan={5} className={styles.groupHeaderTrust} style={{ width: "38%" }}>
+                <th colSpan={5} className={styles.groupHeaderTrust} style={{ width: "39%" }}>
                   Trust
                 </th>
                 <th
@@ -359,7 +359,7 @@ export default function LatestReports() {
               <tr className={styles.subHeaderRow}>
                 <th
                   className={styles.groupHeaderBenchmarksSub}
-                  style={{ width: "22%" }}
+                  style={{ width: "21%" }}
                 />
                 {/* Performance columns */}
                 <th className={styles.subPerfTh} style={{ width: "9%" }}>
@@ -376,7 +376,7 @@ export default function LatestReports() {
                 <th className={styles.subTrustTh} style={{ width: "7.5%" }}>
                   Factuality
                 </th>
-                <th className={styles.subTrustTh} style={{ width: "9%" }}>
+                <th className={styles.subTrustTh} style={{ width: "10%" }}>
                   Hallucination
                 </th>
                 <th className={styles.subTrustTh} style={{ width: "7%" }}>
