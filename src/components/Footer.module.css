@@ -191,3 +191,10 @@
     margin: 0 10px;
   }
 }
+
+/* Homepage: four text sizes only, so footer links sit at body small there */
+[data-home] .aboutNavLink,
+[data-home] .metaLink,
+[data-home] .copyright {
+  font-size: var(--font-size-body-small);
+}

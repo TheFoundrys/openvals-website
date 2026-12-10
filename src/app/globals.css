@@ -774,8 +774,6 @@ main :where(
 
 main
   :where(
-    [class*="heroMainDescription"],
-    [class*="heroStatLabelText"],
     [class*="heroCapabilityRow"],
     [class*="heroCapabilityItem"],
     [class*="heroFeatureItem"],

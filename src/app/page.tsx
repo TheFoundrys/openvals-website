@@ -27,7 +27,7 @@ const STAGGER: Variants = {
 
 export default function Home() {
   return (
-    <div className={styles.snapContainer}>
+    <div className={styles.snapContainer} data-home="">
       <Header />
 
       <main>

@@ -2792,7 +2792,7 @@
     height: 44px;
     min-width: 0;
     padding: 10px 16px;
-    font-size: var(--font-size-body-medium);
+    font-size: var(--font-size-body-large);
     margin-bottom: 0;
     justify-content: center;
   }
@@ -3596,7 +3596,7 @@
   .trustActionButton {
     min-width: auto !important;
     padding: 12px 20px !important;
-    font-size: var(--font-size-body-medium) !important;
+    font-size: var(--font-size-body-large) !important;
     white-space: nowrap !important;
   }
 
@@ -3671,7 +3671,7 @@
   .trustActionButton {
     min-width: 135px !important;
     padding: 10px 16px !important;
-    font-size: var(--font-size-body-medium) !important;
+    font-size: var(--font-size-body-large) !important;
   }
 
   .heroGraphic {
@@ -4316,7 +4316,7 @@
 
 /* ── Main Headline ── */
 .heroMainHeadline {
-  font: var(--font-display-large);
+  font: var(--font-display-medium);
   letter-spacing: -0.02em;
   margin: 0 0 clamp(10px, 1.5vh, 14px) 0;
   width: 100%;
@@ -4343,9 +4343,7 @@
 
 /* ── Supporting Description ── */
 .heroMainDescription {
-  font-size: var(--font-size-body-large);
-  font-family: var(--font-serif);
-  line-height: var(--line-height-body);
+  font: var(--font-heading-medium);
   max-width: 100%;
   margin: 0 0 clamp(16px, 2vh, 22px) 0;
   text-align: left;
@@ -4617,7 +4615,7 @@
   border-radius: 6px;
   padding: 3px 10px;
   font-family: var(--font-serif-main);
-  font-size: var(--font-size-body-medium);
+  font-size: var(--font-size-body-large);
   font-weight: 500;
   color: #94a3b8;
   cursor: pointer;
@@ -4664,6 +4662,7 @@
 
 .terminalCodeLine {
   font: var(--font-code);
+  font-size: var(--font-size-body-large);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -5296,7 +5295,7 @@
 }
 
 .heroStatValueText {
-  font: var(--font-metric-small) !important;
+  font: var(--font-heading-medium) !important;
   white-space: nowrap;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -5554,8 +5553,6 @@
   .heroMainDescription {
     text-align: left !important;
     margin: 0 0 20px 0 !important;
-    font-size: var(--font-size-body-large) !important;
-    line-height: var(--line-height-body) !important;
     max-width: 580px !important;
   }
 
@@ -5738,8 +5735,6 @@
     text-align: left;
     margin-left: 0;
     margin-right: 0;
-    font-size: var(--font-size-body-large);
-    line-height: var(--line-height-body);
     margin-bottom: 20px;
     max-width: 100%;
   }
@@ -5953,7 +5948,6 @@
   }
 
   .heroMainDescription {
-    font-size: var(--font-size-body-large);
     text-align: left;
   }
 
@@ -6212,5 +6206,36 @@
   .heroStatLabelText {
     font-size: var(--font-size-body-small) !important;
     font-weight: 400 !important;
+  }
+}
+
+/* Homepage: four text sizes only (display M, heading M, body L, body S).
+   The header is shared, so its sizes change only inside the homepage. */
+.snapContainer header .logoText {
+  font-size: var(--font-size-heading-medium);
+}
+
+.snapContainer .navIconLink,
+.snapContainer .headerLoginTextBtn,
+.snapContainer .headerSignUpPillBtn,
+.snapContainer .headerSearchInput,
+.snapContainer main .button,
+.snapContainer main .textLink {
+  font-size: var(--font-size-body-large);
+}
+
+/* The nav is wider at 16px, so the homepage search box stays narrower
+   while the full nav shows. */
+@media (min-width: 1366px) {
+  .snapContainer .headerSearchInput,
+  .snapContainer .headerSearchWrap:focus-within .headerSearchInput {
+    width: 120px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .snapContainer .headerSearchInput,
+  .snapContainer .headerSearchWrap:focus-within .headerSearchInput {
+    width: 150px;
   }
 }

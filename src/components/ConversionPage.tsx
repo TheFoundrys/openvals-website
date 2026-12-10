@@ -726,7 +726,7 @@ export function FounderProofBand({ compact = false }: { compact?: boolean }) {
           <h3 style={{ margin: "0 0 8px", font: "var(--font-heading-medium)" }}>
             Research, books, media, and IEEE publications behind the trust layer.
           </h3>
-          <Link href="/vishwanathakuthota" className={styles.textLink} style={{ color: "var(--accent)", fontWeight: 500, display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "var(--font-size-body-medium)" }}>
+          <Link href="/vishwanathakuthota" className={styles.textLink} style={{ color: "var(--accent)", fontWeight: 500, display: "inline-flex", alignItems: "center", gap: "6px", fontSize: compact ? "var(--font-size-body-large)" : "var(--font-size-body-medium)" }}>
             View founder profile <ArrowRight size={16} />
           </Link>
         </div>
@@ -753,7 +753,7 @@ export function FounderProofBand({ compact = false }: { compact?: boolean }) {
                 justifyContent: "center",
               }}
             >
-              <div style={{ color: "var(--accent)", font: "var(--font-metric-small)" }}>{item.value}</div>
+              <div style={{ color: "var(--accent)", font: "var(--font-heading-medium)" }}>{item.value}</div>
               <p style={{ margin: "6px 0 0", color: "var(--text-muted)", fontSize: "var(--font-size-body-small)", lineHeight: 1.35 }}>{item.label}</p>
             </motion.div>
           ))}
@@ -773,7 +773,7 @@ export function FounderProofBand({ compact = false }: { compact?: boolean }) {
                 style={{
                   color: "var(--text-main)",
                   fontFamily: "var(--font-serif-main)",
-                  fontWeight: 500,
+                  fontWeight: 700,
                   fontSize: "var(--font-size-heading-medium)",
                   opacity: 0.9,
                   cursor: "default",
@@ -907,11 +907,11 @@ export function EngagementPackages({ compact = false, featuredPackage }: { compa
                 </span>
               </div>
               <h3 style={{ margin: "0 0 10px", font: "var(--font-heading-medium)" }}>{pkg.title}</h3>
-              <p style={{ margin: 0, color: "var(--text-muted)", fontSize: compact ? "var(--font-size-body-medium)" : "var(--font-size-body-large)", lineHeight: 1.5 }}>{pkg.desc}</p>
+              <p style={{ margin: 0, color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.5 }}>{pkg.desc}</p>
               {!compact && (
                 <ul style={{ listStyle: "none", padding: 0, margin: "22px 0 0", display: "grid", gap: "10px" }}>
                   {pkg.outcomes.map((outcome) => (
-                    <li key={outcome} style={{ display: "flex", alignItems: "flex-start", gap: "10px", color: "var(--text-main)", fontSize: "var(--font-size-body-medium)", lineHeight: 1.4 }}>
+                    <li key={outcome} style={{ display: "flex", alignItems: "flex-start", gap: "10px", color: "var(--text-main)", fontSize: compact ? "var(--font-size-body-large)" : "var(--font-size-body-medium)", lineHeight: 1.4 }}>
                       <CheckCircle2 size={16} style={{ color: "var(--accent)", flex: "0 0 auto", marginTop: "2px" }} />
                       <span>{outcome}</span>
                     </li>

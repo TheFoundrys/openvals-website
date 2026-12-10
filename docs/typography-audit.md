@@ -234,33 +234,21 @@ the 404 page's site logo is 24. Both are brand marks, not text levels.
 4. **Page by page.** Run the migration script on each file, check the page, fix heading levels and weights by hand, and lower the baseline. Work from the worst file down.
 5. **Hold the line.** Run the typography check in CI on every pull request, so a raw size can't merge.
 
-## Homepage: one token per role
+## Homepage: four sizes
 
-Measured on `/` at 1440px and 375px, header and footer excluded.
+The homepage uses four text levels. The levels are visual only; the tags stay semantic: one `h1`, `h2` for sections, `h3` for cards.
 
-| Role | Before (size/weight) | Token after |
-|---|---|---|
-| Hero title (`h1`) | 56/700 | `--font-display-large` |
-| Section titles (`h2`) | 44/700 | `--font-display-medium` |
-| Section kicker | 16/400, 16/500 | Body L, 500 |
-| Hero lead, section intros | 16/400 | Body L, 400 |
-| Card titles (`h3`) | 20/700 and 16/700 (packages) | `--font-heading-medium` |
-| Card text | 14/400 | Body (14), 400 |
-| Card meta (package duration) | 14/500 | Body S, 400, muted |
-| Stat numbers (hero, founder) | 16/400–500, 20/500 | `--font-metric-small` |
-| Stat labels | 12/400–500 | Body S, 400, muted |
-| Table and chart cells | 12/500 | Body (14), 400; model name and score 500 |
-| Table and chart headers | 12/500, 12/600 | `--font-heading-xxsmall` (12/700) |
-| Table meta (date, pagination, CI) | 12/400–600 | Body S, 400 |
-| Buttons, tabs, filters, dropdown | 12/500–600 | Body (14), 500 |
-| Badges, rank chips | 12/500–700 | Body S, 500 |
-| Chart axis ticks | 12/500 | Body S, 400 |
-| Terminal snippet | 16/500 | `--font-code` |
-| Logo-strip label | 14/500 | Body S, 400, muted |
-| Press wordmarks | 20/500 | Heading M size, 500 |
+| Level | Token | Size | Used for |
+|---|---|---|---|
+| Heading | `--font-display-medium` | 44, fluid to 32 | hero title and every section title |
+| Subheading | `--font-heading-medium` | 20/700 | card titles, press wordmarks, hero lead line, stat numbers, header logo |
+| Content | `--font-body-large` | 16, 400 (500 for controls) | paragraphs, intros, buttons, chips, filters, table cells, model names, terminal, nav |
+| Sub-content | `--font-body-small` | 12, 400 (500 badges, 600 table headers) | stat labels, meta, badges, axis labels, table headers, logo-strip label, footer links |
 
-Result: 6 sizes and 3 weights (400, 500, 700) at both widths, down from 4 weights and 15 size/weight pairs; 12 pairs now.
+Emphasis comes from weight and colour, not size.
 
-Table headers use heading xxsmall rather than xsmall: at 14/700, "Hallucination" was cut off below 1440px.
+The check collects the computed font size of every visible text node and input on `/`. It returns exactly 12, 16, 20 and the heading size at 375, 768, 1440 and 1600px.
 
-Three selectors were removed from the global Body L override in `globals.css` (`metricPrefix`, `legendItem`, `stdDev`), because it forced the chart labels to 16px.
+The shared header and footer keep their sizes on other pages. On the homepage they are overridden under `.snapContainer` (header) and `[data-home]` (footer).
+
+Long model names in the leaderboard are cut off with an ellipsis at 16px.
