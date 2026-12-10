@@ -32,13 +32,13 @@ export interface LeaderboardRow {
 }
 
 export const LEADERBOARD_META = {
-  "version": "2026.12.09",
-  "date": "DEC 9, 2026",
-  "previousVersion": "2026.12.08",
+  "version": "2026.12.10",
+  "date": "DEC 10, 2026",
+  "previousVersion": "2026.12.09",
   "minRuns": 3,
   "rankedCount": 53,
-  "preliminaryCount": 232,
-  "totalModels": 285,
+  "preliminaryCount": 237,
+  "totalModels": 290,
   "tierCount": 4
 } as const;
 
