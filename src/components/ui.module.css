@@ -3699,42 +3699,10 @@
   }
 }
 
-/* FOUNDER PROOF & MEDIA LOGOS BAND RESPONSIVENESS */
-.founderProofBand {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  gap: 32px;
-  align-items: center;
-  width: 100%;
-  min-width: 0;
-}
 
-.founderProofBandCompact {
-  gap: 22px;
-}
 
-.founderProofLeft {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  min-width: 0;
-}
 
-.founderProofRight {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-  min-width: 0;
-}
 
-.founderProofStats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  width: 100%;
-  min-width: 0;
-}
 
 .engagementPackagesGrid {
   display: grid;
@@ -3751,10 +3719,6 @@
 }
 
 @media (max-width: 1023px) {
-  .founderProofBand {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
 
   .engagementPackagesGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3762,27 +3726,7 @@
   }
 }
 
-@media (max-width: 640px) {
-  .founderProofStats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-  }
-}
 
-@media (max-width: 440px) {
-  .founderProofStats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .founderProofStats>div:nth-child(3) {
-    grid-column: 1 / -1;
-    max-width: 240px;
-    margin: 0 auto;
-    width: 100%;
-    text-align: center;
-  }
-}
 
 @media (max-width: 560px) {
   .engagementPackagesGrid {
@@ -3791,169 +3735,17 @@
   }
 }
 
-.mediaLogosBand {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 4px 0;
-  border-top: 1px solid var(--border);
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-}
 
-.mediaLogosGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px 16px;
-  align-items: center;
-  justify-items: center;
-  flex-grow: 1;
-  min-width: 0;
-  padding: 4px 0;
-}
 
-.mediaLogoCell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-width: 0;
-  height: 52px;
-  padding: 0 4px;
-  box-sizing: border-box;
-  overflow: hidden;
-}
 
-.mediaLogosMore {
-  flex-shrink: 0;
-  border-left: 1px solid var(--border);
-  padding-left: 14px;
-  display: flex;
-  align-items: center;
-}
 
-.logoTradeflock {
-  max-height: 42px;
-  max-width: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  filter: var(--logo-filter-standard);
-  mix-blend-mode: var(--logo-blend-mode);
-  cursor: default;
-  transition: opacity 0.2s, transform 0.2s;
-}
 
-.logoEhealth {
-  max-height: 36px;
-  max-width: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  filter: var(--logo-filter-standard);
-  mix-blend-mode: var(--logo-blend-mode);
-  cursor: default;
-  transition: opacity 0.2s, transform 0.2s;
-}
 
-.logoBlindwink {
-  width: 100%;
-  max-width: 155px;
-  height: auto;
-  max-height: none;
-  object-fit: contain;
-  filter: var(--logo-filter-darkbg);
-  mix-blend-mode: var(--logo-blend-mode);
-  cursor: default;
-  transition: opacity 0.2s, transform 0.2s;
-}
 
-.logoPride {
-  max-height: 52px;
-  max-width: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  filter: var(--logo-filter-standard);
-  mix-blend-mode: var(--logo-blend-mode);
-  cursor: default;
-  transition: opacity 0.2s, transform 0.2s;
-}
 
-.logoCconnects {
-  width: 100%;
-  max-width: 160px;
-  height: auto;
-  max-height: none;
-  object-fit: contain;
-  filter: var(--logo-filter-standard);
-  mix-blend-mode: var(--logo-blend-mode);
-  cursor: default;
-  transition: opacity 0.2s, transform 0.2s;
-}
 
-.mediaLogoItemDarkBg {
-  filter: var(--logo-filter-darkbg);
-}
 
-@media (max-width: 640px) {
-  .mediaLogosBand {
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 0 0;
-  }
 
-  .mediaLogosGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px 14px;
-    width: 100%;
-  }
-
-  .mediaLogoCell {
-    height: 50px;
-  }
-
-  .logoBlindwink {
-    width: clamp(120px, 34vw, 155px);
-    max-width: 100%;
-    height: auto;
-    max-height: none;
-  }
-
-  .logoCconnects {
-    width: clamp(125px, 36vw, 160px);
-    max-width: 100%;
-    height: auto;
-    max-height: none;
-  }
-
-  .mediaLogosMore {
-    border-left: none;
-    border-top: none;
-    padding-left: 0;
-    padding-top: 2px;
-    width: 100%;
-    justify-content: center;
-  }
-}
-
-@media (max-width: 440px) {
-  .mediaLogosGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 12px;
-  }
-
-  .logoBlindwink {
-    width: clamp(115px, 38vw, 145px);
-  }
-
-  .logoCconnects {
-    width: clamp(120px, 40vw, 150px);
-  }
-}
 
 /* ──────────────────────────────────────────────
    Hero Subtle Background Particle Field
@@ -6238,4 +6030,229 @@
   .snapContainer .headerSearchWrap:focus-within .headerSearchInput {
     width: 150px;
   }
+}
+
+/* ──────────────────────────────────────────────
+   Founder band (homepage): one surface, two stats, one logo row
+   ────────────────────────────────────────────── */
+.founderBand {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--secondary-bg);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.founderBandTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.founderIntro {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+.founderPhoto {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  border-radius: 12px;
+  background-color: var(--border);
+  background-size: cover;
+  background-position: center;
+}
+
+.founderEyebrow {
+  margin: 0 0 4px;
+  font: var(--font-body-small);
+  color: var(--text-muted);
+}
+
+.founderHeadline {
+  margin: 0 0 8px;
+  font: var(--font-heading-medium);
+  color: var(--text-main);
+}
+
+.founderLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-body-large);
+  font-weight: 500;
+  color: var(--accent);
+  border-radius: 4px;
+}
+
+.founderLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.founderLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.founderStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.founderStat {
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px;
+  min-width: 0;
+}
+
+.founderStat + .founderStat {
+  border-left: 1px solid var(--border);
+}
+
+.founderStatValue {
+  margin: 0;
+  font: var(--font-heading-medium);
+  color: var(--accent);
+}
+
+.founderStatLabel {
+  margin: 4px 0 0;
+  font: var(--font-body-small);
+  color: var(--text-muted);
+}
+
+.featuredRow {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.featuredLabel {
+  flex: 0 0 auto;
+  margin: 0;
+  font: var(--font-body-small);
+  color: var(--text-muted);
+}
+
+.featuredLogos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 32px;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featuredLogo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  max-width: 100%;
+  min-width: 0;
+  filter: var(--featured-logo-filter);
+  opacity: 0.6;
+  transition: opacity 0.2s, filter 0.2s;
+}
+
+.featuredLogo:hover {
+  filter: var(--featured-logo-hover-filter);
+  opacity: 1;
+}
+
+.featuredLogo img {
+  display: block;
+  height: 24px;
+  width: auto;
+  max-width: 100%;
+  flex-shrink: 1;
+  object-fit: contain;
+}
+
+/* Optical sizes: the wide wordmark sits lower, the emblem a little taller */
+.featuredLogo .featuredLogoWide {
+  height: 16px;
+}
+
+.featuredLogo .featuredLogoEmblem {
+  height: 32px;
+}
+
+.featuredWordmark {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: var(--font-size-heading-medium);
+  font-weight: 700;
+  line-height: 1;
+  color: #111827;
+}
+
+@media (max-width: 1023px) {
+  .founderBandTop {
+    grid-template-columns: 1fr;
+  }
+
+  .founderStat:first-child {
+    padding-left: 0;
+  }
+
+  .featuredRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .featuredLogos {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .founderBand {
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .founderIntro {
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .featuredLogos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    gap: 24px 16px;
+  }
+
+  .featuredRow {
+    align-items: center;
+  }
+}
+
+/* Benchmarks → founder band: one 32px step on every width */
+.snapSection.snapSectionTightBottom {
+  padding-bottom: 32px !important;
+}
+
+.snapSection.snapSectionFlushTop {
+  padding-top: 0 !important;
 }

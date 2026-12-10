@@ -45,7 +45,7 @@ export default function Home() {
         </section>
 
         {/* SECTION 2: REAL-WORLD AI BENCHMARKS LEADERBOARD & LATEST REPORTS */}
-        <section id="benchmarks" className={`${styles.snapSection} ${styles.snapSectionAuto}`} style={{ padding: "clamp(24px, 3.5vh, 40px) 0", background: "var(--primary-bg)" }}>
+        <section id="benchmarks" className={`${styles.snapSection} ${styles.snapSectionAuto} ${styles.snapSectionTightBottom}`} style={{ padding: "clamp(24px, 3.5vh, 40px) 0", background: "var(--primary-bg)" }}>
           <div className={`${styles.layoutShell} ${styles.containerFull} ${styles.snapInner}`}>
             <div className={styles.scaledContent}>
               <RealWorldBenchmarks />
@@ -55,7 +55,7 @@ export default function Home() {
         </section>
 
         {/* SECTION 3: PROOF + PACKAGES + LEAD MAGNET */}
-        <section className={`${styles.snapSection} ${styles.snapSectionAuto}`} style={{ padding: "clamp(24px, 3.5vh, 40px) 0" }}>
+        <section className={`${styles.snapSection} ${styles.snapSectionAuto} ${styles.snapSectionFlushTop}`} style={{ padding: "0 0 clamp(24px, 3.5vh, 40px)" }}>
           <div className={`${styles.containerFull} ${styles.snapInner}`}>
             <div className={styles.layoutShell} style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", width: "100%", minWidth: 0, boxSizing: "border-box" }}>
               <motion.div
@@ -65,11 +65,6 @@ export default function Home() {
                 variants={STAGGER}
                 className={styles.scaledContent}
                 style={{
-                  padding: "clamp(14px, 2.5vw, 24px)",
-                  borderRadius: "5px",
-                  backgroundColor: "var(--secondary-bg)",
-                  border: "1px solid var(--border)",
-                  boxShadow: "none",
                   width: "100%",
                   maxWidth: "100%",
                   margin: 0,

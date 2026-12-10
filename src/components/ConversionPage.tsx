@@ -74,9 +74,8 @@ export type ConversionPageData = {
 };
 
 const founderProof: ProofItem[] = [
-  { value: "14", label: "IEEE-indexed AI and ML publications" },
-  { value: "2", label: "Authored books across cyber and law" },
-  { value: "Media", label: "Forbes, TradeFlock, Elets, and more" },
+  { value: "14", label: "IEEE-indexed AI & ML publications" },
+  { value: "2", label: "Authored books on cyber & law" },
 ];
 
 export const engagementPackages: EngagementPackage[] = [
@@ -696,163 +695,77 @@ export const conversionPages = {
   },
 } satisfies Record<string, ConversionPageData>;
 
-export function FounderProofBand({ compact = false }: { compact?: boolean }) {
+const featuredLogos: Array<{ name: string; src?: string; variant?: "wide" | "emblem" }> = [
+  { name: "Forbes" },
+  { name: "TradeFlock", src: "/logos/featured/tradeflock.png" },
+  { name: "Elets eHealth", src: "/logos/featured/ehealth.png" },
+  { name: "Blindwink", src: "/logos/featured/blindwink.png" },
+  { name: "Pride India Awards", src: "/logos/featured/pride.png", variant: "emblem" },
+  { name: "The CConnects", src: "/logos/featured/cconnects.png", variant: "wide" },
+];
+
+export function FounderProofBand() {
   return (
-    <motion.div
+    <motion.section
       initial="hidden"
       whileInView="show"
       viewport={{ once: true }}
-      variants={STAGGER}
-      className={`${styles.founderProofBand} ${compact ? styles.founderProofBandCompact : ""}`}
+      variants={FADE_UP}
+      className={styles.founderBand}
+      aria-labelledby="founder-band-title"
     >
-      <motion.div variants={FADE_UP} className={styles.founderProofLeft}>
-        <div
-          style={{
-            width: compact ? "clamp(64px, 14vw, 84px)" : "112px",
-            height: compact ? "clamp(64px, 14vw, 84px)" : "112px",
-            borderRadius: "16px",
-            overflow: "hidden",
-            border: "1px solid var(--border)",
-            flex: "0 0 auto",
-            background: "var(--secondary-bg)",
-            backgroundImage: "url(https://thefoundrys.com/images/vishwa-new.jpg)",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-          role="img"
-          aria-label="Vishwanath Akuthota"
-        />
-        <div style={{ minWidth: 0, marginTop: "-4px" }}>
-          <h3 style={{ margin: "0 0 8px", font: "var(--font-heading-medium)" }}>
-            Research, books, media, and IEEE publications behind the trust layer.
-          </h3>
-          <Link href="/vishwanathakuthota" className={styles.textLink} style={{ color: "var(--accent)", fontWeight: 500, display: "inline-flex", alignItems: "center", gap: "6px", fontSize: compact ? "var(--font-size-body-large)" : "var(--font-size-body-medium)" }}>
-            View founder profile <ArrowRight size={16} />
-          </Link>
+      <div className={styles.founderBandTop}>
+        <div className={styles.founderIntro}>
+          <div
+            className={styles.founderPhoto}
+            style={{ backgroundImage: "url(https://thefoundrys.com/images/vishwa-new.jpg)" }}
+            role="img"
+            aria-label="Vishwanath Akuthota, founder of OpenVals"
+          />
+          <div style={{ minWidth: 0 }}>
+            <p className={styles.founderEyebrow}>Behind OpenVals</p>
+            <h3 id="founder-band-title" className={styles.founderHeadline}>
+              Research, books, media, and IEEE publications behind the trust layer.
+            </h3>
+            <Link href="/vishwanathakuthota" className={styles.founderLink}>
+              View founder profile <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
-      </motion.div>
 
-      <div className={styles.founderProofRight}>
-        <motion.div
-          variants={STAGGER}
-          className={styles.founderProofStats}
-        >
+        <dl className={styles.founderStats}>
           {founderProof.map((item) => (
-            <motion.div
-              key={item.label}
-              variants={FADE_UP}
-              style={{
-                minHeight: compact ? "82px" : "112px",
-                padding: compact ? "12px 14px" : "20px",
-                border: "1px solid var(--border)",
-                borderRadius: "12px",
-                background: "var(--card-bg)",
-                minWidth: 0,
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-              }}
-            >
-              <div style={{ color: "var(--accent)", font: "var(--font-heading-medium)" }}>{item.value}</div>
-              <p style={{ margin: "6px 0 0", color: "var(--text-muted)", fontSize: "var(--font-size-body-small)", lineHeight: 1.35 }}>{item.label}</p>
-            </motion.div>
+            <div key={item.label} className={styles.founderStat}>
+              <dt className={styles.founderStatLabel}>{item.label}</dt>
+              <dd className={styles.founderStatValue} style={{ order: -1 }}>{item.value}</dd>
+            </div>
           ))}
-        </motion.div>
-
-        {/* Media Logos Band */}
-        <motion.div
-          variants={FADE_UP}
-          className={styles.mediaLogosBand}
-        >
-          {/* Logos Grid */}
-          <div className={styles.mediaLogosGrid}>
-            {/* Forbes */}
-            <div className={styles.mediaLogoCell}>
-              <motion.div
-                whileHover={{ opacity: 0.95, scale: 1.05 }}
-                style={{
-                  color: "var(--text-main)",
-                  fontFamily: "var(--font-serif-main)",
-                  fontWeight: 700,
-                  fontSize: "var(--font-size-heading-medium)",
-                  opacity: 0.9,
-                  cursor: "default",
-                  transition: "opacity 0.2s, transform 0.2s",
-                  userSelect: "none",
-                }}
-              >
-                Forbes
-              </motion.div>
-            </div>
-
-            {/* TradeFlock */}
-            <div className={styles.mediaLogoCell}>
-              <motion.img
-                whileHover={{ opacity: 0.95, scale: 1.05 }}
-                src="/logos/tradeflock.webp"
-                alt="TradeFlock"
-                className={styles.logoTradeflock}
-              />
-            </div>
-
-            {/* Elets */}
-            <div className={styles.mediaLogoCell}>
-              <motion.img
-                whileHover={{ opacity: 0.95, scale: 1.05 }}
-                src="/logos/ehealth-300-98.png"
-                alt="Elets Healthcare"
-                className={styles.logoEhealth}
-              />
-            </div>
-
-            {/* Blindwink */}
-            <div className={styles.mediaLogoCell}>
-              <motion.img
-                whileHover={{ opacity: 0.95, scale: 1.05 }}
-                src="/logos/blindwink.png"
-                alt="Blindwink"
-                className={styles.logoBlindwink}
-              />
-            </div>
-
-            {/* Pride India */}
-            <div className={styles.mediaLogoCell}>
-              <motion.img
-                whileHover={{ opacity: 0.95, scale: 1.05 }}
-                src="/logos/pride-india-awards.png"
-                alt="Pride India Awards"
-                className={styles.logoPride}
-              />
-            </div>
-
-            {/* CConnects */}
-            <div className={styles.mediaLogoCell}>
-              <motion.img
-                whileHover={{ opacity: 0.95, scale: 1.05 }}
-                src="/logos/cconnects.webp"
-                alt="The CConnects"
-                className={styles.logoCconnects}
-              />
-            </div>
-          </div>
-
-          {/* Show More Link */}
-          <div className={styles.mediaLogosMore}>
-            <span
-              style={{
-                color: "var(--text-muted)",
-                fontWeight: 500,
-                fontSize: "var(--font-size-body-small)",
-                whiteSpace: "nowrap",
-                userSelect: "none",
-              }}
-            >
-              And more...
-            </span>
-          </div>
-        </motion.div>
+        </dl>
       </div>
-    </motion.div>
+
+      <div className={styles.featuredRow}>
+        <p className={styles.featuredLabel}>Featured in</p>
+        <ul className={styles.featuredLogos}>
+          {featuredLogos.map((logo) => (
+            <li key={logo.name} className={styles.featuredLogo}>
+              {logo.src ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={logo.src}
+                  alt={logo.name}
+                  loading="lazy"
+                  className={
+                    logo.variant === "wide" ? styles.featuredLogoWide : logo.variant === "emblem" ? styles.featuredLogoEmblem : undefined
+                  }
+                />
+              ) : (
+                <span className={styles.featuredWordmark}>{logo.name}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </motion.section>
   );
 }
 
@@ -989,8 +902,8 @@ export function LeadMagnetCta({ compact = false }: { compact?: boolean }) {
 
 export function HomepageConversionStack() {
   return (
-    <div style={{ display: "grid", gap: "26px", width: "100%", minWidth: 0, maxWidth: "100%", boxSizing: "border-box" }}>
-      <FounderProofBand compact />
+    <div style={{ display: "grid", gap: "32px", width: "100%", minWidth: 0, maxWidth: "100%", boxSizing: "border-box" }}>
+      <FounderProofBand />
       <EngagementPackages compact />
       <LeadMagnetCta compact />
     </div>
