@@ -189,7 +189,7 @@ export default function WhoWeServePage() {
               <motion.h2 
                 variants={FADE_UP} 
                 style={{ 
-                  font: "var(--font-heading-large)", 
+                  font: "var(--font-display-medium)", 
                   borderBottom: "1px solid var(--border)", 
                   paddingBottom: "16px",
                   marginBottom: "32px",
@@ -216,7 +216,7 @@ export default function WhoWeServePage() {
               <motion.h2 
                 variants={FADE_UP} 
                 style={{ 
-                  font: "var(--font-heading-large)", 
+                  font: "var(--font-display-medium)", 
                   borderBottom: "1px solid var(--border)", 
                   paddingBottom: "16px",
                   marginBottom: "32px",

@@ -111,7 +111,7 @@ export default function ResearchPage() {
               <h1 style={{ font: "var(--font-display-large)", marginBottom: "24px" }}>
                 IEEE Publications <br /><span style={{ color: "var(--accent)" }}>& Research</span>.
               </h1>
-              <p style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--text-muted)", maxWidth: "800px", lineHeight: 1.6 }}>
+              <p style={{ fontSize: "var(--font-size-body-large)", color: "var(--text-muted)", maxWidth: "800px", lineHeight: 1.6 }}>
                 A complete archive of peer-reviewed publications and deep-tech research contributions by Vishwanath Akuthota, spanning Cybersecurity, LLM architectures, and Vision systems.
               </p>
             </motion.div>

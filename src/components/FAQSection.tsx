@@ -125,7 +125,7 @@ function FAQItem({
       onClick={onClick}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "16px", flexWrap: "nowrap", width: "100%" }}>
-        <QuestionHeading style={{ margin: 0, font: "var(--font-heading-small)", color: "var(--text-main)", flex: 1, paddingRight: "8px" }}>
+        <QuestionHeading style={{ margin: 0, font: "var(--font-heading-medium)", color: "var(--text-main)", flex: 1, paddingRight: "8px" }}>
           {question}
         </QuestionHeading>
         <motion.div

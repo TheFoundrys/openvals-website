@@ -723,7 +723,7 @@ export function FounderProofBand({ compact = false }: { compact?: boolean }) {
           aria-label="Vishwanath Akuthota"
         />
         <div style={{ minWidth: 0, marginTop: "-4px" }}>
-          <h3 style={{ margin: "0 0 8px", font: compact ? "var(--font-heading-large)" : "var(--font-heading-xlarge)" }}>
+          <h3 style={{ margin: "0 0 8px", font: "var(--font-heading-medium)" }}>
             Research, books, media, and IEEE publications behind the trust layer.
           </h3>
           <Link href="/vishwanathakuthota" className={styles.textLink} style={{ color: "var(--accent)", fontWeight: 500, display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "var(--font-size-body-medium)" }}>
@@ -753,7 +753,7 @@ export function FounderProofBand({ compact = false }: { compact?: boolean }) {
                 justifyContent: "center",
               }}
             >
-              <div style={{ color: "var(--accent)", fontSize: compact ? "var(--font-size-heading-large)" : "var(--font-size-heading-xlarge)", fontWeight: 500, lineHeight: 1 }}>{item.value}</div>
+              <div style={{ color: "var(--accent)", fontSize: "var(--font-size-heading-medium)", fontWeight: 500, lineHeight: 1 }}>{item.value}</div>
               <p style={{ margin: "6px 0 0", color: "var(--text-muted)", fontSize: "var(--font-size-body-small)", lineHeight: 1.35 }}>{item.label}</p>
             </motion.div>
           ))}
@@ -774,7 +774,7 @@ export function FounderProofBand({ compact = false }: { compact?: boolean }) {
                   color: "var(--text-main)",
                   fontFamily: "var(--font-serif-main)",
                   fontWeight: 500,
-                  fontSize: "var(--font-size-heading-large)",
+                  fontSize: "var(--font-size-heading-medium)",
                   opacity: 0.9,
                   cursor: "default",
                   transition: "opacity 0.2s, transform 0.2s",
@@ -1046,7 +1046,7 @@ export function ConversionPage({ page }: { page: ConversionPageData }) {
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", paddingBottom: "18px", borderBottom: "1px solid var(--border)" }}>
                   <div>
                     <div style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-medium)", fontWeight: 500 }}>OpenVals Assessment</div>
-                    <h2 style={{ margin: "6px 0 0", font: "var(--font-heading-xlarge)" }}>Trust Score Preview</h2>
+                    <p style={{ margin: "6px 0 0", font: "var(--font-heading-medium)" }}>Trust Score Preview</p>
                   </div>
                   <div style={{ width: "64px", height: "64px", borderRadius: "14px", display: "grid", placeItems: "center", background: "color-mix(in srgb, var(--accent) 12%, transparent)", color: "var(--accent)" }}>
                     <PageIcon size={34} strokeWidth={1.6} />
@@ -1088,7 +1088,7 @@ export function ConversionPage({ page }: { page: ConversionPageData }) {
                 return (
                   <motion.div key={feature.title} variants={FADE_UP} className={styles.card} style={{ borderRadius: "12px", height: "100%" }}>
                     <FeatureIcon size={38} strokeWidth={1.6} />
-                    <h3 style={{ font: "var(--font-heading-large)", margin: "0 0 14px" }}>{feature.title}</h3>
+                    <h3 style={{ font: "var(--font-heading-medium)", margin: "0 0 14px" }}>{feature.title}</h3>
                     <p style={{ margin: 0, color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.6 }}>{feature.desc}</p>
                   </motion.div>
                 );

@@ -114,7 +114,7 @@
 
 .reportHeadline {
   font-variant-numeric: tabular-nums;
-  font: var(--font-heading-xlarge);
+  font: var(--font-heading-medium);
   color: var(--text-main);
   letter-spacing: -0.015em;
   margin: 0;

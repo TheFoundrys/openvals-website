@@ -183,7 +183,7 @@
 }
 
 .formTitle {
-  font: var(--font-heading-large);
+  font: var(--font-heading-medium);
   color: var(--text-main);
   letter-spacing: -0.015em;
   margin: 0;

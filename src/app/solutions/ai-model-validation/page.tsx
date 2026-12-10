@@ -65,7 +65,7 @@ export default function ModelValidationPage() {
               ].map((item, i) => (
                 <motion.div key={i} variants={FADE_UP} className={styles.card} style={{ backgroundColor: "rgba(255,255,255,0.02)" }}>
                   <div style={{ color: "var(--accent)", marginBottom: "24px" }}><item.icon size={40} /></div>
-                  <h3 style={{ font: "var(--font-heading-large)", marginBottom: "16px" }}>{item.title}</h3>
+                  <h3 style={{ font: "var(--font-heading-medium)", marginBottom: "16px" }}>{item.title}</h3>
                   <p style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: "1.6" }}>{item.desc}</p>
                 </motion.div>
               ))}
@@ -88,7 +88,7 @@ export default function ModelValidationPage() {
                   ))}
                 </div>
                 <div style={{ padding: "48px", background: "var(--secondary-bg)", borderRadius: "24px", border: "1px solid var(--border)" }}>
-                  <p style={{ fontSize: "var(--font-size-heading-large)", color: "var(--text-muted)", fontStyle: "italic", lineHeight: 1.5 }}>
+                  <p style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--text-muted)", fontStyle: "italic", lineHeight: 1.5 }}>
                     &quot;Validation is not just about accuracy percentages. It&apos;s about understanding precisely how a model will perform on the data it has never seen.&quot;
                   </p>
                 </div>

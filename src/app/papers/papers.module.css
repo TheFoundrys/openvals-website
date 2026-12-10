@@ -1010,7 +1010,7 @@ a.cardTag:hover {
 
 .paperSectionTitle {
   margin: 0 0 8px;
-  font: var(--font-heading-small);
+  font: var(--font-heading-medium);
   color: var(--text-main);
 }
 

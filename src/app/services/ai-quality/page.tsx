@@ -106,7 +106,7 @@ export default function AIQualityPage() {
         <section className={styles.section} style={{ background: "var(--secondary-bg)" }}>
           <div className={styles.layoutShell} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "40px" }}>
             <div style={{ padding: "40px", background: "var(--primary-bg)", borderRadius: "24px", border: "1px solid var(--border)" }}>
-              <h3 style={{ font: "var(--font-heading-large)", marginBottom: "24px", display: "flex", alignItems: "center", gap: "10px" }}>
+              <h3 style={{ font: "var(--font-heading-medium)", marginBottom: "24px", display: "flex", alignItems: "center", gap: "10px" }}>
                 <Search size={24} color="var(--accent)" /> Key Capabilities
               </h3>
               <ul style={{ listStyle: "none", padding: 0, display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -124,7 +124,7 @@ export default function AIQualityPage() {
               </ul>
             </div>
             <div style={{ padding: "40px", background: "var(--primary-bg)", borderRadius: "24px", border: "1px solid var(--border)" }}>
-              <h3 style={{ font: "var(--font-heading-large)", marginBottom: "24px", display: "flex", alignItems: "center", gap: "10px" }}>
+              <h3 style={{ font: "var(--font-heading-medium)", marginBottom: "24px", display: "flex", alignItems: "center", gap: "10px" }}>
                 <ClipboardCheck size={24} color="var(--accent)" /> Outcomes
               </h3>
               <ul style={{ listStyle: "none", padding: 0, display: "flex", flexDirection: "column", gap: "16px" }}>

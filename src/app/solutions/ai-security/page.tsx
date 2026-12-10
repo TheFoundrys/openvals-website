@@ -69,7 +69,7 @@ export default function AISecurityPage() {
               ].map((item, i) => (
                 <motion.div key={i} variants={FADE_UP} className={styles.card} style={{ backgroundColor: "rgba(255,255,255,0.02)" }}>
                   <div style={{ color: "var(--accent)", marginBottom: "24px" }}><item.icon size={40} /></div>
-                  <h3 style={{ font: "var(--font-heading-large)", marginBottom: "16px" }}>{item.title}</h3>
+                  <h3 style={{ font: "var(--font-heading-medium)", marginBottom: "16px" }}>{item.title}</h3>
                   <p style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: "1.6" }}>{item.desc}</p>
                 </motion.div>
               ))}

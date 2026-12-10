@@ -2258,7 +2258,7 @@
 }
 
 .section h3 {
-  font: var(--font-heading-xlarge);
+  font: var(--font-heading-medium);
   margin-bottom: 24px;
   position: relative;
   z-index: 10;
@@ -2716,7 +2716,7 @@
   }
 
   .trustStatValue {
-    font-size: var(--font-size-heading-large);
+    font-size: var(--font-size-heading-medium);
     height: auto;
   }
 
@@ -3032,7 +3032,7 @@
 }
 
 .officeTitle {
-  font: var(--font-heading-xlarge);
+  font: var(--font-heading-medium);
   margin-bottom: 16px;
   color: var(--text-main);
 }

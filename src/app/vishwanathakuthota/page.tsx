@@ -220,7 +220,7 @@ export default function VishwanathAkuthota() {
 
               {/* AUTHORED BOOKS */}
               <div>
-                <motion.h2 variants={FADE_UP} style={{ font: "var(--font-heading-xlarge)", marginBottom: "40px", paddingBottom: "16px", borderBottom: "1px solid var(--border)" }}>Authored Books</motion.h2>
+                <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-medium)", marginBottom: "40px", paddingBottom: "16px", borderBottom: "1px solid var(--border)" }}>Authored Books</motion.h2>
 
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "24px" }}>
                   {BOOKS.map((book, idx) => (
@@ -258,7 +258,7 @@ export default function VishwanathAkuthota() {
 
               {/* PUBLISHED RESEARCH */}
               <div>
-                <motion.h2 variants={FADE_UP} style={{ font: "var(--font-heading-xlarge)", marginBottom: "40px", paddingBottom: "16px", borderBottom: "1px solid var(--border)" }}>IEEE Publication & Research</motion.h2>
+                <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-medium)", marginBottom: "40px", paddingBottom: "16px", borderBottom: "1px solid var(--border)" }}>IEEE Publication & Research</motion.h2>
 
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "24px" }}>
                   {PUBLICATIONS.map((publication, idx) => (
@@ -297,7 +297,7 @@ export default function VishwanathAkuthota() {
               {/* RECOGNITION & MEDIA - HI-VIS REDESIGN */}
               <div style={{ marginTop: "80px" }}>
                 <div style={{ display: "flex", alignItems: "baseline", gap: "20px", marginBottom: "48px", borderBottom: "1px solid var(--border)", paddingBottom: "24px" }}>
-                  <motion.h2 variants={FADE_UP} style={{ font: "var(--font-heading-xlarge)", margin: 0 }}>Media & Recognition</motion.h2>
+                  <motion.h2 variants={FADE_UP} style={{ font: "var(--font-display-medium)", margin: 0 }}>Media & Recognition</motion.h2>
                   <motion.span variants={FADE_UP} style={{ color: "var(--accent)", fontSize: "var(--font-size-body-medium)", fontWeight: "500", letterSpacing: "0.1em", textTransform: "uppercase" }}>As seen in</motion.span>
                 </div>
 

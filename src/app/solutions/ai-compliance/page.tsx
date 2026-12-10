@@ -65,7 +65,7 @@ export default function CompliancePage() {
               ].map((item, i) => (
                 <motion.div key={i} variants={FADE_UP} className={styles.card} style={{ backgroundColor: "rgba(255,255,255,0.02)" }}>
                   <div style={{ color: "var(--accent)", marginBottom: "24px" }}><item.icon size={40} /></div>
-                  <h3 style={{ font: "var(--font-heading-large)", marginBottom: "16px" }}>{item.title}</h3>
+                  <h3 style={{ font: "var(--font-heading-medium)", marginBottom: "16px" }}>{item.title}</h3>
                   <p style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: "1.6" }}>{item.desc}</p>
                 </motion.div>
               ))}
@@ -88,7 +88,7 @@ export default function CompliancePage() {
                   </ul>
                 </div>
                 <div style={{ background: "rgba(0, 212, 255, 0.05)", padding: "48px", borderRadius: "24px", border: "1px dashed var(--accent)", textAlign: "center", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-                  <div style={{ color: "var(--accent)", font: "var(--font-display-large)", marginBottom: "8px" }}>ISO</div>
+                  <div style={{ color: "var(--accent)", font: "var(--font-heading-medium)", marginBottom: "8px" }}>ISO</div>
                   <div style={{ fontSize: "var(--font-size-body-medium)", textTransform: "uppercase", letterSpacing: "0.2em" }}>Standards Alignment</div>
                 </div>
               </div>

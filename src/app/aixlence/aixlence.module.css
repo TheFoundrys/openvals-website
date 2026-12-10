@@ -296,7 +296,7 @@
 }
 
 .challengesTitle {
-  font: var(--font-heading-large);
+  font: var(--font-heading-medium);
   color: var(--text-main);
   margin-bottom: 10px;
 }
@@ -880,7 +880,7 @@
 }
 
 .valueManifestIndex {
-  font-size: var(--font-size-heading-large);
+  font-size: var(--font-size-heading-medium);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.03em;

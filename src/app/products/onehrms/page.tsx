@@ -75,7 +75,7 @@ export default function OneHrmsPage() {
               {modules.map((item) => (
                 <motion.div key={item.title} variants={FADE_UP} className={styles.card} style={{ backgroundColor: "rgba(255,255,255,0.02)" }}>
                   <div style={{ color: "var(--accent)", marginBottom: "24px" }}><item.icon size={40} /></div>
-                  <h3 style={{ font: "var(--font-heading-large)", marginBottom: "16px" }}>{item.title}</h3>
+                  <h3 style={{ font: "var(--font-heading-medium)", marginBottom: "16px" }}>{item.title}</h3>
                   <p style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: "1.6" }}>{item.desc}</p>
                 </motion.div>
               ))}
@@ -89,11 +89,11 @@ export default function OneHrmsPage() {
                 </p>
                 <div style={{ display: "flex", gap: "24px", flexWrap: "wrap" }}>
                   <div style={{ borderLeft: "2px solid var(--accent)", paddingLeft: "16px" }}>
-                    <div style={{ fontSize: "var(--font-size-heading-xlarge)", fontWeight: "500" }}>1</div>
+                    <div style={{ fontSize: "var(--font-size-heading-medium)", fontWeight: "500" }}>1</div>
                     <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)" }}>Unified HR workspace</div>
                   </div>
                   <div style={{ borderLeft: "2px solid var(--accent)", paddingLeft: "16px" }}>
-                    <div style={{ fontSize: "var(--font-size-heading-xlarge)", fontWeight: "500" }}>AI</div>
+                    <div style={{ fontSize: "var(--font-size-heading-medium)", fontWeight: "500" }}>AI</div>
                     <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)" }}>Assisted operations</div>
                   </div>
                 </div>
@@ -102,7 +102,7 @@ export default function OneHrmsPage() {
               <motion.div variants={FADE_UP} style={{ padding: "40px", background: "var(--secondary-bg)", borderRadius: "24px", border: "1px solid var(--border)" }}>
                 <div style={{ color: "var(--accent)", display: "flex", alignItems: "center", gap: "12px", marginBottom: "24px" }}>
                   <ShieldCheck size={30} />
-                  <h3 style={{ font: "var(--font-heading-large)", margin: 0 }}>Enterprise Controls</h3>
+                  <h3 style={{ font: "var(--font-heading-medium)", margin: 0 }}>Enterprise Controls</h3>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
                   {features.map((feature) => (

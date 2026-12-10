@@ -186,7 +186,7 @@
 }
 
 .statValue {
-  font-size: var(--font-size-heading-xxlarge);
+  font-size: var(--font-size-heading-medium);
   font-weight: 500;
   color: #2563eb;
   letter-spacing: -0.02em;

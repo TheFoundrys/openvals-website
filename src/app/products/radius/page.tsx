@@ -67,7 +67,7 @@ export default function RadiusPage() {
               ].map((item, i) => (
                 <motion.div key={i} variants={FADE_UP} className={styles.card} style={{ backgroundColor: "rgba(255,255,255,0.02)" }}>
                   <div style={{ color: "var(--accent)", marginBottom: "24px" }}><item.icon size={40} /></div>
-                  <h3 style={{ font: "var(--font-heading-large)", marginBottom: "16px" }}>{item.title}</h3>
+                  <h3 style={{ font: "var(--font-heading-medium)", marginBottom: "16px" }}>{item.title}</h3>
                   <p style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: "1.6" }}>{item.desc}</p>
                 </motion.div>
               ))}
@@ -127,18 +127,18 @@ export default function RadiusPage() {
                 </p>
                 <div style={{ display: "flex", gap: "24px" }}>
                   <div style={{ borderLeft: "2px solid var(--accent)", paddingLeft: "16px" }}>
-                    <div style={{ fontSize: "var(--font-size-heading-xlarge)", fontWeight: "500" }}>100%</div>
+                    <div style={{ fontSize: "var(--font-size-heading-medium)", fontWeight: "500" }}>100%</div>
                     <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)" }}>Data Sovereignty</div>
                   </div>
                   <div style={{ borderLeft: "2px solid var(--accent)", paddingLeft: "16px" }}>
-                    <div style={{ fontSize: "var(--font-size-heading-xlarge)", fontWeight: "500" }}>Zero</div>
+                    <div style={{ fontSize: "var(--font-size-heading-medium)", fontWeight: "500" }}>Zero</div>
                     <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)" }}>Public Exposure</div>
                   </div>
                 </div>
               </motion.div>
               <motion.div variants={FADE_UP} style={{ padding: "48px", background: "linear-gradient(135deg, var(--card-bg) 0%, rgba(0,212,255,0.05) 100%)", borderRadius: "32px", border: "1px solid var(--border)", position: "relative", overflow: "hidden" }}>
                  <div style={{ position: "absolute", top: "-20px", right: "-20px", opacity: 0.1 }}><Shield size={200} /></div>
-                 <p style={{ fontSize: "var(--font-size-heading-large)", color: "var(--text-main)", fontWeight: "500", lineHeight: 1.5, position: "relative", zIndex: 1 }}>
+                 <p style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--text-main)", fontWeight: "500", lineHeight: 1.5, position: "relative", zIndex: 1 }}>
                    &quot;Radius transforms the SOC from a reactive monitor to an autonomous, intelligent defender, neutralizing threats before they even touch your core infrastructure.&quot;
                  </p>
               </motion.div>
