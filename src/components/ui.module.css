@@ -4182,9 +4182,8 @@
 
 /* ── Supporting Description ── */
 .heroMainDescription {
-  font: var(--font-heading-medium);
-  font-weight: var(--weight-regular);
-  max-width: 100%;
+  font: var(--font-body-large);
+  max-width: 34rem;
   margin: 0 0 clamp(16px, 2vh, 22px) 0;
   text-align: left;
   color: #475569;
