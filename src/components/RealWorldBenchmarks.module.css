@@ -11,7 +11,7 @@
 
 .eyebrow {
   font-family: var(--font-serif-main);
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   color: var(--text-muted);
   margin-bottom: 12px;
   letter-spacing: 0.01em;
@@ -61,7 +61,7 @@
   gap: 8px;
   padding: 8px 14px;
   border-radius: 8px;
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   letter-spacing: 0.02em;
   cursor: pointer;
@@ -88,7 +88,7 @@
 .metricPrefix {
   color: var(--text-muted);
   font-weight: 500;
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   letter-spacing: 0.02em;
 }
 
@@ -207,7 +207,7 @@
 }
 
 .metricOptionLabel {
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   letter-spacing: 0.02em;
   text-transform: none;
@@ -305,7 +305,7 @@
 
 .viewModeBtn {
   font-family: var(--font-serif-main);
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   padding: 5px 10px;
   border-radius: 6px;
@@ -471,7 +471,7 @@
 }
 
 .modelName {
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--text-main);
   white-space: nowrap;
@@ -556,7 +556,7 @@
 }
 
 .scoreValue {
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--text-main);
   font-variant-numeric: tabular-nums;
@@ -616,7 +616,7 @@
 }
 
 .drawerMetricVal {
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--text-main);
   font-variant-numeric: tabular-nums;
@@ -680,7 +680,7 @@
   letter-spacing: 0.04em;
   color: var(--text-main);
   text-transform: none;
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   transition: all 0.2s;
   white-space: nowrap;
 }

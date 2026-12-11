@@ -774,7 +774,7 @@ export function EngagementPackages({ compact = false, featuredPackage }: { compa
     <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={STAGGER} style={{ width: "100%", minWidth: 0 }}>
       <motion.div variants={FADE_UP} style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "20px", marginBottom: "22px", flexWrap: "wrap" }}>
         <div>
-          <div style={{ color: "var(--accent)", fontSize: "var(--font-size-body-large)", fontWeight: 500, letterSpacing: 0 }}>
+          <div style={{ color: "var(--accent)", fontSize: compact ? "var(--font-size-body-medium)" : "var(--font-size-body-large)", fontWeight: 500, letterSpacing: 0 }}>
             Engagement packages
           </div>
           <h2 style={{ margin: "8px 0 0", font: compact ? "var(--font-heading-xxlarge)" : "var(--font-display-medium)" }}>
@@ -820,11 +820,11 @@ export function EngagementPackages({ compact = false, featuredPackage }: { compa
                 </span>
               </div>
               <h3 style={{ margin: "0 0 10px", font: "var(--font-heading-medium)" }}>{pkg.title}</h3>
-              <p style={{ margin: 0, color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.5 }}>{pkg.desc}</p>
+              <p style={{ margin: 0, color: "var(--text-muted)", fontSize: compact ? "var(--font-size-body-medium)" : "var(--font-size-body-large)", lineHeight: 1.5 }}>{pkg.desc}</p>
               {!compact && (
                 <ul style={{ listStyle: "none", padding: 0, margin: "22px 0 0", display: "grid", gap: "10px" }}>
                   {pkg.outcomes.map((outcome) => (
-                    <li key={outcome} style={{ display: "flex", alignItems: "flex-start", gap: "10px", color: "var(--text-main)", fontSize: compact ? "var(--font-size-body-large)" : "var(--font-size-body-medium)", lineHeight: 1.4 }}>
+                    <li key={outcome} style={{ display: "flex", alignItems: "flex-start", gap: "10px", color: "var(--text-main)", fontSize: "var(--font-size-body-medium)", lineHeight: 1.4 }}>
                       <CheckCircle2 size={16} style={{ color: "var(--accent)", flex: "0 0 auto", marginTop: "2px" }} />
                       <span>{outcome}</span>
                     </li>

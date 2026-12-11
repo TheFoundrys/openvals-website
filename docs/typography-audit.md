@@ -234,21 +234,23 @@ the 404 page's site logo is 24. Both are brand marks, not text levels.
 4. **Page by page.** Run the migration script on each file, check the page, fix heading levels and weights by hand, and lower the baseline. Work from the worst file down.
 5. **Hold the line.** Run the typography check in CI on every pull request, so a raw size can't merge.
 
-## Homepage: four sizes
+## Homepage: five sizes
 
-The homepage uses four text levels. The levels are visual only; the tags stay semantic: one `h1`, `h2` for sections, `h3` for cards.
+The homepage first used four levels (32/20/16/12), with every control at 16px.
+That made it read larger than the rest of the site, so UI text moved to 14px like
+other pages. The levels are visual only; the tags stay semantic: one `h1`, `h2`
+for sections, `h3` for cards.
 
 | Level | Token | Size | Used for |
 |---|---|---|---|
-| Heading | `--font-heading-xxlarge` | 32/700, all widths | hero title and every section title |
-| Subheading | `--font-heading-medium` | 20/700 | card titles, press wordmarks, hero lead line, stat numbers, header logo |
-| Content | `--font-body-large` | 16, 400 (500 for controls) | paragraphs, intros, buttons, chips, filters, table cells, model names, terminal, nav |
-| Sub-content | `--font-body-small` | 12, 400 (500 badges, 600 table headers) | stat labels, meta, badges, axis labels, table headers, logo-strip label, footer links |
+| Heading | `--font-heading-xxlarge` | 32/600 | hero title and every section title |
+| Subheading | `--font-heading-medium` | 20/600 (lead 400) | card titles, hero lead line, stat numbers |
+| Reading | `--font-body-large` | 16/400 | section intro sentences and eyebrows |
+| UI | `--font-body` | 14 (500 for controls) | buttons, chips, filters, table cells, model names, terminal, header nav, card text |
+| Sub-content | `--font-body-small` | 12 | stat labels, meta, badges, axis labels, table headers |
 
-Emphasis comes from weight and colour, not size.
+Emphasis comes from weight and colour, not size. The shared header and footer
+now use the same sizes on the homepage as on every other page.
 
-The check collects the computed font size of every visible text node and input on `/`. It returns exactly 12, 16, 20 and 32 at 375, 768 and 1440px. No title overflows at 375px.
-
-The shared header and footer keep their sizes on other pages. On the homepage they are overridden under `.snapContainer` (header) and `[data-home]` (footer).
-
-Long model names in the leaderboard are cut off with an ellipsis at 16px.
+Note: `globals.css` still forces 16px (`!important`) on class names containing
+"eyebrow", "description", "subtitle" and similar, site-wide.

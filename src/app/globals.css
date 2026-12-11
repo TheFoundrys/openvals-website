@@ -794,9 +794,6 @@ main :where(
 
 main
   :where(
-    [class*="heroCapabilityRow"],
-    [class*="heroCapabilityItem"],
-    [class*="heroFeatureItem"],
     [class*="trustStatLabel"],
     [class*="trustMarqueeItem"],
     [class*="description"],

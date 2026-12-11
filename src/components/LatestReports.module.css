@@ -1,5 +1,5 @@
 /* Latest Reports — model registry on the homepage.
-   Type uses the homepage's four sizes only: 32 title, 20 card DRS, 16 content, 12 labels. */
+   Type: 32 title, 20 card DRS, 16 intro text, 14 table and controls, 12 labels. */
 
 .reportsContainer {
   width: 100%;
@@ -56,7 +56,7 @@
   border-radius: 7px;
   background: transparent;
   color: var(--text-muted);
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   cursor: pointer;
 }
@@ -94,7 +94,7 @@
   outline: none;
   background: transparent;
   color: var(--text-main);
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
 }
 
 .searchBox:focus-within,
@@ -122,7 +122,7 @@
   border-radius: 10px;
   background-color: var(--card-bg);
   color: var(--text-main);
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   cursor: pointer;
 }
@@ -234,7 +234,7 @@
   padding: 10px 16px;
   border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
   color: color-mix(in srgb, var(--text-main) 82%, var(--card-bg));
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   line-height: 24px;
   vertical-align: middle;
 }
@@ -352,7 +352,7 @@ a.modelName:focus-visible {
 }
 
 .drsValue {
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   font-weight: 600;
   line-height: 20px;
   color: var(--drs-color);
@@ -461,12 +461,12 @@ a.card:focus-visible {
   display: block;
   margin-bottom: 2px;
   color: var(--text-muted);
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
 }
 
 .cardName {
   display: block;
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   line-height: 24px;
   overflow-wrap: anywhere;
@@ -499,7 +499,7 @@ a.card:focus-visible {
 }
 
 .cardMetricValue {
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   line-height: 24px;
   font-variant-numeric: tabular-nums;
 }
@@ -551,7 +551,7 @@ a.card:focus-visible {
   border-radius: 8px;
   background: transparent;
   color: var(--text-main);
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
@@ -575,7 +575,7 @@ a.card:focus-visible {
 .pageGap {
   padding: 0 4px;
   color: var(--text-muted);
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
 }
 
 .cardFooter {

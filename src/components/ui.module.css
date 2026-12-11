@@ -3966,21 +3966,21 @@
   border-radius: 12px;
   overflow: hidden;
   transform-origin: 100% 50%;
-  transform: rotateY(-14deg) rotateX(5deg) rotateZ(0.6deg) translateZ(0);
+  /* Flat at rest; tilts in 3D on hover */
+  transform: rotateY(0deg) rotateX(0deg) rotateZ(0deg) translateZ(0);
   /* Layered elevation: contact, near and far shadows, offset to the right
      because the right edge sits closer to the viewer */
   box-shadow:
     0 0 0 1px rgba(15, 23, 42, 0.06),
-    2px 4px 8px rgba(15, 23, 42, 0.06),
-    12px 24px 40px -8px rgba(15, 23, 42, 0.18),
-    40px 60px 100px -20px rgba(15, 23, 42, 0.32);
+    0 2px 6px rgba(15, 23, 42, 0.06),
+    0 24px 60px -16px rgba(15, 23, 42, 0.26);
   transition:
     transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
-/* Light sheen across the glass */
+/* Light sheen across the glass, shown while tilted */
 .heroDashboardShot::after {
   content: "";
   position: absolute;
@@ -3992,16 +3992,22 @@
     rgba(255, 255, 255, 0.06) 28%,
     transparent 55%
   );
+  opacity: 0;
+  transition: opacity 0.6s ease;
   pointer-events: none;
 }
 
+.heroDashboardFrame:hover .heroDashboardShot::after {
+  opacity: 1;
+}
+
 .heroDashboardFrame:hover .heroDashboardShot {
-  transform: rotateY(-6deg) rotateX(2deg) rotateZ(0deg) translateY(-6px);
+  transform: rotateY(-14deg) rotateX(5deg) rotateZ(0.6deg) translateY(-4px);
   box-shadow:
     0 0 0 1px rgba(15, 23, 42, 0.06),
     2px 4px 8px rgba(15, 23, 42, 0.06),
-    8px 28px 48px -8px rgba(15, 23, 42, 0.2),
-    24px 72px 120px -24px rgba(15, 23, 42, 0.36);
+    12px 24px 40px -8px rgba(15, 23, 42, 0.18),
+    40px 60px 100px -20px rgba(15, 23, 42, 0.32);
 }
 
 :global(html.dark) .heroDashboardShot {
@@ -4027,12 +4033,12 @@
   height: auto;
 }
 
-/* Keep the tilt (it is static), but no movement on hover */
+/* No movement for people who reduce motion */
 @media (prefers-reduced-motion: reduce) {
   .heroDashboardShot,
   .heroDashboardFrame:hover .heroDashboardShot {
     transition: none;
-    transform: rotateY(-14deg) rotateX(5deg) rotateZ(0.6deg);
+    transform: none;
   }
 }
 
@@ -4044,7 +4050,7 @@
   margin: clamp(-4px, -0.5vh, 0) 0 0;
   width: 100%;
   font-family: var(--font-serif-main);
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   font-weight: 400;
   letter-spacing: normal;
   text-transform: none;
@@ -4079,7 +4085,7 @@
   gap: 8px;
   color: var(--text-muted);
   font-family: var(--font-serif-main);
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   line-height: var(--line-height-body);
   font-weight: 500;
 }
@@ -4449,7 +4455,7 @@
   border-radius: 6px;
   padding: 3px 10px;
   font-family: var(--font-serif-main);
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: #94a3b8;
   cursor: pointer;
@@ -4496,7 +4502,7 @@
 
 .terminalCodeLine {
   font: var(--font-code);
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -6043,37 +6049,6 @@
   }
 }
 
-/* Homepage: four text sizes only (display M, heading M, body L, body S).
-   The header is shared, so its sizes change only inside the homepage. */
-.snapContainer header .logoText {
-  font-size: var(--font-size-heading-medium);
-}
-
-.snapContainer .navIconLink,
-.snapContainer .headerLoginTextBtn,
-.snapContainer .headerSignUpPillBtn,
-.snapContainer .headerSearchInput,
-.snapContainer main .button,
-.snapContainer main .textLink {
-  font-size: var(--font-size-body-large);
-}
-
-/* The nav is wider at 16px, so the homepage search box stays narrower
-   while the full nav shows. */
-@media (min-width: 1366px) {
-  .snapContainer .headerSearchInput,
-  .snapContainer .headerSearchWrap:focus-within .headerSearchInput {
-    width: 120px;
-  }
-}
-
-@media (min-width: 1440px) {
-  .snapContainer .headerSearchInput,
-  .snapContainer .headerSearchWrap:focus-within .headerSearchInput {
-    width: 150px;
-  }
-}
-
 /* ──────────────────────────────────────────────
    Founder band (homepage): one surface, two stats, one logo row
    ────────────────────────────────────────────── */
@@ -6130,7 +6105,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: var(--font-size-body-large);
+  font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: var(--accent);
   border-radius: 4px;
