@@ -3939,21 +3939,24 @@
   position: relative;
   width: 100%;
   box-sizing: border-box;
+  /* 3D stage: the screenshot turns to face the headline, its far edge toward the text */
+  perspective: 1800px;
+  perspective-origin: 70% 50%;
 }
 
-/* Soft brand-tinted glow behind the screenshot (replaces the old browser frame) */
+/* Soft brand-tinted glow behind the screenshot */
 .heroDashboardGlow {
   position: absolute;
   inset: 8% 4% -6%;
   z-index: 0;
   border-radius: 24px;
   background: radial-gradient(
-    60% 60% at 50% 45%,
-    rgba(37, 99, 235, 0.22),
-    rgba(16, 185, 129, 0.08) 55%,
+    60% 60% at 55% 45%,
+    rgba(37, 99, 235, 0.24),
+    rgba(16, 185, 129, 0.1) 55%,
     transparent 80%
   );
-  filter: blur(36px);
+  filter: blur(40px);
   pointer-events: none;
 }
 
@@ -3962,23 +3965,60 @@
   z-index: 1;
   border-radius: 12px;
   overflow: hidden;
+  transform-origin: 100% 50%;
+  transform: rotateY(-14deg) rotateX(5deg) rotateZ(0.6deg) translateZ(0);
+  /* Layered elevation: contact, near and far shadows, offset to the right
+     because the right edge sits closer to the viewer */
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.06),
-    0 24px 60px -12px rgba(15, 23, 42, 0.28);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    2px 4px 8px rgba(15, 23, 42, 0.06),
+    12px 24px 40px -8px rgba(15, 23, 42, 0.18),
+    40px 60px 100px -20px rgba(15, 23, 42, 0.32);
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
-.heroDashboardShot:hover {
-  transform: translateY(-4px);
+/* Light sheen across the glass */
+.heroDashboardShot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.06) 28%,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+.heroDashboardFrame:hover .heroDashboardShot {
+  transform: rotateY(-6deg) rotateX(2deg) rotateZ(0deg) translateY(-6px);
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.06),
-    0 32px 72px -12px rgba(15, 23, 42, 0.34);
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    2px 4px 8px rgba(15, 23, 42, 0.06),
+    8px 28px 48px -8px rgba(15, 23, 42, 0.2),
+    24px 72px 120px -24px rgba(15, 23, 42, 0.36);
 }
 
 :global(html.dark) .heroDashboardShot {
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    0 28px 70px -10px rgba(0, 0, 0, 0.6);
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    2px 4px 8px rgba(0, 0, 0, 0.3),
+    12px 24px 48px -8px rgba(0, 0, 0, 0.5),
+    40px 60px 110px -20px rgba(0, 0, 0, 0.7);
+}
+
+:global(html.dark) .heroDashboardShot::after {
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.03) 28%,
+    transparent 55%
+  );
 }
 
 .heroDashboardImage {
@@ -3987,11 +4027,12 @@
   height: auto;
 }
 
+/* Keep the tilt (it is static), but no movement on hover */
 @media (prefers-reduced-motion: reduce) {
   .heroDashboardShot,
-  .heroDashboardShot:hover {
+  .heroDashboardFrame:hover .heroDashboardShot {
     transition: none;
-    transform: none;
+    transform: rotateY(-14deg) rotateX(5deg) rotateZ(0.6deg);
   }
 }
 
@@ -4136,6 +4177,7 @@
 /* ── Supporting Description ── */
 .heroMainDescription {
   font: var(--font-heading-medium);
+  font-weight: var(--weight-regular);
   max-width: 100%;
   margin: 0 0 clamp(16px, 2vh, 22px) 0;
   text-align: left;

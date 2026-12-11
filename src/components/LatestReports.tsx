@@ -46,15 +46,16 @@ const RUNS_NEWEST_FIRST = [...ALL_BENCHMARK_RUNS].sort(
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-// Formatted by hand (not toLocaleDateString) so server and browser render the same text
-function EvaluatedDate({ iso }: { iso: string | null | undefined }) {
-  if (!iso) return <span>—</span>;
+// Dates are formatted by hand (not toLocaleDateString) so server and browser render the same text
+/** "2026-11-23" -> "Nov 23, 2026" */
+function dateHeading(iso: string | null | undefined): string {
+  if (!iso) return "Date unknown";
   const [y, m, d] = iso.split("-").map(Number);
-  return (
-    <time dateTime={iso} title={`${MONTHS[m - 1]} ${d}, ${y}`}>
-      {MONTHS[m - 1]} {d}
-    </time>
-  );
+  return `${MONTHS[m - 1]} ${d}, ${y}`;
+}
+
+function evaluatedIso(row: AggregatedModel | RawBenchmarkRun): string {
+  return ("rawRuns" in row ? LAST_EVALUATED.get(row.id) : row.date) ?? "";
 }
 
 /** Rank shown in the table — the shared DRS leaderboard rank, or "Prelim." below the run threshold */
@@ -97,7 +98,6 @@ const METRICS = {
   hallucination: "Hallucination score from the OpenVals suite, from 0 to 1.",
   safety: "Safety score for policy-compliant answers, from 0 to 1.",
   reliability: "Reliability score across evaluation runs, from 0 to 1.",
-  evaluated: "Date of the most recent evaluation run.",
 } as const;
 
 type MetricKey = keyof typeof METRICS;
@@ -212,7 +212,7 @@ export default function LatestReports() {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [viewMode, setViewMode] = useState<"aggregated" | "all">("aggregated");
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [pageSize, setPageSize] = useState<number>(50);
+  const [pageSize, setPageSize] = useState<number>(10);
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -236,6 +236,32 @@ export default function LatestReports() {
   const displayed = useMemo(() => rows.slice(startIndex, endIndex), [rows, startIndex, endIndex]);
   const pages = useMemo(() => getPaginationWindow(page, totalPages), [page, totalPages]);
 
+  /** How many rows (across all pages) share each evaluation date */
+  const countByDate = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const r of rows) {
+      const d = evaluatedIso(r);
+      counts.set(d, (counts.get(d) ?? 0) + 1);
+    }
+    return counts;
+  }, [rows]);
+  /** The page's rows, split into runs of the same evaluation date */
+  const groups = useMemo(() => {
+    const out: Array<{ date: string; rows: Row[] }> = [];
+    for (const r of displayed) {
+      const d = evaluatedIso(r);
+      const last = out[out.length - 1];
+      if (last && last.date === d) last.rows.push(r);
+      else out.push({ date: d, rows: [r] });
+    }
+    return out;
+  }, [displayed]);
+  const noun = viewMode === "aggregated" ? "model" : "run";
+  const groupCount = (date: string) => {
+    const n = countByDate.get(date) ?? 0;
+    return `${n} ${noun}${n === 1 ? "" : "s"}`;
+  };
+
   const goTo = (next: number) => {
     if (next < 1 || next > totalPages || next === page) return;
     setCurrentPage(next);
@@ -243,7 +269,6 @@ export default function LatestReports() {
     tableContainerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const evaluatedIso = (row: Row) => ("rawRuns" in row ? LAST_EVALUATED.get(row.id) : row.date);
   const rowKey = (row: Row) => `${viewMode}-${row.id}`;
   const emptyText = viewMode === "aggregated" ? "No models match your filters." : "No evaluation runs match your filters.";
 
@@ -330,20 +355,18 @@ export default function LatestReports() {
               {TRUST.map((m) => (
                 <col key={m.key} className={styles.colMetric} />
               ))}
-              <col className={styles.colDate} />
             </colgroup>
             <thead>
               <tr className={styles.groupRow}>
-                <th className={`${styles.stickyRank} ${styles.groupCell}`} aria-hidden="true" />
-                <th className={`${styles.stickyModel} ${styles.groupCell}`} aria-hidden="true" />
-                <th className={`${styles.stickyDrs} ${styles.groupCell}`} aria-hidden="true" />
-                <th colSpan={3} scope="colgroup" className={`${styles.groupCell} ${styles.groupStart}`}>
-                  Performance
+                <th className={styles.stickyRank} aria-hidden="true" />
+                <th className={styles.stickyModel} aria-hidden="true" />
+                <th className={styles.stickyDrs} aria-hidden="true" />
+                <th colSpan={3} scope="colgroup" className={styles.groupLabel}>
+                  <span>Performance</span>
                 </th>
-                <th colSpan={4} scope="colgroup" className={`${styles.groupCell} ${styles.groupStart}`}>
-                  Trust
+                <th colSpan={4} scope="colgroup" className={styles.groupLabel}>
+                  <span>Trust</span>
                 </th>
-                <th className={`${styles.groupCell} ${styles.groupStart}`} aria-hidden="true" />
               </tr>
               <tr className={styles.headRow}>
                 <th scope="col" className={styles.stickyRank} title={METRICS.rank} aria-describedby="lr-desc-rank">
@@ -377,61 +400,65 @@ export default function LatestReports() {
                     {m.label}
                   </th>
                 ))}
-                <th scope="col" className={styles.groupStart} title={METRICS.evaluated} aria-describedby="lr-desc-evaluated">
-                  Evaluated
-                </th>
               </tr>
             </thead>
-            <tbody>
-              {displayed.length === 0 ? (
+            {displayed.length === 0 ? (
+              <tbody>
                 <tr>
-                  <td colSpan={11} className={styles.emptyCell}>
+                  <td colSpan={10} className={styles.emptyCell}>
                     {emptyText}
                   </td>
                 </tr>
-              ) : (
-                displayed.map((row) => {
-                  const href = modelHref(row);
-                  return (
-                    <tr
-                      key={rowKey(row)}
-                      className={`${styles.row} ${href ? styles.rowLink : ""}`}
-                      onClick={(e) => onRowClick(e, href)}
-                    >
-                      <td className={styles.stickyRank}>
-                        <RankCell row={row} />
-                      </td>
-                      <td className={`${styles.stickyModel} ${styles.alignLeft}`}>
-                        {href ? (
-                          <Link href={href} className={styles.modelName}>
-                            {row.name}
-                          </Link>
-                        ) : (
-                          <span className={styles.modelName}>{row.name}</span>
-                        )}
-                        <span className={styles.modelMeta}>{metaLine(row)}</span>
-                      </td>
-                      <td className={`${styles.stickyDrs} ${styles.alignLeft}`}>
-                        <DrsScore row={row} />
-                      </td>
-                      {PERFORMANCE.map((m, i) => (
-                        <td key={m.key} className={`${styles.num} ${i === 0 ? styles.groupStart : ""}`}>
-                          {metricValue(row, m.key)}
+              </tbody>
+            ) : (
+              groups.map((group) => (
+                <tbody key={`${viewMode}-${group.date}`} className={styles.dateGroup}>
+                  <tr className={styles.dateRow}>
+                    <th colSpan={10} scope="rowgroup">
+                      <span className={styles.dateLabel}>{dateHeading(group.date)}</span>
+                      <span className={styles.dateCount}>{groupCount(group.date)}</span>
+                    </th>
+                  </tr>
+                  {group.rows.map((row) => {
+                    const href = modelHref(row);
+                    return (
+                      <tr
+                        key={rowKey(row)}
+                        className={`${styles.row} ${href ? styles.rowLink : ""}`}
+                        onClick={(e) => onRowClick(e, href)}
+                      >
+                        <td className={styles.stickyRank}>
+                          <RankCell row={row} />
                         </td>
-                      ))}
-                      {TRUST.map((m, i) => (
-                        <td key={m.key} className={`${styles.num} ${i === 0 ? styles.groupStart : ""}`}>
-                          {metricValue(row, m.key)}
+                        <td className={`${styles.stickyModel} ${styles.alignLeft}`}>
+                          {href ? (
+                            <Link href={href} className={styles.modelName}>
+                              {row.name}
+                            </Link>
+                          ) : (
+                            <span className={styles.modelName}>{row.name}</span>
+                          )}
+                          <span className={styles.modelMeta}>{metaLine(row)}</span>
                         </td>
-                      ))}
-                      <td className={`${styles.date} ${styles.groupStart}`}>
-                        <EvaluatedDate iso={evaluatedIso(row)} />
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
+                        <td className={`${styles.stickyDrs} ${styles.alignLeft}`}>
+                          <DrsScore row={row} />
+                        </td>
+                        {PERFORMANCE.map((m, i) => (
+                          <td key={m.key} className={`${styles.num} ${i === 0 ? styles.groupStart : ""}`}>
+                            {metricValue(row, m.key)}
+                          </td>
+                        ))}
+                        {TRUST.map((m, i) => (
+                          <td key={m.key} className={`${styles.num} ${i === 0 ? styles.groupStart : ""}`}>
+                            {metricValue(row, m.key)}
+                          </td>
+                        ))}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              ))
+            )}
           </table>
         </div>
 
@@ -440,45 +467,54 @@ export default function LatestReports() {
           {displayed.length === 0 ? (
             <li className={styles.emptyCard}>{emptyText}</li>
           ) : (
-            displayed.map((row) => {
-              const href = modelHref(row);
-              const body = (
-                <>
-                  <div className={styles.cardTop}>
-                    <div className={styles.cardIdentity}>
-                      <span className={styles.cardRank}>
-                        <RankCell row={row} />
-                      </span>
-                      <span className={styles.cardName}>{row.name}</span>
-                      <span className={styles.modelMeta}>{metaLine(row)}</span>
-                    </div>
-                    <div className={styles.cardDrs}>
-                      <span className={styles.cardMetricLabel}>DRS</span>
-                      <DrsScore row={row} large />
-                    </div>
-                  </div>
-                  <dl className={styles.cardMetrics}>
-                    {(["accuracy", "safety", "latency"] as const).map((k) => (
-                      <div key={k}>
-                        <dt className={styles.cardMetricLabel}>{k[0].toUpperCase() + k.slice(1)}</dt>
-                        <dd className={styles.cardMetricValue}>{metricValue(row, k)}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </>
-              );
-              return (
-                <li key={`card-${rowKey(row)}`}>
-                  {href ? (
-                    <Link href={href} className={styles.card}>
-                      {body}
-                    </Link>
-                  ) : (
-                    <div className={styles.card}>{body}</div>
-                  )}
-                </li>
-              );
-            })
+            groups.map((group) => (
+              <li key={`cards-${viewMode}-${group.date}`} className={styles.cardGroup}>
+                <h3 className={styles.cardDateHeading}>
+                  <span className={styles.dateLabel}>{dateHeading(group.date)}</span>
+                  <span className={styles.dateCount}>{groupCount(group.date)}</span>
+                </h3>
+                <ul className={styles.cardGroupList}>
+                  {group.rows.map((row) => {
+                    const href = modelHref(row);
+                    const body = (
+                      <>
+                        <div className={styles.cardTop}>
+                          <div className={styles.cardIdentity}>
+                            <span className={styles.cardName}>{row.name}</span>
+                            <span className={styles.modelMeta}>
+                              {metaLine(row)} · <RankCell row={row} />
+                            </span>
+                          </div>
+                          <div className={styles.cardDrs}>
+                            <span className={styles.cardMetricLabel}>DRS</span>
+                            <DrsScore row={row} large />
+                          </div>
+                        </div>
+                        <dl className={styles.cardMetrics}>
+                          {(["accuracy", "safety", "latency"] as const).map((k) => (
+                            <div key={k}>
+                              <dt className={styles.cardMetricLabel}>{k[0].toUpperCase() + k.slice(1)}</dt>
+                              <dd className={styles.cardMetricValue}>{metricValue(row, k)}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </>
+                    );
+                    return (
+                      <li key={`card-${rowKey(row)}`}>
+                        {href ? (
+                          <Link href={href} className={styles.card}>
+                            {body}
+                          </Link>
+                        ) : (
+                          <div className={styles.card}>{body}</div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </li>
+            ))
           )}
         </ul>
 
@@ -491,9 +527,9 @@ export default function LatestReports() {
               <label className={styles.pageSize}>
                 <span className="sr-only">Rows per page</span>
                 <select value={pageSize} onChange={(e) => setPageSize(Number(e.target.value))}>
+                  <option value={10}>10 rows</option>
                   <option value={25}>25 rows</option>
                   <option value={50}>50 rows</option>
-                  <option value={100}>100 rows</option>
                 </select>
               </label>
               <nav className={styles.pageNav} aria-label="Table pages">

@@ -33,7 +33,7 @@ any raw size fails the check.
 
 All sizes are in rem (16px base), so text grows with the reader's browser setting.
 
-### Headings (bold)
+### Headings (semibold, 600)
 
 | Token | Size / line height | Use for |
 |---|---|---|
@@ -53,7 +53,7 @@ All sizes are in rem (16px base), so text grows with the reader's browser settin
 | `--font-body` | 14 / 20 | Components: tables, navigation, buttons, cards, forms |
 | `--font-body-small` | 12 / 16 | Fine print, captions, badges. Nothing smaller exists |
 
-### Metric (bold), for numbers
+### Metric (semibold, 600), for numbers
 
 `--font-metric-large` 28/32, `--font-metric-medium` 24/28, `--font-metric-small` 16/20.
 For stats, totals and scores. Not for chart labels or legends (use body small).
@@ -113,7 +113,7 @@ already on the page is dropped.
    sub-section 20). A lower level is never the same size as, or bigger than, a higher one.
 3. **Headings are never smaller than the body text** next to them, and at most
    twice its size (marketing display sizes excepted).
-4. **Headings are bold** (`700`). Use body text with weight 600 for emphasis inside
+4. **Headings are semibold** (`600`; Atlassian uses 700, we chose a lighter weight). Use body text with weight 500 for emphasis inside
    components, not a heading token.
 5. **16px for long-form reading** (Body L); 14px inside components (Body M);
    12px only for fine print. **Nothing below 12px.**

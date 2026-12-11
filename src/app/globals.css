@@ -82,21 +82,21 @@
      shorthand, e.g. `font: var(--font-heading-large);`, instead of raw
      font-size / line-height / font-weight values. Rules: docs/typography.md.
      scripts/check-typography.mjs fails the lint if raw sizes are added. */
-  --font-heading-xxlarge: 700 2rem/2.25rem var(--font-sans);      /* 32/36 */
-  --font-heading-xlarge: 700 1.75rem/2rem var(--font-sans);       /* 28/32 */
-  --font-heading-large: 700 1.5rem/1.75rem var(--font-sans);      /* 24/28 */
-  --font-heading-medium: 700 1.25rem/1.5rem var(--font-sans);     /* 20/24 */
-  --font-heading-small: 700 1rem/1.25rem var(--font-sans);        /* 16/20 */
-  --font-heading-xsmall: 700 0.875rem/1.25rem var(--font-sans);   /* 14/20 */
-  --font-heading-xxsmall: 700 0.75rem/1rem var(--font-sans);      /* 12/16 */
+  --font-heading-xxlarge: 600 2rem/2.25rem var(--font-sans);      /* 32/36 */
+  --font-heading-xlarge: 600 1.75rem/2rem var(--font-sans);       /* 28/32 */
+  --font-heading-large: 600 1.5rem/1.75rem var(--font-sans);      /* 24/28 */
+  --font-heading-medium: 600 1.25rem/1.5rem var(--font-sans);     /* 20/24 */
+  --font-heading-small: 600 1rem/1.25rem var(--font-sans);        /* 16/20 */
+  --font-heading-xsmall: 600 0.875rem/1.25rem var(--font-sans);   /* 14/20 */
+  --font-heading-xxsmall: 600 0.75rem/1rem var(--font-sans);      /* 12/16 */
 
   --font-body-large: 400 1rem/1.5rem var(--font-sans);            /* 16/24, long-form text */
   --font-body: 400 0.875rem/1.25rem var(--font-sans);             /* 14/20, components */
   --font-body-small: 400 0.75rem/1rem var(--font-sans);           /* 12/16, fine print only */
 
-  --font-metric-large: 700 1.75rem/2rem var(--font-sans);         /* 28/32 */
-  --font-metric-medium: 700 1.5rem/1.75rem var(--font-sans);      /* 24/28 */
-  --font-metric-small: 700 1rem/1.25rem var(--font-sans);         /* 16/20 */
+  --font-metric-large: 600 1.75rem/2rem var(--font-sans);         /* 28/32 */
+  --font-metric-medium: 600 1.5rem/1.75rem var(--font-sans);      /* 24/28 */
+  --font-metric-small: 600 1rem/1.25rem var(--font-sans);         /* 16/20 */
 
   --font-code: 400 0.875rem/1.5rem var(--font-mono);              /* 14/24, code blocks */
 
@@ -115,8 +115,8 @@
 
   /* Marketing-only extension (not in Atlassian): hero and section titles on
      landing pages. Never in docs or product UI. */
-  --font-display-large: 700 clamp(2.5rem, 1.9rem + 2.4vw, 3.5rem)/1.15 var(--font-sans);   /* 40→56 */
-  --font-display-medium: 700 clamp(2rem, 1.7rem + 1.2vw, 2.75rem)/1.2 var(--font-sans);    /* 32→44 */
+  --font-display-large: 600 clamp(2.5rem, 1.9rem + 2.4vw, 3.5rem)/1.15 var(--font-sans);   /* 40→56 */
+  --font-display-medium: 600 clamp(2rem, 1.7rem + 1.2vw, 2.75rem)/1.2 var(--font-sans);    /* 32→44 */
 
   --font-weight-body: var(--weight-regular);
   --font-weight-heading: var(--weight-medium);
