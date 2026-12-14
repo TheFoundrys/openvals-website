@@ -74,14 +74,14 @@ export default function Apply() {
             ) : (
               <>
                 <div style={{ textAlign: "center", marginBottom: "60px" }}>
-                  <h1 style={{ fontSize: "clamp(32px, 5vw, 56px)", marginBottom: "16px" }}>Contact OpenVals</h1>
-                  <p style={{ color: "var(--text-muted)", fontSize: "18px" }}>Have a project, security audit, or validation request? Let&apos;s connect.</p>
+                  <h1 style={{ font: "var(--font-display-large)", marginBottom: "16px" }}>Contact OpenVals</h1>
+                  <p style={{ color: "var(--text-muted)", fontSize: "var(--font-size-body-large)" }}>Have a project, security audit, or validation request? Let&apos;s connect.</p>
                 </div>
 
                 <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "24px", background: "var(--card-bg)", padding: "40px", borderRadius: "24px", border: "1px solid var(--border)" }}>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "24px" }}>
                     <div style={{ display: "flex", flexDirection: "column", gap: "8px", flex: "1 1 300px" }}>
-                      <label style={{ fontSize: "14px", fontWeight: 500, color: "var(--text-muted)" }}>Full Name</label>
+                      <label style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-muted)" }}>Full Name</label>
                       <input
                         type="text"
                         name="name"
@@ -92,7 +92,7 @@ export default function Apply() {
                       />
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", gap: "8px", flex: "1 1 300px" }}>
-                      <label style={{ fontSize: "14px", fontWeight: 500, color: "var(--text-muted)" }}>Phone Number</label>
+                      <label style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-muted)" }}>Phone Number</label>
                       <input
                         type="tel"
                         name="phone"
@@ -106,7 +106,7 @@ export default function Apply() {
 
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "24px" }}>
                     <div style={{ display: "flex", flexDirection: "column", gap: "8px", flex: "1 1 300px" }}>
-                      <label style={{ fontSize: "14px", fontWeight: 500, color: "var(--text-muted)" }}>Email Address</label>
+                      <label style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-muted)" }}>Email Address</label>
                       <input
                         type="email"
                         name="email"
@@ -117,7 +117,7 @@ export default function Apply() {
                       />
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", gap: "8px", flex: "1 1 300px" }}>
-                      <label style={{ fontSize: "14px", fontWeight: 500, color: "var(--text-muted)" }}>Location</label>
+                      <label style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-muted)" }}>Location</label>
                       <input
                         type="text"
                         name="location"
@@ -130,7 +130,7 @@ export default function Apply() {
                   </div>
 
                   <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                    <label style={{ fontSize: "14px", fontWeight: 500, color: "var(--text-muted)" }}>Company / Team</label>
+                    <label style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-muted)" }}>Company / Team</label>
                     <input
                       type="text"
                       name="eduBackground"
@@ -142,7 +142,7 @@ export default function Apply() {
                   </div>
 
                   <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                    <label style={{ fontSize: "14px", fontWeight: 500, color: "var(--text-muted)" }}>AI System or Use Case</label>
+                    <label style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-muted)" }}>AI System or Use Case</label>
                     <textarea
                       name="aiDescription"
                       placeholder=""

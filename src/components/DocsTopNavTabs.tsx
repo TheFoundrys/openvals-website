@@ -40,7 +40,7 @@ export default function DocsTopNavTabs({
             alignItems: "center",
             height: "100%",
             fontFamily: "var(--font-sans)",
-            fontSize: "14.5px",
+            fontSize: "var(--font-size-body-medium)",
             fontWeight: tab.active ? 600 : 500,
             color: tab.active
               ? "var(--docs-heading, #ffffff)"

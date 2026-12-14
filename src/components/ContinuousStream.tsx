@@ -92,7 +92,7 @@ export default function ContinuousStream() {
             {/* Threat Label */}
             <span
               style={{
-                fontSize: "10px",
+                fontSize: "var(--font-size-body-small)",
                 color: "var(--text-muted)",
                 textTransform: "uppercase",
                 letterSpacing: "0.08em",

@@ -1,8 +1,10 @@
 import { urlFor } from "@/sanity/lib/image";
-import { blogPostPath, localBlogPosts, toBlogSlug, type LocalBlogPost } from "../blog/localPosts";
+import { client } from "@/sanity/lib/client";
+import { blogItemsQuery } from "@/sanity/lib/queries";
+import { blogPostPath, localBlogPosts, toBlogSlug, type LocalBlogPost } from "./localPosts";
 
-/** One card on /papers. Every field comes from an existing blog post; missing data stays missing. */
-export type Paper = {
+/** One blog post (local or Sanity) in a flat shape, used by /blog/feed.json. Missing data stays missing. */
+export type BlogItem = {
   id: string;
   /** URL-safe slug: the post lives at /blog/<slug> (external posts redirect from there) */
   slug: string;
@@ -13,7 +15,7 @@ export type Paper = {
   source: string;
   /** ISO timestamp */
   publishedAt: string;
-  /** YYYY-MM-DD in UTC, used for the date navigator */
+  /** YYYY-MM-DD in UTC */
   day: string;
   authors: string[];
   abstract: string | null;
@@ -21,8 +23,8 @@ export type Paper = {
   imageUrl: string | null;
 };
 
-/** Shape returned by `papersQuery` */
-export type SanityPaperPost = {
+/** Shape returned by `blogItemsQuery` */
+export type SanityBlogPost = {
   _id: string;
   title?: string;
   slug?: { current?: string };
@@ -90,7 +92,7 @@ function uniqueTags(tags: Array<string | null | undefined>): string[] {
   return out;
 }
 
-function fromLocal(post: LocalBlogPost): Paper {
+function fromLocal(post: LocalBlogPost): BlogItem {
   const href = blogPostPath(post);
   const external = Boolean(post.externalUrl);
   const abstractSource = post.summary || post.paragraphs?.[0];
@@ -110,7 +112,7 @@ function fromLocal(post: LocalBlogPost): Paper {
   };
 }
 
-function fromSanity(post: SanityPaperPost): Paper | null {
+function fromSanity(post: SanityBlogPost): BlogItem | null {
   const title = post.title?.trim();
   const slug = post.slug?.current;
   if (!title || !slug || !post.publishedAt) return null;
@@ -140,14 +142,26 @@ function fromSanity(post: SanityPaperPost): Paper | null {
 }
 
 /** Local posts plus Sanity posts (Sanity wins on a slug clash, as on /blog), newest first. */
-export function buildPapers(sanityPosts: SanityPaperPost[]): Paper[] {
-  const sanityPapers = sanityPosts.map(fromSanity).filter((p): p is Paper => p !== null);
+export function buildBlogItems(sanityPosts: SanityBlogPost[]): BlogItem[] {
+  const sanityItems = sanityPosts.map(fromSanity).filter((p): p is BlogItem => p !== null);
   const sanitySlugs = new Set(sanityPosts.map((p) => toBlogSlug(p.slug?.current ?? "")).filter(Boolean));
-  const localPapers = localBlogPosts
+  const localItems = localBlogPosts
     .filter((post) => !sanitySlugs.has(toBlogSlug(post.slug.current)))
     .map(fromLocal);
 
-  return [...localPapers, ...sanityPapers].sort(
+  return [...localItems, ...sanityItems].sort(
     (a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0),
   );
+}
+
+/** Every blog post (local + Sanity), newest first. */
+export async function loadBlogItems(): Promise<BlogItem[]> {
+  let sanityPosts: SanityBlogPost[] = [];
+  try {
+    sanityPosts = (await client.fetch<SanityBlogPost[]>(blogItemsQuery)) ?? [];
+  } catch (error) {
+    // Local posts still load if Sanity is unreachable
+    console.error("Failed to fetch posts from Sanity", error);
+  }
+  return buildBlogItems(sanityPosts);
 }

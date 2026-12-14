@@ -42,14 +42,14 @@ export default function About() {
           >
             <motion.h1
               variants={FADE_UP}
-              style={{ fontSize: "clamp(40px, 10vw, 84px)", lineHeight: 1, marginBottom: "32px" }}
+              style={{ font: "var(--font-display-large)", marginBottom: "32px" }}
             >
               The Trust Layer <br />
               <span style={{ color: "var(--accent)" }}>for AI Intelligence.</span>
             </motion.h1>
             <motion.p
               variants={FADE_UP}
-              style={{ fontSize: "clamp(18px, 2.5vw, 24px)", color: "var(--text-muted)", maxWidth: "800px", margin: "0 auto" }}
+              style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--text-muted)", maxWidth: "800px", margin: "0 auto" }}
             >
               Building a world where AI systems are as reliable as they are intelligent.
               Because trust isn&apos;t built on assumptions it&apos;s built on validation.
@@ -75,7 +75,7 @@ export default function About() {
                 "Assumptions are replacing validation.",
                 "Speed is replacing safety."
               ].map((text, i) => (
-                <motion.div key={i} variants={FADE_UP} style={{ display: "flex", alignItems: "center", gap: "16px", fontSize: "18px", fontWeight: 500 }}>
+                <motion.div key={i} variants={FADE_UP} style={{ display: "flex", alignItems: "center", gap: "16px", fontSize: "var(--font-size-body-large)", fontWeight: 500 }}>
                   <div style={{ width: "8px", height: "8px", borderRadius: "50%", background: "var(--accent)" }} />
                   {text}
                 </motion.div>
@@ -89,10 +89,10 @@ export default function About() {
               variants={FADE_UP}
               style={{ padding: "40px", borderLeft: "2px solid var(--accent)", background: "rgba(0, 212, 255, 0.03)" }}
             >
-              <h2 style={{ fontSize: "clamp(32px, 5vw, 48px)", lineHeight: 1.1, marginBottom: "24px" }}>
+              <h2 style={{ font: "var(--font-display-medium)", marginBottom: "24px" }}>
                 OpenVals was built <br />to change that.
               </h2>
-              <p style={{ fontSize: "18px", color: "var(--text-muted)", lineHeight: 1.6 }}>
+              <p style={{ fontSize: "var(--font-size-body-large)", color: "var(--text-muted)", lineHeight: 1.6 }}>
                 We exist to rigorously test, break, and validate AI systems before they reach the real world.
                 Our team sits at the intersection of Cybersecurity, Data Science, and Policy.
               </p>
@@ -110,7 +110,7 @@ export default function About() {
               variants={STAGGER}
               style={{ textAlign: "center", marginBottom: "60px" }}
             >
-              <motion.h3 variants={FADE_UP} className={styles.sectionTitleHighlighted}>Our Pillars of Trust</motion.h3>
+              <motion.h2 variants={FADE_UP} className={styles.sectionTitleHighlighted} style={{ font: "var(--font-display-medium)" }}>Our Pillars of Trust</motion.h2>
               <motion.p variants={FADE_UP} style={{ margin: "0 auto", maxWidth: "600px" }}>The methodology behind the industry&apos;s most rigorous validation framework.</motion.p>
             </motion.div>
 
@@ -165,11 +165,11 @@ export default function About() {
 
                 <motion.div variants={FADE_UP} style={{ display: "flex", flexDirection: "column", gap: "24px", textAlign: "left", alignItems: "flex-start", flex: "1 1 500px", minWidth: "min(100%, 300px)" }}>
                   <div>
-                    <h2 style={{ fontSize: "clamp(32px, 5vw, 48px)", lineHeight: 1.1, marginBottom: "8px" }}>Vishwanath Akuthota</h2>
-                    <p style={{ fontSize: "20px", color: "var(--accent)", fontWeight: 500 }}>Founder</p>
+                    <h2 style={{ font: "var(--font-display-medium)", marginBottom: "8px" }}>Vishwanath Akuthota</h2>
+                    <p style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--accent)", fontWeight: 500 }}>Founder</p>
                   </div>
 
-                  <p style={{ fontSize: "18px", color: "var(--text-muted)", lineHeight: 1.6, textAlign: "left", maxWidth: "800px" }}>
+                  <p style={{ fontSize: "var(--font-size-body-large)", color: "var(--text-muted)", lineHeight: 1.6, textAlign: "left", maxWidth: "800px" }}>
                     Vishwanath Akuthota is a distinguished deep-tech entrepreneur and Al
                     architect with over 1.5 decades of experience in Artificial Intelligence,
                     Machine Learning, and Generative Al. He has been at the forefront of
@@ -179,11 +179,11 @@ export default function About() {
                     and industry standards.
                   </p>
 
-                  {/* <p style={{ fontSize: "18px", color: "var(--text-muted)", lineHeight: 1.6, textAlign: "justify", maxWidth: "800px" }}>
+                  {/* <p style={{ fontSize: "var(--font-size-body-large)", color: "var(--text-muted)", lineHeight: 1.6, textAlign: "justify", maxWidth: "800px" }}>
                     His work is characterized by a mission to develop responsible and trustworthy AI systems that align with ethical principles and industry standards.
                   </p> */}
 
-                  <blockquote style={{ fontSize: "20px", fontStyle: "italic", borderLeft: "4px solid var(--accent)", paddingLeft: "24px", margin: "16px 0", color: "var(--text-main)", textAlign: "left" }}>
+                  <blockquote style={{ fontSize: "var(--font-size-heading-medium)", fontStyle: "italic", borderLeft: "4px solid var(--accent)", paddingLeft: "24px", margin: "16px 0", color: "var(--text-main)", textAlign: "left" }}>
                     &quot;Creating valuable products requires an engineering mindset combined with the precision of a mathematician. Our mission is to build responsible, ethical, and trustworthy AI that empowers humanity.&quot;
                   </blockquote>
 
@@ -226,7 +226,7 @@ export default function About() {
             variants={STAGGER}
             className={styles.layoutShell}
           >
-            <motion.h2 variants={FADE_UP} style={{ color: "var(--primary-bg)", fontSize: "clamp(32px, 6vw, 54px)", marginBottom: "32px", lineHeight: 1.1 }}>
+            <motion.h2 variants={FADE_UP} style={{ color: "var(--primary-bg)", font: "var(--font-display-medium)", marginBottom: "32px" }}>
               Ready to ensure your AI is <br /> as trustworthy as it is smart?
             </motion.h2>
             <motion.div variants={FADE_UP}>

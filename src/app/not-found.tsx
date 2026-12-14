@@ -25,15 +25,14 @@ export default function NotFound() {
       >
         <h1
           style={{
-            fontSize: "64px",
-            fontWeight: 500,
+            font: "var(--font-display-large)",
             color: "var(--accent, #00d4ff)",
             margin: "0 0 16px",
           }}
         >
           404
         </h1>
-        <h2 style={{ fontSize: "24px", fontWeight: 500, margin: "0 0 16px" }}>
+        <h2 style={{ font: "var(--font-heading-large)", margin: "0 0 16px" }}>
           Page Not Found
         </h2>
         <p

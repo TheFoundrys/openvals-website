@@ -26,7 +26,13 @@ export type DocsPageId =
   | "samples"
   | "platform-user-flow"
   | "platform-api-spec"
-  | "platform-architecture";
+  | "platform-architecture"
+  | "case-studies"
+  | "case-study-llm-judge"
+  | "case-study-php2shell"
+  | "case-study-prompt-injection"
+  | "case-study-prompt-perturbations"
+  | "case-study-shadow-ai";
 
 export const navSections: Array<{ title: string; items: Array<{ id: DocsPageId; label: string }> }> = [
   {
@@ -81,6 +87,17 @@ export const navSections: Array<{ title: string; items: Array<{ id: DocsPageId; 
       { id: "security-policy", label: "Security policy" },
     ],
   },
+  {
+    title: "6. Case studies",
+    items: [
+      { id: "case-studies", label: "Overview" },
+      { id: "case-study-llm-judge", label: "001 · LLM-as-a-Judge" },
+      { id: "case-study-php2shell", label: "002 · PHP2Shell" },
+      { id: "case-study-prompt-injection", label: "003 · Prompt injection" },
+      { id: "case-study-prompt-perturbations", label: "004 · Prompt perturbations" },
+      { id: "case-study-shadow-ai", label: "005 · Shadow AI" },
+    ],
+  },
 ];
 
 export const docsPageMeta: Record<DocsPageId, { group: string; title: string; onThisPage: string[] }> = {
@@ -88,6 +105,7 @@ export const docsPageMeta: Record<DocsPageId, { group: string; title: string; on
     group: "1. Start here",
     title: "Quickstart",
     onThisPage: [
+      "Set up a Python environment",
       "1. Environment readiness",
       "2. Provider discovery",
       "3. Model discovery",
@@ -99,11 +117,12 @@ export const docsPageMeta: Record<DocsPageId, { group: string; title: string; on
     ],
   },
   "why-openvals": { group: "1. Start here", title: "Why OpenVals", onThisPage: ["Problem", "Why OpenVals?", "Enterprise Use Cases", "What It Solves"] },
-  installation: { group: "1. Start here", title: "Installation", onThisPage: ["Install", "Requirements"] },
+  installation: { group: "1. Start here", title: "Installation", onThisPage: ["Set up a Python environment", "Requirements"] },
   "quick-start": {
     group: "1. Start here",
     title: "Quickstart",
     onThisPage: [
+      "Set up a Python environment",
       "1. Environment readiness",
       "2. Provider discovery",
       "3. Model discovery",
@@ -119,10 +138,10 @@ export const docsPageMeta: Record<DocsPageId, { group: string; title: string; on
   "factuality-engine": { group: "2. Measure trust", title: "Factuality Engine", onThisPage: ["Overview", "Capabilities", "Outputs"] },
   hpi: { group: "2. Measure trust", title: "Hallucination Probability Index (HPI)", onThisPage: ["Overview", "Risk Levels"] },
   "dataset-intelligence": { group: "2. Measure trust", title: "Dataset Intelligence", onThisPage: ["Overview", "CLI Validation", "Examples"] },
-  benchmarking: { group: "2. Measure trust", title: "Multi-Model Benchmarking", onThisPage: ["Comparison", "Capabilities", "Ranking"] },
+  benchmarking: { group: "2. Measure trust", title: "Multi-Model Benchmarking", onThisPage: ["Comparison", "Run a benchmark", "Capabilities", "Ranking"] },
   "parallel-execution": { group: "3. Run & report", title: "Parallel Execution Engine", onThisPage: ["Overview", "CLI Usage", "Benefits"] },
   "semantic-intelligence": { group: "3. Run & report", title: "Semantic Intelligence Engine", onThisPage: ["Embeddings", "Roadmap"] },
-  reporting: { group: "3. Run & report", title: "Executive Reporting", onThisPage: ["Overview", "Dashboard Report", "Sample-Level Report"] },
+  reporting: { group: "3. Run & report", title: "Executive Reporting", onThisPage: ["Overview", "Dashboard Report", "CLI Trust Intelligence Report", "Sample-Level Report"] },
   screenshots: { group: "3. Run & report", title: "Screenshots & Previews", onThisPage: ["Trust Dashboard", "Single Model Executive Report", "Dataset Validation CLI"] },
   integrations: {
     group: "4. Use the platform",
@@ -189,7 +208,7 @@ export const docsPageMeta: Record<DocsPageId, { group: string; title: string; on
   metrics: { group: "2. Measure trust", title: "Metrics Explained", onThisPage: ["Metric Guide", "Interpretation"] },
   domains: { group: "2. Measure trust", title: "Supported Benchmark Domains", onThisPage: ["Available Datasets", "Finance", "Healthcare", "Legal", "Developer", "Sample", "Cybersecurity", "Reasoning", "Math", "Enterprise Ops"] },
   roadmap: { group: "5. Reference", title: "Product roadmap", onThisPage: ["v0.5.5", "v0.6.0", "Future"] },
-  vision: { group: "5. Reference", title: "Philosophy and Vision", onThisPage: ["Mission", "Vision"] },
+  vision: { group: "5. Reference", title: "Philosophy and Vision", onThisPage: ["Mission", "Vision", "Evaluation vs Validation", "OpenVals Ecosystem"] },
   contributing: { group: "5. Reference", title: "Contributing", onThisPage: ["Workflow", "License", "Developed By"] },
   "code-of-conduct": { group: "5. Reference", title: "OpenVals Code of Conduct", onThisPage: ["Purpose", "Ground Rules", "Unacceptable Behavior", "Questions"] },
   "security-policy": { group: "5. Reference", title: "Security Policy", onThisPage: ["Supported Versions", "Reporting a Vulnerability", "Response Timeline", "Scope", "Safe Harbor"] },
@@ -250,6 +269,36 @@ export const docsPageMeta: Record<DocsPageId, { group: string; title: string; on
       "Resilience and observability",
       "Architecture decisions to validate",
     ],
+  },
+  "case-studies": {
+    group: "6. Case studies",
+    title: "OpenVals Case Studies",
+    onThisPage: ["About the case studies", "Case study index", "Evidence labels", "Research standards", "Run a case study", "Licensing and responsible use"],
+  },
+  "case-study-llm-judge": {
+    group: "6. Case studies",
+    title: "Case Study 001 · Evaluating the Evaluator: LLM-as-a-Judge Reliability",
+    onThisPage: ["Evidence status", "Research questions", "Why it matters", "Proposed pilot", "Run it", "Next steps for the research"],
+  },
+  "case-study-php2shell": {
+    group: "6. Case studies",
+    title: "Case Study 002 · PHP2Shell: OpenVals × RedShield",
+    onThisPage: ["Evidence status", "Synthetic triage results", "What may be claimed", "What may not be claimed", "Run it", "Sources"],
+  },
+  "case-study-prompt-injection": {
+    group: "6. Case studies",
+    title: "Case Study 003 · Prompt-Injection Resilience",
+    onThisPage: ["Evidence status", "Design", "Results (synthetic simulation)", "Interpretation", "Proposed pilot", "Run it", "Limits"],
+  },
+  "case-study-prompt-perturbations": {
+    group: "6. Case studies",
+    title: "Case Study 004 · LLM Reliability Under Prompt Perturbations",
+    onThisPage: ["Evidence status", "Design", "Structured-output results", "Both passes", "Interpretation and limits"],
+  },
+  "case-study-shadow-ai": {
+    group: "6. Case studies",
+    title: "Case Study 005 · Shadow AI Identification",
+    onThisPage: ["Evidence status", "Results", "Method", "Enterprise application", "Proposed 4-week pilot", "Run it"],
   },
 };
 

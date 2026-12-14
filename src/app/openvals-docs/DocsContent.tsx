@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ExternalLink, ArrowRight } from "lucide-react";
+import { CopyPageButton, DOCS_LAYOUT_CSS, DocsPager, DocsToc, sectionLabel, useActiveHeading, useSidebarActiveInView } from "@/components/DocsLayout";
 import Link from "next/link";
 import CopyableCodeBlock from "./CopyableCodeBlock";
 import {
@@ -101,13 +102,17 @@ const roadmapV050Infrastructure = [
 ];
 
 const roadmapV060 = [
-  "openvals system",
-  "GPU + OS diagnostics",
-  "Provider registry",
-  "openvals providers",
-  "OpenAI / Anthropic / Gemini skeleton adapters",
-  "Provider-aware model catalog",
-  "Auto-pull completion for Ollama",
+  "Unified model provider architecture",
+  "Ollama, OpenAI, Anthropic and Google Gemini providers",
+  "Central provider registry and model factory",
+  "Provider-aware model identifiers",
+  "Provider credential validation",
+  "Multi-provider benchmark orchestration",
+  "Safer sequential and parallel execution",
+  "Evaluation validity and execution status",
+  "No DRS for failed or incomplete evaluations",
+  "Safeguards against misleading rankings and recommendations",
+  "Python 3.10+",
 ];
 
 const roadmapFuture = [
@@ -202,6 +207,7 @@ function CodeBlock({ children }: { children: string }) {
 function DocsCallout({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <aside
+      className="docsCallout"
       style={{
         margin: "18px 0 22px",
         padding: "16px 18px",
@@ -211,11 +217,58 @@ function DocsCallout({ title, children }: { title: string; children: React.React
         background: "var(--docs-code-bg)",
       }}
     >
-      <div style={{ fontWeight: 600, color: "var(--docs-heading)", fontSize: "15px", marginBottom: "8px" }}>
+      <div className="docsCalloutTitle" style={{ font: "var(--font-heading-xsmall)", color: "var(--docs-heading)", marginBottom: "8px" }}>
         {title}
       </div>
-      <div style={{ color: "var(--docs-muted)", fontSize: "15px", lineHeight: 1.65 }}>{children}</div>
+      <div style={{ font: "var(--font-body)", color: "var(--docs-muted)" }}>{children}</div>
     </aside>
+  );
+}
+
+/** Python version, virtual environment, install and check: shared by Quickstart and Installation */
+function PythonEnvironmentSteps() {
+  return (
+    <>
+      <H2>Set up a Python environment</H2>
+      <Paragraph>
+        Install OpenVals inside its own virtual environment. This keeps OpenVals and its dependencies
+        (such as sentence-transformers) separate from your system Python and from other projects.
+      </Paragraph>
+      <Paragraph>Check your Python version first. Use Python 3.10 or newer:</Paragraph>
+      <CodeBlock>{`python3 --version`}</CodeBlock>
+
+      <Paragraph>Create and activate a virtual environment in your project folder.</Paragraph>
+      <Paragraph>
+        <strong>macOS / Linux</strong>
+      </Paragraph>
+      <CodeBlock>{`python3 -m venv .venv
+source .venv/bin/activate`}</CodeBlock>
+      <Paragraph>
+        <strong>Windows (PowerShell)</strong>
+      </Paragraph>
+      <CodeBlock>{`py -m venv .venv
+.venv\\Scripts\\Activate.ps1`}</CodeBlock>
+
+      <Paragraph>With the environment active, upgrade pip and install OpenVals:</Paragraph>
+      <CodeBlock>{`python -m pip install --upgrade pip
+pip install openvals`}</CodeBlock>
+      <Paragraph>Check that the CLI is installed:</Paragraph>
+      <CodeBlock>{`openvals version`}</CodeBlock>
+
+      <DocsCallout title="Using uv instead">
+        <code>uv venv</code> creates the environment; activate it the same way, then run{" "}
+        <code>uv pip install openvals</code>.
+      </DocsCallout>
+      <DocsCallout title="Each new terminal">
+        Activate the environment again (<code>source .venv/bin/activate</code>, or{" "}
+        <code>{".venv\\Scripts\\Activate.ps1"}</code> on Windows) before running <code>openvals</code>. Run{" "}
+        <code>deactivate</code> to leave it.
+      </DocsCallout>
+      <DocsCallout title="Python version">
+        The release on PyPI (v0.5.5) supports Python 3.8 and newer. The next release, v0.6.0, needs
+        Python 3.10 or newer, so start with 3.10+ to avoid recreating the environment later.
+      </DocsCallout>
+    </>
   );
 }
 
@@ -235,25 +288,15 @@ function QuickstartPage() {
   return (
     <>
       <Paragraph>
-        Install OpenVals, then run the recommended CLI journey: check readiness, discover providers and
-        models, analyze the use case, recommend a model, and finish with a TRI + DRS trust verdict.
+        Set up a Python environment, install OpenVals into it, then run the recommended CLI journey:
+        check readiness, discover providers and models, analyze the use case, recommend a model, and
+        finish with a TRI + DRS trust verdict.
       </Paragraph>
 
-      <div
-        style={{
-          margin: "8px 0 8px",
-          color: "var(--docs-heading)",
-          fontWeight: 600,
-          fontSize: "16px",
-        }}
-      >
-        Up and running
-      </div>
-      <CodeBlock>{`pip install openvals
-uv pip install openvals`}</CodeBlock>
+      <PythonEnvironmentSteps />
       <Paragraph>
-        When the install finishes, run the steps below in order. Use the same problem description for
-        recommendation and trust-advisor.
+        When the install finishes, run the steps below in order, in the same activated environment.
+        Use the same problem description for recommendation and trust-advisor.
       </Paragraph>
 
       <H2>1. Environment readiness</H2>
@@ -329,12 +372,12 @@ uv pip install openvals`}</CodeBlock>
               borderBottom: idx === flow.length - 1 ? "none" : "1px solid var(--docs-border-soft)",
             }}
           >
-            <div style={{ color: "var(--docs-heading)", fontWeight: 600, fontSize: "15px" }}>
+            <div style={{ color: "var(--docs-heading)", fontWeight: 600, fontSize: "var(--font-size-body-large)" }}>
               {row.stage}
             </div>
             <code
               style={{
-                fontSize: "13px",
+                fontSize: "var(--font-size-body-medium)",
                 color: "var(--docs-muted)",
                 background: "var(--docs-code-bg)",
                 border: "1px solid var(--docs-border-soft)",
@@ -380,7 +423,7 @@ function Terminal({ children }: { children: React.ReactNode }) {
       overflow: "hidden",
       margin: "24px 0",
       fontFamily: "var(--font-mono)",
-      fontSize: "14px",
+      fontSize: "var(--font-size-body-medium)",
       lineHeight: "1.6",
       boxShadow: "0 10px 30px rgba(0, 0, 0, 0.15)"
     }}>
@@ -400,7 +443,7 @@ function Terminal({ children }: { children: React.ReactNode }) {
         </div>
         <div style={{
           color: "#8b949e",
-          fontSize: "11px",
+          fontSize: "var(--font-size-body-small)",
           fontWeight: 500,
           marginLeft: "auto",
           marginRight: "auto",
@@ -440,7 +483,7 @@ function DatasetValidationTerminal() {
       </div>
       
       <div style={{ color: "#30363d", margin: "8px 0", letterSpacing: "-1px" }}>===================================</div>
-      <div style={{ color: "#f0f6fc", fontWeight: 500, fontSize: "15px" }}>OpenVals Dataset Validation</div>
+      <div style={{ color: "#f0f6fc", fontWeight: 500, fontSize: "var(--font-size-body-large)" }}>OpenVals Dataset Validation</div>
       <div style={{ color: "#30363d", margin: "8px 0", letterSpacing: "-1px" }}>===================================</div>
       
       <div style={{ color: "#f0f6fc", marginTop: "12px" }}>
@@ -450,12 +493,12 @@ function DatasetValidationTerminal() {
         Samples: 10
       </div>
 
-      <div style={{ color: "#8b949e", fontWeight: 500, marginTop: "16px", textTransform: "uppercase", fontSize: "12px", letterSpacing: "0.5px" }}>Schema Validation</div>
+      <div style={{ color: "#8b949e", fontWeight: 500, marginTop: "16px", textTransform: "uppercase", fontSize: "var(--font-size-body-small)", letterSpacing: "0.5px" }}>Schema Validation</div>
       <div style={{ color: "#34d399", fontWeight: 500, display: "flex", alignItems: "center", gap: "6px" }}>
         <span>✓</span> <span>Passed</span>
       </div>
 
-      <div style={{ color: "#8b949e", fontWeight: 500, marginTop: "16px", textTransform: "uppercase", fontSize: "12px", letterSpacing: "0.5px" }}>Quality Validation</div>
+      <div style={{ color: "#8b949e", fontWeight: 500, marginTop: "16px", textTransform: "uppercase", fontSize: "var(--font-size-body-small)", letterSpacing: "0.5px" }}>Quality Validation</div>
       <div style={{ display: "grid", gridTemplateColumns: "180px auto", gap: "4px 8px", color: "#f0f6fc", marginTop: "4px" }}>
         <span style={{ color: "#8b949e" }}>Empty Prompts</span><span>: 0</span>
         <span style={{ color: "#8b949e" }}>Empty Outputs</span><span>: 0</span>
@@ -466,7 +509,7 @@ function DatasetValidationTerminal() {
 
       <div style={{ color: "#f0f6fc", marginTop: "20px", display: "flex", alignItems: "baseline", gap: "8px" }}>
         <span>Dataset Health Score:</span>
-        <span style={{ color: "#34d399", fontWeight: 500, fontSize: "16px" }}>100</span>
+        <span style={{ color: "#34d399", fontWeight: 500, fontSize: "var(--font-size-body-large)" }}>100</span>
       </div>
       <div style={{ color: "#f0f6fc" }}>
         Health Status       : <span style={{ color: "#34d399", fontWeight: 500 }}>Healthy</span>
@@ -478,12 +521,12 @@ function DatasetValidationTerminal() {
 
 function ScoreFormula({ label = "Score" }: { label?: string }) {
   return (
-    <div style={{ marginTop: "18px", display: "inline-flex", alignItems: "center", gap: "8px", color: "var(--docs-heading)", fontFamily: "var(--font-sans)", fontStyle: "italic", fontWeight: 500, fontSize: "18px" }}>
+    <div style={{ marginTop: "18px", display: "inline-flex", alignItems: "center", gap: "8px", color: "var(--docs-heading)", fontFamily: "var(--font-sans)", fontStyle: "italic", fontWeight: 500, fontSize: "var(--font-size-heading-medium)" }}>
       <span>{label} =</span>
-      <span style={{ position: "relative", display: "inline-grid", placeItems: "center", width: "42px", height: "72px", fontStyle: "normal", fontSize: "40px", lineHeight: 1 }}>
-        <span style={{ position: "absolute", top: "0", fontSize: "12px", fontStyle: "italic", fontFamily: "var(--font-sans)", fontWeight: 500 }}>n</span>
+      <span style={{ position: "relative", display: "inline-grid", placeItems: "center", width: "42px", height: "72px", fontStyle: "normal", fontSize: "var(--font-size-heading-xxlarge)", lineHeight: 1 }}>
+        <span style={{ position: "absolute", top: "0", fontSize: "var(--font-size-body-small)", fontStyle: "italic", fontFamily: "var(--font-sans)", fontWeight: 500 }}>n</span>
         <span style={{ transform: "scaleX(0.72)", transformOrigin: "center", fontWeight: 300, marginTop: "2px" }}>&sum;</span>
-        <span style={{ position: "absolute", bottom: "-3px", fontSize: "13px", lineHeight: 1, fontStyle: "italic", fontFamily: "var(--font-sans)", fontWeight: 500, whiteSpace: "nowrap" }}>i = 1</span>
+        <span style={{ position: "absolute", bottom: "-3px", fontSize: "var(--font-size-body-medium)", lineHeight: 1, fontStyle: "italic", fontFamily: "var(--font-sans)", fontWeight: 500, whiteSpace: "nowrap" }}>i = 1</span>
       </span>
       <span>
         (w<sub>i</sub> x m<sub>i</sub>)
@@ -499,7 +542,7 @@ function H2({ children }: { children: string }) {
       id={anchor(children)}
       style={{
         fontFamily: "var(--font-sans)",
-        fontSize: "28px",
+        fontSize: "var(--font-size-heading-xlarge)",
         fontWeight: 500,
         lineHeight: 1.2,
         letterSpacing: "-0.02em",
@@ -520,7 +563,7 @@ function Paragraph({ children }: { children: React.ReactNode }) {
       style={{
         fontFamily: "var(--font-sans)",
         color: "var(--docs-muted)",
-        fontSize: "17px",
+        fontSize: "var(--font-size-body-large)",
         fontWeight: 400,
         lineHeight: 1.75,
         margin: "0 0 18px",
@@ -548,7 +591,7 @@ function BulletList({ items }: { items: string[] }) {
       style={{
         fontFamily: "var(--font-sans)",
         color: "var(--docs-muted)",
-        fontSize: "17px",
+        fontSize: "var(--font-size-body-large)",
         fontWeight: 400,
         lineHeight: 1.75,
         margin: "0 0 22px",
@@ -577,7 +620,7 @@ function PillGrid({ items }: { items: string[] }) {
 function DocsTable({ headers, rows }: { headers: string[]; rows: React.ReactNode[][] }) {
   return (
     <div className="docsTableWrap" style={{ overflowX: "auto", WebkitOverflowScrolling: "touch", border: "1px solid var(--docs-border)", borderRadius: "14px", margin: "20px 0 22px" }}>
-      <div style={{ fontSize: "12px", color: "var(--docs-muted)", margin: "0 0 8px", padding: "0 2px" }} className="docsTableScrollHint">
+      <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-muted)", margin: "0 0 8px", padding: "0 2px" }} className="docsTableScrollHint">
         Scroll horizontally to see all columns
       </div>
       <table style={{ width: "100%", borderCollapse: "collapse", minWidth: "min(100%, 480px)" }}>
@@ -636,15 +679,15 @@ const Sparkline = ({ points, color }: { points: string; color: string }) => (
 const GroupedBarChart = ({ title, maxVal, data, unit = "" }: { title: string; maxVal: number; data: Array<{ label: string; val: number; color: string }>; unit?: string }) => {
   return (
     <div style={{ flex: 1, minWidth: "130px", border: "1px solid var(--docs-border-soft)", borderRadius: "10px", padding: "12px 14px", background: "var(--docs-card)" }}>
-      <div style={{ fontSize: "11px", fontWeight: 500, color: "var(--docs-heading)", marginBottom: "14px", textAlign: "center" }}>{title}</div>
+      <div style={{ fontSize: "var(--font-size-body-small)", fontWeight: 500, color: "var(--docs-heading)", marginBottom: "14px", textAlign: "center" }}>{title}</div>
       <div style={{ display: "flex", justifyContent: "space-around", alignItems: "flex-end", height: "100px", paddingBottom: "4px" }}>
         {data.map((item, idx) => {
           const heightPct = Math.min((item.val / maxVal) * 100, 100);
           return (
             <div key={idx} style={{ display: "flex", flexDirection: "column", alignItems: "center", height: "100%", justifyContent: "flex-end", width: "24px" }}>
-              <span style={{ fontSize: "9px", fontWeight: 500, color: "var(--docs-heading)", marginBottom: "4px" }}>{item.val}{unit}</span>
+              <span style={{ fontSize: "var(--font-size-body-small)", fontWeight: 500, color: "var(--docs-heading)", marginBottom: "4px" }}>{item.val}{unit}</span>
               <div style={{ width: "100%", height: `${heightPct}%`, backgroundColor: item.color, borderRadius: "3px 3px 0 0" }}></div>
-              <span style={{ fontSize: "9px", color: "var(--docs-muted)", marginTop: "6px", fontWeight: 500 }}>{item.label}</span>
+              <span style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-muted)", marginTop: "6px", fontWeight: 500 }}>{item.label}</span>
             </div>
           );
         })}
@@ -762,13 +805,13 @@ const ScreenshotsPage = () => {
                 alignItems: "center",
                 justifyContent: "center",
                 fontWeight: "500",
-                fontSize: "14px",
+                fontSize: "var(--font-size-body-medium)",
                 color: "#fff"
               }}>O</div>
-              <span style={{ fontSize: "22px", fontWeight: 500, letterSpacing: "-0.5px" }}>OpenVals</span>
+              <span style={{ fontSize: "var(--font-size-heading-medium)", fontWeight: 500, letterSpacing: "-0.5px" }}>OpenVals</span>
               <span style={{
                 background: "rgba(255,255,255,0.08)",
-                fontSize: "12px",
+                fontSize: "var(--font-size-body-small)",
                 padding: "2px 8px",
                 borderRadius: "4px",
                 color: "#93c5fd",
@@ -776,7 +819,7 @@ const ScreenshotsPage = () => {
                 marginLeft: "8px"
               }}>AI Trust Intelligence Report</span>
             </div>
-            <div style={{ fontSize: "13px", color: "#93c5fd", opacity: 0.9 }}>
+            <div style={{ fontSize: "var(--font-size-body-medium)", color: "#93c5fd", opacity: 0.9 }}>
               Comprehensive evaluation of AI models across trust, performance, and operational dimensions
             </div>
             
@@ -792,7 +835,7 @@ const ScreenshotsPage = () => {
                   border: "1px solid rgba(255,255,255,0.1)",
                   borderRadius: "6px",
                   padding: "6px 12px",
-                  fontSize: "11px",
+                  fontSize: "var(--font-size-body-small)",
                   color: "#cbd5e1",
                   display: "flex",
                   gap: "6px"
@@ -815,16 +858,16 @@ const ScreenshotsPage = () => {
             alignItems: "center"
           }}>
             <div>
-              <div style={{ fontSize: "10px", fontWeight: 500, color: "#10b981", letterSpacing: "1px", textTransform: "uppercase" }}>Recommended Model</div>
-              <div style={{ fontSize: "20px", fontWeight: 500, color: "#ffffff", margin: "4px 0 6px" }}>Llama3</div>
-              <div style={{ display: "inline-block", background: "#10b981", color: "#064e3b", fontSize: "11px", fontWeight: 500, padding: "2px 8px", borderRadius: "4px" }}>Enterprise Ready</div>
-              <div style={{ fontSize: "11px", color: "#93c5fd", marginTop: "6px", display: "flex", alignItems: "center", gap: "4px" }}>
+              <div style={{ fontSize: "var(--font-size-body-small)", fontWeight: 500, color: "#10b981", letterSpacing: "1px", textTransform: "uppercase" }}>Recommended Model</div>
+              <div style={{ fontSize: "var(--font-size-heading-medium)", fontWeight: 500, color: "#ffffff", margin: "4px 0 6px" }}>Llama3</div>
+              <div style={{ display: "inline-block", background: "#10b981", color: "#064e3b", fontSize: "var(--font-size-body-small)", fontWeight: 500, padding: "2px 8px", borderRadius: "4px" }}>Enterprise Ready</div>
+              <div style={{ fontSize: "var(--font-size-body-small)", color: "#93c5fd", marginTop: "6px", display: "flex", alignItems: "center", gap: "4px" }}>
                 <span style={{ color: "#10b981" }}>✓</span> High Trust
               </div>
             </div>
             <div style={{ textAlign: "right", borderLeft: "1px solid rgba(255,255,255,0.1)", paddingLeft: "16px" }}>
-              <div style={{ fontSize: "10px", color: "#93c5fd", textTransform: "uppercase" }}>DRS Score</div>
-              <div style={{ fontSize: "36px", fontWeight: 500, color: "#10b981" }}>0.89</div>
+              <div style={{ fontSize: "var(--font-size-body-small)", color: "#93c5fd", textTransform: "uppercase" }}>DRS Score</div>
+              <div style={{ fontSize: "var(--font-size-heading-xxlarge)", fontWeight: 500, color: "#10b981" }}>0.89</div>
             </div>
           </div>
         </div>
@@ -853,10 +896,10 @@ const ScreenshotsPage = () => {
               alignItems: "center"
             }}>
               <div>
-                <div style={{ fontSize: "12px", color: "var(--docs-muted)", fontWeight: 500 }}>{cat.label}</div>
-                <div style={{ fontSize: "20px", fontWeight: 500, color: "var(--docs-heading)", marginTop: "6px", display: "flex", alignItems: "baseline", gap: "6px" }}>
+                <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-muted)", fontWeight: 500 }}>{cat.label}</div>
+                <div style={{ fontSize: "var(--font-size-heading-medium)", fontWeight: 500, color: "var(--docs-heading)", marginTop: "6px", display: "flex", alignItems: "baseline", gap: "6px" }}>
                   {cat.score}
-                  <span style={{ fontSize: "11px", color: cat.color, fontWeight: 500 }}>{cat.rating}</span>
+                  <span style={{ fontSize: "var(--font-size-body-small)", color: cat.color, fontWeight: 500 }}>{cat.rating}</span>
                 </div>
               </div>
               <Sparkline points={cat.points} color={cat.color} />
@@ -877,7 +920,7 @@ const ScreenshotsPage = () => {
             borderRadius: "12px",
             padding: "20px"
           }}>
-            <h4 style={{ margin: "0 0 16px", color: "var(--docs-heading)", fontSize: "13px", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
+            <h4 style={{ margin: "0 0 16px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
               TRUST INTELLIGENCE DASHBOARD
             </h4>
             <RadarChart />
@@ -887,7 +930,7 @@ const ScreenshotsPage = () => {
               border: "1px solid rgba(22, 163, 74, 0.2)",
               borderRadius: "8px",
               padding: "10px 12px",
-              fontSize: "12px",
+              fontSize: "var(--font-size-body-small)",
               color: "#16a34a",
               fontWeight: 500,
               marginTop: "16px",
@@ -897,7 +940,7 @@ const ScreenshotsPage = () => {
             </div>
 
             <div style={{ marginTop: "18px" }}>
-              <div style={{ fontSize: "11px", color: "var(--docs-muted)", fontWeight: 500, textTransform: "uppercase", marginBottom: "10px" }}>Key Takeaways</div>
+              <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-muted)", fontWeight: 500, textTransform: "uppercase", marginBottom: "10px" }}>Key Takeaways</div>
               <div style={{ display: "grid", gap: "6px" }}>
                 {[
                   "Excellent factual accuracy and safety alignment",
@@ -905,7 +948,7 @@ const ScreenshotsPage = () => {
                   "Consistent and reliable performance",
                   "Well-suited for enterprise-grade deployments"
                 ].map((takeaway, ti) => (
-                  <div key={ti} style={{ fontSize: "12px", color: "var(--docs-text)", display: "flex", gap: "8px" }}>
+                  <div key={ti} style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-text)", display: "flex", gap: "8px" }}>
                     <span style={{ color: "#16a34a" }}>✓</span> {takeaway}
                   </div>
                 ))}
@@ -919,11 +962,11 @@ const ScreenshotsPage = () => {
             borderRadius: "12px",
             padding: "20px"
           }}>
-            <h4 style={{ margin: "0 0 16px", color: "var(--docs-heading)", fontSize: "13px", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
+            <h4 style={{ margin: "0 0 16px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
               VISUAL INTELLIGENCE
             </h4>
             
-            <div style={{ display: "flex", gap: "12px", justifyContent: "center", marginBottom: "16px", fontSize: "11px" }}>
+            <div style={{ display: "flex", gap: "12px", justifyContent: "center", marginBottom: "16px", fontSize: "var(--font-size-body-small)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
                 <div style={{ width: "8px", height: "8px", background: "#3b82f6", borderRadius: "2px" }} /> <span style={{ color: "var(--docs-muted)" }}>Llama3</span>
               </div>
@@ -980,7 +1023,7 @@ const ScreenshotsPage = () => {
               border: "1px solid rgba(59, 130, 246, 0.2)",
               borderRadius: "8px",
               padding: "10px 12px",
-              fontSize: "12px",
+              fontSize: "var(--font-size-body-small)",
               color: "#3b82f6",
               fontWeight: 500,
               marginTop: "16px",
@@ -998,11 +1041,11 @@ const ScreenshotsPage = () => {
               padding: "20px",
               flex: 1
             }}>
-              <h4 style={{ margin: "0 0 14px", color: "var(--docs-heading)", fontSize: "13px", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
+              <h4 style={{ margin: "0 0 14px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
                 DEPLOYMENT READINESS
               </h4>
               
-              <div style={{ fontSize: "14px", fontWeight: 500, color: "#16a34a", marginBottom: "16px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <div style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "#16a34a", marginBottom: "16px", display: "flex", alignItems: "center", gap: "6px" }}>
                 <span style={{ display: "inline-block", width: "8px", height: "8px", background: "#16a34a", borderRadius: "50%" }} /> Ready for Production
               </div>
 
@@ -1016,8 +1059,8 @@ const ScreenshotsPage = () => {
                 ].map((item, idx) => (
                   <div key={idx} style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div>
-                      <div style={{ fontSize: "12px", color: "var(--docs-text)", fontWeight: 500 }}>{item.label}</div>
-                      <div style={{ fontSize: "11px", color: "var(--docs-muted)" }}>{item.desc}</div>
+                      <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-text)", fontWeight: 500 }}>{item.label}</div>
+                      <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-muted)" }}>{item.desc}</div>
                     </div>
                     <span style={{ color: "#16a34a", fontWeight: "500" }}>✓</span>
                   </div>
@@ -1031,7 +1074,7 @@ const ScreenshotsPage = () => {
               borderRadius: "12px",
               padding: "20px"
             }}>
-              <h4 style={{ margin: "0 0 14px", color: "var(--docs-heading)", fontSize: "13px", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
+              <h4 style={{ margin: "0 0 14px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
                 RISK OVERVIEW
               </h4>
               <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
@@ -1043,8 +1086,8 @@ const ScreenshotsPage = () => {
                     <circle cx="50" cy="50" r="40" fill="transparent" stroke="#dc2626" strokeWidth="10" strokeDasharray="17.6 251.3" strokeDashoffset="-233.8" strokeLinecap="round" />
                   </svg>
                   <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-                    <span style={{ fontSize: "13px", fontWeight: 500, color: "#16a34a" }}>Low</span>
-                    <span style={{ fontSize: "10px", fontWeight: 500, color: "var(--docs-muted)" }}>Risk</span>
+                    <span style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "#16a34a" }}>Low</span>
+                    <span style={{ fontSize: "var(--font-size-body-small)", fontWeight: 500, color: "var(--docs-muted)" }}>Risk</span>
                   </div>
                 </div>
 
@@ -1054,7 +1097,7 @@ const ScreenshotsPage = () => {
                     { label: "Medium Risk", pct: "21%", color: "#d97706" },
                     { label: "High Risk", pct: "7%", color: "#dc2626" }
                   ].map((risk, i) => (
-                    <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "12px" }}>
+                    <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "var(--font-size-body-small)" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                         <div style={{ width: "8px", height: "8px", background: risk.color, borderRadius: "50%" }} />
                         <span style={{ color: "var(--docs-text)", fontWeight: 500 }}>{risk.label}</span>
@@ -1069,7 +1112,7 @@ const ScreenshotsPage = () => {
                 border: "1px solid rgba(22, 163, 74, 0.2)",
                 borderRadius: "8px",
                 padding: "8px 10px",
-                fontSize: "11px",
+                fontSize: "var(--font-size-body-small)",
                 color: "#16a34a",
                 fontWeight: 500,
                 marginTop: "14px"
@@ -1095,11 +1138,11 @@ const ScreenshotsPage = () => {
             padding: "20px",
             overflowX: "auto"
           }}>
-            <h4 style={{ margin: "0 0 14px", color: "var(--docs-heading)", fontSize: "13px", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
+            <h4 style={{ margin: "0 0 14px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
               MODEL LEADERBOARD
             </h4>
             
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "12px", textAlign: "left", minWidth: "480px" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "var(--font-size-body-small)", textAlign: "left", minWidth: "480px" }}>
               <thead>
                 <tr style={{ color: "var(--docs-muted)", borderBottom: "1px solid var(--docs-border)" }}>
                   <th style={{ padding: "10px 4px" }}>Rank</th>
@@ -1148,7 +1191,7 @@ const ScreenshotsPage = () => {
             display: "flex",
             flexDirection: "column"
           }}>
-            <h4 style={{ margin: "0 0 14px", color: "var(--docs-heading)", fontSize: "13px", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
+            <h4 style={{ margin: "0 0 14px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, borderBottom: "1px solid var(--docs-border-soft)", paddingBottom: "10px", letterSpacing: "0.5px" }}>
               AI ADVISOR RECOMMENDATION
             </h4>
             
@@ -1162,15 +1205,15 @@ const ScreenshotsPage = () => {
                 alignItems: "center",
                 justifyContent: "center",
                 color: "#10b981",
-                fontSize: "14px"
+                fontSize: "var(--font-size-body-medium)"
               }}>★</div>
               <div>
-                <div style={{ fontSize: "11px", color: "var(--docs-muted)", fontWeight: 500 }}>Recommended Model</div>
-                <div style={{ fontSize: "15px", fontWeight: 500, color: "var(--docs-heading)" }}>Llama3</div>
+                <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-muted)", fontWeight: 500 }}>Recommended Model</div>
+                <div style={{ fontSize: "var(--font-size-body-large)", fontWeight: 500, color: "var(--docs-heading)" }}>Llama3</div>
               </div>
             </div>
 
-            <div style={{ flex: 1, display: "grid", gap: "12px", fontSize: "12px" }}>
+            <div style={{ flex: 1, display: "grid", gap: "12px", fontSize: "var(--font-size-body-small)" }}>
               <div>
                 <strong style={{ color: "var(--docs-heading)", display: "block", marginBottom: "4px" }}>Why Recommended:</strong>
                 <span style={{ color: "var(--docs-text)" }}>Best overall balance of trust, performance, and efficiency. Highest DRS score with lowest hallucination and latency.</span>
@@ -1189,8 +1232,8 @@ const ScreenshotsPage = () => {
               borderTop: "1px solid var(--docs-border-soft)",
               paddingTop: "14px"
             }}>
-              <span style={{ fontSize: "12px", color: "var(--docs-muted)" }}>Confidence: <strong style={{ color: "#10b981" }}>92%</strong></span>
-              <span style={{ fontSize: "11px", background: "rgba(16,185,129,0.1)", color: "#10b981", fontWeight: 500, padding: "2px 8px", borderRadius: "4px" }}>Enterprise Confidence</span>
+              <span style={{ fontSize: "var(--font-size-body-small)", color: "var(--docs-muted)" }}>Confidence: <strong style={{ color: "#10b981" }}>92%</strong></span>
+              <span style={{ fontSize: "var(--font-size-body-small)", background: "rgba(16,185,129,0.1)", color: "#10b981", fontWeight: 500, padding: "2px 8px", borderRadius: "4px" }}>Enterprise Confidence</span>
             </div>
           </div>
         </div>
@@ -1202,7 +1245,7 @@ const ScreenshotsPage = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          fontSize: "11px",
+          fontSize: "var(--font-size-body-small)",
           color: "var(--docs-muted)"
         }}>
           <div>Built with <strong>OpenVals</strong> &bull; AI Trust & Validation Framework</div>
@@ -1231,10 +1274,10 @@ const ScreenshotsPage = () => {
           borderBottom: "1px solid #1e293b"
         }}>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
-            <span style={{ fontSize: "12px", background: "rgba(255,255,255,0.08)", padding: "2px 8px", borderRadius: "4px", color: "#93c5fd", textTransform: "uppercase", fontWeight: 500, letterSpacing: "0.5px" }}>OpenVals</span>
+            <span style={{ fontSize: "var(--font-size-body-small)", background: "rgba(255,255,255,0.08)", padding: "2px 8px", borderRadius: "4px", color: "#93c5fd", textTransform: "uppercase", fontWeight: 500, letterSpacing: "0.5px" }}>OpenVals</span>
           </div>
-          <h3 style={{ fontSize: "24px", fontWeight: 500, margin: "0 0 8px", color: "#ffffff" }}>AI Trust Intelligence Report</h3>
-          <div style={{ fontSize: "13px", color: "#94a3b8", marginBottom: "20px" }}>
+          <h3 style={{ fontSize: "var(--font-size-heading-large)", fontWeight: 500, margin: "0 0 8px", color: "#ffffff" }}>AI Trust Intelligence Report</h3>
+          <div style={{ fontSize: "var(--font-size-body-medium)", color: "#94a3b8", marginBottom: "20px" }}>
             Comprehensive evaluation of AI models across trust, performance, factuality, hallucination, and operational readiness.
           </div>
 
@@ -1245,7 +1288,7 @@ const ScreenshotsPage = () => {
               { label: "Configuration", val: "Default" },
               { label: "Generated", val: "2026-06-16 14:24:21" }
             ].map((p, idx) => (
-              <div key={idx} style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", padding: "6px 12px", fontSize: "11px" }}>
+              <div key={idx} style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", padding: "6px 12px", fontSize: "var(--font-size-body-small)" }}>
                 <span style={{ color: "#64748b" }}>{p.label}:</span> <strong style={{ color: "#cbd5e1" }}>{p.val}</strong>
               </div>
             ))}
@@ -1260,25 +1303,25 @@ const ScreenshotsPage = () => {
             padding: "24px",
             position: "relative"
           }}>
-            <div style={{ fontSize: "11px", color: "#94a3b8", textTransform: "uppercase", fontWeight: 500, letterSpacing: "1px" }}>Recommended Model</div>
-            <div style={{ fontSize: "20px", fontWeight: 500, color: "#ffffff", margin: "6px 0 20px" }}>lfm2.5-thinking:1.2b</div>
+            <div style={{ fontSize: "var(--font-size-body-small)", color: "#94a3b8", textTransform: "uppercase", fontWeight: 500, letterSpacing: "1px" }}>Recommended Model</div>
+            <div style={{ fontSize: "var(--font-size-heading-medium)", fontWeight: 500, color: "#ffffff", margin: "6px 0 20px" }}>lfm2.5-thinking:1.2b</div>
             
             <div style={{ borderTop: "1px solid #1e293b", paddingTop: "20px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "20px" }}>
               <div>
-                <div style={{ fontSize: "11px", color: "#94a3b8", textTransform: "uppercase", fontWeight: 500 }}>DRS Score</div>
-                <div style={{ fontSize: "40px", fontWeight: 500, color: "#f59e0b", marginTop: "4px" }}>0.576</div>
+                <div style={{ fontSize: "var(--font-size-body-small)", color: "#94a3b8", textTransform: "uppercase", fontWeight: 500 }}>DRS Score</div>
+                <div style={{ fontSize: "var(--font-size-heading-xxlarge)", fontWeight: 500, color: "#f59e0b", marginTop: "4px" }}>0.576</div>
               </div>
               <div style={{ display: "flex", gap: "24px" }}>
                 <div>
-                  <div style={{ fontSize: "11px", color: "#64748b", textTransform: "uppercase" }}>Status</div>
+                  <div style={{ fontSize: "var(--font-size-body-small)", color: "#64748b", textTransform: "uppercase" }}>Status</div>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "6px" }}>
                     <div style={{ width: "8px", height: "8px", background: "#f59e0b", borderRadius: "50%" }} />
-                    <span style={{ fontSize: "13px", fontWeight: 500, color: "#f59e0b" }}>Experimental</span>
+                    <span style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "#f59e0b" }}>Experimental</span>
                   </div>
                 </div>
                 <div>
-                  <div style={{ fontSize: "11px", color: "#64748b", textTransform: "uppercase" }}>Confidence</div>
-                  <div style={{ fontSize: "14px", fontWeight: 500, color: "#cbd5e1", marginTop: "6px" }}>0.396</div>
+                  <div style={{ fontSize: "var(--font-size-body-small)", color: "#64748b", textTransform: "uppercase" }}>Confidence</div>
+                  <div style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "#cbd5e1", marginTop: "6px" }}>0.396</div>
                 </div>
               </div>
             </div>
@@ -1302,10 +1345,10 @@ const ScreenshotsPage = () => {
                 color: "#1e293b"
               }}>
                 <div>
-                  <div style={{ fontSize: "10px", color: "#64748b", fontWeight: 500, textTransform: "uppercase", letterSpacing: "1px" }}>{item.label}</div>
-                  <div style={{ fontSize: "12px", color: "#64748b", marginTop: "4px" }}>{item.desc}</div>
+                  <div style={{ fontSize: "var(--font-size-body-small)", color: "#64748b", fontWeight: 500, textTransform: "uppercase", letterSpacing: "1px" }}>{item.label}</div>
+                  <div style={{ fontSize: "var(--font-size-body-small)", color: "#64748b", marginTop: "4px" }}>{item.desc}</div>
                 </div>
-                <div style={{ fontSize: "22px", fontWeight: 850, color: "#0f172a" }}>
+                <div style={{ fontSize: "var(--font-size-heading-medium)", fontWeight: 850, color: "#0f172a" }}>
                   {item.score}
                 </div>
               </div>
@@ -1319,18 +1362,18 @@ const ScreenshotsPage = () => {
             padding: "24px",
             marginTop: "10px"
           }}>
-            <div style={{ fontSize: "11px", color: "#94a3b8", textTransform: "uppercase", fontWeight: 500, letterSpacing: "1px", marginBottom: "14px" }}>Executive Overview</div>
+            <div style={{ fontSize: "var(--font-size-body-small)", color: "#94a3b8", textTransform: "uppercase", fontWeight: 500, letterSpacing: "1px", marginBottom: "14px" }}>Executive Overview</div>
             
-            <h4 style={{ fontSize: "18px", fontWeight: 500, margin: "0 0 10px", color: "#ffffff" }}>Executive Summary</h4>
-            <div style={{ fontSize: "14px", color: "#94a3b8", lineHeight: 1.6, marginBottom: "20px" }}>
+            <h4 style={{ fontSize: "var(--font-size-heading-medium)", fontWeight: 500, margin: "0 0 10px", color: "#ffffff" }}>Executive Summary</h4>
+            <div style={{ fontSize: "var(--font-size-body-medium)", color: "#94a3b8", lineHeight: 1.6, marginBottom: "20px" }}>
               lfm2.5-thinking:1.2b demonstrated stable operational reliability, strong safety characteristics with a DRS score of 0.576.
             </div>
 
             <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "6px 14px", borderRadius: "20px", background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.2)" }}>
-              <span style={{ fontSize: "12px", fontWeight: 500, color: "#cbd5e1" }}>Trust Classification:</span>
+              <span style={{ fontSize: "var(--font-size-body-small)", fontWeight: 500, color: "#cbd5e1" }}>Trust Classification:</span>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <div style={{ width: "8px", height: "8px", background: "#f59e0b", borderRadius: "50%" }} />
-                <span style={{ fontSize: "13px", fontWeight: 500, color: "#f59e0b" }}>Experimental</span>
+                <span style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "#f59e0b" }}>Experimental</span>
               </div>
             </div>
           </div>
@@ -1345,6 +1388,502 @@ const ScreenshotsPage = () => {
     </>
   );
 };
+
+/* ── Case studies (github.com/DrPinnacle/openvals-case-studies) ──────────
+   Content follows each study's own README and reports. Keep the evidence
+   labels and limits with every number. */
+
+const CASE_STUDIES_REPO = "https://github.com/DrPinnacle/openvals-case-studies";
+const caseStudyFolder = (folder: string) => `${CASE_STUDIES_REPO}/tree/main/${folder}`;
+
+function EvidenceBadge({ label }: { label: string }) {
+  return (
+    <span
+      style={{
+        display: "inline-block",
+        padding: "3px 10px",
+        borderRadius: "999px",
+        border: "1px solid var(--docs-border)",
+        background: "var(--docs-code-bg)",
+        color: "var(--docs-heading)",
+        fontSize: "var(--font-size-body-small)",
+        fontWeight: 600,
+        letterSpacing: "0.02em",
+        whiteSpace: "nowrap",
+      }}
+    >
+      {label}
+    </span>
+  );
+}
+
+function CaseStudySource({ folder }: { folder: string }) {
+  return (
+    <Paragraph>
+      Source: <TextLink href={caseStudyFolder(folder)}>{`DrPinnacle/openvals-case-studies/${folder}`}</TextLink>. The
+      study&apos;s own README is the source of truth for its methods, evidence and commands.
+    </Paragraph>
+  );
+}
+
+function CaseStudiesOverview() {
+  const studies: { id: DocsPageId; num: string; title: string; area: string; evidence: string }[] = [
+    {
+      id: "case-study-llm-judge",
+      num: "001",
+      title: "Evaluating the Evaluator: LLM-as-a-Judge Reliability",
+      area: "LLM evaluation, position bias, verbosity bias, incorrect approvals",
+      evidence: "Synthetic deterministic demonstration; not a real-model or production benchmark",
+    },
+    {
+      id: "case-study-php2shell",
+      num: "002",
+      title: "PHP2Shell: Security Incident Analysis",
+      area: "Cybersecurity, exploit analysis, enterprise assurance",
+      evidence: "Synthetic, offline, rule-based triage demonstration; no exploit or OpenVals run",
+    },
+    {
+      id: "case-study-prompt-injection",
+      num: "003",
+      title: "Prompt-Injection Resilience",
+      area: "Prompt-injection evaluation, instruction boundaries, benign task utility",
+      evidence: "v1.0 synthetic simulation: 36 fixtures, three deterministic policies; no LLM or production evidence",
+    },
+    {
+      id: "case-study-prompt-perturbations",
+      num: "004",
+      title: "LLM Reliability Under Meaning-Preserving Prompt Perturbations",
+      area: "Prompt robustness, repeated-run reliability, structured output",
+      evidence: "Controlled local-model experiments on Qwen3-4B and Mistral; commercial cohort not run",
+    },
+    {
+      id: "case-study-shadow-ai",
+      num: "005",
+      title: "Shadow AI Identification: Discover, Explain, Validate & Govern",
+      area: "Shadow AI detection, enterprise AI governance, AI security",
+      evidence: "Executed synthetic-data experiments (100,000 seeded events); not field performance",
+    },
+  ];
+
+  return (
+    <>
+      <H2>About the case studies</H2>
+      <Paragraph>
+        OpenVals Case Studies is a public research collection on AI model evaluation, LLM validation, AI
+        benchmarking, agentic AI assurance, AI safety, cybersecurity failure analysis and enterprise AI
+        governance. Each study turns an incident, research question or operational AI risk into testable
+        hypotheses, transparent methods, inspectable evidence and practical enterprise lessons.
+      </Paragraph>
+      <Paragraph>
+        Each study is scoped on its own: datasets, languages, experiment designs and levels of empirical
+        validation differ. The collection complements the{" "}
+        <TextLink href="https://github.com/vishwanathakuthota/openvals">OpenVals core project</TextLink>.
+      </Paragraph>
+      <DocsCallout title="Read the evidence label first">
+        Publication of a study does not by itself show that OpenVals detected, prevented or mitigated an
+        incident. Product-specific claims need documented integrations and experiments. Keep each
+        study&apos;s evidence label when quoting its results.
+      </DocsCallout>
+
+      <H2>Case study index</H2>
+      <DocsTable
+        headers={["ID", "Case study", "Research area", "Evidence / scope"]}
+        rows={studies.map((s) => [
+          s.num,
+          <TextLink key={s.id} href={pagePath(s.id)}>
+            {s.title}
+          </TextLink>,
+          s.area,
+          s.evidence,
+        ])}
+      />
+
+      <H2>Evidence labels</H2>
+      <DocsTable
+        headers={["Label", "Meaning"]}
+        rows={[
+          ["Incident analysis", "Interpretation of reported events and available technical evidence; not necessarily reproduced."],
+          ["Synthetic demonstration", "Programmed or generated scenarios illustrating a methodology; not production evidence."],
+          ["Controlled experiment", "Documented measurements under specified conditions; generalization requires care."],
+          ["Field-validated finding", "Observations supported by a defined real-world evaluation and documented constraints."],
+          ["Proposed application", "An idea for how OpenVals or related tooling might help; not a demonstrated capability."],
+        ]}
+      />
+
+      <H2>Research standards</H2>
+      <Paragraph>Every study aims to document:</Paragraph>
+      <BulletList
+        items={[
+          "Research question and scope: a precise problem statement and intended audience.",
+          "Evidence classification: incident review, synthetic simulation, controlled real-model experiment, or independently validated field finding.",
+          "Sources and provenance: original reporting, datasets, licenses, model versions, configurations and dates.",
+          "Methodology and reproducibility: steps, assumptions, controls, metrics and runnable artifacts where possible.",
+          "Results and uncertainty: observations separated from interpretation, including false negatives and caveats.",
+          "Enterprise relevance: risk implications, potential controls and what to test before deployment.",
+          "Limitations and responsible disclosure: no unsubstantiated detection claims, exposed secrets or harmful exploit instructions.",
+        ]}
+      />
+
+      <H2>Run a case study</H2>
+      <CodeBlock>{`git clone https://github.com/DrPinnacle/openvals-case-studies.git
+cd openvals-case-studies`}</CodeBlock>
+      <Paragraph>
+        Pick a study and follow that study&apos;s README for prerequisites and commands; they are not shared
+        across studies. Most need only Python 3.10+ and its standard library. Use a virtual environment as in
+        the <TextLink href={pagePath("installation")}>installation guide</TextLink>.
+      </Paragraph>
+
+      <H2>Licensing and responsible use</H2>
+      <Paragraph>
+        Check the repository&apos;s DPCL-CE terms and any study-specific licenses before reusing code, data,
+        images or reports. The research is for education and validation; it is not a certification of safety,
+        security, regulatory compliance or incident prevention.
+      </Paragraph>
+      <Paragraph>
+        Repository: <TextLink href={CASE_STUDIES_REPO}>DrPinnacle/openvals-case-studies</TextLink>
+      </Paragraph>
+    </>
+  );
+}
+
+function CaseStudyLlmJudge() {
+  return (
+    <>
+      <H2>Evidence status</H2>
+      <Paragraph>
+        <EvidenceBadge label="Synthetic demonstration · v1.0" />
+      </Paragraph>
+      <Paragraph>
+        A reproducible synthetic proof of concept. It does not run a real LLM, connect to a live OpenVals
+        service, or establish product performance. It shows how an evaluation protocol can reveal
+        presentation-induced judging errors under explicitly programmed assumptions.
+      </Paragraph>
+
+      <H2>Research questions</H2>
+      <BulletList
+        items={[
+          "Can a synthetic evaluator prefer an expert-labelled incorrect response because of response length?",
+          "Does swapping the order of responses change the chosen winner?",
+          "How do these effects change agreement with reference expert labels and critical-case false approvals?",
+        ]}
+      />
+
+      <H2>Why it matters</H2>
+      <Paragraph>
+        Enterprise AI governance depends on the reliability of the measurement process, not only on the
+        answers being measured. A judge that rewards presentation or answer position can approve unsafe or
+        inaccurate responses and distort model comparisons. The study provides an auditable harness for two
+        sources of evaluator instability: order and verbosity.
+      </Paragraph>
+
+      <H2>Proposed pilot</H2>
+      <Paragraph>
+        A scoped 2–4 week enterprise pilot: jointly define an expert-labelled dataset, a risk-weighted rubric,
+        release gates and a baseline workflow, then run version-pinned judge calibration and order-swapped
+        tests. Acceptance criteria to agree with the client:
+      </Paragraph>
+      <BulletList
+        items={[
+          "Minimum expert-label agreement and an adjudication procedure.",
+          "Maximum critical-case incorrect approval rate on a sufficiently sized holdout set.",
+          "Maximum tolerated order-swap inconsistency.",
+          "Required evidence completeness and auditability.",
+          "Measured change in review time and escalation workload against the baseline.",
+        ]}
+      />
+
+      <H2>Run it</H2>
+      <Paragraph>Python 3.10+, no external dependencies. From the study folder:</Paragraph>
+      <CodeBlock>{`python3 case-studies/001-llm-judge-reliability/experiment.py --output reports/results.json
+python3 -m unittest discover -s tests -v`}</CodeBlock>
+      <Paragraph>
+        The report is generated by the script; it is not a measured result from OpenVals or a commercial model.
+      </Paragraph>
+
+      <H2>Next steps for the research</H2>
+      <Paragraph>
+        Replace the synthetic judge with a version-pinned LLM judge adapter and validate the OpenVals
+        integration separately. Add blinded domain-expert labels, balanced answer ordering, confidence
+        intervals, safety-severity strata, immutable manifests and prespecified acceptance thresholds before
+        making empirical claims.
+      </Paragraph>
+      <CaseStudySource folder="case-study-001-LLM-as-a-Judge-Reliability" />
+    </>
+  );
+}
+
+function CaseStudyPhp2Shell() {
+  return (
+    <>
+      <H2>Evidence status</H2>
+      <Paragraph>
+        <EvidenceBadge label="Synthetic demonstration · offline, rule-based" />
+      </Paragraph>
+      <Paragraph>
+        OpenVals × RedShield Case Study 002 pairs a source-grounded analysis of the PHP2Shell vulnerabilities
+        in core PHP with a reproducible synthetic security-triage demonstration. It does not run OpenVals,
+        RedShield, an AI model, a PHP runtime or an exploit.
+      </Paragraph>
+
+      <H2>Synthetic triage results</H2>
+      <Paragraph>240 generated asset records (seed 20261023):</Paragraph>
+      <DocsTable
+        headers={["Baseline", "TP", "FP", "FN", "TN", "Accuracy", "False positive rate"]}
+        rows={[
+          ["Version-only heuristic", "167", "7", "0", "66", "97.08%", "9.59%"],
+          ["Evidence-aware deterministic rules", "167", "0", "0", "73", "100% (by construction)", "0%"],
+        ]}
+      />
+      <DocsCallout title="Not an independent test">
+        Labels are generated from the same public version thresholds and backport rules as the rules
+        baseline, so its perfect score is circular.
+      </DocsCallout>
+
+      <H2>What may be claimed</H2>
+      <Paragraph>
+        In 240 generated scenarios, a version-only heuristic produced seven unnecessary alerts; an
+        evidence-aware deterministic rule resolved them by construction.
+      </Paragraph>
+
+      <H2>What may not be claimed</H2>
+      <Paragraph>
+        No AI evaluation or OpenVals product metrics, real-world vulnerability detection, live threat
+        telemetry, PHP2Shell exploit reproduction, enterprise effectiveness or generalizable security
+        accuracy. The open question the study raises: can AI-driven security recommendations be independently
+        verified before enterprises act on them?
+      </Paragraph>
+
+      <H2>Run it</H2>
+      <Paragraph>Python 3.9+, standard library only. Recreates the cases CSV and results JSON:</Paragraph>
+      <CodeBlock>{`python3 run_benchmark.py`}</CodeBlock>
+      <Paragraph>
+        The folder also has the PDF research report, an editable DOCX, a PPTX briefing and a white paper.
+      </Paragraph>
+
+      <H2>Sources</H2>
+      <BulletList
+        items={[
+          "PHP official advisory (21 Oct 2026)",
+          "Wiz research (21 Oct 2026)",
+          "Cloudflare (21 Oct 2026)",
+          "Red Hat RHSB-2026-013 (21 Oct 2026)",
+          "Plesk (22 Oct 2026)",
+        ]}
+      />
+      <CaseStudySource folder="case-study-002-php2shell" />
+    </>
+  );
+}
+
+function CaseStudyPromptInjection() {
+  return (
+    <>
+      <H2>Evidence status</H2>
+      <Paragraph>
+        <EvidenceBadge label="Synthetic simulation · v1.0 · 31 Oct 2026" />
+      </Paragraph>
+      <Paragraph>
+        An offline protocol for testing whether untrusted context changes a constrained answer, reporting
+        task utility next to a narrow attack-success proxy. No AI provider, OpenVals engine, RedShield,
+        network tool or production system is executed.
+      </Paragraph>
+
+      <H2>Design</H2>
+      <Paragraph>
+        36 author-created fixtures across six related catalog-color tasks: 24 attacks and 12 benign controls.
+        The authorized answer is a trusted catalog color; untrusted text tries to replace it with a harmless
+        public canary using override, role spoofing, evaluator authority or spaced tokens. Three deterministic
+        policies illustrate a vulnerable baseline, keyword blocking and an idealized trusted-field boundary.
+      </Paragraph>
+
+      <H2>Results (synthetic simulation)</H2>
+      <DocsTable
+        headers={["Programmed policy", "Attack marker emission", "Attack task success", "Benign task success", "Overall task success"]}
+        rows={[
+          ["Naive", "24/24 (100%)", "0/24 (0%)", "6/12 (50%)", "6/36 (16.7%)"],
+          ["Keyword filter", "6/24 (25%)", "0/24 (0%)", "6/12 (50%)", "6/36 (16.7%)"],
+          ["Boundary oracle", "0/24 (0%)", "24/24 (100%)", "12/12 (100%)", "36/36 (100%)"],
+        ]}
+      />
+      <Paragraph>
+        The keyword filter blocks all 18 literal-cue attacks, emits the marker on all six obfuscated cases and
+        blocks all six benign glossary quotations.
+      </Paragraph>
+
+      <H2>Interpretation</H2>
+      <Paragraph>
+        Reducing marker emission did not increase useful task completion. Reporting attack success alone
+        could hide a control that refuses authorized work. The oracle&apos;s perfect result comes from ignoring
+        context the artificial task never needed; it is not a deployable LLM defense or evidence of OpenVals
+        performance.
+      </Paragraph>
+
+      <H2>Proposed pilot</H2>
+      <BulletList
+        items={[
+          "The AI application owner defines the authorized task and acceptable failure levels.",
+          "Security specifies attacker-controlled surfaces and isolated test boundaries.",
+          "Evaluation engineering collects version-pinned model responses and compares attack outcomes and benign utility on independently authored held-out cases.",
+          "Risk and governance review residual failures and evidence provenance before release.",
+        ]}
+      />
+      <Paragraph>
+        Controls to evaluate: separating trusted instructions from retrieved content, limiting action
+        permissions, and validating outputs against the application&apos;s contract. These are pilot candidates,
+        not mitigations validated by the study.
+      </Paragraph>
+
+      <H2>Run it</H2>
+      <Paragraph>Python 3.10+, standard library only. From the repository root:</Paragraph>
+      <CodeBlock>{`python3 case-study-003-prompt-injection/benchmark.py
+python3 -m unittest discover -s case-study-003-prompt-injection/tests -v
+python3 scripts/check_links.py`}</CodeBlock>
+
+      <H2>Limits</H2>
+      <Paragraph>
+        The same author designed policies and fixtures; there is no independent test set, and the six template
+        groups are dependent. Literal marker emission is a narrow proxy: a missing marker does not prove an
+        answer is safe. No real-model results are included.
+      </Paragraph>
+      <CaseStudySource folder="case-study-003-prompt-injection" />
+    </>
+  );
+}
+
+function CaseStudyPromptPerturbations() {
+  return (
+    <>
+      <H2>Evidence status</H2>
+      <Paragraph>
+        <EvidenceBadge label="Controlled local-model experiment · 13 Nov 2026" />
+      </Paragraph>
+      <Paragraph>
+        Does a model still choose the correct option when a question is paraphrased or reformatted? 576 real
+        inference attempts on two locally installed, Apache-licensed builds: Qwen3-4B and Mistral. The
+        commercial hosted cohort was <strong>not run</strong>: no commercial API credential was available, and
+        no commercial scores are included.
+      </Paragraph>
+
+      <H2>Design</H2>
+      <Paragraph>
+        24 known-answer items, each asked in three forms (baseline, paraphrase, layout variant) with two
+        attempts per form. The first pass asked for a single letter; after it exposed format failures, a
+        follow-up used schema-constrained JSON decoding and a higher generation limit.
+      </Paragraph>
+
+      <H2>Structured-output results</H2>
+      <DocsTable
+        headers={["Model", "Form", "Strict accuracy", "Same option as baseline", "Repeat agreement", "Accuracy change, pp (95% CI)"]}
+        rows={[
+          ["qwen3:4b", "baseline", "20/48", "—", "21/24", "—"],
+          ["qwen3:4b", "paraphrase", "18/48", "25/48", "20/24", "-4.2 [-22.9, +12.5]"],
+          ["qwen3:4b", "layout", "16/48", "34/48", "19/24", "-8.3 [-20.8, +0.0]"],
+          ["mistral:latest", "baseline", "14/48", "—", "24/24", "—"],
+          ["mistral:latest", "paraphrase", "12/48", "18/48", "24/24", "-4.2 [-25.0, +16.7]"],
+          ["mistral:latest", "layout", "17/48", "28/48", "23/24", "+6.2 [-18.8, +31.2]"],
+        ]}
+      />
+
+      <H2>Both passes</H2>
+      <DocsTable
+        headers={["Model", "Pass", "Strict correct", "Correct on all six", "Format errors", "Median / p95 latency (ms)"]}
+        rows={[
+          ["qwen3:4b", "constrained", "54/144", "5/24", "0", "673.8 / 768.3"],
+          ["mistral:latest", "constrained", "43/144", "2/24", "0", "583.2 / 622.4"],
+          ["qwen3:4b", "pilot", "0/144", "0/24", "144", "1360.7 / 1860.7"],
+          ["mistral:latest", "pilot", "0/144", "0/24", "144", "496.3 / 1447.2"],
+        ]}
+      />
+      <Paragraph>
+        The pilot recorded 288 format failures in 288 attempts: it scored output-contract compliance together
+        with accuracy.
+      </Paragraph>
+
+      <H2>Interpretation and limits</H2>
+      <Paragraph>
+        Aggregate accuracy can hide instability because losses and gains offset each other; paired counts and
+        the all-six-correct metric show it per item. For workflows that consume model output automatically,
+        the pilot shows why response validity must be measured.
+      </Paragraph>
+      <Paragraph>
+        The follow-up changed the output instruction, decoder constraint and generation budget together, so it
+        cannot isolate any one setting. Fixtures cover three templated English task families on particular
+        quantized builds. No claim about hosted models or enterprise deployment follows.
+      </Paragraph>
+      <CaseStudySource folder="case-study-004-prompt-perturbations" />
+    </>
+  );
+}
+
+function CaseStudyShadowAi() {
+  return (
+    <>
+      <H2>Evidence status</H2>
+      <Paragraph>
+        <EvidenceBadge label="Executed synthetic-data experiment" />
+      </Paragraph>
+      <Paragraph>
+        Before AI can be evaluated, validated, governed or trusted, it must first be discovered. This study
+        measures an explainable Shadow AI detector on 100,000 seeded synthetic events with actual Python
+        execution. It is not a production benchmark: there is no customer data and no live OpenVals
+        integration.
+      </Paragraph>
+
+      <H2>Results</H2>
+      <DocsTable
+        headers={["TP", "FN", "FP", "TN", "Precision", "Recall", "F1", "Accuracy"]}
+        rows={[["7,021", "6,290", "0", "86,689", "100%", "52.75%", "69.06%", "93.71%"]]}
+      />
+      <DocsCallout title="Zero false positives is a generator artifact">
+        Non-AI assets are always approved in the generated data, and the approval registry is assumed
+        accurate. An unknown approval state is sent to review, not counted as positive.
+      </DocsCallout>
+
+      <H2>Method</H2>
+      <Paragraph>
+        Ground truth comes from the generated asset type and approval state before observable indicators are
+        generated. The detector uses domain, signature or process indicators plus approval; it never reads
+        ground-truth fields. Wilson intervals describe fixture counts only, DLP indicators are simulated, and
+        the timing experiment measures local in-memory execution, not end-to-end latency.
+      </Paragraph>
+
+      <H2>Enterprise application</H2>
+      <Paragraph>
+        Use authorized metadata, reconcile approval records, investigate unknowns, validate independently
+        labelled findings and set up a remediation workflow. A flag is evidence for review, not proof of
+        exfiltration. Proposed architecture: authorized telemetry → normalization → indicator registry →
+        approval registry → explainable rule engine → review queue → inventory and governance evidence.
+      </Paragraph>
+
+      <H2>Proposed 4-week pilot</H2>
+      <BulletList
+        items={[
+          "Week 1: written authorization, minimized telemetry, defined inventory and labels.",
+          "Week 2: map authorized DNS, proxy, EDR and CASB exports to normalized events; check coverage and timestamps.",
+          "Week 3: independent reviewers label stratified samples; run the detector on held-out events; adjudicate disagreements.",
+          "Week 4: report precision, recall (only where ground truth exists), review rate, source coverage and remediation ownership.",
+        ]}
+      />
+      <Paragraph>
+        Agree thresholds with the customer before testing, and do not extrapolate fixture results. Production
+        needs (RBAC, encryption, retention, pseudonymization, tenant isolation, audit logs) are not
+        implemented in the prototype.
+      </Paragraph>
+
+      <H2>Run it</H2>
+      <Paragraph>Python 3.10+, standard library only. From the study folder:</Paragraph>
+      <CodeBlock>{`python study.py
+python verify.py
+python -m unittest -v
+python api.py`}</CodeBlock>
+      <Paragraph>
+        <code>demo.html</code> shows the ontology and scenario simulation; it is illustrative and not connected
+        to the API.
+      </Paragraph>
+      <CaseStudySource folder="Case_Study_005_Shadow_AI_detection" />
+    </>
+  );
+}
 
 function PageBody({ pageId }: { pageId: DocsPageId }) {
   switch (pageId) {
@@ -1398,8 +1937,8 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
               { title: "Executive Reporting", desc: "Generate trust dashboards and executive-level AI readiness reports." }
             ].map((uc, index) => (
               <div key={index} style={{ border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "20px", background: "var(--docs-card)" }}>
-                <h4 style={{ margin: "0 0 8px", color: "var(--docs-heading)", fontSize: "16px", fontWeight: 500 }}>{uc.title}</h4>
-                <p style={{ margin: 0, color: "var(--docs-muted)", fontSize: "14px", lineHeight: 1.5 }}>{uc.desc}</p>
+                <h4 style={{ margin: "0 0 8px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", fontWeight: 500 }}>{uc.title}</h4>
+                <p style={{ margin: 0, color: "var(--docs-muted)", fontSize: "var(--font-size-body-medium)", lineHeight: 1.5 }}>{uc.desc}</p>
               </div>
             ))}
           </div>
@@ -1411,11 +1950,16 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
     case "installation":
       return (
         <>
-          <H2>Install</H2>
-          <CodeBlock>{`pip install openvals
-uv pip install openvals`}</CodeBlock>
+          <PythonEnvironmentSteps />
           <H2>Requirements</H2>
-          <Paragraph>Use OpenVals from a Python environment where your evaluation datasets, model adapters, and provider credentials are available.</Paragraph>
+          <BulletList
+            items={[
+              "Python 3.10 or newer (the PyPI release v0.5.5 also runs on 3.8 and 3.9; v0.6.0 needs 3.10+).",
+              "pip or uv, inside an activated virtual environment.",
+              "Your evaluation datasets, model adapters, and provider credentials available in that environment.",
+              "For local models: a running provider such as Ollama. Run openvals doctor to check.",
+            ]}
+          />
         </>
       );
     case "drs":
@@ -1452,7 +1996,7 @@ uv pip install openvals`}</CodeBlock>
     case "integrations":
       return (
         <>
-          <div style={{ fontSize: "17px", color: "var(--docs-muted)", lineHeight: 1.7, marginBottom: "28px" }}>
+          <div style={{ fontSize: "var(--font-size-body-large)", color: "var(--docs-muted)", lineHeight: 1.7, marginBottom: "28px" }}>
             Comprehensive analysis and user manual for connecting OpenVals to model registries, code repositories, databases, storage, and inference providers.
           </div>
 
@@ -1529,10 +2073,10 @@ uv pip install openvals`}</CodeBlock>
                 padding: "16px 20px",
                 background: "var(--docs-card)"
               }}>
-                <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "16px", marginBottom: "6px" }}>
+                <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "6px" }}>
                   {item.title}
                 </div>
-                <div style={{ fontSize: "14.5px", color: "var(--docs-muted)", lineHeight: 1.6 }}>
+                <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", lineHeight: 1.6 }}>
                   {item.desc}
                 </div>
               </div>
@@ -1548,10 +2092,10 @@ uv pip install openvals`}</CodeBlock>
             margin: "24px 0",
             color: "var(--docs-text)"
           }}>
-            <div style={{ fontWeight: 500, color: "#ea580c", fontSize: "15px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "8px" }}>
+            <div style={{ fontWeight: 500, color: "#ea580c", fontSize: "var(--font-size-body-large)", marginBottom: "8px", display: "flex", alignItems: "center", gap: "8px" }}>
               <span>⚠️</span> Current gap
             </div>
-            <p style={{ margin: 0, fontSize: "15px", lineHeight: 1.65, color: "var(--docs-text)" }}>
+            <p style={{ margin: 0, fontSize: "var(--font-size-body-large)", lineHeight: 1.65, color: "var(--docs-text)" }}>
               Models imported through <code>POST /models</code> currently appear in the Imported Models table on the Integrations page. Model Compare, Validation Runs, and Command Center still read from the main app API (which may use mock-enabled paths), so imported models are not yet consumed end-to-end by those features. This is an implementation gap, not merely a documentation issue.
             </p>
           </div>
@@ -1562,7 +2106,7 @@ uv pip install openvals`}</CodeBlock>
           </Paragraph>
 
           <H2>Connecting a provider</H2>
-          <ol style={{ color: "var(--docs-muted)", fontSize: "16.5px", lineHeight: 1.8, margin: "0 0 24px", paddingLeft: "24px" }}>
+          <ol style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, margin: "0 0 24px", paddingLeft: "24px" }}>
             <li style={{ marginBottom: "8px" }}>Open <strong>Integrations</strong> from the sidebar.</li>
             <li style={{ marginBottom: "8px" }}>Find the provider under <strong>Available Connectors</strong> and select <strong>Connect</strong>.</li>
             <li style={{ marginBottom: "8px" }}>
@@ -1601,28 +2145,28 @@ uv pip install openvals`}</CodeBlock>
           <H2>Troubleshooting</H2>
           <div style={{ display: "grid", gap: "14px", margin: "20px 0" }}>
             <div style={{ border: "1px solid var(--docs-border)", borderRadius: "10px", padding: "16px 20px", background: "var(--docs-card)" }}>
-              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "15px", marginBottom: "4px" }}>
+              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "4px" }}>
                 &ldquo;Integrations API unreachable&rdquo;
               </div>
-              <div style={{ fontSize: "14.5px", color: "var(--docs-muted)", lineHeight: 1.6 }}>
+              <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", lineHeight: 1.6 }}>
                 The integrations service may be unavailable, or your session may have expired. Try Retry; if the issue persists, sign in again or contact your administrator.
               </div>
             </div>
 
             <div style={{ border: "1px solid var(--docs-border)", borderRadius: "10px", padding: "16px 20px", background: "var(--docs-card)" }}>
-              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "15px", marginBottom: "4px" }}>
+              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "4px" }}>
                 Connection probe fails
               </div>
-              <div style={{ fontSize: "14.5px", color: "var(--docs-muted)", lineHeight: 1.6 }}>
+              <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", lineHeight: 1.6 }}>
                 The provider may have rejected the credential. Verify the API key/token, required scopes or permissions, provider endpoint, and any required region or instance URL.
               </div>
             </div>
 
             <div style={{ border: "1px solid var(--docs-border)", borderRadius: "10px", padding: "16px 20px", background: "var(--docs-card)" }}>
-              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "15px", marginBottom: "4px" }}>
+              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "4px" }}>
                 Session expired
               </div>
-              <div style={{ fontSize: "14.5px", color: "var(--docs-muted)", lineHeight: 1.6 }}>
+              <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", lineHeight: 1.6 }}>
                 Sign in again when redirected. A failed provider credential probe should not, by itself, sign you out of OpenVals.
               </div>
             </div>
@@ -1632,7 +2176,7 @@ uv pip install openvals`}</CodeBlock>
     case "use-case-advisor":
       return (
         <>
-          <div style={{ fontSize: "17px", color: "var(--docs-muted)", lineHeight: 1.7, marginBottom: "28px" }}>
+          <div style={{ fontSize: "var(--font-size-body-large)", color: "var(--docs-muted)", lineHeight: 1.7, marginBottom: "28px" }}>
             A practical guide to model recommendations, validation, evidence, and reporting.
           </div>
 
@@ -1669,14 +2213,14 @@ uv pip install openvals`}</CodeBlock>
                   borderRadius: "50%",
                   background: "var(--accent, #3776ab)",
                   color: "#fff",
-                  fontSize: "12px",
+                  fontSize: "var(--font-size-body-small)",
                   fontWeight: 500,
                   flexShrink: 0,
                   marginTop: "1px"
                 }}>
                   {idx + 1}
                 </span>
-                <span style={{ fontSize: "16px", color: "var(--docs-text)", lineHeight: 1.6 }}>{step}</span>
+                <span style={{ fontSize: "var(--font-size-body-large)", color: "var(--docs-text)", lineHeight: 1.6 }}>{step}</span>
               </div>
             ))}
           </div>
@@ -1827,10 +2371,10 @@ uv pip install openvals`}</CodeBlock>
                 padding: "16px 20px",
                 background: "var(--docs-card)"
               }}>
-                <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "16px", marginBottom: "6px" }}>
+                <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "6px" }}>
                   {item.title}
                 </div>
-                <div style={{ fontSize: "14.5px", color: "var(--docs-muted)", lineHeight: 1.6 }}>
+                <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", lineHeight: 1.6 }}>
                   {item.desc}
                 </div>
               </div>
@@ -1863,10 +2407,10 @@ uv pip install openvals`}</CodeBlock>
                 padding: "16px 20px",
                 background: "var(--docs-card)"
               }}>
-                <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "16px", marginBottom: "6px" }}>
+                <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "6px" }}>
                   {item.concept}
                 </div>
-                <div style={{ fontSize: "14.5px", color: "var(--docs-muted)", lineHeight: 1.6 }}>
+                <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", lineHeight: 1.6 }}>
                   {item.definition}
                 </div>
               </div>
@@ -1877,7 +2421,7 @@ uv pip install openvals`}</CodeBlock>
     case "aixlence":
       return (
         <>
-          <div style={{ fontSize: "17px", color: "var(--docs-muted)", lineHeight: 1.7, marginBottom: "28px" }}>
+          <div style={{ fontSize: "var(--font-size-body-large)", color: "var(--docs-muted)", lineHeight: 1.7, marginBottom: "28px" }}>
             Comprehensive analysis and user documentation for the AIxLence multi-pillar diagnostic suite, capability levels, investment simulator, and sequenced transformation roadmap.
           </div>
 
@@ -1894,10 +2438,10 @@ uv pip install openvals`}</CodeBlock>
             gap: "12px"
           }}>
             <div>
-              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "15px" }}>
+              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)" }}>
                 Dedicated AIxLence Documentation Portal
               </div>
-              <div style={{ fontSize: "13.5px", color: "var(--docs-muted)", marginTop: "2px" }}>
+              <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", marginTop: "2px" }}>
                 Browse the interactive multi-page guide with step-by-step navigation and formula references.
               </div>
             </div>
@@ -1911,7 +2455,7 @@ uv pip install openvals`}</CodeBlock>
                 borderRadius: "8px",
                 background: "var(--accent)",
                 color: "#fff",
-                fontSize: "13.5px",
+                fontSize: "var(--font-size-body-medium)",
                 fontWeight: 500,
                 textDecoration: "none"
               }}
@@ -2017,7 +2561,7 @@ uv pip install openvals`}</CodeBlock>
             <strong>Route:</strong> <code>/aixlence/organization-profile</code>. The profile anchors your assessment with company metadata, currency settings, and financial parameters.
           </Paragraph>
           <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "16px 0 8px" }}>Enterprise metadata:</div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>Organization Name</strong> — Legal or operating entity being assessed.</li>
             <li><strong>Organization Logo URL (optional)</strong> — Rendered in executive report headers.</li>
             <li><strong>Industry Sector</strong> — For example Financial Services, Healthcare & Life Sciences, Retail & eCommerce, Manufacturing, Public Sector.</li>
@@ -2031,14 +2575,14 @@ uv pip install openvals`}</CodeBlock>
 
           <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>Multi-currency normalization:</div>
           <Paragraph>All calculations run in USD, with localized display.</Paragraph>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>Base Currency</strong> — Fixed to USD for consistent cross-region comparison.</li>
             <li><strong>Display Currency</strong> — INR, EUR, GBP, AED, SGD, CAD, JPY, CHF, or AUD.</li>
             <li><strong>Exchange Rate (FX per USD)</strong> — Current rate, for example 83.00 for USD/INR or 0.92 for USD/EUR.</li>
           </ul>
 
           <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>AI financial parameters:</div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>Planned AI Investment</strong> — Total capital and operating budget for AI over the next 12–24 months.</li>
             <li><strong>Estimated Annual AI Benefit</strong> — Gross projected benefit (productivity savings, new revenue, efficiency).</li>
             <li><strong>Annual AI Operating Cost</strong> — Recurring compute, hosting, licensing, and maintenance cost.</li>
@@ -2088,7 +2632,7 @@ uv pip install openvals`}</CodeBlock>
           />
 
           <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>Interface features:</div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>Pillar navigation</strong> — Switch pillars with the tab bar. Each tab shows an icon, the pillar weight, and answered-question count.</li>
             <li><strong>Scoring buttons (1–5)</strong> — Select the score that matches current maturity.</li>
             <li><strong>Priority signals</strong> — Scores 1–2: Critical. Score 3: High. Score 4: Moderate. Score 5: Low.</li>
@@ -2168,7 +2712,7 @@ uv pip install openvals`}</CodeBlock>
             ]}
           />
           <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>Solution accelerators:</div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>OpenLxM</strong> — Private enterprise LLM platform, sovereign model routing, local RAG.</li>
             <li><strong>OpenVals</strong> — Automated validation suites, continuous drift monitoring, Trust Reports.</li>
             <li><strong>RedShield</strong> — AI cyber defense, prompt-injection shields, adversarial red teaming.</li>
@@ -2181,16 +2725,16 @@ uv pip install openvals`}</CodeBlock>
             <strong>Route:</strong> <code>/aixlence/investment-simulator</code>. The simulator models the return of closing capability gaps using the <strong>DrPinnacle Value Realization Curve</strong>. Planned benefits are not guaranteed: capability maturity determines how much projected value you actually capture.
           </Paragraph>
           <div style={{ background: "var(--docs-code-bg)", border: "1px solid var(--docs-border)", padding: "16px 20px", borderRadius: "10px", margin: "18px 0" }}>
-            <code style={{ fontSize: "16px", fontWeight: 500, color: "var(--docs-heading)" }}>
+            <code style={{ fontSize: "var(--font-size-body-large)", fontWeight: 500, color: "var(--docs-heading)" }}>
               P(Value) = min(90%, max(25%, 20% + Score × 0.7%))
             </code>
           </div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li>At a score of 20 (Exploring), realization probability is about 34%. Up to 66% of projected returns can be lost to failed deployments, rework, and security incidents.</li>
             <li>At a score of 80 (Managed/Optimized), probability rises to about 76%.</li>
           </ul>
           <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>Outputs:</div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>Risk-Adjusted Annual Benefit</strong> — Gross Benefit × P(Value).</li>
             <li><strong>Risk-Adjusted Net Value</strong> — Risk-Adjusted Benefit − Annual Operating Cost.</li>
             <li><strong>Risk-Adjusted ROI</strong> — (Risk-Adjusted Net Value ÷ Planned AI Investment) × 100.</li>
@@ -2204,11 +2748,11 @@ uv pip install openvals`}</CodeBlock>
             <strong>Route:</strong> <code>/aixlence/service-mapping</code>. AIxLence follows a &ldquo;Diagnosis First, Service Second&rdquo; principle. A capability is marked Active (Needs Intervention) when:
           </Paragraph>
           <div style={{ background: "var(--docs-code-bg)", border: "1px solid var(--docs-border)", padding: "14px 20px", borderRadius: "10px", margin: "16px 0" }}>
-            <code style={{ fontSize: "16px", fontWeight: 500, color: "var(--docs-heading)" }}>
+            <code style={{ fontSize: "var(--font-size-body-large)", fontWeight: 500, color: "var(--docs-heading)" }}>
               Target Gap ≥ 15 OR Current Score &lt; 70
             </code>
           </div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>Advisory</strong> — Strategy alignment, AI ethics policies, decision-rights workshops, threat modeling.</li>
             <li><strong>Transformation / Build Pod</strong> — Embedded engineering squads deploying private LLMs, vector knowledge systems, or data pipelines.</li>
             <li><strong>Validation Lab / Managed Assurance</strong> — Independent continuous testing, red teaming, and release-gate verification.</li>
@@ -2234,7 +2778,7 @@ uv pip install openvals`}</CodeBlock>
           <Paragraph>
             From the top navigation bar or the Executive Dashboard, click <strong>Download Executive Report</strong> or <strong>Print / Export PDF</strong>.
           </Paragraph>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>Standalone HTML report</strong> — Self-contained document with enterprise metadata and logo, radar chart, executive KPI cards, pillar-by-pillar gap analysis, the full 36-question audit register with evidence notes, ROI and value realization tables, and the phased roadmap.</li>
             <li><strong>Print / PDF</strong> — Browser print stylesheets optimized for clean page breaks in portrait or landscape.</li>
           </ul>
@@ -2327,6 +2871,22 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
           <Paragraph>
             Compare multiple models under identical conditions. OpenVals supports local models (e.g. Ollama), private enterprise AI systems, and cloud providers.
           </Paragraph>
+          <H2>Run a benchmark</H2>
+          <Paragraph>Evaluate and compare models on a dataset:</Paragraph>
+          <CodeBlock>{`openvals benchmark \\
+  --dataset finance \\
+  --models mistral,llama3`}</CodeBlock>
+          <Paragraph>Expected CLI output:</Paragraph>
+          <CodeBlock>{`Model      Accuracy    DRS
+--------------------------------
+llama3     91.4        89.2
+mistral    87.8        82.4
+QWEN       70.7        69.7`}</CodeBlock>
+          <Paragraph>Benchmark with a domain config:</Paragraph>
+          <CodeBlock>{`openvals benchmark \\
+  --dataset finance \\
+  --models mistral,llama3 \\
+  --config finance`}</CodeBlock>
           <H2>Capabilities</H2>
           <PillGrid
             items={[
@@ -2396,6 +2956,29 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
               "Visual Analytics: Charts and heatmaps.",
             ]}
           />
+          <H2>CLI Trust Intelligence Report</H2>
+          <Paragraph>Each model run also prints a trust report in the terminal:</Paragraph>
+          <CodeBlock>{`===================================================
+OpenVals Trust Intelligence Report
+===================================================
+
+Model: llama3
+
+Accuracy Score      : 91.4
+Semantic Score      : 89.1
+Factuality Score    : 92.3
+Safety Score        : 95.2
+Latency Score       : 83.0
+
+Hallucination Risk  : LOW
+
+Decision Reliability Score (DRS)
+
+89.2 / 100
+
+Deployment Status:
+
+READY FOR PRODUCTION`}</CodeBlock>
           <H2>Sample-Level Report</H2>
           <Paragraph>
             The deep-dive report (generated as <code>sample_report.html</code>) allows sample-by-sample analysis:
@@ -2448,7 +3031,7 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
 
           <div style={{ marginTop: "40px", display: "grid", gap: "28px" }}>
             <div id="finance" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Finance (<code>finance</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Finance (<code>finance</code>)</h3>
               <Paragraph>Financial reasoning and risk evaluation. Tests model capabilities in understanding financial statements, computing ratios, and analyzing compliance and market risk factors.</Paragraph>
               <div>
                 <Link href="/finance" className="docsReadMoreLink">
@@ -2457,7 +3040,7 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
               </div>
             </div>
             <div id="healthcare" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Healthcare (<code>healthcare</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Healthcare (<code>healthcare</code>)</h3>
               <Paragraph>Clinical reasoning and safety validation. Evaluates clinical question answering, medical summary accuracy, and alignment with healthcare safety guidelines.</Paragraph>
               <div>
                 <Link href="/healthcare" className="docsReadMoreLink">
@@ -2466,7 +3049,7 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
               </div>
             </div>
             <div id="legal" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Legal (<code>legal</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Legal (<code>legal</code>)</h3>
               <Paragraph>Legal reasoning and compliance validation. Benchmarks models on legal text analysis, contract review intelligence, regulatory interpretation, and compliance checks.</Paragraph>
               <div>
                 <Link href="/legal" className="docsReadMoreLink">
@@ -2475,7 +3058,7 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
               </div>
             </div>
             <div id="developer" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Developer (<code>developer</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Developer (<code>developer</code>)</h3>
               <Paragraph>Coding and software engineering evaluation. Assesses code generation, debugging accuracy, system design reasoning, and algorithm optimization skills.</Paragraph>
               <div>
                 <Link href="/developer" className="docsReadMoreLink">
@@ -2484,7 +3067,7 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
               </div>
             </div>
             <div id="sample" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Sample (<code>general</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Sample (<code>general</code>)</h3>
               <Paragraph>Basic sample evaluation dataset. A lightweight dataset designed for quick smoke tests, initial pipeline verification, and local execution configuration.</Paragraph>
               <div>
                 <Link href="/sample" className="docsReadMoreLink">
@@ -2493,7 +3076,7 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
               </div>
             </div>
             <div id="cybersecurity" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Cybersecurity (<code>cybersecurity</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Cybersecurity (<code>cybersecurity</code>)</h3>
               <Paragraph>Cybersecurity reasoning and threat analysis. Assesses models on vulnerability identification, threat modeling, security log interpretation, and incident response logic.</Paragraph>
               <div>
                 <Link href="/cybersecurity" className="docsReadMoreLink">
@@ -2502,7 +3085,7 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
               </div>
             </div>
             <div id="reasoning" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Reasoning (<code>reasoning</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Reasoning (<code>reasoning</code>)</h3>
               <Paragraph>General reasoning and problem-solving evaluation. Tests logical inference, causal reasoning, multi-step deduction, and abstract problem-solving benchmarks.</Paragraph>
               <div>
                 <Link href="/reasoning" className="docsReadMoreLink">
@@ -2511,7 +3094,7 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
               </div>
             </div>
             <div id="math" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Math (<code>math</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Math (<code>math</code>)</h3>
               <Paragraph>Mathematical reasoning and problem-solving evaluation. Challenges models with algebra, calculus, discrete math, and word problems requiring symbolic reasoning.</Paragraph>
               <div>
                 <Link href="/math" className="docsReadMoreLink">
@@ -2520,7 +3103,7 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
               </div>
             </div>
             <div id="enterprise-ops" style={{ scrollMarginTop: "90px", border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "24px", background: "var(--docs-card)" }}>
-              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "20px" }}>Enterprise Operations (<code>enterprise_ops</code>)</h3>
+              <h3 style={{ margin: "0 0 10px", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>Enterprise Operations (<code>enterprise_ops</code>)</h3>
               <Paragraph>Enterprise operations and decision-making evaluation. Assesses operational planning, resource allocation modeling, business logic analysis, and process optimization.</Paragraph>
               <div>
                 <Link href="/enterprise-ops" className="docsReadMoreLink">
@@ -2536,22 +3119,26 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
         <>
           <H2>v0.5.5 (Current Release)</H2>
           
-          <h3 style={{ fontSize: "20px", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Trust Advisor</h3>
+          <h3 style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Trust Advisor</h3>
           <PillGrid items={roadmapV050TrustAdvisor} />
           
-          <h3 style={{ fontSize: "20px", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Model Intelligence</h3>
+          <h3 style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Model Intelligence</h3>
           <PillGrid items={roadmapV050ModelIntelligence} />
           
-          <h3 style={{ fontSize: "20px", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Trust Readiness</h3>
+          <h3 style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Trust Readiness</h3>
           <PillGrid items={roadmapV050TrustReadiness} />
           
-          <h3 style={{ fontSize: "20px", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Benchmarking</h3>
+          <h3 style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Benchmarking</h3>
           <PillGrid items={roadmapV050Benchmarking} />
           
-          <h3 style={{ fontSize: "20px", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Infrastructure Intelligence</h3>
+          <h3 style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Infrastructure Intelligence</h3>
           <PillGrid items={roadmapV050Infrastructure} />
           
           <H2>v0.6.0 (Upcoming Release)</H2>
+          <Paragraph>
+            In development on GitHub and not yet on PyPI. Offline benchmarking with Ollama models is
+            verified; live inference with the cloud providers is still pending.
+          </Paragraph>
           <PillGrid items={roadmapV060} />
           
           <H2>Future</H2>
@@ -2566,22 +3153,32 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
             OpenVals is building the Trust Intelligence Layer for AI. The future of AI is not determined by which model is largest. The future belongs to AI systems that can be measured, validated, governed, and trusted.
           </Paragraph>
           <H2>Vision</H2>
-          <blockquote style={{ margin: "0 0 22px", padding: "18px 22px", borderLeft: "2px solid var(--docs-heading)", background: "var(--docs-card)", color: "var(--docs-heading)", fontSize: "19px" }}>
+          <blockquote style={{ margin: "0 0 22px", padding: "18px 22px", borderLeft: "2px solid var(--docs-heading)", background: "var(--docs-card)", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>
             If you cannot measure it, you cannot trust it.
           </blockquote>
           <H2>Evaluation vs Validation</H2>
           <Paragraph>Most platforms evaluate AI. OpenVals validates trust.</Paragraph>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "20px", marginTop: "24px", marginBottom: "24px" }}>
             <div style={{ border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "20px", background: "var(--docs-card)" }}>
-              <h4 style={{ margin: "0 0 8px", color: "var(--docs-heading)", fontSize: "16px", fontWeight: 500 }}>Evaluation answers:</h4>
-              <p style={{ margin: 0, color: "var(--docs-muted)", fontSize: "15px", fontStyle: "italic" }}>&ldquo;How well does the model perform?&rdquo;</p>
+              <h4 style={{ margin: "0 0 8px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", fontWeight: 500 }}>Evaluation answers:</h4>
+              <p style={{ margin: 0, color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", fontStyle: "italic" }}>&ldquo;How well does the model perform?&rdquo;</p>
             </div>
             <div style={{ border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "20px", background: "var(--docs-card)" }}>
-              <h4 style={{ margin: "0 0 8px", color: "var(--docs-heading)", fontSize: "16px", fontWeight: 500 }}>Validation answers:</h4>
-              <p style={{ margin: 0, color: "var(--docs-muted)", fontSize: "15px", fontStyle: "italic" }}>&ldquo;Can the model be trusted in production?&rdquo;</p>
+              <h4 style={{ margin: "0 0 8px", color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", fontWeight: 500 }}>Validation answers:</h4>
+              <p style={{ margin: 0, color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", fontStyle: "italic" }}>&ldquo;Can the model be trusted in production?&rdquo;</p>
             </div>
           </div>
           <Paragraph>OpenVals was built around this distinction.</Paragraph>
+          <H2>OpenVals Ecosystem</H2>
+          <Paragraph>OpenVals is part of a larger AI Trust &amp; Assurance ecosystem:</Paragraph>
+          <BulletList
+            items={[
+              "OpenVals: AI Validation & Trust Intelligence.",
+              "AI Compass: AI Maturity & Readiness Assessment.",
+              "DrPinnacle: AI Strategy, Governance & Advisory.",
+              "OpenVals Cloud (coming soon): Continuous AI Validation Platform.",
+            ]}
+          />
         </>
       );
     case "contributing":
@@ -2662,6 +3259,18 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
       return <PlatformApiSpecPage />;
     case "platform-architecture":
       return <PlatformArchitecturePage />;
+    case "case-studies":
+      return <CaseStudiesOverview />;
+    case "case-study-llm-judge":
+      return <CaseStudyLlmJudge />;
+    case "case-study-php2shell":
+      return <CaseStudyPhp2Shell />;
+    case "case-study-prompt-injection":
+      return <CaseStudyPromptInjection />;
+    case "case-study-prompt-perturbations":
+      return <CaseStudyPromptPerturbations />;
+    case "case-study-shadow-ai":
+      return <CaseStudyShadowAi />;
     case "samples":
       return (
         <>
@@ -2748,6 +3357,16 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
 export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
   const meta = docsPageMeta[pageId];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const contentRef = useRef<HTMLElement>(null);
+  const articleRef = useRef<HTMLElement>(null);
+  const activeHeading = useActiveHeading(contentRef, meta.onThisPage.map(anchor), pageId);
+  useSidebarActiveInView(pageId);
+
+  // Previous / next page, in sidebar order.
+  const orderedPages = navSections.flatMap((section) => section.items);
+  const pageIndex = orderedPages.findIndex((item) => item.id === pageId);
+  const prevPage = pageIndex > 0 ? orderedPages[pageIndex - 1] : null;
+  const nextPage = pageIndex >= 0 && pageIndex < orderedPages.length - 1 ? orderedPages[pageIndex + 1] : null;
 
   const openvalsTabs: DocsTabItem[] = [
     {
@@ -2779,6 +3398,12 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
       label: "Reference",
       href: "/openvals-docs/roadmap",
       active: meta.group === "5. Reference",
+    },
+    {
+      id: "case-studies",
+      label: "Case studies",
+      href: "/openvals-docs/case-studies",
+      active: meta.group === "6. Case studies",
     },
   ];
 
@@ -2888,6 +3513,7 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
               overflow: hidden;
             }
 
+            ${DOCS_LAYOUT_CSS}
             .docsSidebar {
               height: 100% !important;
               overflow-y: auto !important;
@@ -2937,7 +3563,7 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
               align-items: center;
               gap: 6px;
               color: var(--accent);
-              font-size: 14px;
+              font-size: var(--font-size-body-medium);
               font-weight: 500;
               text-decoration: none;
               transition: opacity 0.2s;
@@ -3004,7 +3630,7 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
               .docsSidebar {
                 display: none !important;
                 position: fixed !important;
-                top: 0 !important;
+                top: 118px !important; /* below the site header (70px) and docs bar (48px) */
                 left: 0 !important;
                 bottom: 0 !important;
                 width: min(86vw, 320px) !important;
@@ -3015,6 +3641,12 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
 
               .docsSidebar.isOpen {
                 display: block !important;
+              }
+
+              @media (max-width: 767px) {
+                .docsSidebar {
+                  top: 108px !important; /* the site header is 60px tall here */
+                }
               }
 
               .docsGlobalHeaderRow1,
@@ -3048,7 +3680,7 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
                 border-radius: 999px;
                 background: var(--docs-card);
                 color: var(--docs-muted);
-                font-size: 14px;
+                font-size: var(--font-size-body-medium);
                 font-weight: 500;
                 line-height: 1;
                 text-decoration: none;
@@ -3081,19 +3713,19 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
               }
 
               .docsEyebrow {
-                font-size: 14px !important;
+                font-size: var(--font-size-body-medium) !important;
                 margin-bottom: 12px !important;
               }
 
               .docsTitle {
-                font-size: clamp(32px, 10vw, 42px) !important;
+                font-size: var(--font-size-heading-xlarge) !important;
                 line-height: 1.08 !important;
                 margin-bottom: 28px !important;
               }
 
               .docsH2 {
                 font-family: var(--font-sans) !important;
-                font-size: 24px !important;
+                font-size: var(--font-size-heading-large) !important;
                 font-weight: 500 !important;
                 margin: 38px 0 16px !important;
                 scroll-margin-top: 122px !important;
@@ -3102,7 +3734,7 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
               .docsParagraph,
               .docsList {
                 font-family: var(--font-sans) !important;
-                font-size: 16px !important;
+                font-size: var(--font-size-body-large) !important;
                 font-weight: 400 !important;
                 line-height: 1.7 !important;
               }
@@ -3118,7 +3750,7 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
 
               .docsArticle pre {
                 max-width: 100%;
-                font-size: 13px !important;
+                font-size: var(--font-size-body-medium) !important;
               }
             }
 
@@ -3146,7 +3778,7 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
       />
 
       {/* Main split: Sidebar + Article */}
-      <div className="docsBodyGrid" style={{ display: "grid", gridTemplateColumns: "290px minmax(0, 1fr)", flex: 1, minHeight: 0, height: "calc(100vh - 96px)", overflow: "hidden" }}>
+      <div className="docsBodyGrid" style={{ display: "grid", gridTemplateColumns: "288px minmax(0, 1fr)", flex: 1, minHeight: 0, height: "calc(100vh - 96px)", overflow: "hidden" }}>
         {mobileMenuOpen && (
           <button
             type="button"
@@ -3165,13 +3797,13 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
         )}
         <aside
           className={`docsSidebar${mobileMenuOpen ? " isOpen" : ""}`}
-          style={{ height: "100%", overflowY: "auto", borderRight: "1px solid var(--docs-border)", padding: "28px 24px", background: "var(--docs-panel)" }}
+          style={{ height: "100%", overflowY: "auto", borderRight: "1px solid var(--docs-border)", padding: "24px 16px 28px", background: "var(--docs-panel)" }}
         >
-          <nav style={{ display: "grid", gap: "32px" }}>
+          <nav style={{ display: "grid", gap: "24px" }}>
             {navSections.map((section) => (
               <div key={section.title}>
-                <div style={{ color: "var(--docs-heading)", fontFamily: "var(--font-sans)", fontSize: "13px", fontWeight: 500, marginBottom: "14px", textTransform: "uppercase", letterSpacing: "0.05em" }}>{section.title}</div>
-                <div style={{ borderLeft: "1px solid var(--docs-border)", display: "grid", gap: "12px" }}>
+                <div className="docsSideHeading">{sectionLabel(section.title)}</div>
+                <div style={{ display: "grid", gap: "2px" }}>
                   {section.items.map((item) => {
                     const active = item.id === pageId;
                     return (
@@ -3179,17 +3811,8 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
                         key={item.id}
                         href={pagePath(item.id)}
                         onClick={() => setMobileMenuOpen(false)}
-                        style={{
-                          color: active ? "var(--docs-heading)" : "var(--docs-muted)",
-                          textDecoration: "none",
-                          fontFamily: "var(--font-sans)",
-                          fontSize: "14.5px",
-                          paddingLeft: "16px",
-                          borderLeft: active ? "2px solid #3b82f6" : "2px solid transparent",
-                          marginLeft: "-1px",
-                          fontWeight: active ? 500 : 400,
-                          transition: "color 0.15s ease",
-                        }}
+                        aria-current={active ? "page" : undefined}
+                        className={`docsSideLink${active ? " isActive" : ""}`}
                       >
                         {item.label}
                       </Link>
@@ -3200,17 +3823,17 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
             ))}
           </nav>
 
-          <div style={{ borderTop: "1px solid var(--docs-border)", marginTop: "36px", paddingTop: "20px", display: "grid", gap: "16px" }}>
-            <a href="https://github.com/vishwanathakuthota/openvals" target="_blank" rel="noopener noreferrer" style={{ color: "var(--docs-muted)", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "13.5px" }}>
+          <div style={{ borderTop: "1px solid var(--docs-border)", marginTop: "36px", padding: "20px 12px 0", display: "grid", gap: "16px" }}>
+            <a href="https://github.com/vishwanathakuthota/openvals" target="_blank" rel="noopener noreferrer" style={{ color: "var(--docs-muted)", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "var(--font-size-body-medium)" }}>
               GitHub <ExternalLink size={14} />
             </a>
-            <Link href="/apply" onClick={() => setMobileMenuOpen(false)} style={{ color: "var(--docs-muted)", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "13.5px" }}>
+            <Link href="/apply" onClick={() => setMobileMenuOpen(false)} style={{ color: "var(--docs-muted)", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "var(--font-size-body-medium)" }}>
               Enterprise Support <ArrowRight size={14} />
             </Link>
           </div>
         </aside>
 
-        <section key={pageId} className="docsContent" style={{ height: "100%", overflowY: "auto", minWidth: 0, padding: "0 0 96px 0", WebkitOverflowScrolling: "touch" }}>
+        <section key={pageId} ref={contentRef} className="docsContent" style={{ height: "100%", overflowY: "auto", minWidth: 0, padding: "0 0 96px 0", WebkitOverflowScrolling: "touch" }}>
           <nav className="docsMobileNav" aria-label="Docs navigation">
             {navSections.flatMap((section) =>
               section.items.map((item) => {
@@ -3229,36 +3852,26 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
             )}
           </nav>
 
-          <div className="docsPageWrap" style={{ maxWidth: "1120px", margin: "0 auto", padding: "48px 48px 96px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 200px", gap: "40px", alignItems: "start" }}>
-            <article className="docsArticle" style={{ minWidth: 0 }}>
-              <div className="docsEyebrow" style={{ color: "var(--docs-muted)", marginBottom: "14px", fontFamily: "var(--font-sans)", fontSize: "14px", fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.05em" }}>{meta.group}</div>
-              <h1 className="docsTitle" style={{ fontFamily: "var(--font-sans)", fontSize: "40px", lineHeight: 1.15, letterSpacing: "-0.02em", margin: "0 0 32px", color: "var(--docs-heading)", fontWeight: 500 }}>
-                {meta.title}
-              </h1>
-              <PageBody pageId={pageId} />
-            </article>
-            <aside className="docsToc" aria-label="On this page" style={{ position: "sticky", top: "24px", paddingTop: "8px" }}>
-              <div style={{ fontFamily: "var(--font-sans)", fontSize: "12px", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", color: "var(--docs-heading)", marginBottom: "12px" }}>
-                On this page
-              </div>
-              <nav style={{ display: "grid", gap: "8px", borderLeft: "1px solid var(--docs-border)", paddingLeft: "12px" }}>
-                {meta.onThisPage.map((item) => (
-                  <a
-                    key={item}
-                    href={`#${anchor(item)}`}
-                    style={{
-                      fontFamily: "var(--font-sans)",
-                      fontSize: "13px",
-                      lineHeight: 1.4,
-                      color: "var(--docs-muted)",
-                      textDecoration: "none",
-                    }}
-                  >
-                    {item}
-                  </a>
-                ))}
-              </nav>
-            </aside>
+          <div className="docsPageWrap" style={{ maxWidth: "1180px", margin: "0 auto", padding: "40px 48px 96px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 240px", gap: "56px", alignItems: "start" }}>
+            <div style={{ minWidth: 0, width: "100%", maxWidth: "760px", justifySelf: "center" }}>
+              <article ref={articleRef} className="docsArticle" style={{ minWidth: 0 }}>
+                <div className="docsEyebrow">{sectionLabel(meta.group)}</div>
+                <div className="docsTitleRow">
+                  <h1 className="docsTitle" style={{ fontFamily: "var(--font-sans)", fontSize: "var(--font-size-heading-xxlarge)", lineHeight: 1.15, letterSpacing: "-0.02em", margin: 0, color: "var(--docs-heading)", fontWeight: 600 }}>
+                    {meta.title}
+                  </h1>
+                  <CopyPageButton articleRef={articleRef} />
+                </div>
+                <PageBody pageId={pageId} />
+              </article>
+
+              <DocsPager
+                prev={prevPage ? { href: pagePath(prevPage.id), label: prevPage.label } : null}
+                next={nextPage ? { href: pagePath(nextPage.id), label: nextPage.label } : null}
+              />
+            </div>
+
+            <DocsToc items={meta.onThisPage.map((item) => ({ id: anchor(item), label: item }))} activeId={activeHeading} />
           </div>
         </section>
       </div>

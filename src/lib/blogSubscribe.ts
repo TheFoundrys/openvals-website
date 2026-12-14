@@ -14,6 +14,29 @@ export const BLOG_API_URL = (process.env.NEXT_PUBLIC_BLOG_API_URL || "https://de
   "",
 );
 
+/**
+ * Personalized Daily Papers emails: each subscriber picks arXiv subject
+ * classes, OpenVals topics and how often. The backend stores them (see
+ * docs/papers-subscriptions-backend.md); the picks are shown and sent only
+ * when NEXT_PUBLIC_PAPERS_SUBSCRIBE_PREFERENCES is "true", otherwise the
+ * Daily Papers Subscribe button is the plain blog subscription.
+ */
+export const PAPERS_PREFERENCES_ENABLED = process.env.NEXT_PUBLIC_PAPERS_SUBSCRIBE_PREFERENCES === "true";
+
+/**
+ * Following one author: an email when they post a new paper on arXiv. The
+ * Follow button only shows when NEXT_PUBLIC_FOLLOW_AUTHORS is "true".
+ */
+export const FOLLOW_AUTHORS_ENABLED = process.env.NEXT_PUBLIC_FOLLOW_AUTHORS === "true";
+
+export type PaperPreferences = {
+  /** arXiv subject classes, e.g. ["cs.CR", "cs.CL"]; empty = all */
+  subjects: string[];
+  /** OpenVals topics, e.g. ["Red teaming"]; empty = all */
+  topics: string[];
+  frequency: "daily" | "weekly";
+};
+
 export type SubscribeInput = {
   name: string;
   email: string;
@@ -21,6 +44,11 @@ export type SubscribeInput = {
   role: string;
   /** Spam trap: rendered hidden and always sent empty; bots fill it in. */
   website: string;
+  /** Which emails: the blog (default), Daily Papers, or one author's new papers */
+  list?: "blog" | "papers" | "author";
+  preferences?: PaperPreferences;
+  /** With list "author": the author's name as arXiv lists it */
+  author?: string;
 };
 
 export type SubscribeResult = { ok: true; message: string } | { ok: false; message: string };
@@ -51,8 +79,9 @@ export async function subscribeToBlog(input: SubscribeInput): Promise<SubscribeR
     if (res.ok) {
       return { ok: true, message: json?.data?.message || "You're subscribed. A confirmation email is on its way." };
     }
+    // The backend writes error.message for people, so show it when present
     if (res.status === 429 || json?.error?.code === "RATE_LIMITED") {
-      return { ok: false, message: RATE_LIMITED };
+      return { ok: false, message: json?.error?.message || RATE_LIMITED };
     }
     if (res.status === 400 && json?.error?.message) {
       return { ok: false, message: json.error.message };

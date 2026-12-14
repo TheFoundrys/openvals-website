@@ -1137,7 +1137,7 @@ export default function ModelsRegistryPage() {
 
                 {/* 8-METRIC EVALUATION GRID (FROM SHEET) */}
                 <div className={styles.modalSection}>
-                  <h4 className={styles.modalSectionTitle}>Evaluation Benchmark Signals</h4>
+                  <h3 className={styles.modalSectionTitle}>Evaluation Benchmark Signals</h3>
                   <div className={styles.modalMetricsGrid}>
                     <div className={styles.modalMetricCard}>
                       <span className={styles.modalMetricLabel}>Accuracy</span>
@@ -1176,7 +1176,7 @@ export default function ModelsRegistryPage() {
 
                 {/* DETAILS SECTIONS */}
                 <div className={styles.modalSection}>
-                  <h4 className={styles.modalSectionTitle}>Lifecycle &amp; Best Use</h4>
+                  <h3 className={styles.modalSectionTitle}>Lifecycle &amp; Best Use</h3>
                   <p className={styles.modalSectionText}>
                     <strong>{selectedModel.lifecycle}</strong>: {selectedModel.bestUse}
                   </p>
@@ -1184,7 +1184,7 @@ export default function ModelsRegistryPage() {
 
                 {selectedModel.tags && selectedModel.tags.length > 0 && (
                   <div className={styles.modalSection}>
-                    <h4 className={styles.modalSectionTitle}>Tags &amp; Capabilities</h4>
+                    <h3 className={styles.modalSectionTitle}>Tags &amp; Capabilities</h3>
                     <div className={styles.modalTagsWrap}>
                       {selectedModel.tags.map((tag) => (
                         <span key={tag} className={styles.modalTag}>

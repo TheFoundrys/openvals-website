@@ -17,6 +17,45 @@ import { getLocalBlogPost, localBlogPosts, toBlogSlug } from "../localPosts";
 
 export const revalidate = 60; // Revalidate every minute
 
+type HeadingLevel = 2 | 3 | 4 | 5 | 6;
+
+// The post title is the page's only h1. Headings inside the body are
+// renumbered from h2 (CMS levels ranked in use, then never more than one
+// level below the heading before), so a post has no second h1 and no
+// skipped level. See docs/typography.md.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function bodyHeadingLevels(body: any): Map<string, HeadingLevel> {
+  const blocks = Array.isArray(body) ? body : [];
+  const levelOf = (block: { style?: string }) => {
+    const m = /^h([1-6])$/.exec(block?.style || "");
+    return m ? Number(m[1]) : 0;
+  };
+  const ranks = [...new Set(blocks.map(levelOf).filter(Boolean))].sort((x, y) => x - y);
+  const levels = new Map<string, HeadingLevel>();
+  let previous = 1;
+  for (const block of blocks) {
+    const level = levelOf(block);
+    if (!level || !block._key) continue;
+    const ranked = 2 + ranks.indexOf(level);
+    const next = Math.min(6, ranked, previous + 1) as HeadingLevel;
+    levels.set(block._key, next);
+    previous = next;
+  }
+  return levels;
+}
+
+function portableComponents(levels: Map<string, HeadingLevel>) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const Heading = ({ children, value }: any) => {
+    const Tag = `h${levels.get(value?._key) ?? 2}` as "h2";
+    return <Tag>{children}</Tag>;
+  };
+  return {
+    ...components,
+    block: { h1: Heading, h2: Heading, h3: Heading, h4: Heading, h5: Heading, h6: Heading },
+  };
+}
+
 const components = {
   types: {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -200,7 +239,7 @@ export default async function BlogPost({
         <Header />
         <main className={styles.section} style={{ paddingTop: "140px", textAlign: "center" }}>
           <div className="container">
-            <h2 style={{ fontSize: "32px", marginBottom: "20px" }}>Article Not Found</h2>
+            <h2 style={{ font: "var(--font-heading-xxlarge)", marginBottom: "20px" }}>Article Not Found</h2>
             <p style={{ color: "var(--text-muted)", marginBottom: "40px" }}>The research paper you are looking for might have been moved or archived.</p>
             <Link href="/blog" className={styles.button} style={{ background: "var(--accent)", color: "#fff" }}>
               Explore Other Research
@@ -243,7 +282,7 @@ export default async function BlogPost({
       <main className={styles.section} style={{ paddingTop: "clamp(100px, 12vw, 160px)" }}>
         <div className={styles.blogContainer}>
           {/* BREADCRUMBS */}
-          <nav aria-label="Breadcrumb" style={{ marginBottom: "32px", fontSize: "14px", fontWeight: 500 }}>
+          <nav aria-label="Breadcrumb" style={{ marginBottom: "32px", fontSize: "var(--font-size-body-medium)", fontWeight: 500 }}>
             <Link href="/blog" style={{ color: "var(--accent)" }}>Research</Link>
             <span style={{ margin: "0 12px", opacity: 0.3 }}>/</span>
             <span style={{ color: "var(--text-muted)" }}>Article</span>
@@ -251,19 +290,19 @@ export default async function BlogPost({
 
           <header className={styles.blogHeader}>
             {post.analytics?.topic && (
-              <div style={{ color: "var(--accent)", fontSize: "14px", fontWeight: 500, textTransform: "uppercase", letterSpacing: "1px", marginBottom: "12px" }}>
+              <div style={{ color: "var(--accent)", fontSize: "var(--font-size-body-medium)", fontWeight: 500, textTransform: "uppercase", letterSpacing: "1px", marginBottom: "12px" }}>
                 {post.analytics.topic}
               </div>
             )}
             <h1 className={styles.blogTitle}>{post.title}</h1>
 
             <div className={styles.authorRow}>
-              <div style={{ width: "48px", height: "48px", borderRadius: "50%", background: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "16px", fontWeight: "500", color: "#fff" }}>
+              <div style={{ width: "48px", height: "48px", borderRadius: "50%", background: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "var(--font-size-body-large)", fontWeight: "500", color: "#fff" }}>
                 {post.author?.name?.charAt(0) || "O"}
               </div>
               <div>
-                <div style={{ fontSize: "16px", fontWeight: 500 }}>{post.author?.name}</div>
-                <div style={{ fontSize: "14px", color: "var(--text-muted)" }}>
+                <div style={{ fontSize: "var(--font-size-body-large)", fontWeight: 500 }}>{post.author?.name}</div>
+                <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)" }}>
                   {new Date(post.publishedAt).toLocaleDateString("en-US", {
                     year: "numeric",
                     month: "long",
@@ -285,11 +324,11 @@ export default async function BlogPost({
           </header>
 
           <article className={styles.articleBody}>
-            <PortableText value={post.body} components={components} />
+            <PortableText value={post.body} components={portableComponents(bodyHeadingLevels(post.body))} />
           </article>
 
           <div style={{ marginTop: "60px", paddingTop: "40px", borderTop: "1px solid var(--border)", textAlign: "center" }}>
-            <p style={{ fontSize: "18px", marginBottom: "24px", color: "var(--text-muted)" }}>Interested in securing your AI deployment?</p>
+            <p style={{ fontSize: "var(--font-size-body-large)", marginBottom: "24px", color: "var(--text-muted)" }}>Interested in securing your AI deployment?</p>
             <Link
               id="blog-cta-discuss"
               href="https://calendly.com/vishwanath-akuthota/30min"

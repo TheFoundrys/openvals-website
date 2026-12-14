@@ -1001,7 +1001,7 @@ export default function DatasetsPage() {
 
                 {/* DESCRIPTION */}
                 <div className={styles.modalSection}>
-                  <h4 className={styles.modalSectionTitle}>Description</h4>
+                  <h3 className={styles.modalSectionTitle}>Description</h3>
                   <p id="dataset-dialog-description" className={styles.modalSectionText}>
                     {selectedDataset.description}
                   </p>

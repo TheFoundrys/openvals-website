@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
+import { CopyPageButton, DOCS_LAYOUT_CSS, DocsPager, DocsToc, useActiveHeading, useSidebarActiveInView } from "@/components/DocsLayout";
 import DocsGlobalHeader from "@/components/DocsGlobalHeader";
 import { DocsTabItem } from "@/components/DocsTopNavTabs";
 
@@ -32,13 +33,10 @@ function H2({ children }: { children: string }) {
       className="docsH2"
       id={anchor(children)}
       style={{
-        fontSize: "26px",
-        lineHeight: 1.25,
-        margin: "44px 0 16px",
+        font: "var(--font-heading-large)",
+        margin: "40px 0 12px",
         color: "var(--docs-heading)",
         scrollMarginTop: "90px",
-        fontWeight: 500,
-        letterSpacing: "-0.01em",
       }}
     >
       {children}
@@ -52,9 +50,8 @@ function Paragraph({ children }: { children: React.ReactNode }) {
       className="docsParagraph"
       style={{
         color: "var(--docs-muted)",
-        fontSize: "16.5px",
-        lineHeight: 1.75,
-        margin: "0 0 18px",
+        font: "var(--font-body-large)",
+        margin: "0 0 16px",
       }}
     >
       {children}
@@ -87,7 +84,7 @@ function DocsTable({
                 key={head}
                 style={{
                   padding: "14px 18px",
-                  fontSize: "14px",
+                  fontSize: "var(--font-size-body-medium)",
                   fontWeight: 500,
                   borderBottom: "1px solid var(--docs-border)",
                   whiteSpace: "nowrap",
@@ -113,7 +110,7 @@ function DocsTable({
                     padding: "14px 18px",
                     borderBottom: "1px solid var(--docs-border-soft)",
                     color: "var(--docs-text)",
-                    fontSize: "14.5px",
+                    fontSize: "var(--font-size-body-medium)",
                     lineHeight: 1.6,
                     verticalAlign: "top",
                   }}
@@ -149,6 +146,7 @@ function Callout({
 
   return (
     <div
+      className="docsCallout"
       style={{
         border: `1px solid ${theme.border}`,
         background: theme.bg,
@@ -159,9 +157,9 @@ function Callout({
     >
       {title && (
         <div
+          className="docsCalloutTitle"
           style={{
-            fontWeight: 500,
-            fontSize: "15px",
+            font: "var(--font-heading-xsmall)",
             color: "var(--docs-heading)",
             marginBottom: "6px",
             display: "flex",
@@ -180,7 +178,7 @@ function Callout({
           {title}
         </div>
       )}
-      <div style={{ color: "var(--docs-text)", fontSize: "15px", lineHeight: 1.65 }}>
+      <div style={{ color: "var(--docs-text)", font: "var(--font-body)" }}>
         {children}
       </div>
     </div>
@@ -201,7 +199,7 @@ function FormulaBox({ formula, label }: { formula: string; label?: string }) {
       {label && (
         <div
           style={{
-            fontSize: "12px",
+            fontSize: "var(--font-size-body-small)",
             textTransform: "uppercase",
             fontWeight: 500,
             letterSpacing: "0.08em",
@@ -215,7 +213,7 @@ function FormulaBox({ formula, label }: { formula: string; label?: string }) {
       <div
         style={{
           fontFamily: "var(--font-sans)",
-          fontSize: "17px",
+          fontSize: "var(--font-size-body-large)",
           fontWeight: 500,
           color: "var(--docs-heading)",
           letterSpacing: "0.02em",
@@ -297,7 +295,7 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
             rows={[
               [
                 <div key="l1">
-                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "12px", fontWeight: 500, background: "#3b82f6", color: "#fff", marginRight: "8px" }}>L1</span>
+                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#3b82f6", color: "#fff", marginRight: "8px" }}>L1</span>
                   <strong style={{ color: "var(--docs-heading)" }}>Baseline</strong>
                 </div>,
                 "Organization metadata, base and display currency, and financial parameters are configured and stored.",
@@ -306,7 +304,7 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
               ],
               [
                 <div key="l2">
-                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "12px", fontWeight: 500, background: "#f59e0b", color: "#fff", marginRight: "8px" }}>L2</span>
+                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#f59e0b", color: "#fff", marginRight: "8px" }}>L2</span>
                   <strong style={{ color: "var(--docs-heading)" }}>Diagnose</strong>
                 </div>,
                 "All 36 capability statements scored on the 1–5 evidence scale, with supporting audit notes and artifacts.",
@@ -315,7 +313,7 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
               ],
               [
                 <div key="l3">
-                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "12px", fontWeight: 500, background: "#10b981", color: "#fff", marginRight: "8px" }}>L3</span>
+                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#10b981", color: "#fff", marginRight: "8px" }}>L3</span>
                   <strong style={{ color: "var(--docs-heading)" }}>Analyze & Act</strong>
                 </div>,
                 "Maturity analytics, 6-axis radar charts, 4-horizon roadmap, risk-adjusted ROI simulation, intervention mapping, and executive reporting.",
@@ -393,17 +391,17 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
                     display: "grid",
                     placeItems: "center",
                     fontWeight: 500,
-                    fontSize: "14px",
+                    fontSize: "var(--font-size-body-medium)",
                     flexShrink: 0,
                   }}
                 >
                   {st.step}
                 </div>
                 <div>
-                  <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "16px", marginBottom: "4px" }}>
+                  <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "4px" }}>
                     {st.title}
                   </div>
-                  <div style={{ color: "var(--docs-muted)", fontSize: "14.5px", lineHeight: 1.6 }}>
+                  <div style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-medium)", lineHeight: 1.6 }}>
                     {st.desc}
                   </div>
                 </div>
@@ -443,7 +441,7 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
           <Paragraph>
             All calculations inside the calculation engine run in <strong>USD</strong> to enable consistent cross-region and cross-business-unit benchmarking, with dynamic localized display:
           </Paragraph>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "16px", lineHeight: 1.8, paddingLeft: "24px" }}>
+          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>Base Currency:</strong> Fixed to USD for uniform valuation logic.</li>
             <li><strong>Display Currency:</strong> INR, EUR, GBP, AED, SGD, CAD, JPY, CHF, or AUD.</li>
             <li><strong>Exchange Rate (FX per USD):</strong> Live or configured exchange rate (e.g. 83.00 for USD/INR, 0.92 for USD/EUR).</li>
@@ -522,7 +520,7 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
             ].map((f, i) => (
               <div key={i} style={{ border: "1px solid var(--docs-border)", borderRadius: "10px", padding: "16px", background: "var(--docs-card)" }}>
                 <div style={{ fontWeight: 500, color: "var(--docs-heading)", marginBottom: "6px" }}>{f.title}</div>
-                <div style={{ fontSize: "14px", color: "var(--docs-muted)", lineHeight: 1.6 }}>{f.desc}</div>
+                <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", lineHeight: 1.6 }}>{f.desc}</div>
               </div>
             ))}
           </div>
@@ -663,10 +661,10 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
                 }}
               >
                 <div style={{ minWidth: "120px" }}>
-                  <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "16px" }}>{acc.name}</div>
-                  <div style={{ fontSize: "12px", color: "var(--accent)", fontWeight: 500 }}>{acc.tag}</div>
+                  <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)" }}>{acc.name}</div>
+                  <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--accent)", fontWeight: 500 }}>{acc.tag}</div>
                 </div>
-                <div style={{ fontSize: "14.5px", color: "var(--docs-muted)", lineHeight: 1.6 }}>{acc.desc}</div>
+                <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", lineHeight: 1.6 }}>{acc.desc}</div>
               </div>
             ))}
           </div>
@@ -691,14 +689,14 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", margin: "20px 0" }}>
             <div style={{ border: "1px solid rgba(239, 68, 68, 0.3)", background: "rgba(239, 68, 68, 0.05)", borderRadius: "10px", padding: "16px" }}>
-              <div style={{ fontWeight: 500, color: "#ef4444", fontSize: "15px", marginBottom: "6px" }}>At Score 20 (Exploring)</div>
-              <div style={{ fontSize: "14px", color: "var(--docs-text)", lineHeight: 1.6 }}>
+              <div style={{ fontWeight: 500, color: "#ef4444", fontSize: "var(--font-size-body-large)", marginBottom: "6px" }}>At Score 20 (Exploring)</div>
+              <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-text)", lineHeight: 1.6 }}>
                 Realization probability is only <strong>~34%</strong>. Up to <strong>66% of projected returns</strong> are lost to failed deployments, rework, compliance blocks, and security incidents.
               </div>
             </div>
             <div style={{ border: "1px solid rgba(16, 185, 129, 0.3)", background: "rgba(16, 185, 129, 0.05)", borderRadius: "10px", padding: "16px" }}>
-              <div style={{ fontWeight: 500, color: "#10b981", fontSize: "15px", marginBottom: "6px" }}>At Score 80 (Managed/Optimized)</div>
-              <div style={{ fontSize: "14px", color: "var(--docs-text)", lineHeight: 1.6 }}>
+              <div style={{ fontWeight: 500, color: "#10b981", fontSize: "var(--font-size-body-large)", marginBottom: "6px" }}>At Score 80 (Managed/Optimized)</div>
+              <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-text)", lineHeight: 1.6 }}>
                 Realization probability rises to <strong>~76%</strong>, capturing maximum top-line efficiency with negligible rework.
               </div>
             </div>
@@ -794,10 +792,10 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
           <H2>Core Dashboard Sections</H2>
           <div style={{ display: "grid", gap: "16px", margin: "20px 0" }}>
             <div style={{ border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "18px", background: "var(--docs-card)" }}>
-              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "16px", marginBottom: "6px" }}>
+              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "6px" }}>
                 1. Executive Headline Metrics
               </div>
-              <ul style={{ color: "var(--docs-muted)", fontSize: "14.5px", lineHeight: 1.7, margin: 0, paddingLeft: "20px" }}>
+              <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-medium)", lineHeight: 1.7, margin: 0, paddingLeft: "20px" }}>
                 <li>Overall maturity score (0–100) and maturity tier label</li>
                 <li>Execution risk index (Critical, High, Moderate, Low)</li>
                 <li>Top priority bottleneck pillar requiring urgent intervention</li>
@@ -807,19 +805,19 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
             </div>
 
             <div style={{ border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "18px", background: "var(--docs-card)" }}>
-              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "16px", marginBottom: "6px" }}>
+              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "6px" }}>
                 2. Capability Benchmark Grid
               </div>
-              <p style={{ color: "var(--docs-muted)", fontSize: "14.5px", lineHeight: 1.6, margin: 0 }}>
+              <p style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-medium)", lineHeight: 1.6, margin: 0 }}>
                 Side-by-side comparative table exhibiting Current Score, Target Score, and Net Gap across all six pillars simultaneously, with color-coded risk indicators.
               </p>
             </div>
 
             <div style={{ border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "18px", background: "var(--docs-card)" }}>
-              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "16px", marginBottom: "6px" }}>
+              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "6px" }}>
                 3. Top 3 Next Best Actions
               </div>
-              <p style={{ color: "var(--docs-muted)", fontSize: "14.5px", lineHeight: 1.6, margin: 0 }}>
+              <p style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-medium)", lineHeight: 1.6, margin: 0 }}>
                 Algorithmically ranked highest-leverage interventions with concrete implementation timeframes, estimated budget requirements, and target value capture outcomes.
               </p>
             </div>
@@ -918,6 +916,23 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
 export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlenceDocsPageId }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const meta = aixlencePageMeta[pageId] || aixlencePageMeta.overview;
+  const contentRef = useRef<HTMLElement>(null);
+  const articleRef = useRef<HTMLElement>(null);
+
+  // "On this page" comes from the page's own section headings.
+  const [headings, setHeadings] = useState<{ id: string; label: string }[]>([]);
+  useEffect(() => {
+    const found = Array.from(articleRef.current?.querySelectorAll<HTMLHeadingElement>("h2[id]") ?? []).map((h) => ({
+      id: h.id,
+      label: h.textContent?.trim() ?? "",
+    }));
+    setHeadings(found);
+  }, [pageId]);
+  const activeHeading = useActiveHeading(contentRef, headings.map((h) => h.id), pageId);
+  useSidebarActiveInView(pageId);
+
+  const pagerLabel = (id?: AIxlenceDocsPageId) =>
+    id ? (aixlenceNavSections.flatMap((section) => section.items).find((item) => item.id === id)?.label ?? aixlencePageMeta[id]?.title ?? "") : "";
 
   const currentSection = meta.group;
   const aixlenceTabs: DocsTabItem[] = [
@@ -1038,6 +1053,8 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
               box-sizing: border-box;
             }
 
+            ${DOCS_LAYOUT_CSS}
+
             .docsBodyGrid {
               flex: 1;
               min-height: 0;
@@ -1120,7 +1137,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
               .docsSidebar {
                 display: none !important;
                 position: fixed !important;
-                top: 0 !important;
+                top: 118px !important; /* below the site header (70px) and docs bar (48px) */
                 left: 0 !important;
                 bottom: 0 !important;
                 width: min(86vw, 320px) !important;
@@ -1131,6 +1148,12 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
 
               .docsSidebar.isOpen {
                 display: block !important;
+              }
+
+              @media (max-width: 767px) {
+                .docsSidebar {
+                  top: 108px !important; /* the site header is 60px tall here */
+                }
               }
 
               .docsGlobalHeaderRow1,
@@ -1164,7 +1187,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
                 border-radius: 999px;
                 background: var(--docs-card);
                 color: var(--docs-muted);
-                font-size: 13.5px;
+                font-size: var(--font-size-body-medium);
                 font-weight: 500;
                 line-height: 1;
                 text-decoration: none;
@@ -1192,7 +1215,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
               }
 
               .docsTitle {
-                font-size: clamp(28px, 8vw, 36px) !important;
+                font-size: var(--font-size-heading-xlarge) !important;
               }
             }
 
@@ -1234,7 +1257,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
         />
 
         {/* MAIN BODY GRID: Sidebar + Content */}
-        <div className="docsBodyGrid" style={{ display: "grid", gridTemplateColumns: "290px minmax(0, 1fr)", flex: 1, minHeight: 0, height: "calc(100vh - 96px)", overflow: "hidden" }}>
+        <div className="docsBodyGrid" style={{ display: "grid", gridTemplateColumns: "288px minmax(0, 1fr)", flex: 1, minHeight: 0, height: "calc(100vh - 96px)", overflow: "hidden" }}>
           {mobileMenuOpen && (
             <button
               type="button"
@@ -1258,28 +1281,17 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
               height: "100%",
               overflowY: "auto",
               borderRight: "1px solid var(--docs-border)",
-              padding: "28px 24px 40px",
+              padding: "24px 16px 40px",
               background: "var(--docs-panel)",
             }}
           >
 
           {/* Navigation Sections */}
-          <nav style={{ display: "grid", gap: "28px" }}>
+          <nav style={{ display: "grid", gap: "24px" }}>
             {aixlenceNavSections.map((section) => (
               <div key={section.title}>
-                <div
-                  style={{
-                    color: "var(--docs-heading)",
-                    fontSize: "13px",
-                    fontWeight: 500,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.06em",
-                    marginBottom: "12px",
-                  }}
-                >
-                  {section.title}
-                </div>
-                <div style={{ borderLeft: "1px solid var(--docs-border)", display: "grid", gap: "12px" }}>
+                <div className="docsSideHeading">{section.title}</div>
+                <div style={{ display: "grid", gap: "2px" }}>
                   {section.items.map((item) => {
                     const active = item.id === pageId;
                     return (
@@ -1287,16 +1299,8 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
                         key={item.id}
                         href={aixlencePagePath(item.id)}
                         onClick={() => setMobileMenuOpen(false)}
-                        style={{
-                          color: active ? "var(--docs-heading)" : "var(--docs-muted)",
-                          textDecoration: "none",
-                          fontSize: "14.5px",
-                          fontWeight: active ? 700 : 500,
-                          paddingLeft: "16px",
-                          borderLeft: active ? "2px solid #3b82f6" : "2px solid transparent",
-                          marginLeft: "-1px",
-                          transition: "all 0.15s ease",
-                        }}
+                        aria-current={active ? "page" : undefined}
+                        className={`docsSideLink${active ? " isActive" : ""}`}
                       >
                         {item.label}
                       </Link>
@@ -1312,7 +1316,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
             style={{
               borderTop: "1px solid var(--docs-border)",
               marginTop: "36px",
-              paddingTop: "20px",
+              padding: "20px 12px 0",
               display: "grid",
               gap: "12px",
             }}
@@ -1321,7 +1325,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
               href="/openvals-docs"
               style={{
                 color: "var(--docs-muted)",
-                fontSize: "13.5px",
+                fontSize: "var(--font-size-body-medium)",
                 textDecoration: "none",
                 display: "flex",
                 alignItems: "center",
@@ -1334,7 +1338,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
               href="/aixlence"
               style={{
                 color: "var(--docs-muted)",
-                fontSize: "13.5px",
+                fontSize: "var(--font-size-body-medium)",
                 textDecoration: "none",
                 display: "flex",
                 alignItems: "center",
@@ -1349,6 +1353,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
         {/* CONTENT AREA */}
         <section
           key={pageId}
+          ref={contentRef}
           className="docsContent"
           style={{
             height: "100%",
@@ -1378,124 +1383,34 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
             )}
           </nav>
 
-          {/* Page Article Content */}
-          <div
-            className="docsPageWrap"
-            style={{
-              maxWidth: "960px",
-              margin: "0 auto",
-              padding: "48px 48px 96px",
-            }}
-          >
-            <article className="docsArticle" style={{ minWidth: 0 }}>
-              <div
-                className="docsEyebrow"
-                style={{
-                  color: "var(--accent)",
-                  marginBottom: "12px",
-                  fontSize: "14px",
-                  fontWeight: 500,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.08em",
-                }}
-              >
-                {meta.group}
-              </div>
-
-              <h1
-                className="docsTitle"
-                style={{
-                  fontSize: "38px",
-                  lineHeight: 1.15,
-                  fontWeight: 500,
-                  margin: "0 0 16px",
-                  color: "var(--docs-heading)",
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                {meta.title}
-              </h1>
-
-              {meta.subtitle && (
-                <div
-                  style={{
-                    fontSize: "18px",
-                    color: "var(--docs-muted)",
-                    lineHeight: 1.6,
-                    marginBottom: "36px",
-                    borderBottom: "1px solid var(--docs-border-soft)",
-                    paddingBottom: "24px",
-                  }}
-                >
-                  {meta.subtitle}
+          {/* Page: article + "On this page" */}
+          <div className="docsPageWrap" style={{ maxWidth: "1180px", margin: "0 auto", padding: "40px 48px 96px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 240px", gap: "56px", alignItems: "start" }}>
+            <div style={{ minWidth: 0, width: "100%", maxWidth: "760px", justifySelf: "center" }}>
+              <article ref={articleRef} className="docsArticle" style={{ minWidth: 0 }}>
+                <div className="docsEyebrow">{meta.group}</div>
+                <div className="docsTitleRow" style={{ marginBottom: meta.subtitle ? "12px" : undefined }}>
+                  <h1 className="docsTitle" style={{ fontSize: "var(--font-size-heading-xxlarge)", lineHeight: 1.15, fontWeight: 600, margin: 0, color: "var(--docs-heading)", letterSpacing: "-0.02em" }}>
+                    {meta.title}
+                  </h1>
+                  <CopyPageButton articleRef={articleRef} />
                 </div>
-              )}
 
-              <PageBody pageId={pageId} />
+                {meta.subtitle && (
+                  <p className="docsSubtitle" style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--docs-muted)", lineHeight: 1.6, margin: "0 0 36px" }}>
+                    {meta.subtitle}
+                  </p>
+                )}
 
-              {/* Prev / Next Pagination */}
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  borderTop: "1px solid var(--docs-border)",
-                  marginTop: "64px",
-                  paddingTop: "32px",
-                  gap: "16px",
-                  flexWrap: "wrap",
-                }}
-              >
-                {meta.prev ? (
-                  <Link
-                    href={aixlencePagePath(meta.prev)}
-                    style={{
-                      display: "inline-flex",
-                      flexDirection: "column",
-                      alignItems: "flex-start",
-                      textDecoration: "none",
-                      padding: "14px 18px",
-                      border: "1px solid var(--docs-border)",
-                      borderRadius: "10px",
-                      background: "var(--docs-card)",
-                      minWidth: "200px",
-                    }}
-                  >
-                    <span style={{ fontSize: "12px", color: "var(--docs-muted)", fontWeight: 500 }}>
-                      &larr; Previous
-                    </span>
-                    <span style={{ fontSize: "14.5px", color: "var(--docs-heading)", fontWeight: 500, marginTop: "4px" }}>
-                      {aixlencePageMeta[meta.prev]?.title?.replace(/^Step \d+: /, "") || "Previous Step"}
-                    </span>
-                  </Link>
-                ) : <div />}
+                <PageBody pageId={pageId} />
+              </article>
 
-                {meta.next ? (
-                  <Link
-                    href={aixlencePagePath(meta.next)}
-                    style={{
-                      display: "inline-flex",
-                      flexDirection: "column",
-                      alignItems: "flex-end",
-                      textDecoration: "none",
-                      padding: "14px 18px",
-                      border: "1px solid var(--docs-border)",
-                      borderRadius: "10px",
-                      background: "var(--docs-card)",
-                      minWidth: "200px",
-                      marginLeft: "auto",
-                    }}
-                  >
-                    <span style={{ fontSize: "12px", color: "var(--docs-muted)", fontWeight: 500 }}>
-                      Next &rarr;
-                    </span>
-                    <span style={{ fontSize: "14.5px", color: "var(--docs-heading)", fontWeight: 500, marginTop: "4px" }}>
-                      {aixlencePageMeta[meta.next]?.title?.replace(/^Step \d+: /, "") || "Next Step"}
-                    </span>
-                  </Link>
-                ) : <div />}
-              </div>
-            </article>
+              <DocsPager
+                prev={meta.prev ? { href: aixlencePagePath(meta.prev), label: pagerLabel(meta.prev) } : null}
+                next={meta.next ? { href: aixlencePagePath(meta.next), label: pagerLabel(meta.next) } : null}
+              />
+            </div>
+
+            <DocsToc items={headings} activeId={activeHeading} />
           </div>
         </section>
       </div>
