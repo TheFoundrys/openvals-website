@@ -1,7 +1,8 @@
 .snapContainer {
   width: 100%;
   min-height: 100dvh;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden makes this a scroll box, which stops sticky headers inside the page */
+  overflow-x: clip;
   position: relative;
 }
 

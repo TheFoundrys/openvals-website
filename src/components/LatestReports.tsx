@@ -337,10 +337,10 @@ export default function LatestReports() {
                 <th className={`${styles.stickyRank} ${styles.groupCell}`} aria-hidden="true" />
                 <th className={`${styles.stickyModel} ${styles.groupCell}`} aria-hidden="true" />
                 <th className={`${styles.stickyDrs} ${styles.groupCell}`} aria-hidden="true" />
-                <th colSpan={3} scope="colgroup" className={`${styles.groupCell} ${styles.groupStart}`}>
+                <th colSpan={3} scope="colgroup" className={`${styles.groupCell} ${styles.groupStart} ${styles.groupLabel}`}>
                   Performance
                 </th>
-                <th colSpan={4} scope="colgroup" className={`${styles.groupCell} ${styles.groupStart}`}>
+                <th colSpan={4} scope="colgroup" className={`${styles.groupCell} ${styles.groupStart} ${styles.groupLabel}`}>
                   Trust
                 </th>
                 <th className={`${styles.groupCell} ${styles.groupStart}`} aria-hidden="true" />

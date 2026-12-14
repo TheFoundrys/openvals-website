@@ -5,9 +5,9 @@
   width: 100%;
   margin-top: clamp(16px, 2.5vh, 28px);
   position: relative;
-  --rank-w: 72px;
-  --model-w: 280px;
-  --drs-w: 128px;
+  --rank-w: 56px;
+  --model-w: 240px;
+  --drs-w: 112px;
   --row-hover: color-mix(in srgb, var(--text-main) 5%, var(--card-bg));
   --chip-bg: color-mix(in srgb, var(--text-main) 6%, var(--card-bg));
 }
@@ -132,18 +132,20 @@
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--card-bg);
-  overflow: hidden;
+  /* clip, not hidden: clipping makes no scroll box, so the header can stick to the page */
+  overflow: clip;
 }
 
+/* Full table: every row shows on the page, no inner scroll box. Sideways
+   scrolling only where the columns don't fit. */
 .tableScroll {
-  max-height: 720px;
-  overflow: auto;
+  overflow-x: auto;
   overscroll-behavior-x: contain;
 }
 
 .table {
   width: 100%;
-  min-width: 1304px;
+  min-width: 1172px;
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
@@ -153,8 +155,8 @@
 .colRank { width: var(--rank-w); }
 .colModel { width: var(--model-w); }
 .colDrs { width: var(--drs-w); }
-.colMetric { width: 104px; }
-.colDate { width: 96px; }
+.colMetric { width: 96px; }
+.colDate { width: 92px; }
 
 /* Header: the whole thead sticks, on a solid background, so no row shows above the first one */
 .table thead {
@@ -171,7 +173,7 @@
   line-height: 16px;
   text-align: right;
   white-space: nowrap;
-  padding: 0 16px 10px;
+  padding: 0 12px 10px;
 }
 
 .groupRow th {
@@ -191,6 +193,27 @@
 }
 
 .groupStart {
+  border-left: 1px solid var(--border);
+}
+
+/* Performance and Trust: each label sits in its own band, centred over its
+   columns, with a line under it separating it from the column names */
+.groupRow th.groupLabel {
+  padding: 10px 12px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border);
+}
+
+.headRow th {
+  padding-top: 10px;
+}
+
+/* A line between every column, header and rows alike */
+.groupRow th + th,
+.headRow th + th,
+.row td + td {
   border-left: 1px solid var(--border);
 }
 
@@ -222,7 +245,7 @@
 
 /* ── Rows ────────────────────────────────── */
 .table td {
-  padding: 14px 16px;
+  padding: 14px 12px;
   border-bottom: 1px solid var(--border);
   color: var(--text-main);
   font-size: var(--font-size-body-medium);
@@ -548,6 +571,18 @@ a.card:focus-visible {
 }
 
 /* ── Phones: card list instead of the table ── */
+/* Wide screens fit every column: drop the sideways scroll box so the
+   header sticks under the fixed site header as the page scrolls */
+@media (min-width: 1300px) {
+  .tableScroll {
+    overflow: visible;
+  }
+
+  .table thead {
+    top: 65px;
+  }
+}
+
 @media (max-width: 767px) {
   .tableScroll {
     display: none;
