@@ -9,6 +9,11 @@
  *
  * A term matches a word that starts with it ("benchmark" also matches
  * "benchmarks", "benchmarking"). Edit the lists to widen or narrow the feed.
+ *
+ * The labels here and the codes in ARXIV_SUBJECTS are also the Daily Papers
+ * form's choices, and the backend rejects any value it doesn't know (HTTP 400).
+ * Adding, renaming or removing a topic or subject needs the same change in the
+ * Playground API in the same release. Editing `terms` alone needs none.
  */
 
 export const OPENVALS_TOPICS = [
