@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLdScript from "@/components/JsonLd";
 import SubscribeButton from "@/components/SubscribeDialog";
 import { FOLLOW_AUTHORS_ENABLED } from "@/lib/blogSubscribe";
+import { initials } from "@/lib/initials";
 import { absoluteUrl, createPageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structuredData";
 import { PaperCard } from "../../PapersBrowser";
@@ -14,9 +15,15 @@ import { cleanAuthorName, loadAuthorPapers } from "../../papersSource";
 import { authorHref } from "../../papersLinks";
 import styles from "../../papers.module.css";
 
-export const revalidate = 3600;
+/** Papers on one page; ?page=2, … hold the rest */
+const PAGE_SIZE = 48;
 
-type Params = { params: Promise<{ name: string }> };
+type Params = { params: Promise<{ name: string }>; searchParams: Promise<{ page?: string | string[] }> };
+
+async function pageFromParams(searchParams: Params["searchParams"]): Promise<number> {
+  const page = Number((await searchParams).page ?? 1);
+  return Number.isInteger(page) && page > 0 ? page : 1;
+}
 
 async function authorFromParams(params: Params["params"]): Promise<string> {
   const { name } = await params;
@@ -29,28 +36,32 @@ async function authorFromParams(params: Params["params"]): Promise<string> {
   return cleanAuthorName(decoded);
 }
 
-/** /papers/authors/Jekaterina%20Novikova — an author's newest arXiv papers */
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
+/** /papers/authors/Jekaterina%20Novikova — all of an author's arXiv papers, newest first */
+export async function generateMetadata({ params }: Pick<Params, "params">): Promise<Metadata> {
   const name = await authorFromParams(params);
   if (!name) return {};
   return createPageMetadata({
     title: `${name} — papers on arXiv`,
-    description: `The newest arXiv papers by ${name}, on OpenVals Daily Papers. Follow to get an email when ${name} posts a new paper.`,
+    description: `arXiv papers by ${name}, on OpenVals Daily Papers. Follow to get an email when ${name} posts a new paper.`,
     path: authorHref(name),
   });
 }
 
-export default async function AuthorPage({ params }: Params) {
+export default async function AuthorPage({ params, searchParams }: Params) {
   const name = await authorFromParams(params);
+  const page = await pageFromParams(searchParams);
   if (!name) notFound();
 
   let result: Awaited<ReturnType<typeof loadAuthorPapers>> | null = null;
   try {
-    result = await loadAuthorPapers(name);
+    result = await loadAuthorPapers(name, PAGE_SIZE, page);
   } catch (error) {
     console.error(`Failed to load arXiv papers by ${name}`, error);
   }
-  if (result && result.total === 0) notFound();
+  const first = (page - 1) * PAGE_SIZE + 1;
+  if (result && first > result.total) notFound();
+  const last = result ? Math.min(page * PAGE_SIZE, result.total) : 0;
+  const pageHref = (n: number) => `${authorHref(name)}${n > 1 ? `?page=${n}` : ""}`;
 
   const jsonLd = [
     breadcrumbJsonLd([
@@ -71,27 +82,21 @@ export default async function AuthorPage({ params }: Params) {
             <ArrowLeft size={14} aria-hidden="true" /> Daily Papers
           </Link>
 
-          <h1 className={styles.paperTitle}>{name}</h1>
-          <p className={styles.paperMeta}>
-            <span>
-              {result
-                ? `${result.total.toLocaleString("en-US")} ${result.total === 1 ? "paper" : "papers"} on arXiv${result.total > result.papers.length ? `, newest ${result.papers.length} below` : ""}`
-                : "Papers on arXiv"}
+          <div className={styles.authorHead}>
+            <span className={styles.authorAvatar} aria-hidden="true">
+              {initials(name)}
             </span>
-          </p>
-
-          <div className={styles.paperActions}>
+            <div className={styles.authorText}>
+              <h1 className={styles.authorName}>{name}</h1>
+              <p className={styles.authorCount}>
+                {result
+                  ? `${result.total.toLocaleString("en-US")} ${result.total === 1 ? "paper" : "papers"} on arXiv`
+                  : "Papers on arXiv"}
+              </p>
+            </div>
             {FOLLOW_AUTHORS_ENABLED && (
-              <SubscribeButton list="author" author={name} label={`Follow ${name}`} className={styles.paperAction} showIcon />
+              <SubscribeButton list="author" author={name} label="Follow" className={styles.followBtn} />
             )}
-            <a
-              href={`https://arxiv.org/search/?searchtype=author&query=${encodeURIComponent(name)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.paperAction}
-            >
-              <ExternalLink size={14} aria-hidden="true" /> All papers on arXiv
-            </a>
           </div>
 
           {result ? (
@@ -106,8 +111,33 @@ export default async function AuthorPage({ params }: Params) {
             </div>
           )}
 
-          <p className={styles.paperSource}>
-            Matched by name on arXiv: different people with the same name appear together.
+          {result && result.total > PAGE_SIZE && (
+            <nav className={styles.pager} aria-label={`More papers by ${name}`}>
+              {page > 1 ? (
+                <Link href={pageHref(page - 1)} className={styles.emptyBtn}>
+                  ← Previous
+                </Link>
+              ) : (
+                <span />
+              )}
+              <span className={styles.pagerText}>
+                Showing {first.toLocaleString("en-US")}–{last.toLocaleString("en-US")} of {result.total.toLocaleString("en-US")}
+              </span>
+              {last < result.total ? (
+                <Link href={pageHref(page + 1)} className={styles.emptyBtn}>
+                  Next page →
+                </Link>
+              ) : (
+                <span />
+              )}
+            </nav>
+          )}
+
+          <p className={`${styles.paperSource} ${styles.authorNote}`}>
+            Matched by name on arXiv, so different people with the same name appear together.{" "}
+            <a href={`https://arxiv.org/search/?searchtype=author&query=${encodeURIComponent(name)}`} target="_blank" rel="noopener noreferrer">
+              See them on arXiv
+            </a>
           </p>
         </div>
       </main>

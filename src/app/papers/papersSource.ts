@@ -242,15 +242,15 @@ export function cleanAuthorName(raw: string): string {
 }
 
 /**
- * An author's newest arXiv papers, by exact name (arXiv's au:"First Last").
+ * One page of an author's arXiv papers, newest first, by exact name (arXiv's au:"First Last").
  * arXiv has no author ids in its API, so two people with the same name share
  * one list. Throws if arXiv can't be reached.
  */
-export async function loadAuthorPapers(name: string, max = 50): Promise<{ total: number; papers: ResearchPaper[] }> {
+export async function loadAuthorPapers(name: string, max: number, page = 1): Promise<{ total: number; papers: ResearchPaper[] }> {
   const { total, entries } = await queryArxiv(
     {
       search_query: `au:"${name}"`,
-      start: "0",
+      start: String((page - 1) * max),
       max_results: String(max),
       sortBy: "submittedDate",
       sortOrder: "descending",

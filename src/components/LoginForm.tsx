@@ -35,7 +35,7 @@ export default function LoginForm({
     if (result.kind === "error") setError(result.message);
     else if (result.kind === "mfa") setMfa({ token: result.mfaToken, email });
     else {
-      setProfile(result.profile);
+      setProfile(result.profile, { loggedIn: true });
       onLoggedIn?.(result.profile);
     }
   };

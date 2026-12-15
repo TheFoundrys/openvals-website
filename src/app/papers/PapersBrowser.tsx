@@ -3,6 +3,8 @@
 import Link from "next/link";
 // import { useRouter } from "next/navigation"; // used by the subject filter (commented out)
 import { ChevronLeft, ChevronRight, Search, Triangle, X } from "lucide-react";
+import { initials } from "@/lib/initials";
+import { authorHref } from "./papersLinks";
 import type { ResearchPaper } from "./papersSource";
 import type { ListingFilters } from "./papersListing";
 import type { OpenValsTopic } from "./papersTopics";
@@ -21,15 +23,6 @@ const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "S
 function shortVenue(name: string): string {
   const m = name.match(/\(([A-Z][A-Za-z0-9&\- ]{1,24})\)\s*$/);
   return m ? m[1] : name;
-}
-
-function initials(name: string): string {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("");
 }
 
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -380,10 +373,18 @@ export function PaperCard({ paper, listed = false }: { paper: ResearchPaper; lis
       {author && (
         <div className={styles.byPill}>
           by
-          <span className={styles.byPillAvatar} aria-hidden="true">
-            {initials(author)}
-          </span>
-          {paper.authors.length > 1 ? `${author} +${paper.authors.length - 1}` : author}
+          <Link href={authorHref(author)} className={styles.byPillLink} title={`All papers by ${author}`}>
+            <span className={styles.byPillAvatar} aria-hidden="true">
+              {initials(author)}
+            </span>
+            {author}
+          </Link>
+          {paper.authors.length > 1 && (
+            // The paper page lists every author, each with a link
+            <Link href={href} className={styles.byPillLink} aria-label={`${paper.authors.length - 1} more authors`}>
+              +{paper.authors.length - 1}
+            </Link>
+          )}
         </div>
       )}
 

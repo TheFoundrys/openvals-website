@@ -877,13 +877,14 @@
   margin-top: 10px;
 }
 
+/* Keeps the menu open across its margin-top. No taller: it would cover the link */
 .dropdownContent::before {
   content: '';
   position: absolute;
-  top: -20px;
+  top: -10px;
   left: 0;
   width: 100%;
-  height: 20px;
+  height: 10px;
 }
 
 .dropdownSection {
@@ -1241,6 +1242,11 @@
   white-space: nowrap;
   box-sizing: border-box;
   transition: all 0.2s ease;
+}
+
+/* Alone in the row when logged in (no Sign Up or Log In beside it) */
+.mobileGithubBtn:first-child {
+  grid-column: 1 / -1;
 }
 
 .mobileGithubBtn svg {

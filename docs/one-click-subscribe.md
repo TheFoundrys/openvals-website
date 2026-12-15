@@ -4,7 +4,8 @@ A visitor logs in once (or fills in the form once). After that, every Subscribe
 and Follow button works with one click.
 
 ```
-SubscribeDialog, /auth/login          what people see
+AccountMenu, SubscribeDialog,         what people see
+/auth/login
         │
 useAccount · subscriptions.ts         "subscribe as the remembered person"
         │
@@ -20,6 +21,15 @@ this browser      the app's login     the subscriptions API
   list of subscriptions in localStorage. Never a password or a token.
 - **`src/lib/account/subscriptions.ts`** joins the two for the buttons.
 - **`src/lib/blogSubscribe.ts`** is the only file that knows the subscriptions API.
+
+## The flow
+
+1. **Log In** in the header opens `/auth/login?next=<page>` and comes back to that page.
+2. The header then shows the person's picture (`src/components/AccountMenu.tsx`),
+   with the authors they follow and Log out. It shows only after a real login;
+   filling in the subscribe form is not one (`loggedIn` in `accountStore.ts`).
+3. On Daily Papers, an author's name opens `/papers/authors/<name>`: all their
+   arXiv papers, 48 to a page, and a one-click Follow.
 
 ## Limits
 

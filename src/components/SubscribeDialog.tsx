@@ -112,7 +112,14 @@ export default function SubscribeButton({
 
   return (
     <>
-      <button type="button" className={className ?? styles.trigger} onClick={onTrigger} aria-busy={sending}>
+      <button
+        type="button"
+        className={className ?? styles.trigger}
+        onClick={onTrigger}
+        aria-busy={sending}
+        aria-label={following ? (subscribed ? `Following ${author}` : `Follow ${author}`) : undefined}
+        data-subscribed={subscribed || undefined}
+      >
         {sending ? (
           <Loader2 size={15} className={styles.spin} aria-hidden="true" />
         ) : subscribed ? (
@@ -120,7 +127,7 @@ export default function SubscribeButton({
         ) : (
           showIcon && <Mail size={15} aria-hidden="true" />
         )}
-        {subscribed ? (following ? `Following ${author}` : "Subscribed") : label}
+        {subscribed ? (following ? "Following" : "Subscribed") : label}
       </button>
       {/* One click gives no other feedback to a screen reader */}
       <span className={styles.srOnly} role="status">

@@ -13,7 +13,8 @@ export type Profile = { name: string; email: string; company: string; role: stri
 /** "papers", "blog" or "author:<name>" */
 export type SubscriptionKey = "papers" | "blog" | `author:${string}`;
 
-export type Account = { profile: Profile; subscriptions: SubscriptionKey[] };
+/** `loggedIn`: they logged in, rather than only filling in the subscribe form */
+export type Account = { profile: Profile; subscriptions: SubscriptionKey[]; loggedIn: boolean };
 
 const STORAGE_KEY = "openvals_website_account";
 const listeners = new Set<() => void>();
@@ -34,12 +35,13 @@ function read(): string | null {
 function parse(raw: string | null): Account | null {
   if (!raw) return null;
   try {
-    const { profile, subscriptions } = JSON.parse(raw) as Partial<Account>;
+    const { profile, subscriptions, loggedIn } = JSON.parse(raw) as Partial<Account>;
     if (typeof profile?.email !== "string" || !profile.email) return null;
     const text = (v: unknown) => (typeof v === "string" ? v : "");
     return {
       profile: { name: text(profile.name), email: profile.email, company: text(profile.company), role: text(profile.role) },
       subscriptions: Array.isArray(subscriptions) ? subscriptions : [],
+      loggedIn: loggedIn === true,
     };
   } catch {
     return null;
@@ -68,10 +70,14 @@ function write(account: Account | null) {
 }
 
 /** Remember a profile; another person's subscriptions are not carried over */
-export function setProfile(profile: Profile) {
+export function setProfile(profile: Profile, { loggedIn = false } = {}) {
   const before = getAccount();
   const same = before?.profile.email.toLowerCase() === profile.email.toLowerCase();
-  write({ profile, subscriptions: same && before ? before.subscriptions : [] });
+  write({
+    profile,
+    subscriptions: same && before ? before.subscriptions : [],
+    loggedIn: loggedIn || (same && before ? before.loggedIn : false),
+  });
 }
 
 export function addSubscription(key: SubscriptionKey) {

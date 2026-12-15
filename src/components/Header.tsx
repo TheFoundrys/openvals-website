@@ -11,6 +11,7 @@ import {
   Check,
 } from "lucide-react";
 import { GITHUB_REPO_URL } from "@/lib/githubRepo";
+import AccountMenu, { MobileAccount } from "./AccountMenu";
 import GithubStats, { githubLabel, useGithubStats } from "./GithubStats";
 import Logo from "./Logo";
 import styles from "./ui.module.css";
@@ -312,7 +313,8 @@ export default function Header() {
               onMouseLeave={() => setOpenDropdown(null)}
             >
               <Link
-                href="/openvals-docs"
+                href="/docs"
+                onClick={() => setOpenDropdown(null)}
                 className={`${styles.navIconLink} ${pathname?.includes("docs") ? styles.navIconLinkActive : ""}`}
               >
                 <span>Docs</span>
@@ -403,25 +405,8 @@ export default function Header() {
             <GithubStats stats={githubStats} />
           </Link>
 
-          {/* Log In */}
-          <Link
-            href="https://prod.openvalidations.com/auth/login"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.headerLoginTextBtn}
-          >
-            Log In
-          </Link>
-
-          {/* Sign Up */}
-          <Link
-            href="https://prod.openvalidations.com/auth/signup"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.headerSignUpPillBtn}
-          >
-            Sign Up
-          </Link>
+          {/* Log In and Sign Up, or the person's profile */}
+          <AccountMenu />
 
           {/* Mobile Menu Toggle Button */}
           <button
@@ -466,24 +451,7 @@ export default function Header() {
 
           {/* Mobile CTA Buttons */}
           <div className={styles.mobileCtaWrapper}>
-            <Link
-              href="https://prod.openvalidations.com/auth/signup"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.mobileCtaButton}
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Sign Up
-            </Link>
-            <Link
-              href="https://prod.openvalidations.com/auth/login"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.mobileLoginBtn}
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Log In
-            </Link>
+            <MobileAccount onNavigate={() => setIsMenuOpen(false)} />
             <Link
               href={GITHUB_REPO_URL}
               target="_blank"
@@ -549,9 +517,13 @@ export default function Header() {
             </Link> */}
 
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-              <div style={{ display: "flex", alignItems: "center", fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}>
+              <Link
+                href="/docs"
+                onClick={() => setIsMenuOpen(false)}
+                style={{ display: "flex", alignItems: "center", fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}
+              >
                 <span>Docs</span>
-              </div>
+              </Link>
               <div style={{ paddingLeft: "28px", display: "flex", flexDirection: "column", gap: "10px", marginTop: "4px" }}>
                 <Link
                   href="/openvals-docs"

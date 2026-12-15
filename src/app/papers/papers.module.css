@@ -509,7 +509,6 @@ a.dateNavBtn:hover {
   line-height: 1;
   color: var(--text-muted);
   white-space: nowrap;
-  pointer-events: none;
 }
 
 @media (min-width: 640px) {
@@ -1119,4 +1118,95 @@ a.cardTag:hover {
 
 .paperAuthorLink:hover {
   text-decoration-color: currentColor;
+}
+
+/* Author on a card: opens all of their papers */
+.byPillLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.byPillLink:hover {
+  color: var(--text-main);
+  text-decoration: underline;
+}
+
+/* ── AUTHOR PAGE ── */
+.authorHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.authorAvatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--secondary-bg);
+  font: var(--font-heading-large);
+  color: var(--text-muted);
+}
+
+.authorText {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.authorName {
+  margin: 0 0 4px;
+  font: var(--font-heading-xxlarge);
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+.authorCount {
+  margin: 0;
+  font-size: var(--font-size-body-medium);
+  color: var(--text-muted);
+}
+
+.followBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 104px;
+  height: 38px;
+  padding: 0 18px;
+  border: 1px solid var(--text-main);
+  border-radius: 10px;
+  background: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body-medium);
+  font-weight: 500;
+  color: var(--primary-bg);
+  cursor: pointer;
+}
+
+.followBtn:hover {
+  opacity: 0.88;
+}
+
+/* Already following */
+.followBtn[data-subscribed] {
+  border-color: var(--border);
+  background: var(--card-bg);
+  color: var(--text-main);
+}
+
+.authorNote {
+  margin-top: 28px;
 }
