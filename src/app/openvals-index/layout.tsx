@@ -5,6 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, leaderboardJsonLd } from "@/lib/structuredData";
 import { LEADERBOARD_META, RANKED_MODELS } from "@/lib/leaderboard";
 import { REPORTS_FEED_META } from "@/components/reportsFeedData";
+import { modelHref } from "@/lib/modelFormat";
 
 export const metadata: Metadata = pageMetadata("/openvals-index");
 
@@ -22,7 +23,7 @@ export default function PageLayout({ children }: { children: ReactNode }) {
             items: RANKED_MODELS.slice(0, 10).map((row, i) => ({
               name: row.params ? `${row.name} (${row.params})` : row.name,
               position: i + 1,
-              url: `/models?model=${encodeURIComponent(row.id)}`,
+              url: modelHref(row.id),
             })),
           }),
           breadcrumbJsonLd([

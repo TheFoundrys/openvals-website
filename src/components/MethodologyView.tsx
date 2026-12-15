@@ -2,8 +2,9 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import styles from "./MethodologyView.module.css";
-import { DATA_SUMMARY, LIFECYCLE_STAGES, METRIC_STATS, type MetricStats } from "@/lib/methodologyStats";
+import { DATA_SUMMARY, METRIC_STATS, type MetricStats } from "@/lib/methodologyStats";
 import { REPORTS_FEED, REPORTS_FEED_META, type ReportFeedEntry } from "./reportsFeedData";
+import { modelHref } from "@/lib/modelFormat";
 
 /** Evaluations from the most recent evaluation date — regenerated on every tracker sync */
 const LATEST_REPORTS = REPORTS_FEED.filter((e) => e.date === REPORTS_FEED_META.latestDate);
@@ -14,7 +15,6 @@ const SECTIONS = [
   { id: "metrics", label: "What we measure" },
   { id: "drs", label: "DRS Trust Score" },
   { id: "ranking", label: "Ranking rules" },
-  { id: "lifecycle", label: "Lifecycle stages" },
   { id: "freshness", label: "Data and updates" },
   { id: "limits", label: "What is not measured yet" },
 ];
@@ -212,7 +212,7 @@ export default function MethodologyView() {
                         <th scope="row">
                           <span className={styles.reportModel}>
                             <Link
-                              href={`/models?model=${encodeURIComponent(entry.modelId)}`}
+                              href={modelHref(entry.modelId)}
                               className={styles.reportLink}
                             >
                               {entry.name}
@@ -381,27 +381,7 @@ export default function MethodologyView() {
             </p>
           </section>
 
-          {/* 5. LIFECYCLE */}
-          <section id="lifecycle" className={styles.section}>
-            <h2>Lifecycle stages</h2>
-            <p>
-              The model registry places every model in a lifecycle stage based on its mean DRS, so teams can see
-              at a glance which models are ready for production review.
-            </p>
-            <div className={styles.stageGrid}>
-              {LIFECYCLE_STAGES.map((stage, i) => (
-                <div key={stage.name} className={`${styles.stage} ${styles[`stage${i}`]}`}>
-                  <span className={styles.stageRule}>{stage.rule}</span>
-                  <h3>{stage.name}</h3>
-                  <p>
-                    {stage.models} {stage.models === 1 ? "model" : "models"} today
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* 6. FRESHNESS */}
+          {/* 5. FRESHNESS */}
           <section id="freshness" className={styles.section}>
             <h2>Data and updates</h2>
             <ul className={styles.factList}>
@@ -422,7 +402,7 @@ export default function MethodologyView() {
             </ul>
           </section>
 
-          {/* 7. LIMITS */}
+          {/* 6. LIMITS */}
           <section id="limits" className={styles.section}>
             <h2>What is not measured yet</h2>
             <div className={styles.ruleGrid}>

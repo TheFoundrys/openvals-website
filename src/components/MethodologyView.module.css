@@ -383,51 +383,6 @@
   color: var(--text-muted);
 }
 
-/* ── Lifecycle ── */
-.stageGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.stage {
-  padding: 18px;
-  border: 1px solid var(--border);
-  border-top-width: 3px;
-  border-radius: 12px;
-  background: var(--card-bg);
-}
-
-.stage0 {
-  border-top-color: #10b981;
-}
-
-.stage1 {
-  border-top-color: #eab308;
-}
-
-.stage2 {
-  border-top-color: #f43f5e;
-}
-
-.stageRule {
-  font-size: var(--font-size-body-small);
-  font-weight: 600;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.stage h3 {
-  margin: 6px 0 4px;
-  font: var(--font-heading-small);
-}
-
-.stage p {
-  margin: 0;
-  font-size: var(--font-size-body-medium);
-  color: var(--text-muted);
-}
-
 /* ── Facts ── */
 .factList {
   margin: 0;
@@ -642,7 +597,6 @@
 
   .pipeline,
   .ruleGrid,
-  .stageGrid,
   .nextLinks {
     grid-template-columns: minmax(0, 1fr);
   }

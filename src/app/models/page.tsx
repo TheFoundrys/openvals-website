@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Search,
   Gauge,
@@ -13,27 +14,19 @@ import {
   ArrowUpDown,
   ListFilter,
   X,
-  ExternalLink,
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { AGGREGATED_MODELS, AggregatedModel } from "@/components/modelBenchmarkData";
-import { LEADERBOARD_META, MIN_RUNS_TO_RANK, getLeaderboardRow } from "@/lib/leaderboard";
+import { cleanProviderName, modelHref } from "@/lib/modelFormat";
 import styles from "./models.module.css";
 
 export interface ModelItem {
   id: string;
   name: string;
-  version?: string;
   provider: string;
   architecture: string;
-  primaryUseCase: string;
-  tags?: string[];
-  decisionStatus: string;
   overallFitScore: number | null;
-  lastAssessedAt: string;
-  lifecycle?: string;
-  bestUse?: string;
   // Sheet benchmark evaluation data
   params: string;
   /** Parameter count in billions, parsed from `params` (null if unknown) */
@@ -49,8 +42,6 @@ export interface ModelItem {
   reliability: string;
   drs: string;
   drsNum: number;
-  rank: number | null;
-  runsCount: number;
 }
 
 interface FacetItem {
@@ -60,8 +51,6 @@ interface FacetItem {
 
 interface Facets {
   providers: FacetItem[];
-  lifecycles: FacetItem[];
-  decisionStatuses: FacetItem[];
 }
 
 const FACET_PREVIEW_COUNT = 8;
@@ -80,22 +69,12 @@ const PAGE_SIZE_OPTIONS = [
   { value: 500, label: "All" },
 ];
 
-const HIGH_RISK_LIFECYCLE = "High Risk Candidate";
-
-type FilterTab = "main" | "providers" | "lifecycle";
+type FilterTab = "main" | "providers";
 
 const FILTER_TABS: { value: FilterTab; label: string }[] = [
   { value: "main", label: "Main" },
   { value: "providers", label: "Providers" },
-  { value: "lifecycle", label: "Lifecycle" },
 ];
-
-/** Lifecycle stages are derived from the DRS Trust Score (see mapSheetModelToItem) */
-const LIFECYCLE_INFO: Record<string, string> = {
-  "Production Ready": "DRS 75 and above",
-  "Active Benchmark": "DRS 55–74",
-  "High Risk Candidate": "DRS below 55",
-};
 
 /** Parameter-size slider stops, in billions. The last stop means "and up". */
 const SIZE_STOPS = [0, 1, 2, 3, 4, 7, 8, 14, Infinity];
@@ -120,52 +99,16 @@ function formatSizeRange([lo, hi]: [number, number]): string {
   return `${SIZE_LABELS[lo]} – ${SIZE_LABELS[hi]}`;
 }
 
-function cleanProviderName(rawLab: string): string {
-  if (!rawLab) return "Open Source";
-  const l = rawLab.trim();
-  if (l.includes("Alibaba") || l.toLowerCase().includes("qwen")) return "Alibaba";
-  if (l.includes("Technology Innovation Institute") || l === "TII") return "TII";
-  if (l.startsWith("Stability")) return "Stability AI";
-  if (l.includes("Google Gemma") || l === "Google") return "Google";
-  if (l.toLowerCase().includes("bigscience") || l.toLowerCase().includes("big science")) return "Big Science";
-  if (l.toLowerCase().includes("open-source") || l.toLowerCase().includes("open source")) return "Open Source";
-  return l;
-}
-
 function mapSheetModelToItem(m: AggregatedModel, index: number): ModelItem {
   const drsNum = m.drsNum || 0;
-  const status =
-    drsNum >= 0.75 ? "Approved" : drsNum >= 0.55 ? "In Review" : "Needs Review";
-
-  const lifecycle =
-    drsNum >= 0.75
-      ? "Production Ready"
-      : drsNum >= 0.55
-      ? "Active Benchmark"
-      : "High Risk Candidate";
-
   const provider = cleanProviderName(m.lab);
 
   return {
     id: m.id || `sheet-model-${index + 1}`,
     name: m.name,
-    version: m.params,
     provider,
     architecture: m.params ? `${m.params.toUpperCase()}${m.size ? ` • ${m.size}` : ""}` : "Dense LLM",
-    primaryUseCase: `Accuracy ${m.accuracy} • DRS ${m.drs} • Factuality ${m.factuality} • Latency ${m.latency}`,
-    tags: [
-      m.params,
-      m.size,
-      provider,
-      `${m.accuracy} Acc`,
-      `DRS ${m.drs}`,
-      `HPI ${m.hallucination}`,
-    ].filter(Boolean),
-    decisionStatus: status,
     overallFitScore: Math.round(drsNum * 100),
-    lastAssessedAt: "2026-10-27T10:00:00Z",
-    lifecycle,
-    bestUse: `Evaluated across multi-turn benchmarks with ${m.accuracy} accuracy, ${m.factuality} factuality alignment, and ${m.latency} latency.`,
     params: m.params,
     paramsB: parseParamsInBillions(m.params),
     size: m.size,
@@ -179,26 +122,15 @@ function mapSheetModelToItem(m: AggregatedModel, index: number): ModelItem {
     reliability: m.reliability,
     drs: m.drs,
     drsNum: m.drsNum,
-    // Shared DRS leaderboard rank (same as the landing page); null while preliminary
-    rank: getLeaderboardRow(m)?.rank ?? null,
-    runsCount: m.runsCount,
   };
 }
 
 function computeFacetsFromModels(models: ModelItem[]): Facets {
   const providerCounts: Record<string, number> = {};
-  const lifecycleCounts: Record<string, number> = {};
-  const statusCounts: Record<string, number> = {};
 
   for (const m of models) {
     if (m.provider) {
       providerCounts[m.provider] = (providerCounts[m.provider] || 0) + 1;
-    }
-    const lc = m.lifecycle || "Active";
-    lifecycleCounts[lc] = (lifecycleCounts[lc] || 0) + 1;
-
-    if (m.decisionStatus) {
-      statusCounts[m.decisionStatus] = (statusCounts[m.decisionStatus] || 0) + 1;
     }
   }
 
@@ -209,12 +141,11 @@ function computeFacetsFromModels(models: ModelItem[]): Facets {
 
   return {
     providers: toFacetList(providerCounts),
-    lifecycles: toFacetList(lifecycleCounts),
-    decisionStatuses: toFacetList(statusCounts),
   };
 }
 
 export default function ModelsRegistryPage() {
+  const router = useRouter();
   // Load models from the SharePoint tracker sheet via AGGREGATED_MODELS
   const sheetModels = useMemo(() => {
     return AGGREGATED_MODELS.map(mapSheetModelToItem);
@@ -231,7 +162,6 @@ export default function ModelsRegistryPage() {
   const [pageSize, setPageSize] = useState<number>(20);
 
   const [selectedProvider, setSelectedProvider] = useState<string | undefined>(undefined);
-  const [selectedLifecycle, setSelectedLifecycle] = useState<string | undefined>(undefined);
   const [sizeRange, setSizeRange] = useState<[number, number]>([0, SIZE_MAX_INDEX]);
   const [minFitScore, setMinFitScore] = useState<number>(0);
 
@@ -299,9 +229,6 @@ export default function ModelsRegistryPage() {
     };
   }, [filtersOpen, closeFilters]);
 
-  // Detail Modal State
-  const [selectedModel, setSelectedModel] = useState<ModelItem | null>(null);
-
   // Read search query param from URL on initial load if present
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -310,24 +237,17 @@ export default function ModelsRegistryPage() {
       if (q) {
         setSearchQuery(q);
       }
-      // Deep link from Latest Reports: /models?model=<id> opens that model's details
+      const provider = params.get("provider");
+      if (provider && facets.providers.some((p) => p.value === provider)) {
+        setSelectedProvider(provider);
+      }
+      // Old links opened a popup here: /models?model=<id>. Models have their own page now
       const modelId = params.get("model");
-      if (modelId) {
-        const match = allModels.find((m) => m.id === modelId);
-        if (match) setSelectedModel(match);
+      if (modelId && allModels.some((m) => m.id === modelId)) {
+        router.replace(modelHref(modelId));
       }
     }
-  }, [allModels]);
-
-  // Close the details modal with Escape
-  useEffect(() => {
-    if (!selectedModel) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedModel(null);
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [selectedModel]);
+  }, [allModels, facets, router]);
 
   // Debounce search query
   useEffect(() => {
@@ -345,10 +265,6 @@ export default function ModelsRegistryPage() {
     return allModels.filter((model) => {
       // Provider filter
       if (selectedProvider && model.provider !== selectedProvider) {
-        return false;
-      }
-      // Lifecycle filter
-      if (selectedLifecycle && (model.lifecycle || "Active") !== selectedLifecycle) {
         return false;
       }
       // Parameter-size range filter (models with unknown size only match "Any size")
@@ -380,7 +296,6 @@ export default function ModelsRegistryPage() {
   }, [
     allModels,
     selectedProvider,
-    selectedLifecycle,
     isSizeFilterActive,
     sizeRange,
     minFitScore,
@@ -414,7 +329,6 @@ export default function ModelsRegistryPage() {
 
   const totalFiltered = sortedModels.length;
   const totalPages = Math.max(1, Math.ceil(totalFiltered / pageSize));
-  const isHighRiskOnly = selectedLifecycle === HIGH_RISK_LIFECYCLE;
   const rangeStart = totalFiltered === 0 ? 0 : pageSize >= 500 ? 1 : (page - 1) * pageSize + 1;
   const rangeEnd = pageSize >= 500 ? totalFiltered : Math.min(page * pageSize, totalFiltered);
 
@@ -427,7 +341,6 @@ export default function ModelsRegistryPage() {
 
   const hasActiveFilters = Boolean(
     selectedProvider ||
-      selectedLifecycle ||
       isSizeFilterActive ||
       minFitScore > 0 ||
       debouncedQuery.trim()
@@ -435,13 +348,11 @@ export default function ModelsRegistryPage() {
 
   const activeFilterCount =
     (selectedProvider ? 1 : 0) +
-    (selectedLifecycle ? 1 : 0) +
     (isSizeFilterActive ? 1 : 0) +
     (minFitScore > 0 ? 1 : 0);
 
   const clearAllFilters = () => {
     setSelectedProvider(undefined);
-    setSelectedLifecycle(undefined);
     setSizeRange([0, SIZE_MAX_INDEX]);
     setProviderQuery("");
     setMinFitScore(0);
@@ -465,10 +376,6 @@ export default function ModelsRegistryPage() {
   // Filter column helpers
   const toggleProvider = (value: string) => {
     setSelectedProvider((prev) => (prev === value ? undefined : value));
-    setPage(1);
-  };
-  const toggleLifecycle = (value: string) => {
-    setSelectedLifecycle((prev) => (prev === value ? undefined : value));
     setPage(1);
   };
   // Main tab shows the top providers; keep the selected one visible even if it ranks lower
@@ -619,18 +526,6 @@ export default function ModelsRegistryPage() {
                       </div>
                     </section>
 
-                    {/* Lifecycle */}
-                    {facets.lifecycles.length > 0 && (
-                      <section className={styles.filterSection}>
-                        <h3 className={styles.filterSectionTitle}>Lifecycle</h3>
-                        <div className={styles.chipList}>
-                          {facets.lifecycles.map((item) =>
-                            renderChip(item, selectedLifecycle === item.value, () => toggleLifecycle(item.value))
-                          )}
-                        </div>
-                      </section>
-                    )}
-
                     {/* Min DRS Trust Score */}
                     <section className={styles.filterSection}>
                       <div className={styles.filterSectionHeader}>
@@ -698,35 +593,6 @@ export default function ModelsRegistryPage() {
                     </div>
                   </section>
                 )}
-
-                {filterTab === "lifecycle" && (
-                  <section className={styles.filterSection}>
-                    <h3 className={styles.filterSectionTitle}>Lifecycle stage</h3>
-                    <p className={styles.filterHint}>Stages are assigned from each model&apos;s DRS Trust Score.</p>
-                    <div className={styles.lifecycleList}>
-                      {Object.keys(LIFECYCLE_INFO).map((stage) => {
-                        const count = facets.lifecycles.find((l) => l.value === stage)?.count ?? 0;
-                        const isSelected = selectedLifecycle === stage;
-                        return (
-                          <button
-                            key={stage}
-                            type="button"
-                            aria-pressed={isSelected}
-                            disabled={count === 0}
-                            onClick={() => toggleLifecycle(stage)}
-                            className={`${styles.lifecycleOption} ${isSelected ? styles.lifecycleOptionActive : ""}`}
-                          >
-                            <span className={styles.lifecycleOptionText}>
-                              <span className={styles.lifecycleOptionName}>{stage}</span>
-                              <span className={styles.lifecycleOptionRule}>{LIFECYCLE_INFO[stage]}</span>
-                            </span>
-                            <span className={styles.chipCount}>{count}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </section>
-                )}
               </div>
     </>
   );
@@ -775,12 +641,12 @@ export default function ModelsRegistryPage() {
           <header className={styles.pageHeader}>
             <h1 className={styles.pageTitle}>Validated Model Registry</h1>
             <p className={styles.pageSubtitle}>
-              Browse trust-scored models across providers, sizes, and lifecycle stages.
+              Browse trust-scored models across providers and sizes.
             </p>
           </header>
           {/* MAIN GRID: SIDEBAR + CONTENT */}
           <div className={styles.mainGrid}>
-            {/* LIST HEADER: count · filter by name · high-risk toggle · sort */}
+            {/* LIST HEADER: count · filter by name · sort */}
             <div className={styles.modelsToolbar}>
               <h2 className={styles.listHeading}>
                 Models
@@ -810,22 +676,6 @@ export default function ModelsRegistryPage() {
                   </button>
                 )}
               </div>
-
-              <button
-                type="button"
-                role="switch"
-                aria-checked={isHighRiskOnly}
-                onClick={() => {
-                  setSelectedLifecycle(isHighRiskOnly ? undefined : HIGH_RISK_LIFECYCLE);
-                  setPage(1);
-                }}
-                className={`${styles.toggleBtn} ${isHighRiskOnly ? styles.toggleBtnOn : ""}`}
-              >
-                <span className={styles.toggleTrack} aria-hidden="true">
-                  <span className={styles.toggleThumb} />
-                </span>
-                High risk only
-              </button>
 
               <button
                 ref={filtersBtnRef}
@@ -892,19 +742,11 @@ export default function ModelsRegistryPage() {
                         ? Math.max(0, Math.min(100, Math.round(model.overallFitScore)))
                         : null;
                     return (
-                      <div
+                      <Link
                         key={model.id}
+                        href={modelHref(model.id)}
+                        prefetch={false}
                         className={styles.modelCard}
-                        onClick={() => setSelectedModel(model)}
-                        role="button"
-                        tabIndex={0}
-                        aria-label={`${model.provider}/${model.name} — open details`}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            setSelectedModel(model);
-                          }
-                        }}
                       >
                         {/* Row 1: avatar + provider/name (monospace, one line) */}
                         <h3 className={styles.modelTitle}>
@@ -957,7 +799,7 @@ export default function ModelsRegistryPage() {
                             </span>
                           </span>
                         </div>
-                      </div>
+                      </Link>
                     );
                   })}
                 </div>
@@ -1070,145 +912,6 @@ export default function ModelsRegistryPage() {
           </div>
         </div>
 
-        {/* MODEL DETAILS MODAL */}
-        {selectedModel && (
-          <div
-            className={styles.modalOverlay}
-            onClick={() => setSelectedModel(null)}
-            role="dialog"
-            aria-modal="true"
-          >
-            <div
-              className={styles.modalContent}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className={styles.modalHeader}>
-                <div className={styles.modalHeaderLeft}>
-                  <div className={styles.modalAvatar}>
-                    {selectedModel.provider.slice(0, 1)}
-                  </div>
-                  <div className={styles.modalHeaderMeta}>
-                    <h2 className={styles.modalTitle}>
-                      {selectedModel.provider} / {selectedModel.name}
-                    </h2>
-                    <p className={styles.modalSubtitle}>
-                      {selectedModel.params ? selectedModel.params.toUpperCase() : "LLM"} • {selectedModel.size}
-                    </p>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setSelectedModel(null)}
-                  className={styles.modalCloseBtn}
-                  aria-label="Close dialog"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-
-              <div className={styles.modalBody}>
-                {/* STATUS & SCORE ROW */}
-                <div className={styles.modalStatsGrid}>
-                  <div className={styles.modalStatCard}>
-                    <div className={styles.statLabel}>DRS Trust Score</div>
-                    <div className={styles.statValueScore}>
-                      <Gauge size={18} />
-                      <span>{selectedModel.overallFitScore !== null && selectedModel.overallFitScore !== undefined ? Math.round(selectedModel.overallFitScore) : "N/A"}/100</span>
-                    </div>
-                  </div>
-
-                  <div className={styles.modalStatCard}>
-                    <div className={styles.statLabel}>Leaderboard Rank</div>
-                    {selectedModel.rank !== null ? (
-                      <div className={styles.statValue}>
-                        #{selectedModel.rank}/{LEADERBOARD_META.rankedCount}
-                      </div>
-                    ) : (
-                      <div
-                        className={styles.statValue}
-                        title={`${MIN_RUNS_TO_RANK} evaluation runs are needed to be ranked`}
-                      >
-                        Preliminary · {selectedModel.runsCount}/{MIN_RUNS_TO_RANK} runs
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* 8-METRIC EVALUATION GRID (FROM SHEET) */}
-                <div className={styles.modalSection}>
-                  <h3 className={styles.modalSectionTitle}>Evaluation Benchmark Signals</h3>
-                  <div className={styles.modalMetricsGrid}>
-                    <div className={styles.modalMetricCard}>
-                      <span className={styles.modalMetricLabel}>Accuracy</span>
-                      <span className={styles.modalMetricVal}>{selectedModel.accuracy}</span>
-                    </div>
-                    <div className={styles.modalMetricCard}>
-                      <span className={styles.modalMetricLabel}>Semantic</span>
-                      <span className={styles.modalMetricVal}>{selectedModel.semantic}</span>
-                    </div>
-                    <div className={styles.modalMetricCard}>
-                      <span className={styles.modalMetricLabel}>Latency</span>
-                      <span className={styles.modalMetricVal}>{selectedModel.latency}</span>
-                    </div>
-                    <div className={styles.modalMetricCard}>
-                      <span className={styles.modalMetricLabel}>Factuality</span>
-                      <span className={styles.modalMetricVal}>{selectedModel.factuality}</span>
-                    </div>
-                    <div className={styles.modalMetricCard}>
-                      <span className={styles.modalMetricLabel}>Hallucination</span>
-                      <span className={styles.modalMetricVal}>{selectedModel.hallucination}</span>
-                    </div>
-                    <div className={styles.modalMetricCard}>
-                      <span className={styles.modalMetricLabel}>Safety</span>
-                      <span className={styles.modalMetricVal}>{selectedModel.safety}</span>
-                    </div>
-                    <div className={styles.modalMetricCard}>
-                      <span className={styles.modalMetricLabel}>Reliability</span>
-                      <span className={styles.modalMetricVal}>{selectedModel.reliability}</span>
-                    </div>
-                    <div className={styles.modalMetricCard}>
-                      <span className={styles.modalMetricLabel}>DRS Score</span>
-                      <span className={styles.modalMetricVal}>{selectedModel.drs}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* DETAILS SECTIONS */}
-                <div className={styles.modalSection}>
-                  <h3 className={styles.modalSectionTitle}>Lifecycle &amp; Best Use</h3>
-                  <p className={styles.modalSectionText}>
-                    <strong>{selectedModel.lifecycle}</strong>: {selectedModel.bestUse}
-                  </p>
-                </div>
-
-                {selectedModel.tags && selectedModel.tags.length > 0 && (
-                  <div className={styles.modalSection}>
-                    <h3 className={styles.modalSectionTitle}>Tags &amp; Capabilities</h3>
-                    <div className={styles.modalTagsWrap}>
-                      {selectedModel.tags.map((tag) => (
-                        <span key={tag} className={styles.modalTag}>
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className={styles.modalFooter}>
-                <Link
-                  href="https://prod.openvalidations.com/auth/signup"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.modalCtaBtn}
-                >
-                  Open in Validation Workspace <ExternalLink size={15} />
-                </Link>
-              </div>
-            </div>
-          </div>
-        )}
       </main>
       <Footer />
     </>

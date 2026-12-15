@@ -6,6 +6,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown, Search } from "lucide-react";
 import { VALS_INDEX_MODELS, type ValsIndexModel } from "./valsIndexData";
 import { LEADERBOARD_META } from "@/lib/leaderboard";
 import styles from "./ValsIndexTable.module.css";
+import { modelHref } from "@/lib/modelFormat";
 
 type SortKey = "rank" | "name" | "lab" | "drs" | "accuracy" | "latency" | "runs";
 type SortDir = "asc" | "desc";
@@ -197,7 +198,7 @@ export default function ValsIndexTable({ selectedLab }: { selectedLab: string | 
                   </td>
                   <td className={styles.col_name}>
                     <div className={styles.modelCell}>
-                      <Link href={`/models?model=${encodeURIComponent(m.id)}`} className={styles.modelLink}>
+                      <Link href={modelHref(m.id)} className={styles.modelLink}>
                         {m.name}
                       </Link>
                       {m.version && <span className={styles.params}>{m.version}</span>}
