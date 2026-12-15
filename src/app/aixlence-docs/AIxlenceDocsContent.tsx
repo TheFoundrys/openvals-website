@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { CopyPageButton, DOCS_LAYOUT_CSS, DocsPager, DocsToc, useActiveHeading, useSidebarActiveInView } from "@/components/DocsLayout";
+import { DOCS_LAYOUT_CSS, DocsPageActions, DocsPager, DocsToc, useActiveHeading, useSidebarActiveInView, useTocOpen } from "@/components/DocsLayout";
 import DocsGlobalHeader from "@/components/DocsGlobalHeader";
 import { DocsTabItem } from "@/components/DocsTopNavTabs";
 
@@ -930,6 +930,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
   }, [pageId]);
   const activeHeading = useActiveHeading(contentRef, headings.map((h) => h.id), pageId);
   useSidebarActiveInView(pageId);
+  const showToc = useTocOpen() && headings.length > 0;
 
   const pagerLabel = (id?: AIxlenceDocsPageId) =>
     id ? (aixlenceNavSections.flatMap((section) => section.items).find((item) => item.id === id)?.label ?? aixlencePageMeta[id]?.title ?? "") : "";
@@ -1307,14 +1308,14 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
           </nav>
 
           {/* Page: article + "On this page" */}
-          <div className="docsPageWrap" style={{ maxWidth: "1180px", margin: "0 auto", padding: "40px 48px 96px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 240px", gap: "56px", alignItems: "start" }}>
+          <div className={`docsPageWrap${showToc ? " hasToc" : ""}`} style={{ maxWidth: "1180px", margin: "0 auto", padding: "40px 48px 96px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 240px", gap: "56px", alignItems: "start" }}>
             <div className="docsMain">
               <article ref={articleRef} className="docsArticle" style={{ minWidth: 0 }}>
                 <div className="docsTitleRow" style={{ marginBottom: meta.subtitle ? "12px" : undefined }}>
-                  <h1 className="docsTitle" style={{ fontSize: "var(--font-size-heading-xxlarge)", lineHeight: 1.15, fontWeight: 600, margin: 0, color: "var(--docs-heading)", letterSpacing: "-0.02em" }}>
+                  <h1 className="docsTitle" style={{ fontSize: "var(--font-size-heading-xxlarge)", lineHeight: 1.15, fontWeight: 500, margin: 0, color: "var(--docs-heading)", letterSpacing: "-0.02em" }}>
                     {meta.title}
                   </h1>
-                  <CopyPageButton articleRef={articleRef} />
+                  <DocsPageActions articleRef={articleRef} hasToc={headings.length > 0} />
                 </div>
 
                 {meta.subtitle && (
@@ -1332,7 +1333,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
               />
             </div>
 
-            <DocsToc items={headings} activeId={activeHeading} action={<CopyPageButton articleRef={articleRef} />} />
+            {showToc && <DocsToc items={headings} activeId={activeHeading} />}
           </div>
         </section>
       </div>

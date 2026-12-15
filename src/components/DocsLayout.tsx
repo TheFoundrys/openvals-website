@@ -3,9 +3,9 @@
 /* Shared docs page skeleton for the OpenVals and AIxLence docs: sidebar links,
    page header with Copy page, "On this page" panel and previous/next links. */
 
-import { useEffect, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useState, useSyncExternalStore, type RefObject } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Copy, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Copy, Check, List, X } from "lucide-react";
 
 export const DOCS_LAYOUT_CSS = `
 /* ── Colours ──
@@ -84,18 +84,21 @@ html.dark .docsShell {
 .docsMain {
   width: 100%;
   min-width: 0;
-  max-width: 800px;
 }
 
-/* The contents panel has its own Copy page button; the one beside the title
-   is for screens without that panel */
-@media (min-width: 1101px) {
-  .docsTitleRow .docsCopyPage {
-    display: none;
-  }
+/* The page uses the full width, but long lines of text are hard to follow */
+.docsArticle p,
+.docsArticle li {
+  max-width: 900px;
 }
 
-.docsCopyPage {
+.docsPageActions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.docsActionBtn {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -113,12 +116,36 @@ html.dark .docsShell {
   transition: background 0.15s ease;
 }
 
-.docsCopyPage:hover {
+.docsActionBtn:hover {
   background: var(--docs-hover);
 }
 
-.docsToc .docsCopyPage {
-  margin-top: 16px;
+.docsActionBtn[aria-expanded="true"] {
+  background: var(--docs-active);
+}
+
+.docsTocHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font: var(--font-heading-xsmall);
+  color: var(--docs-heading);
+}
+
+.docsTocClose {
+  display: inline-flex;
+  padding: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--docs-muted);
+  cursor: pointer;
+}
+
+.docsTocClose:hover {
+  background: var(--docs-hover);
+  color: var(--docs-heading);
 }
 
 /* A thin line down the side, dark beside the heading being read */
@@ -255,16 +282,7 @@ html.dark .docsShell {
   }
 
   .docsPageWrap {
-    grid-template-columns: minmax(0, 1fr) 220px !important;
-    justify-content: start;
-  }
-
-  .docsPageWrap.isHome {
     grid-template-columns: minmax(0, 1fr) !important;
-  }
-
-  .docsPageWrap.isHome .docsMain {
-    max-width: none;
   }
 
   .docsGlobalHeaderRow2 {
@@ -303,6 +321,13 @@ html.dark .docsShell {
   }
 }
 
+/* "On this page" is opened from the button beside the title */
+@media (min-width: 1101px) {
+  .docsPageWrap.hasToc {
+    grid-template-columns: minmax(0, 1fr) 220px !important;
+  }
+}
+
 /* Section tabs sit in the middle of the bar, the docs switcher at its start */
 @media (min-width: 1101px) {
   .docsGlobalHeaderRow2 {
@@ -316,13 +341,14 @@ html.dark .docsShell {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 
-  .docsToc {
+  .docsToc,
+  .docsTocToggle {
     display: none !important;
   }
 }
 
 @media (max-width: 640px) {
-  .docsTitleRow .docsCopyPage {
+  .docsPageActions {
     display: none;
   }
 
@@ -378,7 +404,55 @@ export function useSidebarActiveInView(pageKey: string) {
   }, [pageKey]);
 }
 
-export function CopyPageButton({ articleRef }: { articleRef: RefObject<HTMLElement | null> }) {
+const TOC_KEY = "openvals-docs-toc";
+const TOC_CHANGED = "openvals-docs-toc";
+const watchToc = (listener: () => void) => {
+  window.addEventListener(TOC_CHANGED, listener);
+  return () => window.removeEventListener(TOC_CHANGED, listener);
+};
+let tocOpen: boolean | null = null;
+function readToc() {
+  if (tocOpen === null) {
+    try {
+      tocOpen = localStorage.getItem(TOC_KEY) === "open";
+    } catch {
+      tocOpen = false;
+    }
+  }
+  return tocOpen;
+}
+function setToc(open: boolean) {
+  tocOpen = open;
+  try {
+    localStorage.setItem(TOC_KEY, open ? "open" : "closed");
+  } catch {
+    // Storage blocked: the choice lasts until the page is reloaded
+  }
+  window.dispatchEvent(new Event(TOC_CHANGED));
+}
+
+/** Whether "On this page" is open. Closed until the reader opens it, then remembered. */
+export function useTocOpen() {
+  return useSyncExternalStore(watchToc, readToc, () => false);
+}
+
+/** The buttons beside the page title */
+export function DocsPageActions({ articleRef, hasToc }: { articleRef: RefObject<HTMLElement | null>; hasToc: boolean }) {
+  const open = useTocOpen();
+  return (
+    <div className="docsPageActions">
+      {hasToc && (
+        <button type="button" className="docsActionBtn docsTocToggle" aria-expanded={open} onClick={() => setToc(!open)}>
+          <List size={14} aria-hidden="true" />
+          On this page
+        </button>
+      )}
+      <CopyPageButton articleRef={articleRef} />
+    </div>
+  );
+}
+
+function CopyPageButton({ articleRef }: { articleRef: RefObject<HTMLElement | null> }) {
   const [copied, setCopied] = useState(false);
 
   async function copyPage() {
@@ -407,7 +481,7 @@ export function CopyPageButton({ articleRef }: { articleRef: RefObject<HTMLEleme
   }
 
   return (
-    <button type="button" className="docsCopyPage" onClick={copyPage} aria-live="polite">
+    <button type="button" className="docsActionBtn" onClick={copyPage} aria-live="polite">
       {copied ? <Check size={14} /> : <Copy size={14} />}
       {copied ? "Copied" : "Copy page"}
     </button>
@@ -439,24 +513,25 @@ export function DocsPager({ prev, next }: { prev: PagerLink; next: PagerLink }) 
 export function DocsToc({
   items,
   activeId,
-  action,
 }: {
   items: { id: string; label: string }[];
   activeId: string | null;
-  action?: ReactNode;
 }) {
   return (
     <aside className="docsToc" aria-label="On this page" style={{ position: "sticky", top: "40px" }}>
-      {items.length > 0 && (
-        <nav className="docsTocList">
-          {items.map((item) => (
-            <a key={item.id} href={`#${item.id}`} className={`docsTocLink${activeId === item.id ? " isActive" : ""}`}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
-      )}
-      {action}
+      <div className="docsTocHead">
+        On this page
+        <button type="button" className="docsTocClose" aria-label="Hide on this page" onClick={() => setToc(false)}>
+          <X size={16} aria-hidden="true" />
+        </button>
+      </div>
+      <nav className="docsTocList">
+        {items.map((item) => (
+          <a key={item.id} href={`#${item.id}`} className={`docsTocLink${activeId === item.id ? " isActive" : ""}`}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
     </aside>
   );
 }

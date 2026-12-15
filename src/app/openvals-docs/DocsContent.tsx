@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ExternalLink, ArrowRight } from "lucide-react";
-import { CopyPageButton, DOCS_LAYOUT_CSS, DocsPager, DocsToc, sectionLabel, useActiveHeading, useSidebarActiveInView } from "@/components/DocsLayout";
+import { DOCS_LAYOUT_CSS, DocsPageActions, DocsPager, DocsToc, sectionLabel, useActiveHeading, useSidebarActiveInView, useTocOpen } from "@/components/DocsLayout";
 import Link from "next/link";
 import CopyableCodeBlock from "./CopyableCodeBlock";
 import DocsHome from "./DocsHome";
@@ -3435,6 +3435,8 @@ READY FOR PRODUCTION`}</CodeBlock>
 export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
   const meta = docsPageMeta[pageId];
   const isHome = pageId === "welcome";
+  const hasToc = !isHome && meta.onThisPage.length > 0;
+  const showToc = useTocOpen() && hasToc;
   const lead = docsPageLead[pageId];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const contentRef = useRef<HTMLElement>(null);
@@ -3848,14 +3850,14 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
             )}
           </nav>
 
-          <div className={`docsPageWrap${isHome ? " isHome" : ""}`} style={{ maxWidth: "1180px", margin: "0 auto", padding: "40px 48px 96px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 240px", gap: "56px", alignItems: "start" }}>
+          <div className={`docsPageWrap${showToc ? " hasToc" : ""}`} style={{ maxWidth: "1180px", margin: "0 auto", padding: "40px 48px 96px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 240px", gap: "56px", alignItems: "start" }}>
             <div className="docsMain">
               <article ref={articleRef} className="docsArticle" style={{ minWidth: 0 }}>
                 <div className="docsTitleRow">
-                  <h1 className="docsTitle" style={{ fontFamily: "var(--font-sans)", fontSize: "var(--font-size-heading-xxlarge)", lineHeight: 1.15, letterSpacing: "-0.02em", margin: 0, color: "var(--docs-heading)", fontWeight: 600 }}>
+                  <h1 className="docsTitle" style={{ fontFamily: "var(--font-sans)", fontSize: "var(--font-size-heading-xxlarge)", lineHeight: 1.15, letterSpacing: "-0.02em", margin: 0, color: "var(--docs-heading)", fontWeight: 500 }}>
                     {meta.title}
                   </h1>
-                  {!isHome && <CopyPageButton articleRef={articleRef} />}
+                  {!isHome && <DocsPageActions articleRef={articleRef} hasToc={hasToc} />}
                 </div>
                 {lead && <p className="docsLead">{lead}</p>}
                 <PageBody pageId={pageId} />
@@ -3867,11 +3869,10 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
               />
             </div>
 
-            {!isHome && (
+            {showToc && (
               <DocsToc
                 items={meta.onThisPage.map((item) => ({ id: anchor(item), label: item }))}
                 activeId={activeHeading}
-                action={<CopyPageButton articleRef={articleRef} />}
               />
             )}
           </div>
