@@ -1,20 +1,25 @@
 "use client";
 
 import { useId, useRef, useState, type FormEvent } from "react";
-import { CheckCircle2, Loader2, Mail, X } from "lucide-react";
-import { PAPERS_PREFERENCES_ENABLED, subscribeToBlog, type PaperPreferences } from "@/lib/blogSubscribe";
-import { ARXIV_SUBJECTS, OPENVALS_TOPICS } from "@/app/papers/papersTopics";
+import { ArrowRight, Check, Loader2, Mail, Newspaper, UserPlus, X } from "lucide-react";
+import { isComplete, signOut, type Profile } from "@/lib/account/accountStore";
+import { subscribeAs, subscriptionKey, type Target } from "@/lib/account/subscriptions";
+import { useAccount } from "@/lib/account/useAccount";
+import LoginForm from "./LoginForm";
+import PaperPicks, { readPicks } from "./PaperPicks";
 import styles from "./SubscribeDialog.module.css";
 
-type Status = { kind: "idle" } | { kind: "sending" } | { kind: "done"; message: string } | { kind: "error"; message: string };
+/** What the dialog shows: log in, the form (details and picks), or the result */
+type View = "login" | "form" | "done";
 
 /**
- * A "Subscribe" button that opens a modal form posting to the blog
- * subscriptions API. Name, Email, Company and Role are required in the form;
- * `website` is the hidden spam trap and is always sent empty.
+ * A Subscribe (or Follow) button for the blog, Daily Papers (`list="papers"`)
+ * or one author's new papers (`list="author"`).
  *
- * `list="papers"` (Daily Papers) adds personal picks: arXiv subjects, OpenVals
- * topics and daily or weekly, once PAPERS_PREFERENCES_ENABLED is on.
+ * Logged in, it is one click: it subscribes at once and turns into
+ * "Subscribed". Logged out, it opens a dialog to log in, or to fill in the form
+ * once; either way the person is remembered for the next click. Daily Papers
+ * starts with every paper, daily; clicking "Subscribed" opens the picks.
  */
 export default function SubscribeButton({
   label = "Subscribe",
@@ -26,205 +31,263 @@ export default function SubscribeButton({
   label?: string;
   className?: string;
   showIcon?: boolean;
-  list?: "blog" | "papers" | "author";
+  list?: Target["list"];
   /** With list "author": who to follow */
   author?: string;
 }) {
-  const personalized = list === "papers" && PAPERS_PREFERENCES_ENABLED;
-  const following = list === "author" && Boolean(author);
+  const key = subscriptionKey({ list, author });
+  const personalized = key === "papers";
+  const following = key.startsWith("author:");
+
+  const account = useAccount();
+  const profile = account?.profile ?? null;
+  const ready = profile !== null && isComplete(profile);
+  const subscribed = account?.subscriptions.includes(key) ?? false;
+
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [view, setView] = useState<View>("login");
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [message, setMessage] = useState("");
   const ids = useId();
 
-  const open = () => {
-    if (status.kind !== "sending") setStatus({ kind: "idle" });
-    dialogRef.current?.showModal();
+  const show = (next: View) => {
+    setView(next);
+    if (!dialogRef.current?.open) dialogRef.current?.showModal();
   };
   const close = () => dialogRef.current?.close();
 
+  /** Subscribes; on failure the dialog opens on the form with the reason */
+  const submit = async (as: Profile, options?: Parameters<typeof subscribeAs>[2]) => {
+    setSending(true);
+    setError(null);
+    const result = await subscribeAs(as, { list, author }, options);
+    setSending(false);
+    if (result.ok) {
+      setMessage(result.message);
+      return true;
+    }
+    setError(result.message);
+    show("form");
+    return false;
+  };
+
+  const onTrigger = () => {
+    if (sending) return;
+    setError(null);
+    if (!profile) show("login");
+    else if (subscribed && !personalized) {
+      setMessage(following ? `You’re following ${author}.` : "You’re subscribed to the OpenVals blog.");
+      show("done");
+    } else if (subscribed || !ready) show("form");
+    else void submit(profile);
+  };
+
+  const onLoggedIn = async (as: Profile) => {
+    if (!isComplete(as)) setView("form");
+    else if (await submit(as)) setView("done");
+  };
+
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    const field = (key: string) => String(data.get(key) ?? "").trim();
-    const preferences: PaperPreferences | undefined = personalized
-      ? {
-          subjects: data.getAll("subjects").map(String),
-          topics: data.getAll("topics").map(String),
-          frequency: data.get("frequency") === "weekly" ? "weekly" : "daily",
-        }
-      : undefined;
-    setStatus({ kind: "sending" });
-    const result = await subscribeToBlog({
-      name: field("name"),
-      email: field("email"),
-      company: field("company"),
-      role: field("role"),
+    const data = new FormData(e.currentTarget);
+    // Fields already known from the profile aren't in the form
+    const field = (name: keyof Profile) => String(data.get(name) ?? profile?.[name] ?? "").trim();
+    const as: Profile = { name: field("name"), email: field("email"), company: field("company"), role: field("role") };
+    const done = await submit(as, {
       website: String(data.get("website") ?? ""),
-      ...(preferences ? { list: "papers" as const, preferences } : {}),
-      ...(following ? { list: "author" as const, author } : {}),
+      ...(personalized ? { preferences: readPicks(data) } : {}),
     });
-    if (result.ok) {
-      form.reset();
-      setStatus({ kind: "done", message: result.message });
-    } else {
-      setStatus({ kind: "error", message: result.message });
-    }
+    if (done) setView("done");
   };
+
+  const Icon = following ? UserPlus : personalized ? Newspaper : Mail;
+  const title = following ? `Follow ${author}` : personalized ? "Daily Papers in your inbox" : "Subscribe to the OpenVals blog";
+  const intro = following
+    ? `An email whenever ${author} posts a new paper on arXiv. Nothing else.`
+    : personalized
+      ? "The arXiv papers you care about, by email. Choose subjects and topics, or leave them empty to get all of them."
+      : "New OpenVals posts on AI assurance, validation and security, straight to your inbox.";
+  const action = following ? "Follow" : "Subscribe";
 
   return (
     <>
-      <button type="button" className={className ?? styles.trigger} onClick={open}>
-        {showIcon && <Mail size={15} aria-hidden="true" />}
-        {label}
+      <button type="button" className={className ?? styles.trigger} onClick={onTrigger} aria-busy={sending}>
+        {sending ? (
+          <Loader2 size={15} className={styles.spin} aria-hidden="true" />
+        ) : subscribed ? (
+          <Check size={15} aria-hidden="true" />
+        ) : (
+          showIcon && <Mail size={15} aria-hidden="true" />
+        )}
+        {subscribed ? (following ? `Following ${author}` : "Subscribed") : label}
       </button>
+      {/* One click gives no other feedback to a screen reader */}
+      <span className={styles.srOnly} role="status">
+        {view !== "done" && subscribed ? message : ""}
+      </span>
 
       <dialog
         ref={dialogRef}
         className={styles.dialog}
         aria-labelledby={`${ids}-title`}
+        aria-describedby={`${ids}-intro`}
+        onClose={() => setView("login")}
         // Click on the backdrop (the dialog element itself) closes it
         onClick={(e) => {
           if (e.target === e.currentTarget) close();
         }}
       >
         <div className={styles.panel}>
-          <div className={styles.panelHead}>
-            <h2 id={`${ids}-title`} className={styles.heading}>
-              {following
-                ? `Follow ${author}`
-                : personalized
-                  ? "Subscribe to Daily Papers"
-                  : "Subscribe to the OpenVals blog"}
-            </h2>
+          {/* ── Header: icon, title, what you get ── */}
+          <header className={styles.panelHead}>
+            <span className={styles.headIcon} aria-hidden="true">
+              <Icon size={20} strokeWidth={1.75} />
+            </span>
+            <div className={styles.headText}>
+              <h2 id={`${ids}-title`} className={styles.heading}>
+                {title}
+              </h2>
+              <p id={`${ids}-intro`} className={styles.intro}>
+                {intro}
+              </p>
+            </div>
             <button type="button" className={styles.closeBtn} onClick={close} aria-label="Close">
               <X size={18} aria-hidden="true" />
             </button>
-          </div>
+          </header>
 
-          {status.kind === "done" ? (
+          {view === "login" && (
+            <div className={styles.body}>
+              <p className={styles.lead}>Log in once, then subscribe and follow authors with one click.</p>
+              <LoginForm submitLabel={`Log in and ${action.toLowerCase()}`} onLoggedIn={onLoggedIn} />
+              <p className={styles.or}>or</p>
+              <button type="button" className={styles.secondaryBtn} onClick={() => setView("form")}>
+                Continue without an account
+              </button>
+            </div>
+          )}
+
+          {view === "done" && (
             <div className={styles.doneBox} role="status">
-              <CheckCircle2 size={28} className={styles.doneIcon} aria-hidden="true" />
-              <p className={styles.doneText}>{status.message}</p>
+              <span className={styles.doneIcon} aria-hidden="true">
+                <Check size={26} strokeWidth={2.5} />
+              </span>
+              <p className={styles.doneText}>{message}</p>
+              {profile && <SignedInAs email={profile.email} onSignOut={close} />}
               <p className={styles.note}>Every email has an unsubscribe link.</p>
               <button type="button" className={styles.submitBtn} onClick={close}>
                 Done
               </button>
-            </div>
-          ) : (
-            <form className={styles.form} onSubmit={onSubmit}>
-              <p className={styles.intro}>
-                {following
-                  ? `Get an email when ${author} posts a new paper on arXiv.`
-                  : personalized
-                  ? "Get the arXiv papers you care about by email. Pick subjects and topics, or leave them empty for all of them."
-                  : "Get new OpenVals blog posts on AI assurance, validation and security by email."}
-              </p>
-
-              <div className={styles.row}>
-                <label className={styles.field}>
-                  <span className={styles.fieldLabel}>
-                    Name<span className={styles.req} aria-hidden="true">*</span>
-                  </span>
-                  <input name="name" required maxLength={120} autoComplete="name" className={styles.input} />
-                </label>
-                <label className={styles.field}>
-                  <span className={styles.fieldLabel}>
-                    Email<span className={styles.req} aria-hidden="true">*</span>
-                  </span>
-                  <input name="email" type="email" required autoComplete="email" className={styles.input} />
-                </label>
-              </div>
-
-              <div className={styles.row}>
-                <label className={styles.field}>
-                  <span className={styles.fieldLabel}>
-                    Company<span className={styles.req} aria-hidden="true">*</span>
-                  </span>
-                  <input name="company" required maxLength={160} autoComplete="organization" className={styles.input} />
-                </label>
-                <label className={styles.field}>
-                  <span className={styles.fieldLabel}>
-                    Role<span className={styles.req} aria-hidden="true">*</span>
-                  </span>
-                  <input name="role" required maxLength={120} autoComplete="organization-title" className={styles.input} />
-                </label>
-              </div>
-
               {personalized && (
-                <>
-                  <fieldset className={styles.choiceGroup}>
-                    <legend className={styles.fieldLabel}>arXiv subjects</legend>
-                    <div className={styles.choices}>
-                      {ARXIV_SUBJECTS.map((s) => (
-                        <label key={s.code} className={styles.choice}>
-                          <input type="checkbox" name="subjects" value={s.code} className={styles.choiceInput} />
-                          <span>
-                            {s.name} <span className={styles.choiceCode}>({s.code})</span>
-                          </span>
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-
-                  <fieldset className={styles.choiceGroup}>
-                    <legend className={styles.fieldLabel}>OpenVals topics</legend>
-                    <div className={styles.choices}>
-                      {OPENVALS_TOPICS.map((t) => (
-                        <label key={t.label} className={styles.choice}>
-                          <input type="checkbox" name="topics" value={t.label} className={styles.choiceInput} />
-                          <span>{t.label}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-
-                  <fieldset className={styles.choiceGroup}>
-                    <legend className={styles.fieldLabel}>How often</legend>
-                    <div className={styles.choicesInline}>
-                      <label className={styles.choice}>
-                        <input type="radio" name="frequency" value="daily" defaultChecked className={styles.choiceInput} />
-                        <span>Daily, with each arXiv listing</span>
-                      </label>
-                      <label className={styles.choice}>
-                        <input type="radio" name="frequency" value="weekly" className={styles.choiceInput} />
-                        <span>Weekly digest</span>
-                      </label>
-                    </div>
-                  </fieldset>
-                </>
+                <button type="button" className={styles.secondaryBtn} onClick={() => setView("form")}>
+                  Choose subjects and topics
+                </button>
               )}
+            </div>
+          )}
 
-              {/* Spam trap: hidden from people, always sent empty */}
-              <input
-                name="website"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                defaultValue=""
-                className={styles.trap}
-              />
-
-              {status.kind === "error" && (
-                <p className={styles.errorText} role="alert">
-                  {status.message}
-                </p>
-              )}
-
-              <button type="submit" className={styles.submitBtn} disabled={status.kind === "sending"}>
-                {status.kind === "sending" ? (
-                  <>
-                    <Loader2 size={16} className={styles.spin} aria-hidden="true" /> {following ? "Following…" : "Subscribing…"}
-                  </>
-                ) : (
-                  following ? "Follow" : "Subscribe"
+          {view === "form" && (
+            <form className={styles.form} onSubmit={onSubmit}>
+              <div className={styles.body}>
+                {/* ── About you: only what isn't known yet ── */}
+                {profile && <SignedInAs email={profile.email} onSignOut={() => setView("login")} />}
+                {!ready && (
+                  <section className={styles.section} aria-labelledby={`${ids}-you`}>
+                    <h3 id={`${ids}-you`} className={styles.sectionTitle}>
+                      About you
+                    </h3>
+                    <AboutYou known={profile} />
+                  </section>
                 )}
-              </button>
-              <p className={styles.note}>Unsubscribe any time from the link in each email.</p>
+
+                {personalized && (
+                  <section className={styles.section} aria-labelledby={`${ids}-picks`}>
+                    <h3 id={`${ids}-picks`} className={styles.sectionTitle}>
+                      Your picks
+                    </h3>
+                    {subscribed && <p className={styles.lead}>Saving replaces your earlier picks.</p>}
+                    <PaperPicks />
+                  </section>
+                )}
+
+                {/* Spam trap: hidden from people, always sent empty */}
+                <input
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  defaultValue=""
+                  className={styles.trap}
+                />
+              </div>
+
+              {/* ── Footer: stays in view while the form scrolls ── */}
+              <div className={styles.footer}>
+                {error && (
+                  <p className={styles.errorText} role="alert">
+                    {error}
+                  </p>
+                )}
+                <button type="submit" className={styles.submitBtn} disabled={sending}>
+                  {sending ? (
+                    <>
+                      <Loader2 size={16} className={styles.spin} aria-hidden="true" /> Saving…
+                    </>
+                  ) : (
+                    <>
+                      {subscribed ? "Save picks" : following ? `Follow ${author}` : "Subscribe"}
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </>
+                  )}
+                </button>
+                <p className={styles.note}>Unsubscribe any time from the link in each email.</p>
+              </div>
             </form>
           )}
         </div>
       </dialog>
     </>
+  );
+}
+
+function SignedInAs({ email, onSignOut }: { email: string; onSignOut: () => void }) {
+  return (
+    <p className={styles.signedIn}>
+      <span>
+        Emails go to <strong>{email}</strong>
+      </span>
+      <button
+        type="button"
+        className={styles.linkBtn}
+        onClick={() => {
+          signOut();
+          onSignOut();
+        }}
+      >
+        Not you?
+      </button>
+    </p>
+  );
+}
+
+const DETAILS = [
+  { name: "email", label: "Work email", type: "email", autoComplete: "email", placeholder: "you@company.com", maxLength: 254 },
+  { name: "name", label: "Name", type: "text", autoComplete: "name", placeholder: "Ada Lovelace", maxLength: 120 },
+  { name: "company", label: "Company", type: "text", autoComplete: "organization", placeholder: "Acme AI", maxLength: 160 },
+  { name: "role", label: "Role", type: "text", autoComplete: "organization-title", placeholder: "ML engineer", maxLength: 120 },
+] as const;
+
+/** The details the subscriptions API needs, leaving out those already known */
+function AboutYou({ known }: { known: Profile | null }) {
+  return (
+    <div className={styles.row}>
+      {DETAILS.filter((d) => !known?.[d.name]).map(({ label, ...input }) => (
+        <label key={input.name} className={styles.field}>
+          <span className={styles.fieldLabel}>{label}</span>
+          <input {...input} required className={styles.input} />
+        </label>
+      ))}
+    </div>
   );
 }

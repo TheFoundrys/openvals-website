@@ -1,37 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
 import Logo from "@/components/Logo";
+import LoginForm from "@/components/LoginForm";
+import SubscribeButton from "@/components/SubscribeDialog";
 import ThemeToggle from "@/components/ThemeToggle";
+import { signOut } from "@/lib/account/accountStore";
+import { APP_URL } from "@/lib/account/appAuth";
+import { useAccount } from "@/lib/account/useAccount";
 import styles from "../auth.module.css";
 
-const APP_ORIGIN =
-  process.env.NEXT_PUBLIC_OPENVALS_APP_URL ?? "https://prod.openvalidations.com";
-
+/**
+ * Log in on the website, for one-click subscribing and following. The app
+ * keeps its own login, so opening the workspace may ask again.
+ */
 export default function LoginPage() {
-  const [pending, setPending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setPending(true);
-    setError(null);
-
-    const fd = new FormData(e.currentTarget);
-    const email = String(fd.get("email") ?? "").trim();
-    const password = String(fd.get("password") ?? "");
-
-    if (!email || !password) {
-      setError("Enter your email and password.");
-      setPending(false);
-      return;
-    }
-
-    void email;
-    void password;
-    window.location.assign(`${APP_ORIGIN}/auth/login`);
-  }
+  const account = useAccount();
 
   return (
     <div className={styles.authPage}>
@@ -42,63 +26,33 @@ export default function LoginPage() {
 
       <main className={styles.authMain}>
         <div className={styles.authCard}>
-          <h1 className={styles.authTitle}>Log in</h1>
-          <p className={styles.authLead}>Sign in to your OpenVals workspace.</p>
-
-          <form className={styles.authForm} onSubmit={onSubmit}>
-            <div className={styles.field}>
-              <label className={styles.label} htmlFor="email">
-                Email
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                className={styles.input}
-                placeholder="you@company.com"
-              />
-            </div>
-
-            <div className={styles.field}>
-              <div className={styles.passwordRow}>
-                <label className={styles.label} htmlFor="password">
-                  Password
-                </label>
-                <a
-                  className={styles.forgotLink}
-                  href={`${APP_ORIGIN}/auth/forgot-password`}
-                >
-                  Forgot password?
+          {account ? (
+            <>
+              <h1 className={styles.authTitle}>You’re all set</h1>
+              <p className={styles.authLead}>One-click emails go to {account.profile.email}</p>
+              <div className={styles.authForm}>
+                <SubscribeButton list="papers" label="Subscribe to Daily Papers" className={styles.submitBtn} />
+                <Link href="/papers" className={styles.forgotLink}>
+                  Browse Daily Papers
+                </Link>
+                <a href={`${APP_URL}/auth/login`} className={styles.forgotLink}>
+                  Open your OpenVals workspace
                 </a>
               </div>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                required
-                className={styles.input}
-                placeholder="••••••••"
-              />
-            </div>
-
-            {error ? (
-              <p className={styles.error} role="alert">
-                {error}
+              <p className={styles.authFooter}>
+                Not you?{" "}
+                <button type="button" onClick={signOut} className={styles.linkButton}>
+                  Use another account
+                </button>
               </p>
-            ) : null}
-
-            <button type="submit" className={styles.submitBtn} disabled={pending}>
-              {pending ? "Redirecting…" : "Log in"}
-            </button>
-          </form>
-
-          <p className={styles.authFooter}>
-            Don&apos;t have an account?{" "}
-            <Link href="/auth/signup">Sign up</Link>
-          </p>
+            </>
+          ) : (
+            <>
+              <h1 className={styles.authTitle}>Log in</h1>
+              <p className={styles.authLead}>Use your OpenVals account to subscribe and follow authors with one click.</p>
+              <LoginForm />
+            </>
+          )}
         </div>
       </main>
     </div>
