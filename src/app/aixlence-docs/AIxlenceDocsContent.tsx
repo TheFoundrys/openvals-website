@@ -49,7 +49,7 @@ function Paragraph({ children }: { children: React.ReactNode }) {
     <p
       className="docsParagraph"
       style={{
-        color: "var(--docs-muted)",
+        color: "var(--docs-text)",
         font: "var(--font-body-large)",
         margin: "0 0 16px",
       }}
@@ -961,77 +961,6 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
       <style
         dangerouslySetInnerHTML={{
           __html: `
-            :root {
-              --docs-bg: #ffffff;
-              --docs-panel: #ffffff;
-              --docs-header: rgba(255, 255, 255, 0.94);
-              --docs-card: #ffffff;
-              --docs-code-bg: #f8fafc;
-              --docs-heading: #111827;
-              --docs-text: #1f2937;
-              --docs-muted: #6b7280;
-              --docs-border: #e5e7eb;
-              --docs-border-soft: #f1f5f9;
-              --docs-zebra: #f8fafc;
-              --docs-accent: #2563eb;
-              --docs-accent-subtle: rgba(37, 99, 235, 0.08);
-              --docs-pill-bg: #f1f5f9;
-              --docs-pill-border: #cbd5e1;
-              --docs-pill-border-hover: #94a3b8;
-              --docs-dropdown-bg: #ffffff;
-              --docs-dropdown-border: #e2e8f0;
-              --docs-dropdown-shadow: 0 14px 34px -4px rgba(0, 0, 0, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.06);
-              --accent: #2563eb;
-            }
-
-            @media (prefers-color-scheme: dark) {
-              :root {
-                --docs-bg: #07090e;
-                --docs-panel: #07090e;
-                --docs-header: rgba(7, 9, 14, 0.94);
-                --docs-card: #0e111a;
-                --docs-code-bg: #131722;
-                --docs-heading: #f8fafc;
-                --docs-text: #cbd5e1;
-                --docs-muted: #94a3b8;
-                --docs-border: #1e2433;
-                --docs-border-soft: #141824;
-                --docs-zebra: #0d1018;
-                --docs-accent: #3b82f6;
-                --docs-accent-subtle: rgba(59, 130, 246, 0.14);
-                --docs-pill-bg: #12151f;
-                --docs-pill-border: #232a3b;
-                --docs-pill-border-hover: #3b82f6;
-                --docs-dropdown-bg: #0e111a;
-                --docs-dropdown-border: #232a3b;
-                --docs-dropdown-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.3);
-                --accent: #3b82f6;
-              }
-            }
-
-            html.dark :root {
-              --docs-bg: #07090e;
-              --docs-panel: #07090e;
-              --docs-header: rgba(7, 9, 14, 0.94);
-              --docs-card: #0e111a;
-              --docs-code-bg: #131722;
-              --docs-heading: #f8fafc;
-              --docs-text: #cbd5e1;
-              --docs-muted: #94a3b8;
-              --docs-border: #1e2433;
-              --docs-border-soft: #141824;
-              --docs-zebra: #0d1018;
-              --docs-accent: #3b82f6;
-              --docs-accent-subtle: rgba(59, 130, 246, 0.14);
-              --docs-pill-bg: #12151f;
-              --docs-pill-border: #232a3b;
-              --docs-pill-border-hover: #3b82f6;
-              --docs-dropdown-bg: #0e111a;
-              --docs-dropdown-border: #232a3b;
-              --docs-dropdown-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.3);
-              --accent: #3b82f6;
-            }
-
             html, body {
               background: var(--docs-bg) !important;
               color-scheme: light dark;
@@ -1200,12 +1129,6 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
                 border-color: var(--docs-border-strong);
               }
 
-              .docsMobileNavItem.isActive {
-                border-color: var(--docs-accent, #2563eb);
-                color: var(--docs-accent, #2563eb);
-                background: var(--docs-accent-subtle, rgba(37, 99, 235, 0.12));
-                font-weight: 500;
-              }
 
               .docsPageWrap {
                 width: 100% !important;
@@ -1385,9 +1308,8 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
 
           {/* Page: article + "On this page" */}
           <div className="docsPageWrap" style={{ maxWidth: "1180px", margin: "0 auto", padding: "40px 48px 96px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 240px", gap: "56px", alignItems: "start" }}>
-            <div style={{ minWidth: 0, width: "100%", maxWidth: "760px", justifySelf: "center" }}>
+            <div className="docsMain">
               <article ref={articleRef} className="docsArticle" style={{ minWidth: 0 }}>
-                <div className="docsEyebrow">{meta.group}</div>
                 <div className="docsTitleRow" style={{ marginBottom: meta.subtitle ? "12px" : undefined }}>
                   <h1 className="docsTitle" style={{ fontSize: "var(--font-size-heading-xxlarge)", lineHeight: 1.15, fontWeight: 600, margin: 0, color: "var(--docs-heading)", letterSpacing: "-0.02em" }}>
                     {meta.title}
@@ -1410,7 +1332,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
               />
             </div>
 
-            <DocsToc items={headings} activeId={activeHeading} />
+            <DocsToc items={headings} activeId={activeHeading} action={<CopyPageButton articleRef={articleRef} />} />
           </div>
         </section>
       </div>

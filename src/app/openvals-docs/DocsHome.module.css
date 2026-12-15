@@ -1,0 +1,167 @@
+/* Docs front page. Colours are the docs tokens set on .docsShell (DocsLayout.tsx) */
+
+.quickstart {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 32px;
+  padding: 24px 24px 24px 32px;
+  border-radius: 16px;
+  background: var(--docs-code-bg);
+}
+
+.quickstart .quickstartText .quickstartTitle {
+  margin: 0 0 8px !important;
+  font: var(--font-heading-medium) !important;
+}
+
+.quickstart .quickstartText p {
+  margin: 0;
+  color: var(--docs-muted);
+}
+
+.quickstartCode > div {
+  margin: 0 !important;
+}
+
+.quickstartCode pre {
+  background: var(--docs-bg) !important;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font: var(--font-body);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.primary {
+  background: var(--docs-heading);
+  color: var(--docs-bg);
+}
+
+.primary:hover {
+  opacity: 0.85;
+}
+
+.secondary {
+  background: var(--docs-active);
+  color: var(--docs-heading);
+}
+
+.secondary:hover {
+  background: var(--docs-border);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--docs-code-bg);
+  color: var(--docs-heading);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.card:hover {
+  background: var(--docs-active);
+}
+
+.card .cardTitle {
+  margin-top: 48px;
+}
+
+.cardTitle {
+  display: block;
+  font: var(--font-heading-small);
+  color: var(--docs-heading);
+}
+
+.cardText {
+  display: block;
+  margin-top: 4px;
+  font: var(--font-body);
+  color: var(--docs-muted);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 48px;
+  padding: 20px 24px;
+  border: 1px solid var(--docs-border);
+  border-radius: 12px;
+  color: var(--docs-heading);
+}
+
+.banner > svg {
+  flex: none;
+}
+
+.banner > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.quickstart a:focus-visible,
+.card:focus-visible,
+.banner a:focus-visible {
+  outline: 2px solid var(--docs-heading);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1100px) {
+  .quickstart {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .card .cardTitle {
+    margin-top: 20px;
+  }
+
+  .banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

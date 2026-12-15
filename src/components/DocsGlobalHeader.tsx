@@ -31,8 +31,7 @@ export default function DocsGlobalHeader({
           top: 0,
           zIndex: 50,
           width: "100%",
-          background: "var(--docs-header, rgba(255, 255, 255, 0.94))",
-          backdropFilter: "blur(14px)",
+          background: "var(--docs-bar, #f9f9f9)",
         }}
       >
         {/* Docs bar: product switcher, section tabs and the sidebar toggle on small screens */}
@@ -74,7 +73,7 @@ export default function DocsGlobalHeader({
             <DocsProductSwitcher currentSuite={currentSuite} />
           </div>
 
-          <div style={{ minWidth: 0, flex: 1, overflowX: "auto", scrollbarWidth: "none", display: "flex", alignItems: "center", height: "100%" }}>
+          <div className="docsTabsWrap" style={{ minWidth: 0, flex: 1, overflowX: "auto", scrollbarWidth: "none", display: "flex", alignItems: "center", height: "100%" }}>
             <DocsTopNavTabs tabs={tabs} />
           </div>
         </div>

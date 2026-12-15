@@ -36,12 +36,12 @@ const DOC_SECTIONS: DocSection[] = [
     items: [
       {
         id: "welcome",
-        title: "Quickstart",
-        description: "Install OpenVals and run doctor → providers → models → datasets → recommend-model → trust-advisor",
+        title: "OpenVals Docs",
+        description: "Guides and reference for evaluating, comparing and trusting AI models with OpenVals",
         color: "squareYellow",
       },
       {
-        id: "quick-start",
+        id: "quickstart",
         title: "CLI Quickstart",
         description: "Same recommended journey: readiness through TRI + DRS trust verdict",
         color: "squareBlue",

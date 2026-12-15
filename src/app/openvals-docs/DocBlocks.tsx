@@ -21,7 +21,7 @@ export function H2({ children }: { children: string }) {
 
 export function Paragraph({ children }: { children: ReactNode }) {
   return (
-    <p className="docsParagraph" style={{ color: "var(--docs-muted)", font: "var(--font-body-large)", margin: "0 0 16px" }}>
+    <p className="docsParagraph" style={{ color: "var(--docs-text)", font: "var(--font-body-large)", margin: "0 0 16px" }}>
       {children}
     </p>
   );
@@ -29,7 +29,7 @@ export function Paragraph({ children }: { children: ReactNode }) {
 
 export function BulletList({ items }: { items: string[] }) {
   return (
-    <ul className="docsList" style={{ color: "var(--docs-muted)", font: "var(--font-body-large)", margin: "0 0 16px", paddingLeft: "22px" }}>
+    <ul className="docsList" style={{ color: "var(--docs-text)", font: "var(--font-body-large)", margin: "0 0 16px", paddingLeft: "22px" }}>
       {items.map((item) => (
         <li key={item} style={{ marginBottom: "8px" }}>
           {item}
@@ -70,7 +70,7 @@ export function DocsTable({ headers, rows }: { headers: string[]; rows: ReactNod
 
 export function CheckList({ items }: { items: string[] }) {
   return (
-    <ul className="docsList" style={{ color: "var(--docs-muted)", font: "var(--font-body-large)", margin: "0 0 16px", paddingLeft: "22px", listStyle: "none" }}>
+    <ul className="docsList" style={{ color: "var(--docs-text)", font: "var(--font-body-large)", margin: "0 0 16px", paddingLeft: "22px", listStyle: "none" }}>
       {items.map((item) => (
         <li key={item} style={{ marginBottom: "8px", display: "flex", gap: "10px" }}>
           <span aria-hidden style={{ color: "var(--docs-heading)", flexShrink: 0 }}>

@@ -266,9 +266,9 @@ export const PAGE_SEO: Record<string, SeoEntry> = {
     noIndex: true,
   },
   "/openvals-docs": {
-    title: "Quickstart",
+    title: "OpenVals Docs",
     description:
-      "Install OpenVals and run the CLI quickstart: doctor → providers → models → datasets → recommend-model → trust-advisor for TRI, DRS, and a trust verdict.",
+      "Guides and reference for evaluating, comparing and trusting AI models with OpenVals: quickstart, metrics, benchmarking, integrations and case studies.",
     priority: 0.9,
   },
   "/aixlence-docs": {

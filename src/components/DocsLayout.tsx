@@ -3,11 +3,48 @@
 /* Shared docs page skeleton for the OpenVals and AIxLence docs: sidebar links,
    page header with Copy page, "On this page" panel and previous/next links. */
 
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, useState, type ReactNode, type RefObject } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Copy, Check, AlignLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight, Copy, Check } from "lucide-react";
 
 export const DOCS_LAYOUT_CSS = `
+/* ── Colours ──
+   Neutral greys, the same in both docs suites. They replace the bluer docs
+   tokens in globals.css inside the docs pages only. */
+.docsShell {
+  --docs-bg: #ffffff;
+  --docs-panel: #ffffff;
+  --docs-bar: #f9f9f9;
+  --docs-card: #ffffff;
+  --docs-code-bg: #f7f7f7;
+  --docs-hover: #f3f3f3;
+  --docs-active: #ededed;
+  --docs-heading: #181818;
+  --docs-text: #303030;
+  --docs-muted: #5d5d5d;
+  --docs-border: #e6e6e6;
+  --docs-border-soft: #ededed;
+  --docs-zebra: #fafafa;
+  --accent: #2563eb;
+}
+
+html.dark .docsShell {
+  --docs-bg: #0b0f19;
+  --docs-panel: #0b0f19;
+  --docs-bar: #111520;
+  --docs-card: #131824;
+  --docs-code-bg: #151a26;
+  --docs-hover: #1a202d;
+  --docs-active: #242b39;
+  --docs-heading: #f5f5f5;
+  --docs-text: #d5d8de;
+  --docs-muted: #a3a8b3;
+  --docs-border: #262d3b;
+  --docs-border-soft: #1f2532;
+  --docs-zebra: #10141f;
+  --accent: #3b82f6;
+}
+
 /* ── Layout skeleton (sidebar, page header, contents panel, pager) ── */
 .docsSideHeading {
   padding: 0 12px;
@@ -21,37 +58,19 @@ export const DOCS_LAYOUT_CSS = `
   padding: 7px 12px;
   border-radius: 8px;
   font: var(--font-body);
-  font-weight: 500;
-  color: var(--docs-muted);
+  color: var(--docs-text);
   text-decoration: none;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease;
 }
 
 .docsSideLink:hover {
-  background: var(--docs-code-bg);
-  color: var(--docs-heading);
+  background: var(--docs-hover);
 }
 
 .docsSideLink.isActive {
-  background: rgba(59, 130, 246, 0.1);
-  color: #2563eb;
-  font-weight: 600;
-}
-
-html.dark .docsSideLink.isActive {
-  background: rgba(59, 130, 246, 0.16);
-  color: #93c5fd;
-}
-
-.docsEyebrow {
-  margin-bottom: 10px;
-  font: var(--font-body);
-  font-weight: 600;
-  color: #2563eb;
-}
-
-html.dark .docsEyebrow {
-  color: #93c5fd;
+  background: var(--docs-active);
+  color: var(--docs-heading);
+  font-weight: 500;
 }
 
 .docsTitleRow {
@@ -59,7 +78,21 @@ html.dark .docsEyebrow {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 32px;
+  margin-bottom: 12px;
+}
+
+.docsMain {
+  width: 100%;
+  min-width: 0;
+  max-width: 800px;
+}
+
+/* The contents panel has its own Copy page button; the one beside the title
+   is for screens without that panel */
+@media (min-width: 1101px) {
+  .docsTitleRow .docsCopyPage {
+    display: none;
+  }
 }
 
 .docsCopyPage {
@@ -81,21 +114,23 @@ html.dark .docsEyebrow {
 }
 
 .docsCopyPage:hover {
-  background: var(--docs-code-bg);
+  background: var(--docs-hover);
 }
 
-.docsTocTitle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-  font: var(--font-heading-xsmall);
-  color: var(--docs-heading);
+.docsToc .docsCopyPage {
+  margin-top: 16px;
+}
+
+/* A thin line down the side, dark beside the heading being read */
+.docsTocList {
+  display: grid;
+  box-shadow: inset 1px 0 0 var(--docs-border);
 }
 
 .docsTocLink {
   display: block;
-  padding: 4px 0;
+  padding: 5px 0 5px 16px;
+  border-left: 2px solid transparent;
   font: var(--font-body);
   color: var(--docs-muted);
   text-decoration: none;
@@ -107,12 +142,15 @@ html.dark .docsEyebrow {
 }
 
 .docsTocLink.isActive {
-  color: #2563eb;
+  border-left-color: var(--docs-heading);
+  color: var(--docs-heading);
   font-weight: 500;
 }
 
-html.dark .docsTocLink.isActive {
-  color: #93c5fd;
+.docsShell .docsMobileNavItem.isActive {
+  border-color: var(--docs-heading);
+  background: var(--docs-heading);
+  color: var(--docs-bg);
 }
 
 .docsPager {
@@ -136,8 +174,7 @@ html.dark .docsTocLink.isActive {
 }
 
 .docsPagerLink:hover {
-  border-color: #3b82f6;
-  background: var(--docs-code-bg);
+  background: var(--docs-hover);
 }
 
 .docsPagerLink.isNext {
@@ -172,7 +209,16 @@ html.dark .docsTocLink.isActive {
 .docsShell .docsArticle h4 { font: var(--font-heading-small) !important; }
 .docsShell .docsArticle p,
 .docsShell .docsArticle li { font: var(--font-body-large) !important; }
-.docsShell .docsArticle .docsSubtitle { font: var(--font-body-large) !important; }
+.docsShell .docsArticle .docsSubtitle,
+.docsShell .docsArticle .docsLead,
+.docsShell .docsArticle .docsTitleRow + p,
+.docsShell .docsArticle .docsTitleRow + div {
+  margin: 0 0 32px !important;
+  color: var(--docs-muted) !important;
+  font-size: var(--font-size-heading-medium) !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
 .docsShell .docsArticle th { font: var(--font-heading-xsmall) !important; }
 .docsShell .docsArticle td { font: var(--font-body) !important; }
 .docsShell .docsArticle td strong,
@@ -183,7 +229,14 @@ html.dark .docsTocLink.isActive {
 .docsShell .docsArticle pre,
 .docsShell .docsArticle pre code { font: var(--font-code) !important; }
 .docsShell .docsArticle :not(pre) > code { font-family: var(--font-mono) !important; font-size: var(--font-code-inline-size) !important; }
+.docsShell .docsArticle :not(pre) > code { padding: 2px 6px; border-radius: 6px; background: var(--docs-hover); color: var(--docs-heading); }
 .docsShell .docsArticle strong { font-weight: 600 !important; }
+
+/* Tables: lines only, no box */
+.docsShell .docsArticle .docsTableWrap { border: 0 !important; border-radius: 0 !important; }
+.docsShell .docsArticle .docsTableWrap tr { background: none !important; }
+.docsShell .docsArticle .docsTableWrap th,
+.docsShell .docsArticle .docsTableWrap td { padding: 12px 16px 12px 0 !important; }
 
 @media (max-width: 640px) {
   .docsShell .docsArticle .docsTitle { font: var(--font-heading-xlarge) !important; }
@@ -197,6 +250,23 @@ html.dark .docsTocLink.isActive {
 }
 
 @media (min-width: 861px) {
+  .docsShell .docsSidebar {
+    border-right: 0 !important;
+  }
+
+  .docsPageWrap {
+    grid-template-columns: minmax(0, 1fr) 220px !important;
+    justify-content: start;
+  }
+
+  .docsPageWrap.isHome {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .docsPageWrap.isHome .docsMain {
+    max-width: none;
+  }
+
   .docsGlobalHeaderRow2 {
     padding-left: var(--docs-gutter) !important;
     padding-right: var(--docs-gutter) !important;
@@ -233,6 +303,14 @@ html.dark .docsTocLink.isActive {
   }
 }
 
+/* Section tabs sit in the middle of the bar, the docs switcher at its start */
+@media (min-width: 1101px) {
+  .docsGlobalHeaderRow2 {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 1100px) {
   .docsPageWrap {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -244,13 +322,8 @@ html.dark .docsTocLink.isActive {
 }
 
 @media (max-width: 640px) {
-  .docsTitleRow {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .docsCopyPage {
-    margin-top: 0;
+  .docsTitleRow .docsCopyPage {
+    display: none;
   }
 
   .docsPager {
@@ -363,23 +436,27 @@ export function DocsPager({ prev, next }: { prev: PagerLink; next: PagerLink }) 
   );
 }
 
-export function DocsToc({ items, activeId }: { items: { id: string; label: string }[]; activeId: string | null }) {
+export function DocsToc({
+  items,
+  activeId,
+  action,
+}: {
+  items: { id: string; label: string }[];
+  activeId: string | null;
+  action?: ReactNode;
+}) {
   return (
-    <aside className="docsToc" aria-label="On this page" style={{ position: "sticky", top: "24px", paddingTop: "4px" }}>
+    <aside className="docsToc" aria-label="On this page" style={{ position: "sticky", top: "40px" }}>
       {items.length > 0 && (
-        <>
-          <div className="docsTocTitle">
-            <AlignLeft size={14} /> On this page
-          </div>
-          <nav style={{ display: "grid", gap: "2px" }}>
-            {items.map((item) => (
-              <a key={item.id} href={`#${item.id}`} className={`docsTocLink${activeId === item.id ? " isActive" : ""}`}>
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </>
+        <nav className="docsTocList">
+          {items.map((item) => (
+            <a key={item.id} href={`#${item.id}`} className={`docsTocLink${activeId === item.id ? " isActive" : ""}`}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
       )}
+      {action}
     </aside>
   );
 }
