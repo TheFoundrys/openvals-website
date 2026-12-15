@@ -1,58 +1,40 @@
-/* The docs hub, drawn as a transit map. Lines and stops: docsMap.ts */
+/* The docs hub: search, then one block per topic with its guides */
 
 .page {
-  overflow-x: clip;
-  padding: 48px 0 96px;
+  padding: 48px 0 80px;
   background: var(--primary-bg);
 }
 
 .shell {
-  width: 100%;
   max-width: var(--layout-max-width);
   margin: 0 auto;
   padding: 0 var(--container-padding);
   box-sizing: border-box;
 }
 
-/* ── Title and search ── */
-.hero {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px 48px;
-}
-
 .title {
-  margin: 0 0 8px;
-  font: var(--font-display-large);
-  letter-spacing: -0.03em;
-  color: var(--text-main);
-}
-
-.lead {
-  max-width: 64ch;
   margin: 0;
-  font: var(--font-body-large);
-  color: var(--text-muted);
+  font: var(--font-heading-xxlarge);
+  letter-spacing: -0.02em;
+  color: var(--text-main);
 }
 
 .search {
   display: flex;
-  flex: 0 1 420px;
   align-items: center;
   gap: 10px;
-  height: 52px;
-  padding: 0 8px 0 18px;
+  max-width: 480px;
+  height: 44px;
+  margin-top: 20px;
+  padding: 0 6px 0 14px;
   box-sizing: border-box;
-  border: 2px solid var(--text-main);
-  border-radius: 26px;
-  background: var(--primary-bg);
-  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-muted);
 }
 
 .search:focus-within {
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25);
+  border-color: var(--text-main);
 }
 
 .search > svg {
@@ -66,121 +48,39 @@
   outline: 0;
   background: none;
   font: var(--font-body-large);
-  color: inherit;
+  color: var(--text-main);
 }
 
 .searchInput::placeholder {
   color: var(--text-muted);
 }
 
-.clear,
-.go {
+.clear {
   display: flex;
-  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 6px;
   background: none;
-  color: var(--text-muted);
+  color: inherit;
   cursor: pointer;
-}
-
-.go {
-  background: var(--text-main);
-  color: var(--primary-bg);
-}
-
-/* ── Key to the lines ── */
-.controls {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px 24px;
-  margin-top: 32px;
-}
-
-.key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 6px;
-  margin-left: -12px;
-}
-
-.keyItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 18px;
-  background: none;
-  font: var(--font-body);
-  font-weight: 500;
-  color: var(--text-main);
-  cursor: pointer;
-}
-
-.keyLine {
-  width: 22px;
-  height: 8px;
-  border-radius: 4px;
-  background: var(--line);
-  transition: width 0.25s ease;
-}
-
-.keyItem:hover .keyLine,
-.keyItem[aria-pressed="true"] .keyLine {
-  width: 34px;
-}
-
-.keyItem[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--line) 16%, transparent);
-}
-
-.views {
-  display: none;
-  flex-shrink: 0;
-  padding: 3px;
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--text-main) 7%, transparent);
-}
-
-.views button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 15px;
-  background: none;
-  font: var(--font-body);
-  font-weight: 500;
-  color: var(--text-muted);
-  cursor: pointer;
-}
-
-.views button[aria-pressed="true"] {
-  background: var(--primary-bg);
-  color: var(--text-main);
 }
 
 .status {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 20px;
-  margin: 8px 0 0;
+  margin: 0;
   font: var(--font-body);
   color: var(--text-muted);
 }
 
+.status:not(:empty) {
+  padding-top: 16px;
+}
+
 .reset {
+  margin-left: 12px;
   padding: 0;
   border: 0;
   background: none;
@@ -192,309 +92,67 @@
   cursor: pointer;
 }
 
-.keyItem:focus-visible,
-.views button:focus-visible,
-.reset:focus-visible,
-.clear:focus-visible,
-.go:focus-visible,
-.routeStop:focus-visible {
-  outline: 2px solid var(--accent-light);
-  outline-offset: 2px;
+/* ── Blocks: two wide ones or three narrow ones to a row ── */
+.topics {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
 }
 
-/* ── Map ── */
-.map {
-  position: relative;
-  display: none;
-  width: 100%;
-  margin-top: -24px;
+.topic {
+  grid-column: span 2;
+  padding: 20px 24px 16px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--text-main) 5%, var(--primary-bg));
 }
 
-.tracks {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
+.topic[data-wide] {
+  grid-column: span 3;
 }
 
-.track {
-  transition: opacity 0.25s ease;
-}
-
-.track[data-dim] {
-  opacity: 0.12;
-}
-
-.casing,
-.rail {
-  fill: none;
-  stroke-linecap: round;
-}
-
-.casing {
-  stroke: var(--primary-bg);
-  stroke-width: 24;
-}
-
-.rail {
-  stroke-width: 15;
-  stroke-dasharray: 1;
-  animation: lay 1.2s cubic-bezier(0.3, 0, 0.2, 1) backwards;
-}
-
-/* Starts at about the edge of the screen: routes begin well outside it */
-@keyframes lay {
-  from {
-    stroke-dashoffset: 0.7;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.train {
-  fill: #ffffff;
-}
-
-.stops {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.stop {
-  position: absolute;
-  width: 0;
-  height: 0;
-  transition: opacity 0.25s ease;
-}
-
-.stop[data-dim] {
-  opacity: 0.15;
-}
-
-.stop:hover,
-.stop:focus-within {
-  z-index: 5;
-  opacity: 1;
-}
-
-.stopLink {
-  color: var(--text-main);
-  text-decoration: none;
-  outline: none;
-}
-
-.dot {
-  position: absolute;
-  top: -14px;
-  left: -14px;
-  z-index: 1;
-  width: 28px;
-  height: 28px;
-  box-sizing: border-box;
-  border: 5px solid var(--text-main);
-  border-radius: 50%;
-  background: var(--primary-bg);
-  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.2s ease;
-}
-
-.stop:hover .dot,
-.stop:focus-within .dot {
-  background: var(--line);
-  transform: scale(1.3);
-}
-
-.stopLink:focus-visible .dot {
-  box-shadow: 0 0 0 3px var(--primary-bg), 0 0 0 6px var(--accent-light);
-}
-
-/* Where to begin */
-.stop[data-first] .dot {
-  background: var(--line);
-}
-
-/* The title, which opens into a card */
-.card {
-  position: absolute;
-  left: 0;
-  display: block;
-  width: 148px;
-  padding: 4px;
-  box-sizing: border-box;
-  border-radius: 14px;
-  text-align: center;
-  transform: translateX(-50%);
-}
-
-.stop[data-label="below"] .card {
-  top: 18px;
-}
-
-.stop[data-label="above"] .card {
-  bottom: 18px;
-}
-
-.stopTitle {
-  display: block;
-  font: var(--font-heading-xsmall);
-  color: inherit;
-  text-wrap: balance;
-}
-
-.stopText {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-.stop:hover .card,
-.stop:focus-within .card {
-  width: 256px;
-  padding: 16px 18px;
-  background: var(--line);
-  color: var(--ink);
-  text-align: left;
-  animation: open 0.22s ease;
-}
-
-.stop[data-label="below"]:is(:hover, :focus-within) .card {
-  top: 24px;
-}
-
-.stop[data-label="above"]:is(:hover, :focus-within) .card {
-  bottom: 24px;
-}
-
-/* Keep edge cards on the screen */
-.stop[data-edge="left"]:is(:hover, :focus-within) .card {
-  left: -40px;
-  transform: none;
-}
-
-.stop[data-edge="right"]:is(:hover, :focus-within) .card {
-  right: -40px;
-  left: auto;
-  transform: none;
-}
-
-.stop:hover .stopText,
-.stop:focus-within .stopText {
-  position: static;
-  display: block;
-  width: auto;
-  height: auto;
-  margin-top: 6px;
-  overflow: visible;
-  clip-path: none;
-  font: var(--font-body);
-}
-
-@keyframes open {
-  from {
-    opacity: 0;
-  }
-}
-
-/* ── List ── */
-.list {
-  columns: 2 340px;
-  column-gap: 56px;
-  margin-top: 16px;
-}
-
-.route {
-  position: relative;
-  margin-bottom: 48px;
-  break-inside: avoid;
-}
-
-/* The line: down the left, curving in from the name */
-.route::before {
-  content: "";
-  position: absolute;
-  top: 18px;
-  bottom: 18px;
-  left: 0;
-  width: 40px;
-  box-sizing: border-box;
-  border: solid var(--line);
-  border-width: 12px 0 0 12px;
-  border-top-left-radius: 28px;
-}
-
-.routeName {
-  position: relative;
-  display: inline-block;
-  margin: 4px 0 8px 36px;
-  padding: 8px 18px;
-  border-radius: 20px;
-  background: var(--line);
+.name {
+  margin: 0 0 8px;
   font: var(--font-heading-small);
-  color: var(--ink);
+  color: var(--text-main);
 }
 
-.routeStops {
-  position: relative;
+.guides {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.routeStop {
-  position: relative;
+.topic[data-wide] .guides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.guide {
   display: block;
-  padding: 12px 8px 12px 44px;
-  border-radius: 12px;
+  padding: 8px 0;
+  font: var(--font-body);
   color: var(--text-main);
   text-decoration: none;
 }
 
-.routeStop::before {
-  content: "";
-  position: absolute;
-  top: 10px;
-  left: -6px;
-  width: 24px;
-  height: 24px;
-  box-sizing: border-box;
-  border: 5px solid var(--text-main);
-  border-radius: 50%;
-  background: var(--primary-bg);
-  transition: background 0.2s ease;
-}
-
-.routeStop:hover::before {
-  background: var(--line);
-}
-
-.routeStop:hover .stopTitle {
+.guide:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.routeText {
-  display: block;
-  margin-top: 4px;
-  font: var(--font-body);
-  color: var(--text-muted);
+.guide:focus-visible,
+.reset:focus-visible,
+.clear:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
 }
 
-@media (min-width: 1180px) {
-  .views {
-    display: flex;
-  }
-
-  .page[data-view="map"] .map {
-    display: block;
-  }
-
-  .page[data-view="map"] .list {
-    display: none;
+@media (max-width: 900px) {
+  .topic,
+  .topic[data-wide] {
+    grid-column: 1 / -1;
   }
 }
 
@@ -504,40 +162,22 @@
   }
 
   .search {
-    flex-basis: 100%;
+    max-width: none;
   }
 
-  .key {
-    flex-wrap: nowrap;
-    margin: 0 calc(-1 * var(--container-padding));
-    padding: 2px calc(var(--container-padding) - 12px);
-    overflow-x: auto;
-    scrollbar-width: none;
+  .topics {
+    gap: 12px;
   }
 
-  .keyItem {
-    flex-shrink: 0;
+  .topic {
+    padding: 18px 20px 10px;
   }
 
-  .controls {
+  .topic[data-wide] .guides {
     display: block;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .rail,
-  .card {
-    animation: none !important;
-  }
-
-  .train {
-    display: none;
-  }
-
-  .dot,
-  .track,
-  .stop,
-  .keyLine {
-    transition: none;
+  .guide {
+    padding: 12px 0;
   }
 }
