@@ -3928,7 +3928,7 @@
   z-index: 10;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
   .heroSectionGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(24px, 3.5vw, 48px);
@@ -3956,7 +3956,7 @@
   overflow: visible;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 899px) {
   .heroPreviewCol {
     display: none !important;
   }
@@ -5625,6 +5625,15 @@
     align-items: center !important;
     text-align: center !important;
     padding: 4px 8px !important;
+  }
+}
+
+/* From 900px the 3D preview fits beside the text */
+@media (min-width: 900px) and (max-width: 1023px) {
+  .heroSectionGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: center !important;
+    gap: 32px !important;
   }
 }
 
