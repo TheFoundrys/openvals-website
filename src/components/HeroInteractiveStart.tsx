@@ -7,6 +7,12 @@ import styles from "./ui.module.css";
 
 const SIGNUP_URL = "https://prod.openvalidations.com/auth/signup";
 
+/** Two ways to install, each in its own box */
+const INSTALL_COMMANDS = [
+  { id: "pip", prefix: "pip install" },
+  { id: "uv", prefix: "uv pip install" },
+];
+
 export default function HeroInteractiveStart() {
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
 
@@ -23,60 +29,40 @@ export default function HeroInteractiveStart() {
   return (
     <div className={styles.heroInteractiveContainer}>
       <div className={styles.terminalCardWrapper}>
-        <div className={styles.terminalBox}>
-          <div className={styles.terminalHeader}>
-            <div className={styles.terminalWindowDots} aria-hidden="true">
-              <span className={styles.terminalDotRed} />
-              <span className={styles.terminalDotYellow} />
-              <span className={styles.terminalDotGreen} />
+        {INSTALL_COMMANDS.map(({ id, prefix }) => {
+          const command = `${prefix} openvals`;
+          const copied = copiedCmd === id;
+          return (
+            <div key={id} className={styles.terminalBox}>
+              <div className={styles.terminalHeader}>
+                <div className={styles.terminalWindowDots} aria-hidden="true">
+                  <span className={styles.terminalDotRed} />
+                  <span className={styles.terminalDotYellow} />
+                  <span className={styles.terminalDotGreen} />
+                </div>
+              </div>
+              <div className={styles.terminalBody}>
+                <div className={styles.terminalRow}>
+                  <code className={styles.terminalCodeLine}>
+                    <span className={styles.terminalPromptSign}>&gt;</span>
+                    <span className={styles.terminalCodeText}>
+                      {prefix} <span className={styles.terminalPkgHighlight}>openvals</span>
+                    </span>
+                  </code>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(command, id)}
+                    className={styles.terminalCopyBtn}
+                    title="Copy to clipboard"
+                    aria-label={copied ? "Copied" : `Copy ${prefix} command`}
+                  >
+                    {copied ? <Check size={15} className={styles.terminalCheckIcon} /> : <Copy size={15} />}
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
-          <div className={styles.terminalBody}>
-            <div className={styles.terminalRow}>
-              <code className={styles.terminalCodeLine}>
-                <span className={styles.terminalPromptSign}>&gt;</span>
-                <span className={styles.terminalCodeText}>
-                  pip install <span className={styles.terminalPkgHighlight}>openvals</span>
-                </span>
-              </code>
-              <button
-                type="button"
-                onClick={() => handleCopy("pip install openvals", "pip")}
-                className={styles.terminalCopyBtn}
-                title="Copy to clipboard"
-                aria-label={copiedCmd === "pip" ? "Copied" : "Copy pip install command"}
-              >
-                {copiedCmd === "pip" ? (
-                  <Check size={15} className={styles.terminalCheckIcon} />
-                ) : (
-                  <Copy size={15} />
-                )}
-              </button>
-            </div>
-
-            <div className={styles.terminalRow}>
-              <code className={styles.terminalCodeLine}>
-                <span className={styles.terminalPromptSign}>&gt;</span>
-                <span className={styles.terminalCodeText}>
-                  uv pip install <span className={styles.terminalPkgHighlight}>openvals</span>
-                </span>
-              </code>
-              <button
-                type="button"
-                onClick={() => handleCopy("uv pip install openvals", "uv")}
-                className={styles.terminalCopyBtn}
-                title="Copy to clipboard"
-                aria-label={copiedCmd === "uv" ? "Copied" : "Copy uv pip install command"}
-              >
-                {copiedCmd === "uv" ? (
-                  <Check size={15} className={styles.terminalCheckIcon} />
-                ) : (
-                  <Copy size={15} />
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
+          );
+        })}
       </div>
 
       <div className={styles.trustActions}>

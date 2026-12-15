@@ -5,7 +5,6 @@
   width: 100%;
   margin-top: clamp(16px, 2.5vh, 28px);
   position: relative;
-  --rank-w: 56px;
   --model-w: 240px;
   --drs-w: 112px;
   --row-hover: color-mix(in srgb, var(--text-main) 5%, var(--card-bg));
@@ -145,14 +144,13 @@
 
 .table {
   width: 100%;
-  min-width: 1172px;
+  min-width: 1116px;
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
 
-.colRank { width: var(--rank-w); }
 .colModel { width: var(--model-w); }
 .colDrs { width: var(--drs-w); }
 .colMetric { width: 96px; }
@@ -222,7 +220,6 @@
 }
 
 /* Sticky identity columns for sideways scrolling */
-.stickyRank,
 .stickyModel,
 .stickyDrs {
   position: sticky;
@@ -230,14 +227,12 @@
   background: var(--card-bg);
 }
 
-.stickyRank { left: 0; }
-.stickyModel { left: var(--rank-w); }
+.stickyModel { left: 0; }
 .stickyDrs {
-  left: calc(var(--rank-w) + var(--model-w));
+  left: var(--model-w);
   box-shadow: 1px 0 0 var(--border);
 }
 
-.table thead .stickyRank,
 .table thead .stickyModel,
 .table thead .stickyDrs {
   z-index: 4;
@@ -275,27 +270,6 @@
 .date {
   color: var(--text-muted);
   font-size: var(--font-size-body-small) !important;
-}
-
-.rankNumber {
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.table .stickyRank {
-  text-align: right;
-}
-
-.prelimBadge {
-  display: inline-block;
-  padding: 2px 6px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--text-muted);
-  font-size: var(--font-size-body-small);
-  font-weight: 500;
-  line-height: 16px;
-  white-space: nowrap;
 }
 
 .modelName {
@@ -416,13 +390,6 @@ a.card:focus-visible {
 
 .cardIdentity {
   min-width: 0;
-}
-
-.cardRank {
-  display: block;
-  margin-bottom: 2px;
-  color: var(--text-muted);
-  font-size: var(--font-size-body-medium);
 }
 
 .cardName {

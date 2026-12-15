@@ -524,15 +524,42 @@
   }
 }
 
-/* With the full nav showing (≥1366px) the search box stays compact, and
-   grows only a little on focus, so it never runs into the nav links. */
+/* With the full nav showing (≥1366px) the search box stays compact and gives
+   up width to the nav and the GitHub counts, so it never runs into them. */
 @media (min-width: 1366px) {
+  .headerLeftCluster > * {
+    flex-shrink: 0;
+  }
+
+  .headerLeftCluster > .headerSearchContainer {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .headerSearchWrap,
+  .headerSearchInput {
+    min-width: 0;
+  }
+
+  /* Wider than the box: open to the right, not off the left edge */
+  .headerSearchContainer .headerSearchDropdown {
+    right: auto;
+    left: 0;
+  }
+
   .headerSearchInput {
     width: 160px;
   }
 
   .headerSearchWrap:focus-within .headerSearchInput {
     width: 180px;
+  }
+}
+
+/* Not enough room for the shortcut hint at the narrowest nav widths */
+@media (min-width: 1366px) and (max-width: 1439px) {
+  .headerSearchWrap .headerSearchKbd {
+    display: none;
   }
 }
 
@@ -2462,13 +2489,6 @@
   .headerGithubText {
     display: none !important;
   }
-
-  .headerGithubBtn {
-    padding: 0 !important;
-    width: 36px !important;
-    height: 36px !important;
-    justify-content: center !important;
-  }
 }
 
 @media (max-width: 768px) {
@@ -2908,27 +2928,27 @@
 }
 
 .logoItemCompact {
-  height: 52px !important;
-  width: clamp(115px, 14vw, 165px) !important;
+  height: 62px !important;
+  width: clamp(135px, 16vw, 195px) !important;
 }
 
 .logoItemCompact img {
-  max-width: clamp(105px, 13vw, 145px) !important;
-  max-height: 36px !important;
+  max-width: clamp(125px, 15vw, 174px) !important;
+  max-height: 43px !important;
 }
 
 .logoItemCompact img.largeLogo {
-  max-width: 155px !important;
-  max-height: 42px !important;
+  max-width: 186px !important;
+  max-height: 50px !important;
 }
 
 .logoItemCompact img.wideLogo {
-  max-width: 145px !important;
-  max-height: 34px !important;
+  max-width: 174px !important;
+  max-height: 41px !important;
 }
 
 .logoItemCompact img.plugscaleLogo {
-  max-height: 38px !important;
+  max-height: 46px !important;
 }
 
 .logoItem:hover {
@@ -3940,9 +3960,10 @@
   position: relative;
   width: 100%;
   box-sizing: border-box;
-  /* 3D stage: the screenshot turns to face the headline, its far edge toward the text */
-  perspective: 1800px;
-  perspective-origin: 70% 50%;
+  /* 3D stage. Mouse position, -1 to 1 on each axis, set by HeroDashboardPreview */
+  --mouse-x: 0;
+  --mouse-y: 0;
+  perspective: 1400px;
 }
 
 /* Soft brand-tinted glow behind the screenshot */
@@ -3966,11 +3987,9 @@
   z-index: 1;
   border-radius: 12px;
   overflow: hidden;
-  transform-origin: 100% 50%;
-  /* Flat at rest; tilts in 3D on hover */
-  transform: rotateY(0deg) rotateX(0deg) rotateZ(0deg) translateZ(0);
-  /* Layered elevation: contact, near and far shadows, offset to the right
-     because the right edge sits closer to the viewer */
+  /* Flat at rest; on hover it turns to face the mouse */
+  transform: rotateX(0deg) rotateY(0deg) translateY(0);
+  /* Layered elevation: contact and far shadows */
   box-shadow:
     0 0 0 1px rgba(15, 23, 42, 0.06),
     0 2px 6px rgba(15, 23, 42, 0.06),
@@ -4003,20 +4022,23 @@
 }
 
 .heroDashboardFrame:hover .heroDashboardShot {
-  transform: rotateY(-14deg) rotateX(5deg) rotateZ(0.6deg) translateY(-4px);
+  transform: rotateX(calc(var(--mouse-y) * -10deg)) rotateY(calc(var(--mouse-x) * 13deg)) translateY(-4px);
+  /* The shadow falls away from the mouse */
   box-shadow:
     0 0 0 1px rgba(15, 23, 42, 0.06),
-    2px 4px 8px rgba(15, 23, 42, 0.06),
-    12px 24px 40px -8px rgba(15, 23, 42, 0.18),
-    40px 60px 100px -20px rgba(15, 23, 42, 0.32);
+    0 4px 8px rgba(15, 23, 42, 0.06),
+    calc(var(--mouse-x) * -12px) calc(20px - var(--mouse-y) * 10px) 40px -8px rgba(15, 23, 42, 0.18),
+    calc(var(--mouse-x) * -36px) calc(44px - var(--mouse-y) * 24px) 100px -20px rgba(15, 23, 42, 0.32);
+  /* Quick enough to keep up with the mouse; the slower base timing settles it back */
+  transition-duration: 0.25s;
 }
 
 :global(html.dark) .heroDashboardShot {
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.08),
-    2px 4px 8px rgba(0, 0, 0, 0.3),
-    12px 24px 48px -8px rgba(0, 0, 0, 0.5),
-    40px 60px 110px -20px rgba(0, 0, 0, 0.7);
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    0 24px 48px -8px rgba(0, 0, 0, 0.5),
+    0 50px 110px -20px rgba(0, 0, 0, 0.7);
 }
 
 :global(html.dark) .heroDashboardShot::after {
@@ -4026,6 +4048,29 @@
     rgba(255, 255, 255, 0.03) 28%,
     transparent 55%
   );
+}
+
+/* Caption under the screenshot: makes the panel taller without stretching the image */
+.heroDashboardCaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  margin: 0;
+  padding: 8px 17px;
+  box-sizing: border-box;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+  font-size: var(--font-size-body-medium);
+  line-height: 20px;
+  color: var(--text-muted);
+}
+
+.heroDashboardCaption strong {
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
 }
 
 .heroDashboardImage {
@@ -4555,15 +4600,13 @@
   color: #38bdf8;
 }
 
-/* Hero install terminal: same dark chrome in light and dark page themes */
-:global(html.light) .terminalBox,
+/* Hero install boxes: dark in the dark theme, light in the light one */
 :global(html.dark) .terminalBox {
   background: #001b3d !important;
   border: 1px solid rgba(0, 40, 86, 0.65) !important;
   box-shadow: 0 12px 40px rgba(0, 27, 61, 0.35) !important;
 }
 
-:global(html.light) .terminalHeader,
 :global(html.dark) .terminalHeader {
   background: rgba(0, 0, 0, 0.2) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -4584,47 +4627,84 @@
   color: #ffffff !important;
 }
 
-:global(html.light) .terminalBody,
 :global(html.dark) .terminalBody {
   background: #001b3d !important;
 }
 
-:global(html.light) .terminalPromptSign,
 :global(html.dark) .terminalPromptSign {
   color: rgba(255, 255, 255, 0.45) !important;
 }
 
-:global(html.light) .terminalCodeText,
 :global(html.dark) .terminalCodeText {
   color: rgba(255, 255, 255, 0.92) !important;
 }
 
-:global(html.light) .terminalPkgHighlight,
 :global(html.dark) .terminalPkgHighlight {
   color: #5aa2ff !important;
 }
 
-:global(html.light) .terminalCopyBtn,
 :global(html.dark) .terminalCopyBtn {
   background: rgba(255, 255, 255, 0.06) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   color: rgba(255, 255, 255, 0.85) !important;
 }
 
-:global(html.light) .terminalCopyBtn:hover,
 :global(html.dark) .terminalCopyBtn:hover {
   background: rgba(255, 255, 255, 0.12) !important;
   border-color: rgba(255, 255, 255, 0.22) !important;
   color: #ffffff !important;
 }
 
-:global(html.light) .terminalCheckIcon,
 :global(html.dark) .terminalCheckIcon {
   color: #5aa2ff !important;
 }
 
 
 /* ── Meta Row: What does this run? & AI Ecosystem Icons ── */
+
+:global(html:not(.dark)) .terminalBox {
+  background: #ffffff;
+  border-color: #dbe2ea;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+:global(html:not(.dark)) .terminalHeader {
+  background: #f1f5f9;
+  border-bottom-color: #dbe2ea;
+}
+
+:global(html:not(.dark)) .terminalBody {
+  background: #ffffff;
+}
+
+:global(html:not(.dark)) .terminalPromptSign {
+  color: #64748b;
+}
+
+:global(html:not(.dark)) .terminalCodeText {
+  color: #0f172a;
+}
+
+:global(html:not(.dark)) .terminalPkgHighlight {
+  color: #1d4ed8;
+}
+
+:global(html:not(.dark)) .terminalCopyBtn {
+  background: #f8fafc;
+  border-color: #dbe2ea;
+  color: #475569;
+}
+
+:global(html:not(.dark)) .terminalCopyBtn:hover {
+  background: #eef2f7;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+:global(html:not(.dark)) .terminalCheckIcon {
+  color: #15803d;
+}
+
 .terminalMetaRow {
   display: flex;
   align-items: center;

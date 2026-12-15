@@ -10,6 +10,8 @@ import {
   ArrowRight,
   Check,
 } from "lucide-react";
+import { GITHUB_REPO_URL } from "@/lib/githubRepo";
+import GithubStats, { githubLabel, useGithubStats } from "./GithubStats";
 import Logo from "./Logo";
 import styles from "./ui.module.css";
 
@@ -67,6 +69,7 @@ export default function Header() {
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const pathname = usePathname();
+  const githubStats = useGithubStats();
 
   useEffect(() => {
     setOpenDropdown(null);
@@ -386,17 +389,18 @@ export default function Header() {
           {/* Vertical Divider */}
           <div className={styles.headerVerticalDivider} aria-hidden="true" />
 
-          {/* GitHub Icon (visible on tablet/desktop) */}
+          {/* GitHub with live stars and forks (visible on tablet/desktop) */}
           <Link
-            href="https://github.com/vishwanathakuthota/openvals"
+            href={GITHUB_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.headerGithubBtn}
-            aria-label="OpenVals on GitHub"
-            title="OpenVals on GitHub"
+            aria-label={githubLabel(githubStats)}
+            title={githubLabel(githubStats)}
             onClick={() => setIsMenuOpen(false)}
           >
             <GithubIcon size={18} />
+            <GithubStats stats={githubStats} />
           </Link>
 
           {/* Log In */}
@@ -481,16 +485,16 @@ export default function Header() {
               Log In
             </Link>
             <Link
-              href="https://github.com/vishwanathakuthota/openvals"
+              href={GITHUB_REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.mobileGithubBtn}
-              aria-label="OpenVals on GitHub"
-              title="OpenVals on GitHub"
+              aria-label={githubLabel(githubStats)}
+              title={githubLabel(githubStats)}
               onClick={() => setIsMenuOpen(false)}
             >
               <GithubIcon size={18} />
-              <span>GitHub</span>
+              {githubStats ? <GithubStats stats={githubStats} /> : <span>GitHub</span>}
             </Link>
           </div>
 

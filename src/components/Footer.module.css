@@ -121,8 +121,9 @@
   width: 100%;
 }
 
+/* Same distance as between the two links */
 .footerThemeToggle {
-  margin-left: 0;
+  margin-left: clamp(20px, 3vw, 32px);
 }
 
 .aboutNav {

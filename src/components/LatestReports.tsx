@@ -13,11 +13,11 @@ import {
   type RawBenchmarkRun,
 } from "./modelBenchmarkData";
 import {
-  MIN_RUNS_TO_RANK,
   RANKED_MODELS,
   getLeaderboardRow,
   leaderboardKey,
 } from "@/lib/leaderboard";
+import { formatLatency, formatParams, modelHref } from "@/lib/modelFormat";
 
 const MODEL_BY_KEY = new Map(AGGREGATED_MODELS.map((m) => [leaderboardKey(m), m]));
 
@@ -57,26 +57,6 @@ function EvaluatedDate({ iso }: { iso: string | null | undefined }) {
   );
 }
 
-/** Rank shown in the table — the shared DRS leaderboard rank, or "Prelim." below the run threshold */
-function leaderboardStatus(row: { name: string; params: string }) {
-  const entry = getLeaderboardRow(row);
-  if (!entry) {
-    const runs = MODEL_BY_KEY.get(leaderboardKey(row))?.runsCount ?? 1;
-    return {
-      short: "Prelim.",
-      badge: `Preliminary · ${runs} ${runs === 1 ? "run" : "runs"}`,
-      title: `Preliminary: ${runs} ${runs === 1 ? "run" : "runs"} — ${MIN_RUNS_TO_RANK} needed to be ranked`,
-      ranked: false,
-    };
-  }
-  return {
-    short: `#${entry.rank}`,
-    badge: `Rank #${entry.rank}`,
-    title: `Leaderboard rank #${entry.rank} by DRS Trust Score · ${entry.runs} runs`,
-    ranked: true,
-  };
-}
-
 const ALL_LABS = "All labs";
 
 /** Labs that have at least one evaluated model, A–Z */
@@ -88,7 +68,6 @@ type Row = AggregatedModel | RawBenchmarkRun;
 
 /** What each column means; shown as a tooltip and read out with the header */
 const METRICS = {
-  rank: "Leaderboard rank by DRS Trust Score. Preliminary models have fewer runs than ranking needs.",
   drs: "Decision Reliability Score: the OpenVals trust score models are ranked by, from 0 to 1.",
   accuracy: "Share of benchmark answers scored correct, from 0 to 1.",
   semantic: "How closely answers match the reference meaning, from 0 to 1.",
@@ -115,22 +94,6 @@ const TRUST: Array<{ key: MetricKey; label: string }> = [
   { key: "reliability", label: "Reliability" },
 ];
 
-/** "44836.20 ms" -> "44.8 s", "288.4 ms" -> "288 ms" */
-function formatLatency(raw: string): string {
-  const ms = parseFloat(raw);
-  if (!Number.isFinite(ms)) return raw || "—";
-  return ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`;
-}
-
-/** "4.5b" -> "4.5B", "354.48m" -> "354M" */
-function formatParams(raw: string): string {
-  const m = raw.trim().match(/^([a-z]*)([\d.]+)\s*([bm])$/i);
-  if (!m) return raw.toUpperCase();
-  const n = parseFloat(m[2]);
-  const value = m[3].toLowerCase() === "m" ? String(Math.round(n)) : String(n);
-  return `${m[1].toUpperCase()}${value}${m[3].toUpperCase()}`;
-}
-
 function metaLine(row: Row): string {
   return [row.lab, row.params ? formatParams(row.params) : "", row.size].filter(Boolean).join(" · ");
 }
@@ -146,9 +109,9 @@ function drsBand(drs: number): Band {
 
 const BAND_LABEL: Record<Band, string> = { good: "Good", fair: "Fair", weak: "Weak" };
 
-function modelHref(row: Row): string | null {
+function rowHref(row: Row): string | null {
   const id = "rawRuns" in row ? row.id : MODEL_BY_KEY.get(leaderboardKey(row))?.id;
-  return id ? `/models?model=${encodeURIComponent(id)}` : null;
+  return id ? modelHref(id) : null;
 }
 
 const FADE_UP: Variants = {
@@ -170,19 +133,6 @@ function matches(row: Row, lab: string, query: string): boolean {
     row.name.toLowerCase().includes(query) ||
     row.lab.toLowerCase().includes(query) ||
     row.params.toLowerCase().includes(query)
-  );
-}
-
-function RankCell({ row }: { row: Row }) {
-  const status = leaderboardStatus(row);
-  return status.ranked ? (
-    <span className={styles.rankNumber} title={status.title}>
-      {status.short}
-    </span>
-  ) : (
-    <span className={styles.prelimBadge} title={status.title}>
-      Prelim.
-    </span>
   );
 }
 
@@ -212,7 +162,7 @@ export default function LatestReports() {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [viewMode, setViewMode] = useState<"aggregated" | "all">("aggregated");
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [pageSize, setPageSize] = useState<number>(50);
+  const [pageSize, setPageSize] = useState<number>(25);
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -321,7 +271,6 @@ export default function LatestReports() {
         <div className={styles.tableScroll} ref={scrollRef}>
           <table className={styles.table}>
             <colgroup>
-              <col className={styles.colRank} />
               <col className={styles.colModel} />
               <col className={styles.colDrs} />
               {PERFORMANCE.map((m) => (
@@ -334,7 +283,6 @@ export default function LatestReports() {
             </colgroup>
             <thead>
               <tr className={styles.groupRow}>
-                <th className={`${styles.stickyRank} ${styles.groupCell}`} aria-hidden="true" />
                 <th className={`${styles.stickyModel} ${styles.groupCell}`} aria-hidden="true" />
                 <th className={`${styles.stickyDrs} ${styles.groupCell}`} aria-hidden="true" />
                 <th colSpan={3} scope="colgroup" className={`${styles.groupCell} ${styles.groupStart} ${styles.groupLabel}`}>
@@ -346,9 +294,6 @@ export default function LatestReports() {
                 <th className={`${styles.groupCell} ${styles.groupStart}`} aria-hidden="true" />
               </tr>
               <tr className={styles.headRow}>
-                <th scope="col" className={styles.stickyRank} title={METRICS.rank} aria-describedby="lr-desc-rank">
-                  Rank
-                </th>
                 <th scope="col" className={`${styles.stickyModel} ${styles.alignLeft}`}>
                   Model
                 </th>
@@ -385,22 +330,19 @@ export default function LatestReports() {
             <tbody>
               {displayed.length === 0 ? (
                 <tr>
-                  <td colSpan={11} className={styles.emptyCell}>
+                  <td colSpan={10} className={styles.emptyCell}>
                     {emptyText}
                   </td>
                 </tr>
               ) : (
                 displayed.map((row) => {
-                  const href = modelHref(row);
+                  const href = rowHref(row);
                   return (
                     <tr
                       key={rowKey(row)}
                       className={`${styles.row} ${href ? styles.rowLink : ""}`}
                       onClick={(e) => onRowClick(e, href)}
                     >
-                      <td className={styles.stickyRank}>
-                        <RankCell row={row} />
-                      </td>
                       <td className={`${styles.stickyModel} ${styles.alignLeft}`}>
                         {href ? (
                           <Link href={href} className={styles.modelName}>
@@ -441,14 +383,11 @@ export default function LatestReports() {
             <li className={styles.emptyCard}>{emptyText}</li>
           ) : (
             displayed.map((row) => {
-              const href = modelHref(row);
+              const href = rowHref(row);
               const body = (
                 <>
                   <div className={styles.cardTop}>
                     <div className={styles.cardIdentity}>
-                      <span className={styles.cardRank}>
-                        <RankCell row={row} />
-                      </span>
                       <span className={styles.cardName}>{row.name}</span>
                       <span className={styles.modelMeta}>{metaLine(row)}</span>
                     </div>
