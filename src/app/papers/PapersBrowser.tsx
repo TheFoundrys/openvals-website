@@ -42,12 +42,17 @@ export type FilterBar = {
   /** Papers matching the filters */
   total: number;
   searchAction: string;
+  /** arXiv fields with counts; picking the active one again clears it */
+  fields: { code: string; name: string; count: number; href: string }[];
+  allFieldsHref: string;
   subjects: { code: string; name: string; count: number; href: string }[];
   allSubjectsHref: string;
   topics: { label: OpenValsTopic; count: number; href: string }[];
   allTopicsHref: string;
   clearSearchHref: string;
   clearAllHref: string;
+  /** arXiv's API failed: its announcement listing, without submission dates */
+  undated: boolean;
   /** Days arXiv couldn't send this time; the other days are shown */
   missingDays: string[];
 };
@@ -62,8 +67,8 @@ type Props = {
   newerHref: string | null;
   tabHrefs: Record<Period, string>;
   pager: { from: number; to: number; total: number; prevHref: string | null; nextHref: string | null } | null;
-  /** The day is a weekend or arXiv holiday: arXiv published no listing */
-  noListing?: boolean;
+  /** arXiv hasn't released any paper submitted in this period yet */
+  notReleased?: boolean;
   filterBar: FilterBar;
 };
 
@@ -76,12 +81,13 @@ export default function PapersBrowser({
   newerHref,
   tabHrefs,
   pager,
-  noListing = false,
+  notReleased = false,
   filterBar,
 }: Props) {
   // const router = useRouter(); // used by the subject filter (commented out)
   const { filters } = filterBar;
-  const filtered = Boolean(filters.subject || filters.topic || filters.q);
+  const filtered = Boolean(filters.field || filters.subject || filters.topic || filters.q);
+  const fieldName = filterBar.fields.find((f) => f.code === filters.field)?.name;
   const when = currentKey ? periodTitle(currentKey, period) : "";
 
   return (
@@ -91,9 +97,9 @@ export default function PapersBrowser({
         <div className={styles.titleBlock}>
           <h1 className={styles.pageTitle}>Daily Papers</h1>
           <p className={styles.byline}>
-            Every Computer Science paper in
-            <a href="https://arxiv.org/list/cs/new" target="_blank" rel="noopener noreferrer" className={styles.bylineName}>
-              arXiv’s daily listing
+            Every new paper, in all eight fields of
+            <a href="https://arxiv.org/" target="_blank" rel="noopener noreferrer" className={styles.bylineName}>
+              arXiv’s daily listings
             </a>
           </p>
         </div>
@@ -112,6 +118,7 @@ export default function PapersBrowser({
               className={styles.searchInput}
               aria-label="Search papers by title, author, abstract, subject or arXiv id"
             />
+            {filters.field && <input type="hidden" name="field" value={filters.field} />}
             {filters.subject && <input type="hidden" name="subject" value={filters.subject} />}
             {filters.topic && <input type="hidden" name="topic" value={filters.topic} />}
             {filters.q && (
@@ -170,7 +177,16 @@ export default function PapersBrowser({
             {filtered
               ? `${fmt(filterBar.total)} of ${fmt(filterBar.listed)} papers`
               : `${fmt(filterBar.listed)} papers`}{" "}
-            in arXiv’s Computer Science {period === "day" ? "listing" : "listings"} for {when}
+            {fieldName ? `in ${fieldName} ` : ""}submitted to arXiv {period === "day" ? "on" : "in"} {period === "week" ? "the " : ""}{when}
+            {filterBar.undated && (
+              <>
+                {" · "}
+                <span className={styles.listingWarning}>
+                  arXiv isn’t sending submission dates right now, so this is its announcement list and can include older
+                  papers; reload later
+                </span>
+              </>
+            )}
             {filtered && (
               <>
                 {" · "}
@@ -189,6 +205,30 @@ export default function PapersBrowser({
             )}
           </p>
 
+          {/* Field: all of arXiv, or one of its eight fields */}
+          {filterBar.fields.length > 1 && (
+            <div className={styles.topicBar} role="group" aria-label="Filter by arXiv field">
+              <span className={styles.filterLabel}>Field</span>
+              <Link
+                href={filterBar.allFieldsHref}
+                className={`${styles.topicChip} ${filters.field === null ? styles.topicChipActive : ""}`}
+                aria-current={filters.field === null ? "true" : undefined}
+              >
+                All
+              </Link>
+              {filterBar.fields.map((f) => (
+                <Link
+                  key={f.code}
+                  href={f.href}
+                  className={`${styles.topicChip} ${filters.field === f.code ? styles.topicChipActive : ""}`}
+                  aria-current={filters.field === f.code ? "true" : undefined}
+                >
+                  {f.name} <span className={styles.topicCount}>{fmt(f.count)}</span>
+                </Link>
+              ))}
+            </div>
+          )}
+
           {/* Subject and topic filters are switched off for now: every paper in the
               listing is shown. Uncomment to bring them back (the server still
               understands ?subject= and ?topic= links).
@@ -205,7 +245,7 @@ export default function PapersBrowser({
                 router.push(code ? (filterBar.subjects.find((s) => s.code === code)?.href ?? filterBar.allSubjectsHref) : filterBar.allSubjectsHref);
               }}
             >
-              <option value="">All Computer Science</option>
+              <option value="">All subjects</option>
               {filterBar.subjects.map((s) => (
                 <option key={s.code} value={s.code}>
                   {s.name} ({s.code}) · {fmt(s.count)}
@@ -246,12 +286,12 @@ export default function PapersBrowser({
           <p className={styles.emptyText}>
             {status === "error"
               ? "Papers couldn’t be loaded from arXiv right now. Please try again later."
-              : noListing && currentKey
-                ? `arXiv publishes no listing on ${when} (no announcements on weekends or arXiv holidays).`
+              : notReleased && currentKey
+                ? `arXiv hasn’t released papers submitted on ${when} yet. It usually takes a day or two.`
                 : filtered
                   ? "No papers match these filters."
                   : currentKey
-                    ? `No papers in arXiv’s listings for ${when}.`
+                    ? `No papers submitted to arXiv for ${when}.`
                     : "No papers yet."}
           </p>
           {(filtered || olderHref) && (
@@ -273,7 +313,7 @@ export default function PapersBrowser({
       ) : (
         <div className={styles.grid}>
           {papers.map((paper) => (
-            <PaperCard key={paper.id} paper={paper} />
+            <PaperCard key={paper.id} paper={paper} listed />
           ))}
         </div>
       )}
@@ -303,10 +343,13 @@ export default function PapersBrowser({
   );
 }
 
-export function PaperCard({ paper }: { paper: ResearchPaper }) {
-  // Each paper has its own OpenVals page, like huggingface.co/papers/<id>
-  const href = `/papers/${paper.id}`;
-  const [, month, day] = paper.day.split("-").map(Number);
+/** `listed`: the card is on a Daily Papers list, which its paper page links back to */
+export function PaperCard({ paper, listed = false }: { paper: ResearchPaper; listed?: boolean }) {
+  // Each paper has its own OpenVals page, like huggingface.co/papers/<id>.
+  // ?from= is the listing it was opened from, for that page's back link
+  const href = listed ? `/papers/${paper.id}?from=${paper.day}` : `/papers/${paper.id}`;
+  const submitted = paper.publishedAt?.slice(0, 10) ?? null;
+  const [, month, day] = (submitted ?? paper.day).split("-").map(Number);
   const author = paper.authors[0];
 
   return (
@@ -353,10 +396,13 @@ export function PaperCard({ paper }: { paper: ResearchPaper }) {
               <span className={styles.dateTileDay}>{paper.upvotes}</span>
             </div>
           ) : (
-            <time dateTime={paper.publishedAt} className={styles.dateTile} title={formatLongDay(paper.day)}>
-              <span className={styles.dateTileMonth}>{MONTHS_SHORT[month - 1]}</span>
-              <span className={styles.dateTileDay}>{day}</span>
-            </time>
+            // The submission date, as on arXiv; no tile rather than a wrong date
+            submitted && (
+              <time dateTime={submitted} className={styles.dateTile} title={`Submitted ${formatLongDay(submitted)}`}>
+                <span className={styles.dateTileMonth}>{MONTHS_SHORT[month - 1]}</span>
+                <span className={styles.dateTileDay}>{day}</span>
+              </time>
+            )
           )}
 
           <div className={styles.cardText}>

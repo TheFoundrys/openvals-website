@@ -228,6 +228,16 @@ export function latestListingDay(now = new Date()): string {
   return d;
 }
 
+/**
+ * The newest day Daily Papers has papers for. Its pages go by submission date
+ * (UTC, as arXiv prints it), and arXiv releases a submission only when it
+ * announces it, so this is the day the latest announced listing closed. The
+ * rest of that day's papers arrive with the next announcement.
+ */
+export function latestPapersDay(now = new Date()): string {
+  return toDay(new Date(listingWindow(latestListingDay(now)).to.getTime() - 60_000));
+}
+
 /** The listing `n` listings before (negative) or after (positive) `day` */
 export function stepListingDay(day: string, n: number): string {
   let d = day;

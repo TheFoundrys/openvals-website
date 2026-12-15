@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const label = periodTitle(key, "month");
   return createPageMetadata({
     title: `Daily Papers — ${label.charAt(0).toUpperCase()}${label.slice(1)}`,
-    description: `arXiv Computer Science papers announced in ${label}: every new and cross-listed paper, with OpenVals topic filters for AI evaluation, safety and trust.`,
+    description: `arXiv papers in every field submitted in ${label}: browse by field, or search titles, authors and abstracts.`,
     path: periodHref(key, "month"),
   });
 }

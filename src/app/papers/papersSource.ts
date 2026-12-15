@@ -11,7 +11,7 @@
  * are cached (REVALIDATE_SECONDS, an hour for paper pages).
  */
 
-import { listingDayOf, listingWindow, stepListingDay } from "./papersDates";
+import { addDaysToDay, listingWindow, stepListingDay } from "./papersDates";
 import { ARXIV_CATEGORIES, arxivTopicQuery, openValsTopics, type OpenValsTopic } from "./papersTopics";
 
 export type ResearchPaper = {
@@ -21,9 +21,12 @@ export type ResearchPaper = {
   /** arxiv.org/abs/<id> */
   url: string;
   pdfUrl: string;
-  /** First-version submission time (ISO) */
-  publishedAt: string;
-  /** YYYY-MM-DD of the arXiv listing it was announced in; drives the date navigator */
+  /** First-version submission time (ISO); null if arXiv's API didn't send it */
+  publishedAt: string | null;
+  /**
+   * YYYY-MM-DD of the Daily Papers day it is shown on: the day it was
+   * submitted (UTC, as arXiv prints it). arXiv announces it later.
+   */
   day: string;
   authors: string[];
   abstract: string | null;
@@ -137,7 +140,7 @@ function toPaper(e: ArxivEntry): ResearchPaper {
     url: `https://arxiv.org/abs/${e.id}`,
     pdfUrl: `https://arxiv.org/pdf/${e.id}`,
     publishedAt,
-    day: listingDayOf(publishedAt),
+    day: publishedAt.slice(0, 10),
     authors: e.authors,
     abstract: e.abstract || null,
     thumbnail: null,
@@ -176,6 +179,61 @@ export async function loadRecentListings(latest: string, count: number): Promise
   return entries.map(toPaper);
 }
 
+/* ── A day's papers, by submission time ────────────────────────────────── */
+
+/** arXiv asks for one API request every 3 seconds */
+const API_GAP_MS = 3000;
+let nextApiSlot = 0;
+
+async function apiTurn(): Promise<void> {
+  const wait = nextApiSlot - Date.now();
+  nextApiSlot = Math.max(Date.now(), nextApiSlot) + API_GAP_MS;
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+}
+
+/** Papers per request when loading a day by submission time (~1.1 MB of Atom) */
+export const WINDOW_PAGE_SIZE = 500;
+
+/** Wait before the one retry when arXiv says "too many requests" */
+const RETRY_WAIT_MS = 15_000;
+/** After arXiv refuses twice, don't ask again for this long: visitors get the fallback at once */
+const COOL_DOWN_MS = 60_000;
+let blockedUntil = 0;
+
+/** Every arXiv paper, in every field, submitted on `day` (UTC), newest first, one page at a time */
+export async function loadSubmittedDay(day: string, page: number): Promise<{ total: number; papers: ResearchPaper[] }> {
+  if (Date.now() < blockedUntil) throw new Error("arXiv's API refused a moment ago; not asking again yet");
+  const from = new Date(`${day}T00:00:00Z`);
+  const to = new Date(`${addDaysToDay(day, 1)}T00:00:00Z`);
+  const query = async () => {
+    await apiTurn();
+    return queryArxiv(
+      {
+        // arXiv's range is inclusive, so end a minute before midnight
+        search_query: `submittedDate:[${stamp(from)} TO ${stamp(new Date(to.getTime() - 60_000))}]`,
+        start: String((page - 1) * WINDOW_PAGE_SIZE),
+        max_results: String(WINDOW_PAGE_SIZE),
+        sortBy: "submittedDate",
+        sortOrder: "descending",
+      },
+      0,
+    );
+  };
+  let result: Awaited<ReturnType<typeof query>>;
+  try {
+    result = await query();
+  } catch {
+    await new Promise((r) => setTimeout(r, RETRY_WAIT_MS));
+    try {
+      result = await query();
+    } catch (error) {
+      blockedUntil = Date.now() + COOL_DOWN_MS;
+      throw error;
+    }
+  }
+  return { total: result.total, papers: result.entries.map(toPaper) };
+}
+
 /* ── One author (the /papers/authors/<name> page and its feed) ──────────── */
 
 /** Clean an author name from a URL: no quotes, at most 100 characters */
@@ -212,8 +270,6 @@ export type PaperDetail = {
   abstract: string | null;
   /** First version (ISO) */
   publishedAt: string;
-  /** YYYY-MM-DD of the arXiv listing it was announced in */
-  listingDay: string;
   /** Latest version (ISO), when it differs from the first */
   updatedAt: string | null;
   primaryCategory: string;
@@ -240,7 +296,6 @@ export async function loadPaper(id: string): Promise<PaperDetail | null> {
     authors: e.authors,
     abstract: e.abstract || null,
     publishedAt: new Date(e.published).toISOString(),
-    listingDay: listingDayOf(e.published),
     updatedAt: e.updated && e.updated !== e.published ? new Date(e.updated).toISOString() : null,
     primaryCategory: e.primaryCategory,
     categories: e.categories,

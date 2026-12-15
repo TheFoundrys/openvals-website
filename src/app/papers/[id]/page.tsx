@@ -7,14 +7,14 @@ import Footer from "@/components/Footer";
 import JsonLdScript from "@/components/JsonLd";
 import { absoluteUrl, createPageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structuredData";
-import { formatLongDay, periodHref } from "../papersDates";
+import { formatLongDay, keyFromSegment, latestPapersDay, periodHref } from "../papersDates";
 import { loadPaper } from "../papersSource";
 import { authorHref } from "../papersLinks";
 import styles from "../papers.module.css";
 
 export const revalidate = 3600;
 
-type Params = { params: Promise<{ id: string }> };
+type Params = { params: Promise<{ id: string }>; searchParams: Promise<{ from?: string | string[] }> };
 
 /** /papers/2612.02900 — one arXiv paper, all data from arXiv */
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -25,8 +25,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return createPageMetadata({ title: paper.title, description, path: `/papers/${id}`, type: "article" });
 }
 
-export default async function PaperPage({ params }: Params) {
+export default async function PaperPage({ params, searchParams }: Params) {
   const { id } = await params;
+  // The Daily Papers day this was opened from, for the back link
+  const { from } = await searchParams;
+  const day = typeof from === "string" ? keyFromSegment(from, "day") : null;
+  const fromDay = day && day <= latestPapersDay() ? day : null;
   const paper = await loadPaper(id);
   if (!paper) notFound();
 
@@ -60,8 +64,8 @@ export default async function PaperPage({ params }: Params) {
       <Header />
       <main className={styles.pageWrapper}>
         <div className={`${styles.container} ${styles.paperContainer}`}>
-          <Link href={periodHref(paper.listingDay, "day")} className={styles.paperBack}>
-            <ArrowLeft size={14} aria-hidden="true" /> Daily Papers · {formatLongDay(paper.listingDay)}
+          <Link href={fromDay ? periodHref(fromDay, "day") : "/papers"} className={styles.paperBack}>
+            <ArrowLeft size={14} aria-hidden="true" /> Daily Papers{fromDay ? ` · ${formatLongDay(fromDay)}` : ""}
           </Link>
 
           <h1 className={styles.paperTitle}>{paper.title}</h1>

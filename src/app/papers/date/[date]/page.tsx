@@ -5,7 +5,7 @@ import PapersView, { type SearchParams } from "../../PapersView";
 import { keyFromSegment, periodHref, periodTitle } from "../../papersDates";
 
 export const revalidate = 60;
-/** The first visit to a day fetches arXiv's listing, which takes arXiv ~30 s to build */
+/** The first visit to a day, week or month waits for arXiv's API (one request every 3 s) */
 export const maxDuration = 300;
 
 type Params = { params: Promise<{ date: string }>; searchParams: Promise<SearchParams> };
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const label = periodTitle(key, "day");
   return createPageMetadata({
     title: `Daily Papers — ${label.charAt(0).toUpperCase()}${label.slice(1)}`,
-    description: `arXiv Computer Science papers announced on ${label}: every new and cross-listed paper, with OpenVals topic filters for AI evaluation, safety and trust.`,
+    description: `arXiv papers in every field submitted on ${label}: browse by field, or search titles, authors and abstracts.`,
     path: periodHref(key, "day"),
   });
 }

@@ -1,6 +1,6 @@
 import { shortSummary } from "@/lib/feedSummary";
 import { absoluteUrl } from "@/lib/seo";
-import { latestListingDay } from "../papersDates";
+import { latestListingDay, listingDayOf } from "../papersDates";
 import { loadRecentListings } from "../papersSource";
 
 /**
@@ -38,8 +38,8 @@ export async function GET() {
       tags: [...paper.tags, ...paper.topics],
       _openvals: {
         arxiv_id: paper.id,
-        /** The arXiv listing the paper was announced in (YYYY-MM-DD) */
-        listing_day: paper.day,
+        /** The arXiv listing the paper's submission time falls in (YYYY-MM-DD) */
+        listing_day: paper.publishedAt ? listingDayOf(paper.publishedAt) : paper.day,
         /** arXiv subject classes, primary first */
         subjects: paper.tags,
         /** OpenVals topics */
