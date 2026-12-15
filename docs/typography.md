@@ -33,7 +33,7 @@ any raw size fails the check.
 
 All sizes are in rem (16px base), so text grows with the reader's browser setting.
 
-### Headings (semibold, 600)
+### Headings (medium, 500)
 
 | Token | Size / line height | Use for |
 |---|---|---|
@@ -113,7 +113,7 @@ already on the page is dropped.
    sub-section 20). A lower level is never the same size as, or bigger than, a higher one.
 3. **Headings are never smaller than the body text** next to them, and at most
    twice its size (marketing display sizes excepted).
-4. **Headings are semibold** (`600`; Atlassian uses 700, we chose a lighter weight). Use body text with weight 500 for emphasis inside
+4. **Headings are medium** (`500`; Atlassian uses 700, we chose a lighter weight). Use body text with weight 500 for emphasis inside
    components, not a heading token.
 5. **16px for long-form reading** (Body L); 14px inside components (Body M);
    12px only for fine print. **Nothing below 12px.**

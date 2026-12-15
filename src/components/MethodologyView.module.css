@@ -75,7 +75,7 @@
 .tocTitle {
   margin: 0 0 10px;
   font-size: var(--font-size-body-small);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-muted);
 }
 
@@ -140,7 +140,7 @@
 .subheading {
   margin: 28px 0 8px;
   font-size: var(--font-size-body-large);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .note {
