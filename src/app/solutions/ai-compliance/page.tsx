@@ -87,7 +87,7 @@ export default function CompliancePage() {
                     ))}
                   </ul>
                 </div>
-                <div style={{ background: "rgba(0, 212, 255, 0.05)", padding: "48px", borderRadius: "24px", border: "1px dashed var(--accent)", textAlign: "center", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                <div style={{ background: "rgba(96, 165, 250, 0.05)", padding: "48px", borderRadius: "24px", border: "1px dashed var(--accent)", textAlign: "center", display: "flex", flexDirection: "column", justifyContent: "center" }}>
                   <div style={{ color: "var(--accent)", font: "var(--font-heading-medium)", marginBottom: "8px" }}>ISO</div>
                   <div style={{ fontSize: "var(--font-size-body-medium)", textTransform: "uppercase", letterSpacing: "0.2em" }}>Standards Alignment</div>
                 </div>

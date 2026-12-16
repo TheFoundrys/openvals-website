@@ -121,7 +121,7 @@ export default function OneCrmPage() {
             </div>
 
             <div style={{ marginTop: "120px" }}>
-              <motion.div variants={FADE_UP} style={{ padding: "48px", background: "linear-gradient(135deg, var(--card-bg) 0%, rgba(0,212,255,0.05) 100%)", borderRadius: "32px", border: "1px solid var(--border)", position: "relative", overflow: "hidden" }}>
+              <motion.div variants={FADE_UP} style={{ padding: "48px", background: "linear-gradient(135deg, var(--card-bg) 0%, rgba(96, 165, 250,0.05) 100%)", borderRadius: "32px", border: "1px solid var(--border)", position: "relative", overflow: "hidden" }}>
                 <div style={{ position: "absolute", top: "-24px", right: "-24px", opacity: 0.1 }}><FileText size={190} /></div>
                 <p style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--text-main)", fontWeight: "500", lineHeight: 1.5, position: "relative", zIndex: 1, maxWidth: "860px" }}>
                   &quot;OneCRM gives growing teams a clean, AI-assisted system for turning leads into customers and customer activity into dependable revenue visibility.&quot;

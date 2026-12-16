@@ -4,8 +4,8 @@ import React, { Fragment, useState } from "react";
 import Link from "next/link";
 import { Copy, Check } from "lucide-react";
 import styles from "./ui.module.css";
+import { SIGNUP_URL } from "@/lib/account/appAuth";
 
-const SIGNUP_URL = "https://prod.openvalidations.com/auth/signup";
 
 /** Two ways to install, each in its own box */
 const INSTALL_COMMANDS = [

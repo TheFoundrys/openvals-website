@@ -19,27 +19,27 @@ export default function HeroAmbientWaves() {
       >
         <defs>
           <linearGradient id="waveGradLight1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0" />
-            <stop offset="40%" stopColor="#38bdf8" stopOpacity="0.45" />
+            <stop offset="0%" stopColor="#60a5fa" stopOpacity="0" />
+            <stop offset="40%" stopColor="#60a5fa" stopOpacity="0.45" />
             <stop offset="75%" stopColor="#2563eb" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
+            <stop offset="100%" stopColor="#60a5fa" stopOpacity="0" />
           </linearGradient>
 
           <linearGradient id="waveGradLight2" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0" />
-            <stop offset="35%" stopColor="#38bdf8" stopOpacity="0.5" />
+            <stop offset="0%" stopColor="#2563eb" stopOpacity="0" />
+            <stop offset="35%" stopColor="#60a5fa" stopOpacity="0.5" />
             <stop offset="70%" stopColor="#60a5fa" stopOpacity="0.3" />
-            <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0" />
+            <stop offset="100%" stopColor="#2563eb" stopOpacity="0" />
           </linearGradient>
 
           <linearGradient id="waveGradLight3" x1="100%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stopColor="#2563eb" stopOpacity="0" />
-            <stop offset="50%" stopColor="#38bdf8" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#0284c7" stopOpacity="0" />
+            <stop offset="50%" stopColor="#60a5fa" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#2563eb" stopOpacity="0" />
           </linearGradient>
 
           <linearGradient id="waveGradFill" x1="50%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.08" />
+            <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.08" />
             <stop offset="50%" stopColor="#2563eb" stopOpacity="0.03" />
             <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
           </linearGradient>

@@ -239,7 +239,7 @@ export default function VishwanathAkuthota() {
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          background: "rgba(0, 212, 255, 0.1)",
+                          background: "rgba(96, 165, 250, 0.1)",
                           borderRadius: "14px",
                           color: "var(--accent)",
                         }}
@@ -277,7 +277,7 @@ export default function VishwanathAkuthota() {
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          background: "rgba(0, 212, 255, 0.1)",
+                          background: "rgba(96, 165, 250, 0.1)",
                           borderRadius: "14px",
                           color: "var(--accent)",
                         }}
@@ -353,7 +353,7 @@ export default function VishwanathAkuthota() {
                             }}
                           />
                         )}
-                        <div style={{ position: "absolute", top: "12px", right: "12px", background: "var(--accent)", color: "white", fontSize: "var(--font-size-body-small)", fontWeight: "500", padding: "4px 8px", borderRadius: "4px", textTransform: "uppercase" }}>Feature</div>
+                        <div style={{ position: "absolute", top: "12px", right: "12px", background: "var(--accent-fill)", color: "white", fontSize: "var(--font-size-body-small)", fontWeight: "500", padding: "4px 8px", borderRadius: "4px", textTransform: "uppercase" }}>Feature</div>
                       </div>
 
                       <div style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "10px", flexGrow: 1 }}>

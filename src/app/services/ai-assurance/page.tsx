@@ -91,7 +91,7 @@ export default function AIAssurancePage() {
             <div className={styles.grid} style={{ gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "24px" }}>
               {whatWeDo.map((item, i) => (
                 <div key={i} style={{ padding: "32px", background: "var(--secondary-bg)", borderRadius: "20px", border: "1px solid var(--border)", position: "relative" }}>
-                   <div style={{ width: "48px", height: "48px", borderRadius: "12px", background: "rgba(59, 130, 246, 0.12)", display: "grid", placeItems: "center", color: "var(--accent)", marginBottom: "20px" }}>
+                   <div style={{ width: "48px", height: "48px", borderRadius: "12px", background: "rgba(37, 99, 235, 0.12)", display: "grid", placeItems: "center", color: "var(--accent)", marginBottom: "20px" }}>
                      <item.icon size={24} strokeWidth={2.5} />
                    </div>
                    <h3 style={{ font: "var(--font-heading-medium)", marginBottom: "12px" }}>{item.title}</h3>
@@ -163,13 +163,13 @@ export default function AIAssurancePage() {
         </section>
 
         {/* CTA */}
-        <section className={styles.section} style={{ background: "var(--accent)", color: "#fff", textAlign: "center" }}>
+        <section className={styles.section} style={{ background: "var(--accent-fill)", color: "#fff", textAlign: "center" }}>
            <div style={{ maxWidth: "800px", margin: "0 auto" }}>
               <h2 style={{ font: "var(--font-display-medium)", marginBottom: "20px", color: "#fff" }}>Ready to build trust in your AI?</h2>
-              <p style={{ fontSize: "var(--font-size-body-large)", marginBottom: "32px", opacity: 0.9 }}>
+              <p style={{ fontSize: "var(--font-size-body-large)", marginBottom: "32px", color: "#fff" }}>
                 Ensure your systems are secure and compliant with TechOptima Assurance.
               </p>
-              <Link href="/apply" className={styles.button} style={{ background: "#fff", color: "var(--accent)", fontWeight: 500 }}>
+              <Link href="/apply" className={styles.button} style={{ background: "#fff", color: "var(--accent-fill)", fontWeight: 500 }}>
                 Request an AI Audit
               </Link>
            </div>

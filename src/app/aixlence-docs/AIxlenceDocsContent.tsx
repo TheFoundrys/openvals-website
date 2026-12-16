@@ -136,10 +136,10 @@ function Callout({
   children: React.ReactNode;
 }) {
   const stylesMap = {
-    info: { border: "rgba(59, 130, 246, 0.35)", bg: "rgba(59, 130, 246, 0.06)", badge: "#3b82f6" },
+    info: { border: "rgba(37, 99, 235, 0.35)", bg: "rgba(37, 99, 235, 0.06)", badge: "#2563eb" },
     warning: { border: "rgba(245, 158, 11, 0.35)", bg: "rgba(245, 158, 11, 0.06)", badge: "#f59e0b" },
     success: { border: "rgba(16, 185, 129, 0.35)", bg: "rgba(16, 185, 129, 0.06)", badge: "#10b981" },
-    tip: { border: "rgba(139, 92, 246, 0.35)", bg: "rgba(139, 92, 246, 0.06)", badge: "#8b5cf6" },
+    tip: { border: "rgba(37, 99, 235, 0.35)", bg: "rgba(37, 99, 235, 0.06)", badge: "#2563eb" },
   };
 
   const theme = stylesMap[type];
@@ -245,32 +245,32 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
             rows={[
               [
                 <strong key="p1" style={{ color: "var(--docs-heading)" }}>1. AI Strategy & Readiness</strong>,
-                <span key="w1" style={{ fontWeight: 500, color: "#3b82f6" }}>20%</span>,
+                <span key="w1" style={{ fontWeight: 500, color: "#2563eb" }}>20%</span>,
                 "Business value alignment, executive sponsorship, portfolio visibility, and 12–24 month strategic roadmap.",
               ],
               [
                 <strong key="p2" style={{ color: "var(--docs-heading)" }}>2. Private AI / LLM Transformation</strong>,
-                <span key="w2" style={{ fontWeight: 500, color: "#10b981" }}>15%</span>,
+                <span key="w2" style={{ fontWeight: 500, color: "#2563eb" }}>15%</span>,
                 "Sovereign LLM deployment, private RAG architecture, model selection and routing, prompt and output security gates.",
               ],
               [
                 <strong key="p3" style={{ color: "var(--docs-heading)" }}>3. Data Intelligence & Knowledge Systems</strong>,
-                <span key="w3" style={{ fontWeight: 500, color: "#f59e0b" }}>20%</span>,
+                <span key="w3" style={{ fontWeight: 500, color: "#2563eb" }}>20%</span>,
                 "Data ownership, observable data pipelines, semantic lineage, high-recall vector retrieval, and dataset governance.",
               ],
               [
                 <strong key="p4" style={{ color: "var(--docs-heading)" }}>4. AI Security & Cyber Transformation</strong>,
-                <span key="w4" style={{ fontWeight: 500, color: "#ef4444" }}>20%</span>,
+                <span key="w4" style={{ fontWeight: 500, color: "#2563eb" }}>20%</span>,
                 "AI threat modeling, prompt-injection defenses, least-privilege token access, automated red teaming, and incident monitoring.",
               ],
               [
                 <strong key="p5" style={{ color: "var(--docs-heading)" }}>5. AI Validation & Assurance</strong>,
-                <span key="w5" style={{ fontWeight: 500, color: "#8b5cf6" }}>15%</span>,
+                <span key="w5" style={{ fontWeight: 500, color: "#2563eb" }}>15%</span>,
                 "Production acceptance gates, multi-dimensional benchmarking, DRS and hallucination drift monitoring, reproducible evidence packs.",
               ],
               [
                 <strong key="p6" style={{ color: "var(--docs-heading)" }}>6. AI Operating Model & CoE</strong>,
-                <span key="w6" style={{ fontWeight: 500, color: "#06b6d4" }}>10%</span>,
+                <span key="w6" style={{ fontWeight: 500, color: "#2563eb" }}>10%</span>,
                 "Decision rights, governance gatekeeping, reusable deployment templates, workforce skills enablement, and KPI cadences.",
               ],
             ]}
@@ -295,16 +295,16 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
             rows={[
               [
                 <div key="l1">
-                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#3b82f6", color: "#fff", marginRight: "8px" }}>L1</span>
+                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#2563eb", color: "#fff", marginRight: "8px" }}>L1</span>
                   <strong style={{ color: "var(--docs-heading)" }}>Baseline</strong>
                 </div>,
                 "Organization metadata and financial parameters are configured and stored.",
                 <code key="v1">Organisation Profile</code>,
-                <span key="r1" style={{ color: "#10b981", fontWeight: 500 }}>None. Start here.</span>,
+                <span key="r1" style={{ color: "#2563eb", fontWeight: 500 }}>None. Start here.</span>,
               ],
               [
                 <div key="l2">
-                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#f59e0b", color: "#fff", marginRight: "8px" }}>L2</span>
+                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#2563eb", color: "#fff", marginRight: "8px" }}>L2</span>
                   <strong style={{ color: "var(--docs-heading)" }}>Diagnose</strong>
                 </div>,
                 "All 36 capability statements scored on the 1–5 evidence scale, with supporting audit notes and artifacts.",
@@ -313,12 +313,12 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
               ],
               [
                 <div key="l3">
-                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#10b981", color: "#fff", marginRight: "8px" }}>L3</span>
+                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#2563eb", color: "#fff", marginRight: "8px" }}>L3</span>
                   <strong style={{ color: "var(--docs-heading)" }}>Analyze & Act</strong>
                 </div>,
                 "Maturity analytics, 6-axis radar charts, 4-horizon roadmap, risk-adjusted ROI simulation, intervention mapping, and executive reporting.",
                 "Pillar Summary, Roadmap, Investment Simulator, Service Mapping, Executive Dashboard",
-                <strong key="r3" style={{ color: "#ef4444" }}>All 36 questions scored and saved.</strong>,
+                <strong key="r3" style={{ color: "#2563eb" }}>All 36 questions scored and saved.</strong>,
               ],
             ]}
           />
@@ -750,17 +750,17 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
             headers={["Modality", "Operational Scope", "Typical Deliverables"]}
             rows={[
               [
-                <strong key="mod1" style={{ color: "#3b82f6" }}>1. Advisory</strong>,
+                <strong key="mod1" style={{ color: "#2563eb" }}>1. Advisory</strong>,
                 "Executive alignment, policy formulation, ethical gatekeeping, and organizational design.",
                 "Portfolio priority maps, AI ethics frameworks, threat modeling matrices, decision-rights charters.",
               ],
               [
-                <strong key="mod2" style={{ color: "#10b981" }}>2. Transformation / Build Pod</strong>,
+                <strong key="mod2" style={{ color: "#2563eb" }}>2. Transformation / Build Pod</strong>,
                 "Embedded senior engineering squads deploying production-ready architectures alongside client staff.",
                 "Sovereign LLM gateways, private RAG pipelines, data lineage collectors, prompt firewall proxies.",
               ],
               [
-                <strong key="mod3" style={{ color: "#8b5cf6" }}>3. Validation Lab / Managed Assurance</strong>,
+                <strong key="mod3" style={{ color: "#2563eb" }}>3. Validation Lab / Managed Assurance</strong>,
                 "Independent continuous testing, red teaming, and release-gate verification.",
                 "Automated DRS benchmark runners, prompt-injection penetration tests, Trust Reports for auditors.",
               ],
@@ -893,7 +893,7 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
               ],
               [
                 <strong key="f8">Assessment Cadence</strong>,
-                <span key="c5" style={{ fontWeight: 500, color: "#10b981" }}>Every 90 days</span>,
+                <span key="c5" style={{ fontWeight: 500, color: "#2563eb" }}>Every 90 days</span>,
                 "Quarterly re-assessment recommended to capture capability progression.",
               ],
             ]}

@@ -21,7 +21,7 @@
   font-size: var(--font-size-body-medium);
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: #10b981;
+  color: var(--accent-light);
 }
 
 .title {
@@ -104,7 +104,7 @@
 .toc a:hover,
 .toc a:focus-visible {
   color: var(--text-main);
-  border-left-color: #10b981;
+  border-left-color: #2563eb;
   outline: none;
 }
 
@@ -191,8 +191,8 @@
   height: 26px;
   margin-bottom: 12px;
   border-radius: 50%;
-  background: rgba(16, 185, 129, 0.12);
-  color: #059669;
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--accent-light);
   font-size: var(--font-size-body-medium);
   font-weight: 700;
 }
@@ -264,7 +264,7 @@
 
 .drsRow th,
 .drsRow td {
-  background: rgba(16, 185, 129, 0.06);
+  background: rgba(37, 99, 235, 0.06);
 }
 
 .betterHigh,
@@ -275,7 +275,7 @@
 }
 
 .betterHigh {
-  color: #059669;
+  color: var(--accent-light);
 }
 
 .betterLow {
@@ -342,7 +342,7 @@
 }
 
 .corrFillPos {
-  background: #10b981;
+  background: #2563eb;
 }
 
 .corrFillNeg {
@@ -419,7 +419,7 @@
 }
 
 .nextCard:hover {
-  border-color: #10b981;
+  border-color: #2563eb;
   transform: translateY(-1px);
 }
 
@@ -450,7 +450,7 @@
 .latestDate {
   font-size: var(--font-size-body-medium);
   font-weight: 600;
-  color: #059669;
+  color: var(--accent-light);
   font-variant-numeric: tabular-nums;
 }
 
@@ -500,8 +500,8 @@
 }
 
 .tagRanked {
-  color: #059669;
-  background: rgba(16, 185, 129, 0.12);
+  color: var(--accent-light);
+  background: rgba(37, 99, 235, 0.12);
 }
 
 .tagNew {
@@ -529,7 +529,7 @@
 }
 
 .deltaUp {
-  color: #10b981;
+  color: var(--accent-light);
   font-weight: 600;
 }
 
@@ -540,7 +540,7 @@
 
 .rankNow {
   font-weight: 700;
-  color: #10b981;
+  color: var(--accent-light);
 }
 
 /* ── Responsive ── */
@@ -573,7 +573,7 @@
 
   .toc a:hover,
   .toc a:focus-visible {
-    border-color: #10b981;
+    border-color: #2563eb;
   }
 
   .pipeline {

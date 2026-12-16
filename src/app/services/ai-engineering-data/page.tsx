@@ -85,7 +85,7 @@ export default function AIEngineeringDataPage() {
             <div className={styles.grid} style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))", gap: "20px" }}>
               {engineeringItems.map((item, i) => (
                 <div key={i} style={{ padding: "24px", background: "var(--primary-bg)", borderRadius: "16px", border: "1px solid var(--border)" }}>
-                   <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: "rgba(59, 130, 246, 0.1)", display: "grid", placeItems: "center", color: "var(--accent)", marginBottom: "16px" }}>
+                   <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: "rgba(37, 99, 235, 0.1)", display: "grid", placeItems: "center", color: "var(--accent)", marginBottom: "16px" }}>
                      <item.icon size={20} strokeWidth={2.5} />
                    </div>
                    <h3 style={{ font: "var(--font-heading-medium)", marginBottom: "8px" }}>{item.title}</h3>
@@ -107,7 +107,7 @@ export default function AIEngineeringDataPage() {
             <div className={styles.grid} style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))", gap: "20px" }}>
               {dataItems.map((item, i) => (
                 <div key={i} style={{ padding: "24px", background: "var(--secondary-bg)", borderRadius: "16px", border: "1px solid var(--border)" }}>
-                   <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: "rgba(59, 130, 246, 0.1)", display: "grid", placeItems: "center", color: "var(--accent)", marginBottom: "16px" }}>
+                   <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: "rgba(37, 99, 235, 0.1)", display: "grid", placeItems: "center", color: "var(--accent)", marginBottom: "16px" }}>
                      <item.icon size={20} strokeWidth={2.5} />
                    </div>
                    <h3 style={{ font: "var(--font-heading-medium)", marginBottom: "8px" }}>{item.title}</h3>
@@ -143,13 +143,13 @@ export default function AIEngineeringDataPage() {
         </section>
 
         {/* CTA */}
-        <section className={styles.section} style={{ background: "var(--accent)", color: "#fff", textAlign: "center" }}>
+        <section className={styles.section} style={{ background: "var(--accent-fill)", color: "#fff", textAlign: "center" }}>
            <div style={{ maxWidth: "800px", margin: "0 auto" }}>
               <h2 style={{ font: "var(--font-display-medium)", marginBottom: "20px", color: "#fff" }}>Build Your AI Foundation</h2>
-              <p style={{ fontSize: "var(--font-size-body-large)", marginBottom: "32px", opacity: 0.9 }}>
+              <p style={{ fontSize: "var(--font-size-body-large)", marginBottom: "32px", color: "#fff" }}>
                 Scale your intelligent systems with enterprise-grade engineering.
               </p>
-              <Link href="/apply" className={styles.button} style={{ background: "#fff", color: "var(--accent)", fontWeight: 500 }}>
+              <Link href="/apply" className={styles.button} style={{ background: "#fff", color: "var(--accent-fill)", fontWeight: 500 }}>
                 Start a Consultation
               </Link>
            </div>

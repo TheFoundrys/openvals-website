@@ -57,14 +57,14 @@ export default function AICompassPage() {
               alignItems: "center", 
               gap: "8px", 
               padding: "6px 16px", 
-              background: "rgba(59, 130, 246, 0.1)", 
+              background: "rgba(37, 99, 235, 0.1)", 
               borderRadius: "100px",
               color: "var(--accent)",
               fontSize: "var(--font-size-body-small)",
               fontWeight: "500",
               letterSpacing: "0.2em",
               marginBottom: "24px",
-              border: "1px solid rgba(59, 130, 246, 0.2)"
+              border: "1px solid rgba(37, 99, 235, 0.2)"
             }}>
               <Compass size={16} /> AI COMPASS
             </motion.div>
@@ -188,11 +188,11 @@ export default function AICompassPage() {
                     width: "48px", 
                     height: "48px", 
                     borderRadius: "12px", 
-                    background: "rgba(59, 130, 246, 0.12)", 
+                    background: "rgba(37, 99, 235, 0.12)", 
                     display: "grid", 
                     placeItems: "center", 
                     color: "var(--accent)",
-                    border: "1px solid rgba(59, 130, 246, 0.2)"
+                    border: "1px solid rgba(37, 99, 235, 0.2)"
                   }}>
                     <pillar.icon size={24} strokeWidth={2.5} style={{ display: "block", margin: 0 }} />
                   </div>
@@ -251,13 +251,13 @@ export default function AICompassPage() {
         <FAQSection />
 
         {/* CALL TO ACTION */}
-        <section className={styles.section} style={{ background: "var(--accent)", color: "#fff", textAlign: "center" }}>
+        <section className={styles.section} style={{ background: "var(--accent-fill)", color: "#fff", textAlign: "center" }}>
            <div style={{ maxWidth: "800px", margin: "0 auto" }}>
               <h2 style={{ font: "var(--font-display-medium)", marginBottom: "24px", color: "#fff" }}>Ready to transform your business with AI?</h2>
-              <p style={{ fontSize: "var(--font-size-heading-medium)", marginBottom: "40px", opacity: 0.9 }}>
+              <p style={{ fontSize: "var(--font-size-heading-medium)", marginBottom: "40px", color: "#fff" }}>
                 Start your journey with AI Compass today and turn complexity into clarity.
               </p>
-              <Link href="/apply" className={styles.button} style={{ background: "#fff", color: "var(--accent)", padding: "18px 40px", fontWeight: 500 }}>
+              <Link href="/apply" className={styles.button} style={{ background: "#fff", color: "var(--accent-fill)", padding: "18px 40px", fontWeight: 500 }}>
                 Schedule Your Free Consultation Now
               </Link>
            </div>

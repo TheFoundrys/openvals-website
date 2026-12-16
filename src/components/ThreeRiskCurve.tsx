@@ -38,7 +38,7 @@ function RiskCurve() {
     <group ref={lineRef} position={[0, 0, -5]}>
       <Line
         points={linePoints}
-        color="#38BDF8"
+        color="#60a5fa"
         lineWidth={3}
         transparent
         opacity={0.8}
@@ -46,12 +46,12 @@ function RiskCurve() {
       {points.map((p, i) => (
         <mesh key={i} position={p}>
           <sphereGeometry args={[0.25, 16, 16]} />
-          <meshBasicMaterial color="#38BDF8" />
+          <meshBasicMaterial color="#60a5fa" />
         </mesh>
       ))}
       {/* Abstract Background Elements */}
-      <gridHelper args={[40, 20, "#052a55", "#042652"]} position={[0, -8, -10]} rotation={[0, 0, 0]} />
-      <gridHelper args={[40, 20, "#052a55", "#042652"]} position={[0, 8, -15]} rotation={[0, 0, 0]} />
+      <gridHelper args={[40, 20, "#2563eb", "#1d4ed8"]} position={[0, -8, -10]} rotation={[0, 0, 0]} />
+      <gridHelper args={[40, 20, "#2563eb", "#1d4ed8"]} position={[0, 8, -15]} rotation={[0, 0, 0]} />
     </group>
   );
 }

@@ -50,7 +50,7 @@
 }
 
 .swatchFrontier {
-  background: #10b981;
+  background: #2563eb;
 }
 
 .swatchSelected {
@@ -61,7 +61,7 @@
   width: 18px;
   height: 2px;
   border-radius: 2px;
-  background: #10b981;
+  background: #2563eb;
   flex-shrink: 0;
 }
 
@@ -113,7 +113,7 @@
 
 .frontierLine {
   fill: none;
-  stroke: #10b981;
+  stroke: #2563eb;
   stroke-width: 2;
   stroke-linejoin: round;
   opacity: 0.85;
@@ -218,8 +218,8 @@
   font-weight: 600;
   padding: 2px 7px;
   border-radius: 999px;
-  color: #059669;
-  background: rgba(16, 185, 129, 0.12);
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.12);
 }
 
 .tooltipClose {

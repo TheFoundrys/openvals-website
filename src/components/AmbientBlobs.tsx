@@ -32,7 +32,7 @@ export default function AmbientBlobs() {
           height: "40vw",
           maxHeight: "500px",
           maxWidth: "500px",
-          background: "radial-gradient(circle, rgba(0, 212, 255, 0.4) 0%, rgba(0, 120, 255, 0.1) 70%, transparent 100%)",
+          background: "radial-gradient(circle, rgba(96, 165, 250, 0.4) 0%, rgba(0, 120, 255, 0.1) 70%, transparent 100%)",
           borderRadius: "50%",
           zIndex: 1,
         }}
@@ -58,7 +58,7 @@ export default function AmbientBlobs() {
           height: "35vw",
           maxHeight: "400px",
           maxWidth: "400px",
-          background: "radial-gradient(circle, rgba(167, 243, 208, 0.4) 0%, rgba(56, 189, 248, 0.1) 70%, transparent 100%)",
+          background: "radial-gradient(circle, rgba(167, 243, 208, 0.4) 0%, rgba(96, 165, 250, 0.1) 70%, transparent 100%)",
           borderRadius: "50%",
           zIndex: 1,
         }}

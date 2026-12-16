@@ -31,7 +31,7 @@ export default function NeuralCore() {
           zIndex: 10,
           borderRadius: "50%",
           background: "var(--orb-bg)",
-          boxShadow: "inset -20px -20px 40px rgba(0, 212, 255, 0.1), var(--shadow)",
+          boxShadow: "inset -20px -20px 40px rgba(96, 165, 250, 0.1), var(--shadow)",
           backdropFilter: "blur(12px)",
           WebkitBackdropFilter: "blur(12px)",
           border: "1px solid var(--orb-border)",
@@ -57,7 +57,7 @@ export default function NeuralCore() {
             width: "60%",
             height: "60%",
             borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(0, 212, 255, 0.3) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(96, 165, 250, 0.3) 0%, transparent 70%)",
           }}
         />
 
@@ -78,8 +78,8 @@ export default function NeuralCore() {
                 width: size,
                 height: size,
                 borderRadius: "50%",
-                backgroundColor: "rgba(0, 212, 255, 0.8)",
-                boxShadow: "0 0 10px rgba(0, 212, 255, 0.5)",
+                backgroundColor: "rgba(96, 165, 250, 0.8)",
+                boxShadow: "0 0 10px rgba(96, 165, 250, 0.5)",
               }}
               animate={{
                 y: [0, -15, 0, 10, 0],

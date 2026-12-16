@@ -99,15 +99,15 @@ export default function RedShieldPage() {
                 </p>
                 <div className={styles.pillarFeaturesList}>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#dc2626" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Automated gradient and black-box payload generation</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#dc2626" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Cross-lingual and token-encoding jailbreak simulations</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#dc2626" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Deterministic stress testing against safety guardrails</span>
                   </div>
                 </div>
@@ -125,15 +125,15 @@ export default function RedShieldPage() {
                 </p>
                 <div className={styles.pillarFeaturesList}>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#dc2626" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Multi-turn social engineering &amp; cognitive deception probes</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#dc2626" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Autonomous agent tool hijacking and unauthorized API access</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#dc2626" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Targeted executive impersonation and compliance bypass audits</span>
                   </div>
                 </div>
@@ -151,15 +151,15 @@ export default function RedShieldPage() {
                 </p>
                 <div className={styles.pillarFeaturesList}>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#dc2626" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Full mapping against OWASP LLM and MITRE ATLAS matrices</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#dc2626" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Training data poisoning and backdoor trigger scans</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#dc2626" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Membership inference and model inversion risk quantification</span>
                   </div>
                 </div>
@@ -177,15 +177,15 @@ export default function RedShieldPage() {
                 </p>
                 <div className={styles.pillarFeaturesList}>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#dc2626" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Sub-millisecond semantic prompt firewall inspection</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#dc2626" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Dynamic output verification and confidential PII redaction</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#dc2626" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Automated anomaly alerting and adaptive threat rule updates</span>
                   </div>
                 </div>

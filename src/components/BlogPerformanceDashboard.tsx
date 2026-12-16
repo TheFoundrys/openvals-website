@@ -68,7 +68,7 @@ export default function BlogPerformanceDashboard({ slug, analytics }: Props) {
           onClick={handleSync}
           disabled={isSyncing}
           style={{ 
-            background: "var(--accent)", 
+            background: "var(--accent-fill)", 
             color: "#fff", 
             border: "none", 
             padding: "8px 16px", 

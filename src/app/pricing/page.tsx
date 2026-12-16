@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { SIGNUP_URL } from "@/lib/account/appAuth";
 import styles from "./pricing.module.css";
 
 const PLANS = [
@@ -9,7 +10,7 @@ const PLANS = [
     name: "Community",
     price: "Free",
     text: "The full validation toolkit for exploring and testing before production.",
-    cta: { label: "Start free", href: "https://prod.openvalidations.com/auth/signup", external: true },
+    cta: { label: "Start free", href: SIGNUP_URL, external: true },
     features: [
       "OpenVals Index and public leaderboard",
       "Model registry with DRS scores (limited models)",

@@ -42,7 +42,7 @@ html.dark .docsShell {
   --docs-border: #262d3b;
   --docs-border-soft: #1f2532;
   --docs-zebra: #10141f;
-  --accent: #3b82f6;
+  --accent: #2563eb;
 }
 
 /* ── Layout skeleton (sidebar, page header, contents panel, pager) ── */

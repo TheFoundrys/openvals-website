@@ -185,24 +185,24 @@ export default function HeroParticleField() {
       >
         <defs>
           <linearGradient id="streamGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.05" />
-            <stop offset="35%" stopColor="#38bdf8" stopOpacity="0.5" />
-            <stop offset="70%" stopColor="#00f0ff" stopOpacity="0.75" />
-            <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.25" />
+            <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.05" />
+            <stop offset="35%" stopColor="#60a5fa" stopOpacity="0.5" />
+            <stop offset="70%" stopColor="#60a5fa" stopOpacity="0.75" />
+            <stop offset="100%" stopColor="#60a5fa" stopOpacity="0.25" />
           </linearGradient>
 
           <linearGradient id="streamGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#7dd3fc" stopOpacity="0.05" />
-            <stop offset="40%" stopColor="#38bdf8" stopOpacity="0.45" />
-            <stop offset="75%" stopColor="#38bdf8" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.2" />
+            <stop offset="0%" stopColor="#93c5fd" stopOpacity="0.05" />
+            <stop offset="40%" stopColor="#60a5fa" stopOpacity="0.45" />
+            <stop offset="75%" stopColor="#60a5fa" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="#60a5fa" stopOpacity="0.2" />
           </linearGradient>
 
           <linearGradient id="streamGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.05" />
-            <stop offset="50%" stopColor="#00f0ff" stopOpacity="0.5" />
-            <stop offset="85%" stopColor="#7dd3fc" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.15" />
+            <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.05" />
+            <stop offset="50%" stopColor="#60a5fa" stopOpacity="0.5" />
+            <stop offset="85%" stopColor="#93c5fd" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#60a5fa" stopOpacity="0.15" />
           </linearGradient>
 
           <filter id="cyanGlow" x="-30%" y="-30%" width="160%" height="160%">

@@ -15,7 +15,7 @@ interface ValsIndexChartProps {
  *  — Math.log10 can differ in the last floating-point digit, which breaks hydration. */
 const round = (v: number) => Math.round(v * 100) / 100;
 
-const ACCENT_FRONTIER = "#10b981"; // theme emerald
+const ACCENT_FRONTIER = "#2563eb"; // theme emerald
 const ACCENT_SELECTED = "var(--accent-light)";
 
 const formatLatency = (ms: number) =>

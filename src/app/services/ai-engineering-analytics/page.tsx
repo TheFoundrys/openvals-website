@@ -58,7 +58,7 @@ export default function AIEngineeringAnalyticsPage() {
             {/* Engineering Section */}
             <div style={{ marginBottom: "120px" }}>
               <motion.div variants={FADE_UP} style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "40px" }}>
-                <div style={{ padding: "12px", background: "rgba(59, 130, 246, 0.1)", borderRadius: "12px", color: "#3b82f6" }}>
+                <div style={{ padding: "12px", background: "rgba(37, 99, 235, 0.1)", borderRadius: "12px", color: "#2563eb" }}>
                   <Cpu size={32} />
                 </div>
                 <h2 style={{ font: "var(--font-display-medium)" }}>Applied AI Engineering</h2>
@@ -103,7 +103,7 @@ export default function AIEngineeringAnalyticsPage() {
             {/* Analytics Section */}
             <div>
               <motion.div variants={FADE_UP} style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "40px" }}>
-                <div style={{ padding: "12px", background: "rgba(244, 63, 94, 0.1)", borderRadius: "12px", color: "#f43f5e" }}>
+                <div style={{ padding: "12px", background: "rgba(37, 99, 235, 0.1)", borderRadius: "12px", color: "#2563eb" }}>
                   <BarChart3 size={32} />
                 </div>
                 <h2 style={{ font: "var(--font-display-medium)" }}>Applied Data Science</h2>

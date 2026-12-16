@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { SIGNUP_URL } from "@/lib/account/appAuth";
 import AmbientGrid from "@/components/AmbientGrid";
 import styles from "./openvals.module.css";
 
@@ -117,15 +118,15 @@ export default function OpenValsSolutionPage() {
                 </p>
                 <div className={styles.pillarFeaturesList}>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#2563eb" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Real-time semantic hallucination detection &amp; citation grounding</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#2563eb" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Domain-specific precision evaluation across finance, software, and health</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#2563eb" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Context-window needle recall and extraction fidelity tests</span>
                   </div>
                 </div>
@@ -144,15 +145,15 @@ export default function OpenValsSolutionPage() {
                 </p>
                 <div className={styles.pillarFeaturesList}>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#2563eb" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Behavioral drift monitoring with automated threshold regression alerts</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#2563eb" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Deterministic output verification with JSON schema &amp; grammar enforcement</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#2563eb" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Multi-turn agentic stability and tool invocation consistency</span>
                   </div>
                 </div>
@@ -171,15 +172,15 @@ export default function OpenValsSolutionPage() {
                 </p>
                 <div className={styles.pillarFeaturesList}>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#2563eb" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Time-to-First-Token (TTFT) and generation throughput profiling</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#2563eb" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>High-concurrency load and queue saturation stress testing</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#2563eb" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Hardware cost-per-token and energy efficiency comparisons</span>
                   </div>
                 </div>
@@ -198,15 +199,15 @@ export default function OpenValsSolutionPage() {
                 </p>
                 <div className={styles.pillarFeaturesList}>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#2563eb" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Automated red teaming across OWASP GenAI Top 10 threat vectors</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#2563eb" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Multilingual prompt injection and recursive token perturbation fuzzing</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#2563eb" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>PII redaction validation and confidential data exfiltration prevention</span>
                   </div>
                 </div>
@@ -225,15 +226,15 @@ export default function OpenValsSolutionPage() {
                 </p>
                 <div className={styles.pillarFeaturesList}>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#2563eb" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Tamper-evident verification certificates with cryptographic hash tracking</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#2563eb" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Automated compliance evidence packs for EU AI Act, NIST AI RMF &amp; ISO 42001</span>
                   </div>
                   <div className={styles.pillarFeatureItem}>
-                    <CheckCircle2 size={16} color="#2563eb" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Decision Reliability Score (DRS) index comparing leading open &amp; frontier models</span>
                   </div>
                 </div>
@@ -249,7 +250,7 @@ export default function OpenValsSolutionPage() {
               </p>
               <div className={styles.ctaActions}>
                 <Link
-                  href="https://prod.openvalidations.com/auth/signup"
+                  href={SIGNUP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.primaryBtn}

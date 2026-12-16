@@ -191,7 +191,7 @@ export default async function BlogPost({
           <title>Redirecting...</title>
         </head>
         <body style={{ background: "#0a0a0c", color: "#fff", fontFamily: "sans-serif", padding: "40px", textAlign: "center" }}>
-          <p>Redirecting to <a href={localPost.externalUrl} style={{ color: "#00d4ff" }}>{localPost.title}</a>...</p>
+          <p>Redirecting to <a href={localPost.externalUrl} style={{ color: "#60a5fa" }}>{localPost.title}</a>...</p>
           <script
             dangerouslySetInnerHTML={{
               __html: `window.location.href = ${JSON.stringify(localPost.externalUrl)};`,
@@ -241,7 +241,7 @@ export default async function BlogPost({
           <div className="container">
             <h2 style={{ font: "var(--font-heading-xxlarge)", marginBottom: "20px" }}>Article Not Found</h2>
             <p style={{ color: "var(--text-muted)", marginBottom: "40px" }}>The research paper you are looking for might have been moved or archived.</p>
-            <Link href="/blog" className={styles.button} style={{ background: "var(--accent)", color: "#fff" }}>
+            <Link href="/blog" className={styles.button} style={{ background: "var(--accent-fill)", color: "#fff" }}>
               Explore Other Research
             </Link>
           </div>
@@ -297,7 +297,7 @@ export default async function BlogPost({
             <h1 className={styles.blogTitle}>{post.title}</h1>
 
             <div className={styles.authorRow}>
-              <div style={{ width: "48px", height: "48px", borderRadius: "50%", background: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "var(--font-size-body-large)", fontWeight: "500", color: "#fff" }}>
+              <div style={{ width: "48px", height: "48px", borderRadius: "50%", background: "var(--accent-fill)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "var(--font-size-body-large)", fontWeight: "500", color: "#fff" }}>
                 {post.author?.name?.charAt(0) || "O"}
               </div>
               <div>
@@ -335,7 +335,7 @@ export default async function BlogPost({
               target="_blank"
               rel="noopener noreferrer"
               className={styles.button}
-              style={{ background: "var(--accent)", color: "#fff" }}
+              style={{ background: "var(--accent-fill)", color: "#fff" }}
             >
               Discuss Custom Validation
             </Link>
