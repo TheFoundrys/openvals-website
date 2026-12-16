@@ -298,7 +298,7 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
                   <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#3b82f6", color: "#fff", marginRight: "8px" }}>L1</span>
                   <strong style={{ color: "var(--docs-heading)" }}>Baseline</strong>
                 </div>,
-                "Organization metadata, base and display currency, and financial parameters are configured and stored.",
+                "Organization metadata and financial parameters are configured and stored.",
                 <code key="v1">Organisation Profile</code>,
                 <span key="r1" style={{ color: "#10b981", fontWeight: 500 }}>None. Start here.</span>,
               ],
@@ -341,11 +341,11 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
             headers={["View", "Route", "Primary Objective"]}
             rows={[
               [<strong key="v1">Overview</strong>, <code key="r1">/aixlence</code>, "Methodology introduction, strategic pillars, and suite overview."],
-              [<strong key="v2">Organisation Profile</strong>, <code key="r2">/aixlence/organization-profile</code>, "Legal entity metadata, multi-currency settings, and AI financial constraints."],
+              [<strong key="v2">Organisation Profile</strong>, <code key="r2">/aixlence/organization-profile</code>, "Legal entity metadata and AI financial constraints."],
               [<strong key="v3">Assessment</strong>, <code key="r3">/aixlence/assessment</code>, "36 capability diagnostic statements across 6 tabs with evidence audit inputs."],
               [<strong key="v4">Pillar Summary</strong>, <code key="r4">/aixlence/pillar-summary</code>, "6-axis radar chart, normalized maturity scores, target slider, and execution risk index."],
               [<strong key="v5">Roadmap</strong>, <code key="r5">/aixlence/roadmap</code>, "4-horizon transformation sequencing and solution accelerators."],
-              [<strong key="v6">Investment Simulator</strong>, <code key="r6">/aixlence/investment-simulator</code>, "DrPinnacle Value Realization Curve, risk-adjusted ROI, and currency conversion."],
+              [<strong key="v6">Investment Simulator</strong>, <code key="r6">/aixlence/investment-simulator</code>, "DrPinnacle Value Realization Curve and risk-adjusted ROI."],
               [<strong key="v7">Service Mapping</strong>, <code key="r7">/aixlence/service-mapping</code>, "Diagnosis First, Service Second intervention triggers and delivery pod scoping."],
               [<strong key="v8">Executive Dashboard</strong>, <code key="r8">/aixlence/executive-dashboard</code>, "CXO headline metrics, pillar benchmark grid, and Top 3 Next Best Actions."],
             ]}
@@ -357,7 +357,7 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
               {
                 step: "1",
                 title: "Anchor Enterprise Metadata & Budget",
-                desc: "Complete the Organisation Profile with headcount, regulatory exposures, currency, and AI capital allocation.",
+                desc: "Complete the Organisation Profile with headcount, regulatory exposures, and AI capital allocation.",
               },
               {
                 step: "2",
@@ -418,7 +418,7 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
             <strong>Route:</strong> <code>/aixlence/organization-profile</code>
           </Paragraph>
           <Paragraph>
-            The profile anchors your assessment with company metadata, currency settings, and financial parameters. All analytics across the entire platform depend on these foundational inputs.
+            The profile anchors your assessment with company metadata and financial parameters. All analytics across the entire platform depend on these foundational inputs.
           </Paragraph>
 
           <H2>Enterprise Metadata Parameters</H2>
@@ -437,16 +437,6 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
             ]}
           />
 
-          <H2>Multi-Currency Normalization</H2>
-          <Paragraph>
-            All calculations inside the calculation engine run in <strong>USD</strong> to enable consistent cross-region and cross-business-unit benchmarking, with dynamic localized display:
-          </Paragraph>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
-            <li><strong>Base Currency:</strong> Fixed to USD for uniform valuation logic.</li>
-            <li><strong>Display Currency:</strong> INR, EUR, GBP, AED, SGD, CAD, JPY, CHF, or AUD.</li>
-            <li><strong>Exchange Rate (FX per USD):</strong> Live or configured exchange rate (e.g. 83.00 for USD/INR, 0.92 for USD/EUR).</li>
-          </ul>
-
           <H2>AI Financial Parameters</H2>
           <DocsTable
             headers={["Parameter", "Description", "Role in Engine"]}
@@ -458,7 +448,7 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
           />
 
           <Callout type="success" title="Persistence & Sync">
-            Clicking <strong>Save Profile</strong> synchronizes conversions across the investment simulator, executive dashboard, and printable exports immediately.
+            Clicking <strong>Save Profile</strong> synchronizes the profile across the investment simulator, executive dashboard, and printable exports immediately.
           </Callout>
         </>
       );

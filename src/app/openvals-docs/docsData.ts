@@ -196,7 +196,7 @@ export const docsPageMeta: Record<DocsPageId, { group: string; title: string; on
       "The six foundation pillars",
       "Capability levels",
       "2. User Guide: Navigating the Suite",
-      "Step 1: Organisation Profile & Currency Configuration",
+      "Step 1: Organisation Profile",
       "Step 2: The 36-Question Diagnostic Assessment",
       "Step 3: Pillar Summary & Radar Diagnostics",
       "Step 4: Transformation Roadmap",

@@ -2593,7 +2593,7 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
             rows={[
               [
                 <strong key="l1" style={{ color: "var(--docs-heading)" }}>L1: Baseline</strong>,
-                "Organization metadata, currency, and financial parameters are stored",
+                "Organization metadata and financial parameters are stored",
                 <code key="v1">Organisation Profile</code>,
                 "None. Start here."
               ],
@@ -2634,9 +2634,9 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
             <strong>Recommended workflow:</strong> Start with Organisation Profile, then complete the Assessment. Once the assessment is saved, Pillar Summary, Roadmap, Investment Simulator, Service Mapping, and Executive Dashboard unlock automatically.
           </Paragraph>
 
-          <H2>Step 1: Organisation Profile & Currency Configuration</H2>
+          <H2>Step 1: Organisation Profile</H2>
           <Paragraph>
-            <strong>Route:</strong> <code>/aixlence/organization-profile</code>. The profile anchors your assessment with company metadata, currency settings, and financial parameters.
+            <strong>Route:</strong> <code>/aixlence/organization-profile</code>. The profile anchors your assessment with company metadata and financial parameters.
           </Paragraph>
           <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "16px 0 8px" }}>Enterprise metadata:</div>
           <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
@@ -2651,14 +2651,6 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
             <li><strong>Assessment Owner & Date</strong> — Accountable lead and date of assessment.</li>
           </ul>
 
-          <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>Multi-currency normalization:</div>
-          <Paragraph>All calculations run in USD, with localized display.</Paragraph>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
-            <li><strong>Base Currency</strong> — Fixed to USD for consistent cross-region comparison.</li>
-            <li><strong>Display Currency</strong> — INR, EUR, GBP, AED, SGD, CAD, JPY, CHF, or AUD.</li>
-            <li><strong>Exchange Rate (FX per USD)</strong> — Current rate, for example 83.00 for USD/INR or 0.92 for USD/EUR.</li>
-          </ul>
-
           <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>AI financial parameters:</div>
           <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>Planned AI Investment</strong> — Total capital and operating budget for AI over the next 12–24 months.</li>
@@ -2666,7 +2658,7 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
             <li><strong>Annual AI Operating Cost</strong> — Recurring compute, hosting, licensing, and maintenance cost.</li>
           </ul>
           <Paragraph>
-            Click <strong>Save Profile</strong>. USD and local-currency conversions are computed and synchronized across the platform.
+            Click <strong>Save Profile</strong>. The profile is synchronized across the platform.
           </Paragraph>
 
           <H2>Step 2: The 36-Question Diagnostic Assessment</H2>
@@ -2818,7 +2810,6 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
             <li><strong>Risk-Adjusted ROI</strong> — (Risk-Adjusted Net Value ÷ Planned AI Investment) × 100.</li>
             <li><strong>Incremental Value Lift</strong> — Net gain from maturing capabilities from the current score to the target.</li>
             <li><strong>Improvement Value Multiple</strong> — Return generated relative to estimated transformation cost.</li>
-            <li><strong>Currency switcher</strong> — Toggle between USD and your display currency using live FX conversion.</li>
           </ul>
 
           <H2>Step 6: Service Mapping & Interventions</H2>
