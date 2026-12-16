@@ -116,202 +116,6 @@ const METRICS: MetricOption[] = [
   },
 ];
 
-// Lab Brand Icons
-function LabIcon({ lab, id }: { lab?: string; id?: string }) {
-  const normLab = (lab || "").toLowerCase();
-  const normId = (id || "").toLowerCase();
-
-  if (normLab.includes("agentica") || normId.includes("deepscaler")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M12 2.5l2.4 5.3 5.8.8-4.2 4.1 1 5.8-5-2.7-5 2.7 1-5.8-4.2-4.1 5.8-.8z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("tencent") || normId.includes("hunyuan")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M11 3h2v6h5v2h-5v10h-2V11H6V9h5V3z" />;
-      </svg>
-    );
-  }
-  if (normLab.includes("ibm") || normId.includes("granite")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <rect x="3" y="4" width="18" height="2.5" rx="1" />
-        <rect x="3" y="8" width="18" height="2.5" rx="1" />
-        <rect x="3" y="12" width="18" height="2.5" rx="1" />
-        <rect x="3" y="16" width="18" height="2.5" rx="1" />
-      </svg>
-    );
-  }
-  if (normLab.includes("prism") || normId.includes("bonsai")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M12 3L2 20h20L12 3zm0 4.5l6.5 11h-13L12 7.5z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("liquid") || normId.includes("lfm")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M12 2.7c-4 5.3-7 9.8-7 13.3a7 7 0 0 0 14 0c0-3.5-3-8-7-13.3z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("qvac") || normId.includes("medpsy")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2">
-        <path d="M3 12h4.5l2.5-6 4 12 2.5-6H21" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    );
-  }
-  if (normLab.includes("hugging") || normId.includes("smollm")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8" />
-        <circle cx="9" cy="10" r="1.5" />
-        <circle cx="15" cy="10" r="1.5" />
-        <path d="M8 14.5c1.2 1.8 4.8 1.8 6 0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (normLab.includes("google") || normId.includes("gemma")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c5.52 0 10-4.48 10-10h-10v3.8h5.9c-.8 2.2-2.9 3.8-5.9 3.8-3.5 0-6.4-2.9-6.4-6.4s2.9-6.4 6.4-6.4c1.6 0 3 .6 4.1 1.6l2.8-2.8C17.3 3.6 14.8 2 12 2z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("meta") || normId.includes("llama")) {
-    return (
-      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2.2">
-        <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.267-8-12.356-8-5.096 0-5.096 8 0 8 5.09 0 7.261-8 12.356-8Z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("microsoft") || normId.includes("phi")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <rect x="3" y="3" width="8" height="8" rx="1" />
-        <rect x="13" y="3" width="8" height="8" rx="1" />
-        <rect x="3" y="13" width="8" height="8" rx="1" />
-        <rect x="13" y="13" width="8" height="8" rx="1" />
-      </svg>
-    );
-  }
-  if (normLab.includes("open") || normId.includes("openchat")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M12 3a9 9 0 0 0-9 9c0 4.1 2.8 7.6 6.6 8.7L12 18c-3 0-5.5-2.5-5.5-5.5S9 7 12 7s5.5 2.5 5.5 5.5c0 1.5-.6 2.9-1.6 3.9l1.8 1.8A8 8 0 0 0 20 12a9 9 0 0 0-8-9z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("alibaba") || normId.includes("qwen")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="2" />
-        <circle cx="12" cy="12" r="3" />
-      </svg>
-    );
-  }
-  if (normLab.includes("tii") || normId.includes("falcon")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M2.5 6.5C5 9 8 10 12 10s7-1 9.5-3.5C19 12 16 18 12 21c-4-3-7-9-9.5-14.5z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("01") || normId.includes("yi")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
-        <circle cx="12" cy="12" r="8" />
-        <path d="M12 8v8M9 10l3-2" />
-      </svg>
-    );
-  }
-  if (normLab.includes("deepseek")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8" />
-        <path d="M7 13c1.5 2 3.5 3 5 3s3.5-1 5-3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (normLab.includes("mistral")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M3 4h4v4H3zm14 0h4v4h-4zM7 8h4v4H7zm6 0h4v4h-4zm-3 4h4v4h-4zm-7 4h4v4H3zm14 0h4v4h-4z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("stability")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <circle cx="12" cy="12" r="3" />
-        <path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (normLab.includes("nous") || normId.includes("hermes")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <circle cx="8" cy="8" r="3" />
-        <circle cx="16" cy="8" r="3" />
-        <circle cx="12" cy="16" r="3" />
-        <path d="M8 8l8 0M8 8l4 8M16 8l-4 8" stroke="currentColor" strokeWidth="1.5" />
-      </svg>
-    );
-  }
-  if (normLab.includes("doey") || normId.includes("onellm")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M6 4h6a6 6 0 0 1 6 6 6 6 0 0 1-6 6H6V4zm3 3v6h3a3 3 0 0 0 3-3 3 3 0 0 0-3-3H9z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("big") || normId.includes("bloom")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <circle cx="12" cy="12" r="3" />
-        <circle cx="12" cy="6" r="2.5" />
-        <circle cx="12" cy="18" r="2.5" />
-        <circle cx="6" cy="12" r="2.5" />
-        <circle cx="18" cy="12" r="2.5" />
-      </svg>
-    );
-  }
-  if (normLab.includes("supra")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M13 2L4 14h7v8l9-12h-7z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("promtech") || normId.includes("asena")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <rect x="5" y="5" width="14" height="14" rx="2" />
-        <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" stroke="currentColor" strokeWidth="1.5" />
-      </svg>
-    );
-  }
-  if (normLab.includes("north") || normId.includes("willow")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <circle cx="12" cy="12" r="9" />
-        <ellipse cx="12" cy="12" rx="4" ry="9" />
-        <line x1="3" y1="12" x2="21" y2="12" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-      <circle cx="12" cy="12" r="6" />
-    </svg>
-  );
-}
-
 /** Generated by the tracker sync (scripts/leaderboard.js); 0–100 scales */
 type LeaderRow = LeaderboardRow;
 const LEADER_ROWS: LeaderRow[] = RANKED_MODELS;
@@ -649,14 +453,9 @@ export default function RealWorldBenchmarks() {
                   prefetch={false}
                   className={`${styles.leaderCard} ${idx === 0 ? styles.leaderFirst : ""}`}
                 >
-                  <span className={styles.leaderTop}>
-                    <span className={styles.leaderRank} title={isTied ? "Shared rank" : undefined}>
-                      {isTied ? "=" : "#"}
-                      {position}
-                    </span>
-                    <span className={styles.leaderIcon} aria-hidden="true">
-                      <LabIcon lab={model.lab} id={model.id} />
-                    </span>
+                  <span className={styles.leaderRank} title={isTied ? "Shared rank" : undefined}>
+                    {isTied ? "=" : "#"}
+                    {position}
                   </span>
                   <span className={styles.leaderName} title={model.name}>
                     {model.name}
@@ -718,7 +517,7 @@ export default function RealWorldBenchmarks() {
                   }}
                   title="Click to view detailed metrics breakdown"
                 >
-                  {/* Left: Rank, Brand Icon, Name */}
+                  {/* Left: Rank, Name */}
                   <div className={styles.rowModelInfo}>
                     <span
                       className={styles.rankBadge}
@@ -733,9 +532,6 @@ export default function RealWorldBenchmarks() {
                       {isTied ? "=" : "#"}
                       {position}
                     </span>
-                    <div className={styles.modelIconWrap}>
-                      <LabIcon lab={model.lab} id={model.id} />
-                    </div>
                     <div className={styles.modelNameBlock}>
                       <div className={styles.modelTitleRow}>
                         <span className={styles.modelName}>{model.name}</span>

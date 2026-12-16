@@ -274,25 +274,12 @@
   user-select: none;
 }
 
-/* Left: Rank, Brand Icon, Name & Lab */
+/* Left: Rank, Name & Lab */
 .rowModelInfo {
   display: flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
-}
-
-.modelIconWrap {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  background: var(--secondary-bg);
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-main);
-  flex-shrink: 0;
 }
 
 .modelNameBlock {
@@ -580,28 +567,11 @@
   outline-offset: 2px;
 }
 
-.leaderTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-
 .leaderRank {
+  margin-bottom: 14px;
   font: var(--font-heading-large);
   color: var(--accent-light);
   font-variant-numeric: tabular-nums;
-}
-
-.leaderIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--card-bg);
-  color: var(--text-main);
 }
 
 .leaderName {
@@ -672,11 +642,6 @@
 .leaderFirst .leaderRank,
 .leaderFirst .leaderMeta,
 .leaderFirst .leaderScoreLabel {
-  color: #ffffff;
-}
-
-.leaderFirst .leaderIcon {
-  background: rgba(255, 255, 255, 0.18);
   color: #ffffff;
 }
 
@@ -809,13 +774,9 @@
     padding: 14px 16px;
   }
 
-  .leaderTop {
+  .leaderRank {
     grid-row: 1 / span 2;
     margin: 0;
-  }
-
-  .leaderIcon {
-    display: none;
   }
 
   .leaderName {
