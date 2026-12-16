@@ -5,10 +5,8 @@
   width: 100%;
   margin-top: clamp(16px, 2.5vh, 28px);
   position: relative;
-  --model-w: 240px;
-  --drs-w: 112px;
-  --row-hover: color-mix(in srgb, var(--text-main) 5%, var(--card-bg));
-  --chip-bg: color-mix(in srgb, var(--text-main) 6%, var(--card-bg));
+  --row-hover: color-mix(in srgb, var(--accent-light) 5%, var(--card-bg));
+  --chip-bg: var(--secondary-bg);
 }
 
 .headerSection {
@@ -77,7 +75,6 @@
   align-items: center;
   gap: 8px;
   flex: 1 1 260px;
-  max-width: 420px;
   height: 44px;
   padding: 0 14px;
   border: 1px solid var(--border);
@@ -105,8 +102,20 @@
   outline-offset: 2px;
 }
 
-.labSelectWrap {
-  margin-left: auto;
+/* Selects with our own arrow, so it keeps its distance from the edge */
+.labSelectWrap,
+.pageSize {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.labSelectWrap > svg,
+.pageSize > svg {
+  position: absolute;
+  right: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
 }
 
 .labSelect {
@@ -115,6 +124,7 @@
 
 .labSelect,
 .pageSize select {
+  appearance: none;
   height: 44px;
   padding: 0 36px 0 14px;
   border: 1px solid var(--border);
@@ -129,7 +139,7 @@
 /* ── Card ────────────────────────────────── */
 .reportCard {
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--card-bg);
   /* clip, not hidden: clipping makes no scroll box, so the header can stick to the page */
   overflow: clip;
@@ -144,17 +154,17 @@
 
 .table {
   width: 100%;
-  min-width: 1116px;
+  min-width: 944px;
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
 
-.colModel { width: var(--model-w); }
-.colDrs { width: var(--drs-w); }
-.colMetric { width: 96px; }
-.colDate { width: 92px; }
+.colDrs { width: 96px; }
+.colMetric { width: 78px; }
+.colWide { width: 98px; }
+.colDate { width: 74px; }
 
 /* Header: the whole thead sticks, on a solid background, so no row shows above the first one */
 .table thead {
@@ -164,83 +174,53 @@
 }
 
 .table th {
-  background: var(--card-bg);
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--secondary-bg);
   color: var(--text-muted);
   font-size: var(--font-size-body-small);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 16px;
   text-align: right;
   white-space: nowrap;
-  padding: 0 12px 10px;
 }
 
-.groupRow th {
-  padding-top: 12px;
-  padding-bottom: 4px;
-  font-weight: 500;
-  text-align: left;
-}
-
-.headRow th {
-  border-bottom: 1px solid var(--border);
+.table th[title] {
   cursor: help;
 }
 
-.headRow th.stickyModel {
-  cursor: default;
+.table th:first-child,
+.table td:first-child {
+  padding-left: 20px;
 }
 
-.groupStart {
-  border-left: 1px solid var(--border);
-}
-
-/* Performance and Trust: each label sits in its own band, centred over its
-   columns, with a line under it separating it from the column names */
-.groupRow th.groupLabel {
-  padding: 10px 12px;
-  text-align: center;
-  font-weight: 600;
-  color: var(--text-main);
-  border-bottom: 1px solid var(--border);
-}
-
-.headRow th {
-  padding-top: 10px;
-}
-
-/* A line between every column, header and rows alike */
-.groupRow th + th,
-.headRow th + th,
-.row td + td {
-  border-left: 1px solid var(--border);
+.table th:last-child,
+.table td:last-child {
+  padding-right: 20px;
 }
 
 .alignLeft {
   text-align: left !important;
 }
 
-/* Sticky identity columns for sideways scrolling */
-.stickyModel,
-.stickyDrs {
+/* The model name stays in view when the table scrolls sideways */
+.stickyModel {
   position: sticky;
+  left: 0;
   z-index: 1;
+}
+
+td.stickyModel {
   background: var(--card-bg);
 }
 
-.stickyModel { left: 0; }
-.stickyDrs {
-  left: var(--model-w);
-  box-shadow: 1px 0 0 var(--border);
-}
-
-.table thead .stickyModel,
-.table thead .stickyDrs {
+.table thead .stickyModel {
   z-index: 4;
 }
 
 /* ── Rows ────────────────────────────────── */
 .table td {
-  padding: 14px 12px;
+  padding: 14px 10px;
   border-bottom: 1px solid var(--border);
   color: var(--text-main);
   font-size: var(--font-size-body-medium);
@@ -281,9 +261,8 @@
   border-radius: 4px;
 }
 
-a.modelName:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.row:hover a.modelName {
+  color: var(--accent-light);
 }
 
 a.modelName:focus-visible {
@@ -299,26 +278,26 @@ a.modelName:focus-visible {
   line-height: 16px;
 }
 
-/* DRS: the headline score, coloured by band */
+/* DRS: the headline score */
 .drs {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  max-width: 88px;
+  max-width: 72px;
 }
 
 .drsValue {
   font-size: var(--font-size-body-medium);
   font-weight: 600;
   line-height: 20px;
-  color: var(--drs-color);
+  color: var(--text-main);
 }
 
 .drsTrack {
   display: block;
   height: 4px;
   border-radius: 2px;
-  background: var(--border);
+  background: color-mix(in srgb, var(--accent-light) 14%, var(--card-bg));
   overflow: hidden;
 }
 
@@ -326,12 +305,8 @@ a.modelName:focus-visible {
   display: block;
   height: 100%;
   border-radius: 2px;
-  background: var(--drs-color);
+  background: var(--accent-light);
 }
-
-.drs_good { --drs-color: var(--score-good); }
-.drs_fair { --drs-color: var(--score-fair); }
-.drs_weak { --drs-color: var(--score-weak); }
 
 .drsLarge {
   max-width: none;
@@ -439,7 +414,7 @@ a.card:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
-  padding: 12px 16px;
+  padding: 12px 20px;
   border-top: 1px solid var(--border);
 }
 
@@ -490,9 +465,8 @@ a.card:focus-visible {
 }
 
 .pageBtn[aria-current="page"] {
-  border-color: var(--border);
-  background: var(--chip-bg);
-  font-weight: 600;
+  background: color-mix(in srgb, var(--accent-light) 12%, var(--card-bg));
+  color: var(--accent-light);
 }
 
 .pageBtn:disabled {
@@ -506,41 +480,20 @@ a.card:focus-visible {
   font-size: var(--font-size-body-medium);
 }
 
-.cardFooter {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 24px;
-  padding: 12px 16px;
-  border-top: 1px solid var(--border);
-  background: var(--secondary-bg);
-  color: var(--text-muted);
-  font-size: var(--font-size-body-small);
-}
-
-.cardFooter p {
-  margin: 0;
-  font-size: var(--font-size-body-small);
-}
-
 .methodLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--text-main);
-  font-size: var(--font-size-body-small);
+  margin-left: 12px;
+  color: var(--accent-light);
   font-weight: 500;
 }
 
 .methodLink:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* ── Phones: card list instead of the table ── */
 /* Wide screens fit every column: drop the sideways scroll box so the
    header sticks under the fixed site header as the page scrolls */
-@media (min-width: 1300px) {
+@media (min-width: 1040px) {
   .tableScroll {
     overflow: visible;
   }
@@ -550,6 +503,7 @@ a.card:focus-visible {
   }
 }
 
+/* ── Phones: card list instead of the table ── */
 @media (max-width: 767px) {
   .tableScroll {
     display: none;
@@ -560,7 +514,6 @@ a.card:focus-visible {
   }
 
   .labSelectWrap {
-    margin-left: 0;
     flex: 1 1 auto;
   }
 

@@ -21,6 +21,7 @@ import Link from "next/link";
 import AmbientGrid from "./AmbientGrid";
 import Footer from "./Footer";
 import Header from "./Header";
+import HomePackages from "./HomePackages";
 import styles from "./ui.module.css";
 
 const FADE_UP: Variants = {
@@ -46,6 +47,8 @@ type ProofItem = {
 };
 
 type EngagementPackage = {
+  /** Page that explains this package */
+  href: string;
   icon: LucideIcon;
   title: string;
   label: string;
@@ -81,6 +84,7 @@ const founderProof: ProofItem[] = [
 export const engagementPackages: EngagementPackage[] = [
   {
     icon: Gauge,
+    href: "/assessment",
     title: "Starter AI Risk Assessment",
     label: "Free entry assessment",
     duration: "Fast baseline",
@@ -89,6 +93,7 @@ export const engagementPackages: EngagementPackage[] = [
   },
   {
     icon: Activity,
+    href: "/ai-model-validation",
     title: "Enterprise AI Validation",
     label: "Full validation engagement",
     duration: "Scoped program",
@@ -97,6 +102,7 @@ export const engagementPackages: EngagementPackage[] = [
   },
   {
     icon: ShieldAlert,
+    href: "/ai-security",
     title: "AI Security",
     label: "Adversarial testing",
     duration: "Attack simulation",
@@ -105,6 +111,7 @@ export const engagementPackages: EngagementPackage[] = [
   },
   {
     icon: FileBadge2,
+    href: "/ai-compliance-readiness",
     title: "Compliance Readiness",
     label: "Audit preparation",
     duration: "Regulatory support",
@@ -769,23 +776,21 @@ export function FounderProofBand() {
   );
 }
 
-export function EngagementPackages({ compact = false, featuredPackage }: { compact?: boolean; featuredPackage?: string }) {
+export function EngagementPackages({ featuredPackage }: { featuredPackage?: string }) {
   return (
     <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={STAGGER} style={{ width: "100%", minWidth: 0 }}>
       <motion.div variants={FADE_UP} style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "20px", marginBottom: "22px", flexWrap: "wrap" }}>
         <div>
-          <div style={{ color: "var(--accent)", fontSize: compact ? "var(--font-size-body-medium)" : "var(--font-size-body-large)", fontWeight: 500, letterSpacing: 0 }}>
+          <div style={{ color: "var(--accent)", fontSize: "var(--font-size-body-large)", fontWeight: 500, letterSpacing: 0 }}>
             Engagement packages
           </div>
-          <h2 style={{ margin: "8px 0 0", font: compact ? "var(--font-heading-xxlarge)" : "var(--font-display-medium)" }}>
+          <h2 style={{ margin: "8px 0 0", font: "var(--font-display-medium)" }}>
             Start with the right level of AI assurance.
           </h2>
         </div>
-        {!compact && (
-          <Link href={leadMagnetHref} className={`${styles.button} ${styles.primary}`} style={{ display: "inline-flex", alignItems: "center", gap: "10px", whiteSpace: "nowrap" }}>
-            Book Your AI Trust <ArrowRight size={18} />
-          </Link>
-        )}
+        <Link href={leadMagnetHref} className={`${styles.button} ${styles.primary}`} style={{ display: "inline-flex", alignItems: "center", gap: "10px", whiteSpace: "nowrap" }}>
+          Book Your AI Trust <ArrowRight size={18} />
+        </Link>
       </motion.div>
 
       <motion.div
@@ -803,7 +808,7 @@ export function EngagementPackages({ compact = false, featuredPackage }: { compa
               style={{
                 display: "flex",
                 flexDirection: "column",
-                padding: compact ? "20px" : "28px",
+                padding: "28px",
                 borderRadius: "12px",
                 background: featured ? "color-mix(in srgb, var(--accent) 10%, var(--card-bg))" : "var(--card-bg)",
                 borderColor: featured ? "var(--accent)" : "var(--border)",
@@ -814,23 +819,21 @@ export function EngagementPackages({ compact = false, featuredPackage }: { compa
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", gap: "14px", alignItems: "flex-start", marginBottom: "16px" }}>
-                <PackageIcon size={compact ? 24 : 30} strokeWidth={1.7} />
+                <PackageIcon size={30} strokeWidth={1.7} />
                 <span style={{ color: "var(--accent)", fontSize: "var(--font-size-body-small)", fontWeight: 500, lineHeight: 1.2, textAlign: "right" }}>
                   {pkg.label}
                 </span>
               </div>
               <h3 style={{ margin: "0 0 10px", font: "var(--font-heading-medium)" }}>{pkg.title}</h3>
-              <p style={{ margin: 0, color: "var(--text-muted)", fontSize: compact ? "var(--font-size-body-medium)" : "var(--font-size-body-large)", lineHeight: 1.5 }}>{pkg.desc}</p>
-              {!compact && (
-                <ul style={{ listStyle: "none", padding: 0, margin: "22px 0 0", display: "grid", gap: "10px" }}>
-                  {pkg.outcomes.map((outcome) => (
-                    <li key={outcome} style={{ display: "flex", alignItems: "flex-start", gap: "10px", color: "var(--text-main)", fontSize: "var(--font-size-body-medium)", lineHeight: 1.4 }}>
-                      <CheckCircle2 size={16} style={{ color: "var(--accent)", flex: "0 0 auto", marginTop: "2px" }} />
-                      <span>{outcome}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <p style={{ margin: 0, color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.5 }}>{pkg.desc}</p>
+              <ul style={{ listStyle: "none", padding: 0, margin: "22px 0 0", display: "grid", gap: "10px" }}>
+                {pkg.outcomes.map((outcome) => (
+                  <li key={outcome} style={{ display: "flex", alignItems: "flex-start", gap: "10px", color: "var(--text-main)", fontSize: "var(--font-size-body-medium)", lineHeight: 1.4 }}>
+                    <CheckCircle2 size={16} style={{ color: "var(--accent)", flex: "0 0 auto", marginTop: "2px" }} />
+                    <span>{outcome}</span>
+                  </li>
+                ))}
+              </ul>
               <div style={{ marginTop: "auto", paddingTop: "14px", borderTop: "1px solid var(--border)", color: "var(--text-muted)", fontSize: "var(--font-size-body-small)" }}>
                 {pkg.duration}
               </div>
@@ -866,7 +869,7 @@ export function EngagementPackages({ compact = false, featuredPackage }: { compa
   );
 }
 
-export function LeadMagnetCta({ compact = false }: { compact?: boolean }) {
+export function LeadMagnetCta() {
   return (
     <motion.div
       initial="hidden"
@@ -875,7 +878,7 @@ export function LeadMagnetCta({ compact = false }: { compact?: boolean }) {
       variants={STAGGER}
       style={{
         textAlign: "center",
-        padding: compact ? "clamp(24px, 4vw, 28px) clamp(16px, 4vw, 24px)" : "clamp(36px, 6vw, 56px) clamp(18px, 4vw, 32px)",
+        padding: "clamp(36px, 6vw, 56px) clamp(18px, 4vw, 32px)",
         border: "1px solid var(--border)",
         borderRadius: "16px",
         background: "var(--card-bg)",
@@ -885,7 +888,7 @@ export function LeadMagnetCta({ compact = false }: { compact?: boolean }) {
         boxSizing: "border-box",
       }}
     >
-      <motion.h2 variants={FADE_UP} style={{ margin: "0 auto 14px", maxWidth: "760px", font: compact ? "var(--font-heading-xxlarge)" : "var(--font-display-medium)" }}>
+      <motion.h2 variants={FADE_UP} style={{ margin: "0 auto 14px", maxWidth: "760px", font: "var(--font-display-medium)" }}>
         Book Your AI Trust
       </motion.h2>
       <motion.p variants={FADE_UP} style={{ margin: "0 auto 26px", maxWidth: "680px", color: "var(--text-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.6 }}>
@@ -904,8 +907,7 @@ export function HomepageConversionStack() {
   return (
     <div style={{ display: "grid", gap: "32px", width: "100%", minWidth: 0, maxWidth: "100%", boxSizing: "border-box" }}>
       <FounderProofBand />
-      <EngagementPackages compact />
-      <LeadMagnetCta compact />
+      <HomePackages packages={engagementPackages} />
     </div>
   );
 }
