@@ -3,10 +3,8 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
+import { SIGNUP_URL } from "@/lib/account/appAuth";
 import styles from "../auth.module.css";
-
-const APP_ORIGIN =
-  process.env.NEXT_PUBLIC_OPENVALS_APP_URL ?? "https://prod.openvalidations.com";
 
 export default function SignupPage() {
   return (
@@ -22,7 +20,7 @@ export default function SignupPage() {
           <p className={styles.authLead}>Start your free OpenVals workspace.</p>
 
           <a
-            href={`${APP_ORIGIN}/auth/signup`}
+            href={SIGNUP_URL}
             className={styles.submitBtn}
             style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }}
           >

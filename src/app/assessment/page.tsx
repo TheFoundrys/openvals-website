@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { SIGNUP_URL } from "@/lib/account/appAuth";
 import AmbientGrid from "@/components/AmbientGrid";
 import Link from "next/link";
 import styles from "@/components/ui.module.css";
@@ -175,7 +176,7 @@ export default function AssessmentPage() {
     if (score <= 20) return { title: "Critical Risk", desc: "AI adoption likely introduces significant business, security, and operational risk.", color: "#EF4444", bg: "rgba(239, 68, 68, 0.1)" };
     if (score <= 40) return { title: "High Risk", desc: "Major gaps exist across governance, validation, and security controls.", color: "#F97316", bg: "rgba(249, 115, 22, 0.1)" };
     if (score <= 60) return { title: "Moderate Risk", desc: "Basic controls exist, but significant improvements are needed before scaling production AI.", color: "#EAB308", bg: "rgba(234, 179, 8, 0.1)" };
-    if (score <= 80) return { title: "Managed", desc: "Good foundation with opportunities for optimizing security, validation, and compliance.", color: "#06B6D4", bg: "rgba(6, 182, 212, 0.1)" };
+    if (score <= 80) return { title: "Managed", desc: "Good foundation with opportunities for optimizing security, validation, and compliance.", color: "#2563eb", bg: "rgba(37, 99, 235, 0.1)" };
     return { title: "Trusted AI Ready", desc: "Strong governance, validation, security, and operational maturity. Ready for advanced AI deployments.", color: "#22C55E", bg: "rgba(34, 197, 94, 0.1)" };
   };
 
@@ -315,7 +316,7 @@ DIMENSION RATINGS:
 
   const handleNextStep = () => {
     if (step === 0) {
-      window.open("https://dev.openvalidations.com/signup", "_blank", "noopener,noreferrer");
+      window.open(SIGNUP_URL, "_blank", "noopener,noreferrer");
       return;
     } else if (step >= 1 && step <= 5) {
       // Verify all questions in current pillar are answered
@@ -437,7 +438,7 @@ DIMENSION RATINGS:
 
                         <div style={{ display: "grid", gap: "16px" }}>
                           <div style={{ display: "flex", alignItems: "start", gap: "12px" }}>
-                            <div style={{ width: "28px", height: "28px", borderRadius: "8px", background: "rgba(59, 130, 246, 0.1)", color: "var(--accent)", display: "flex", alignItems: "center", justifyItems: "center", justifyContent: "center", flexShrink: 0, marginTop: "2px" }}>
+                            <div style={{ width: "28px", height: "28px", borderRadius: "8px", background: "rgba(37, 99, 235, 0.1)", color: "var(--accent)", display: "flex", alignItems: "center", justifyItems: "center", justifyContent: "center", flexShrink: 0, marginTop: "2px" }}>
                               <ClockIcon />
                             </div>
                             <div>
@@ -447,7 +448,7 @@ DIMENSION RATINGS:
                           </div>
 
                           <div style={{ display: "flex", alignItems: "start", gap: "12px" }}>
-                            <div style={{ width: "28px", height: "28px", borderRadius: "8px", background: "rgba(59, 130, 246, 0.1)", color: "var(--accent)", display: "flex", alignItems: "center", justifyItems: "center", justifyContent: "center", flexShrink: 0, marginTop: "2px" }}>
+                            <div style={{ width: "28px", height: "28px", borderRadius: "8px", background: "rgba(37, 99, 235, 0.1)", color: "var(--accent)", display: "flex", alignItems: "center", justifyItems: "center", justifyContent: "center", flexShrink: 0, marginTop: "2px" }}>
                               <TrendingUp size={16} />
                             </div>
                             <div>
@@ -457,7 +458,7 @@ DIMENSION RATINGS:
                           </div>
 
                           <div style={{ display: "flex", alignItems: "start", gap: "12px" }}>
-                            <div style={{ width: "28px", height: "28px", borderRadius: "8px", background: "rgba(59, 130, 246, 0.1)", color: "var(--accent)", display: "flex", alignItems: "center", justifyItems: "center", justifyContent: "center", flexShrink: 0, marginTop: "2px" }}>
+                            <div style={{ width: "28px", height: "28px", borderRadius: "8px", background: "rgba(37, 99, 235, 0.1)", color: "var(--accent)", display: "flex", alignItems: "center", justifyItems: "center", justifyContent: "center", flexShrink: 0, marginTop: "2px" }}>
                               <Award size={16} />
                             </div>
                             <div>
@@ -491,7 +492,7 @@ DIMENSION RATINGS:
 
                       <div style={{ marginTop: "32px" }}>
                         <a
-                          href="https://prod.openvalidations.com/auth/signup"
+                          href={SIGNUP_URL}
                           target="_blank"
                           rel="noopener noreferrer"
                           className={`${styles.button} ${styles.primary}`}
@@ -538,7 +539,7 @@ DIMENSION RATINGS:
                           return nid >= ((step - 1) * 5) + 1 && nid <= (step * 5);
                         }).length) / 30 * 100}%`,
                         height: "100%",
-                        background: "linear-gradient(to right, var(--accent), #2f80ed)",
+                        background: "var(--accent-fill)",
                         borderRadius: "10px",
                         transition: "width 0.3s ease"
                       }}
@@ -588,7 +589,7 @@ DIMENSION RATINGS:
                                     padding: "12px",
                                     borderRadius: "8px",
                                     border: active ? "1.5px solid var(--accent)" : "1px solid var(--border)",
-                                    background: active ? "rgba(59, 130, 246, 0.08)" : "var(--secondary-bg)",
+                                    background: active ? "rgba(37, 99, 235, 0.08)" : "var(--secondary-bg)",
                                     color: active ? "var(--accent)" : "var(--text-muted)",
                                     fontWeight: active ? 700 : 500,
                                     fontSize: "var(--font-size-body-medium)",
@@ -768,7 +769,7 @@ DIMENSION RATINGS:
                             {/* Polygon Area */}
                             <polygon
                               points={radarPoints}
-                              fill="rgba(59, 130, 246, 0.22)"
+                              fill="rgba(37, 99, 235, 0.22)"
                               stroke={scoreColor}
                               strokeWidth="2"
                               style={{ transition: "points 1s" }}
@@ -834,7 +835,7 @@ DIMENSION RATINGS:
                                 {React.createElement(d.icon, { size: 16, style: { color: "var(--accent)" } })}
                                 <span style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500 }}>{d.name}</span>
                               </div>
-                              <span style={{ fontSize: "var(--font-size-body-large)", fontWeight: 500, color: d.score >= 80 ? "#22C55E" : d.score >= 60 ? "#06B6D4" : d.score >= 40 ? "#EAB308" : "#EF4444" }}>
+                              <span style={{ fontSize: "var(--font-size-body-large)", fontWeight: 500, color: d.score >= 80 ? "#22C55E" : d.score >= 60 ? "#2563eb" : d.score >= 40 ? "#EAB308" : "#EF4444" }}>
                                 {d.score}%
                               </span>
                             </div>

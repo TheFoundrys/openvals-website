@@ -1,20 +1,45 @@
 /**
- * Login against the OpenVals app's API (the same accounts as
- * prod.openvalidations.com). The website only needs to know who the person is,
- * so it logs in, reads their profile and drops the tokens: they are never
- * stored, and nobody is logged in to the app itself by this.
+ * Login against the OpenVals workspace's API. This app only needs to know who
+ * the person is, so it reads their profile and drops the tokens: page scripts
+ * never store them.
  *
- * Only this file knows the app's API. Its answers:
+ * With shared login on, the API also sets its session in HttpOnly cookies for
+ * the whole domain, so one login works here and in the workspace
+ * (docs/shared-login-backend.md). With it off, this login is for this app only.
+ *
+ * Only this file knows the workspace's API. Its answers:
  *   POST /auth/login       { email, password } → { accessToken, refreshToken }
  *                          or { mfaRequired, mfaToken }
  *   POST /auth/mfa/verify  { mfaToken, code }  → { accessToken, refreshToken }
- *   GET  /auth/me          (Bearer)            → the user and their organization
+ *   GET  /auth/me          (Bearer or cookie)  → the user and their organization
+ *   POST /auth/refresh     (cookie)            → new cookies
+ *   POST /auth/logout      (cookie)            → clears the cookies
  * each wrapped as { data, error: { message } }.
  */
 
 import type { Profile } from "./accountStore";
 
+/**
+ * The domain the login cookies cover, e.g. "openvalidations.com"; empty while
+ * shared login is off. Turn it on only once the backend sets those cookies,
+ * or people are logged out on their next visit.
+ */
+const SHARED_DOMAIN = (process.env.NEXT_PUBLIC_SHARED_LOGIN_DOMAIN || "").trim().replace(/^\./, "").toLowerCase();
+
+/** The workspace: where accounts live */
 export const APP_URL = (process.env.NEXT_PUBLIC_OPENVALS_APP_URL || "https://prod.openvalidations.com").replace(/\/+$/, "");
+
+export const SIGNUP_URL = `${APP_URL}/auth/signup`;
+
+/** Opens the workspace; with shared login there is nothing to log in to again */
+export const WORKSPACE_URL = SHARED_DOMAIN ? `${APP_URL}/dashboard` : `${APP_URL}/auth/login`;
+
+/** Only on that domain: the browser won't send its cookies from localhost or a Vercel preview */
+export function usesSharedLogin(): boolean {
+  if (!SHARED_DOMAIN || typeof window === "undefined") return false;
+  const host = window.location.hostname.toLowerCase();
+  return host === SHARED_DOMAIN || host.endsWith(`.${SHARED_DOMAIN}`);
+}
 
 const API_URL = `${APP_URL}/api/v1`;
 const TIMEOUT_MS = 20000;
@@ -32,19 +57,27 @@ const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 /** An error whose message was written for the person */
 class LoginError extends Error {}
 
-async function call(path: string, init: { body?: Json; token?: string }): Promise<Json> {
+type Init = { body?: Json; token?: string };
+
+function request(path: string, init: Init): Promise<Response> {
+  return fetch(`${API_URL}${path}`, {
+    method: init.body ? "POST" : "GET",
+    cache: "no-store",
+    ...(usesSharedLogin() ? { credentials: "include" as const } : {}),
+    headers: {
+      Accept: "application/json",
+      ...(init.body ? { "Content-Type": "application/json" } : {}),
+      ...(init.token ? { Authorization: `Bearer ${init.token}` } : {}),
+    },
+    ...(init.body ? { body: JSON.stringify(init.body) } : {}),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+}
+
+async function call(path: string, init: Init): Promise<Json> {
   let res: Response;
   try {
-    res = await fetch(`${API_URL}${path}`, {
-      method: init.body ? "POST" : "GET",
-      headers: {
-        Accept: "application/json",
-        ...(init.body ? { "Content-Type": "application/json" } : {}),
-        ...(init.token ? { Authorization: `Bearer ${init.token}` } : {}),
-      },
-      ...(init.body ? { body: JSON.stringify(init.body) } : {}),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
+    res = await request(path, init);
   } catch {
     throw new LoginError("OpenVals couldn’t be reached. Please try again.");
   }
@@ -82,8 +115,9 @@ export function toProfile(me: Json, loginEmail: string): Profile {
 
 async function finish(data: Json, email: string): Promise<LoginResult> {
   const token = str(data.accessToken);
-  if (!token) throw new LoginError("Login failed. Please try again.");
-  return { kind: "ok", profile: toProfile(await call("/auth/me", { token }), email) };
+  // With shared login the cookies are enough, so the API may leave the token out
+  if (!token && !usesSharedLogin()) throw new LoginError("Login failed. Please try again.");
+  return { kind: "ok", profile: toProfile(await call("/auth/me", token ? { token } : {}), email) };
 }
 
 async function attempt(run: () => Promise<LoginResult>): Promise<LoginResult> {
@@ -103,3 +137,34 @@ export const logIn = (email: string, password: string) =>
 
 export const verifyCode = (mfaToken: string, code: string, email: string) =>
   attempt(async () => finish(await call("/auth/mfa/verify", { body: { mfaToken, code } }), email));
+
+export type SharedSession = { kind: "in"; profile: Profile } | { kind: "out" } | { kind: "unknown" };
+
+/** Who the shared cookies say is logged in; "unknown" when the API can't be asked */
+export async function readSharedSession(): Promise<SharedSession> {
+  try {
+    let res = await request("/auth/me", {});
+    // The short-lived cookie may have run out while the long-lived one still works
+    if (res.status === 401) {
+      const renewed = await request("/auth/refresh", { body: {} });
+      if (renewed.ok) res = await request("/auth/me", {});
+      else if (renewed.status >= 500 || renewed.status === 429) return { kind: "unknown" };
+    }
+    if (res.status === 401) return { kind: "out" };
+    const json: unknown = res.ok ? await res.json() : null;
+    const profile = isJson(json) && isJson(json.data) ? toProfile(json.data, "") : null;
+    return profile?.email ? { kind: "in", profile } : { kind: "unknown" };
+  } catch {
+    return { kind: "unknown" };
+  }
+}
+
+/** Ends the shared login everywhere. False if it is still running */
+export async function endSharedSession(): Promise<boolean> {
+  try {
+    const res = await request("/auth/logout", { body: {} });
+    return res.ok || res.status === 401;
+  } catch {
+    return false;
+  }
+}

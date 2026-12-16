@@ -2,7 +2,8 @@
 
 import { useId, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, Check, Loader2, Mail, Newspaper, UserPlus, X } from "lucide-react";
-import { isComplete, signOut, type Profile } from "@/lib/account/accountStore";
+import { isComplete, type Profile } from "@/lib/account/accountStore";
+import { logOut } from "@/lib/account/sharedLogin";
 import { subscribeAs, subscriptionKey, type Target } from "@/lib/account/subscriptions";
 import { useAccount } from "@/lib/account/useAccount";
 import LoginForm from "./LoginForm";
@@ -259,6 +260,7 @@ export default function SubscribeButton({
 }
 
 function SignedInAs({ email, onSignOut }: { email: string; onSignOut: () => void }) {
+  const [failed, setFailed] = useState(false);
   return (
     <p className={styles.signedIn}>
       <span>
@@ -267,12 +269,12 @@ function SignedInAs({ email, onSignOut }: { email: string; onSignOut: () => void
       <button
         type="button"
         className={styles.linkBtn}
-        onClick={() => {
-          signOut();
-          onSignOut();
+        onClick={async () => {
+          if (await logOut()) onSignOut();
+          else setFailed(true);
         }}
       >
-        Not you?
+        {failed ? "Couldn’t log out. Try again" : "Not you?"}
       </button>
     </p>
   );

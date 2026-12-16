@@ -5,8 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ExternalLink, LogOut, Newspaper } from "lucide-react";
 import { authorHref } from "@/app/papers/papersLinks";
-import { signOut, type Account } from "@/lib/account/accountStore";
-import { APP_URL } from "@/lib/account/appAuth";
+import { type Account } from "@/lib/account/accountStore";
+import { SIGNUP_URL, WORKSPACE_URL } from "@/lib/account/appAuth";
+import { logOut } from "@/lib/account/sharedLogin";
 import { useAccount } from "@/lib/account/useAccount";
 import { initials } from "@/lib/initials";
 import ui from "./ui.module.css";
@@ -20,7 +21,7 @@ function useLoggedIn(): Account | null {
   return account?.loggedIn ? account : null;
 }
 
-/** The website's own login, which comes back to the page it was opened from */
+/** This app's own login, which comes back to the page it was opened from */
 const useLoginHref = () => `/auth/login?next=${encodeURIComponent(usePathname() || "/")}`;
 
 /** Header: Log In and Sign Up, or the person's picture with their menu */
@@ -33,7 +34,7 @@ export default function AccountMenu() {
       <Link href={loginHref} className={ui.headerLoginTextBtn}>
         Log In
       </Link>
-      <Link href={`${APP_URL}/auth/signup`} target="_blank" rel="noopener noreferrer" className={ui.headerSignUpPillBtn}>
+      <Link href={SIGNUP_URL} target="_blank" rel="noopener noreferrer" className={ui.headerSignUpPillBtn}>
         Sign Up
       </Link>
     </>
@@ -49,7 +50,7 @@ export function MobileAccount({ onNavigate }: { onNavigate: () => void }) {
   return (
     <>
       <Link
-        href={`${APP_URL}/auth/signup`}
+        href={SIGNUP_URL}
         target="_blank"
         rel="noopener noreferrer"
         className={ui.mobileCtaButton}
@@ -68,6 +69,7 @@ function ProfileButton({ account }: { account: Account }) {
   const { name, email } = account.profile;
   const following = account.subscriptions.filter((s) => s.startsWith(AUTHOR)).map((s) => s.slice(AUTHOR.length));
   const [open, setOpen] = useState(false);
+  const [leaving, setLeaving] = useState<"no" | "busy" | "failed">("no");
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
@@ -131,12 +133,25 @@ function ProfileButton({ account }: { account: Account }) {
           )}
 
           <div className={styles.group}>
-            <a href={`${APP_URL}/auth/login`} target="_blank" rel="noopener noreferrer" className={styles.item} onClick={close}>
+            <a href={WORKSPACE_URL} target="_blank" rel="noopener noreferrer" className={styles.item} onClick={close}>
               <ExternalLink size={16} aria-hidden="true" /> OpenVals workspace
             </a>
-            <button type="button" className={styles.item} onClick={signOut}>
-              <LogOut size={16} aria-hidden="true" /> Log out
+            <button
+              type="button"
+              className={styles.item}
+              disabled={leaving === "busy"}
+              onClick={async () => {
+                setLeaving("busy");
+                if (!(await logOut())) setLeaving("failed");
+              }}
+            >
+              <LogOut size={16} aria-hidden="true" /> {leaving === "busy" ? "Logging out…" : "Log out"}
             </button>
+            {leaving === "failed" && (
+              <p className={styles.error} role="alert">
+                Couldn’t log out. Check your connection and try again.
+              </p>
+            )}
           </div>
         </div>
       )}

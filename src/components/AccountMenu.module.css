@@ -138,3 +138,14 @@
   line-height: 1;
   color: var(--text-muted);
 }
+
+.error {
+  margin: 0;
+  padding: 4px 10px 8px;
+  font: var(--font-body);
+  color: #dc2626;
+}
+
+:global(html.dark) .error {
+  color: #f87171;
+}
