@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { SIGNUP_URL } from "@/lib/account/appAuth";
 import JsonLdScript from "@/components/JsonLd";
 import { AGGREGATED_MODELS, type AggregatedModel } from "@/components/modelBenchmarkData";
 import { LEADERBOARD_META, MIN_RUNS_TO_RANK, getLeaderboardRow } from "@/lib/leaderboard";
@@ -15,7 +16,6 @@ import CopyName from "./CopyName";
 import ModelTabs from "./ModelTabs";
 import styles from "./model.module.css";
 
-const SIGNUP_URL = "https://prod.openvalidations.com/auth/signup";
 const MORE_MODELS = 6;
 
 const MODEL_BY_ID = new Map(AGGREGATED_MODELS.map((m) => [m.id, m]));

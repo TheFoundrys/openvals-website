@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Search,
-  Gauge,
   ChevronLeft,
   ChevronRight,
   ChevronDown,
@@ -17,8 +16,9 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { SIGNUP_URL } from "@/lib/account/appAuth";
 import { AGGREGATED_MODELS, AggregatedModel } from "@/components/modelBenchmarkData";
-import { cleanProviderName, modelHref } from "@/lib/modelFormat";
+import { cleanProviderName, formatLatency, formatParams, modelHref } from "@/lib/modelFormat";
 import styles from "./models.module.css";
 
 export interface ModelItem {
@@ -69,13 +69,6 @@ const PAGE_SIZE_OPTIONS = [
   { value: 500, label: "All" },
 ];
 
-type FilterTab = "main" | "providers";
-
-const FILTER_TABS: { value: FilterTab; label: string }[] = [
-  { value: "main", label: "Main" },
-  { value: "providers", label: "Providers" },
-];
-
 /** Parameter-size slider stops, in billions. The last stop means "and up". */
 const SIZE_STOPS = [0, 1, 2, 3, 4, 7, 8, 14, Infinity];
 const SIZE_LABELS = ["0", "1B", "2B", "3B", "4B", "7B", "8B", "14B", "14B+"];
@@ -97,6 +90,12 @@ function formatSizeRange([lo, hi]: [number, number]): string {
   if (lo === 0) return `Up to ${SIZE_LABELS[hi]}`;
   if (lo === hi) return SIZE_LABELS[lo];
   return `${SIZE_LABELS[lo]} – ${SIZE_LABELS[hi]}`;
+}
+
+/** "0.702" → "70.2%" */
+function formatScore(raw: string): string {
+  const n = parseFloat(raw);
+  return Number.isFinite(n) ? `${(n * 100).toFixed(1)}%` : "—";
 }
 
 function mapSheetModelToItem(m: AggregatedModel, index: number): ModelItem {
@@ -165,8 +164,8 @@ export default function ModelsRegistryPage() {
   const [sizeRange, setSizeRange] = useState<[number, number]>([0, SIZE_MAX_INDEX]);
   const [minFitScore, setMinFitScore] = useState<number>(0);
 
-  // Filter column: tabs, provider search (Providers tab)
-  const [filterTab, setFilterTab] = useState<FilterTab>("main");
+  // Filter column: the provider list is short until "Show all" is pressed
+  const [showAllProviders, setShowAllProviders] = useState<boolean>(false);
   const [providerQuery, setProviderQuery] = useState<string>("");
 
   // Compact screens (< 1024px): filters live in a slide-in drawer
@@ -378,17 +377,21 @@ export default function ModelsRegistryPage() {
     setSelectedProvider((prev) => (prev === value ? undefined : value));
     setPage(1);
   };
-  // Main tab shows the top providers; keep the selected one visible even if it ranks lower
+  // The short list shows the top providers; keep the selected one visible even if it ranks lower
   const providerPreview = (() => {
     const top = facets.providers.slice(0, FACET_PREVIEW_COUNT);
     const selected = facets.providers.find((p) => p.value === selectedProvider);
     return selected && !top.includes(selected) ? [...top, selected] : top;
   })();
   const hiddenProviderCount = facets.providers.length - providerPreview.length;
+  const closeProviderList = () => {
+    setShowAllProviders(false);
+    setProviderQuery("");
+  };
   const matchingProviders = providerQuery.trim()
     ? facets.providers.filter((p) => p.value.toLowerCase().includes(providerQuery.trim().toLowerCase()))
     : facets.providers;
-  const renderChip = (item: FacetItem, active: boolean, onClick: () => void, withAvatar = false) => (
+  const renderChip = (item: FacetItem, active: boolean, onClick: () => void) => (
     <button
       key={item.value}
       type="button"
@@ -397,36 +400,16 @@ export default function ModelsRegistryPage() {
       title={`${item.value} (${item.count})`}
       className={`${styles.chip} ${active ? styles.chipActive : ""}`}
     >
-      {withAvatar && (
-        <span className={styles.chipAvatar} aria-hidden="true">
-          {item.value.slice(0, 1)}
-        </span>
-      )}
       <span className={styles.chipLabel}>{item.value}</span>
       <span className={styles.chipCount}>{item.count}</span>
     </button>
   );
 
   // Filter UI, shared by the desktop column and the compact-screen drawer
-  const renderFilterContent = (idPrefix: string) => (
+  const renderFilterContent = () => (
     <>
-              <div className={styles.filterTabsRow}>
-                <div className={styles.filterTabs} role="tablist" aria-label="Filter categories">
-                  {FILTER_TABS.map((tab) => (
-                    <button
-                      key={tab.value}
-                      type="button"
-                      role="tab"
-                      id={`${idPrefix}-tab-${tab.value}`}
-                      aria-selected={filterTab === tab.value}
-                      aria-controls={`${idPrefix}-panel`}
-                      onClick={() => setFilterTab(tab.value)}
-                      className={`${styles.filterTab} ${filterTab === tab.value ? styles.filterTabActive : ""}`}
-                    >
-                      {tab.label}
-                    </button>
-                  ))}
-                </div>
+              <div className={styles.filterHeader}>
+                <h2 className={styles.filterHeading}>Filters</h2>
                 {hasActiveFilters && (
                   <button type="button" onClick={clearAllFilters} className={styles.clearFiltersBtn}>
                     Clear all
@@ -434,30 +417,46 @@ export default function ModelsRegistryPage() {
                 )}
               </div>
 
-              <div
-                id={`${idPrefix}-panel`}
-                role="tabpanel"
-                aria-labelledby={`${idPrefix}-tab-${filterTab}`}
-                className={styles.filterPanel}
-              >
-                {filterTab === "main" && (
-                  <>
-                    {/* Providers — top few + "+N" opens the Providers tab */}
+              <div className={styles.filterPanel}>
+                    {/* Providers: the biggest few, or all of them with a search box */}
                     <section className={styles.filterSection}>
-                      <h3 className={styles.filterSectionTitle}>Providers</h3>
-                      <div className={styles.chipList}>
-                        {providerPreview.map((item) =>
-                          renderChip(item, selectedProvider === item.value, () => toggleProvider(item.value), true)
+                      <div className={styles.filterSectionHeader}>
+                        <h3 className={styles.filterSectionTitle}>Providers</h3>
+                        {showAllProviders && (
+                          <button type="button" onClick={closeProviderList} className={styles.clearFiltersBtn}>
+                            Show fewer
+                          </button>
                         )}
-                        {hiddenProviderCount > 0 && (
+                      </div>
+                      {showAllProviders && (
+                        <div className={styles.providerSearch}>
+                          <Search size={14} className={styles.searchIcon} aria-hidden="true" />
+                          <input
+                            type="text"
+                            value={providerQuery}
+                            onChange={(e) => setProviderQuery(e.target.value)}
+                            placeholder="Find a provider"
+                            className={styles.searchInput}
+                            aria-label="Find a provider"
+                          />
+                        </div>
+                      )}
+                      <div className={styles.chipList}>
+                        {(showAllProviders ? matchingProviders : providerPreview).map((item) =>
+                          renderChip(item, selectedProvider === item.value, () => toggleProvider(item.value))
+                        )}
+                        {!showAllProviders && hiddenProviderCount > 0 && (
                           <button
                             type="button"
                             className={`${styles.chip} ${styles.chipMore}`}
-                            onClick={() => setFilterTab("providers")}
+                            onClick={() => setShowAllProviders(true)}
                             aria-label={`Show all ${facets.providers.length} providers`}
                           >
-                            +{hiddenProviderCount}
+                            +{hiddenProviderCount} more
                           </button>
+                        )}
+                        {showAllProviders && matchingProviders.length === 0 && (
+                          <p className={styles.filterEmpty}>No providers match “{providerQuery}”.</p>
                         )}
                       </div>
                     </section>
@@ -553,46 +552,6 @@ export default function ModelsRegistryPage() {
                         <span>100</span>
                       </div>
                     </section>
-                  </>
-                )}
-
-                {filterTab === "providers" && (
-                  <section className={styles.filterSection}>
-                    <div className={styles.filterSectionHeader}>
-                      <h3 className={styles.filterSectionTitle}>All providers</h3>
-                      <span className={styles.filterSectionValue}>{facets.providers.length}</span>
-                    </div>
-                    <div className={styles.providerSearch}>
-                      <Search size={14} className={styles.searchIcon} aria-hidden="true" />
-                      <input
-                        type="text"
-                        value={providerQuery}
-                        onChange={(e) => setProviderQuery(e.target.value)}
-                        placeholder="Filter providers"
-                        className={styles.searchInput}
-                        aria-label="Filter providers"
-                      />
-                      {providerQuery && (
-                        <button
-                          type="button"
-                          onClick={() => setProviderQuery("")}
-                          className={styles.clearSearchBtn}
-                          aria-label="Clear provider filter"
-                        >
-                          <X size={14} />
-                        </button>
-                      )}
-                    </div>
-                    <div className={styles.chipList}>
-                      {matchingProviders.map((item) =>
-                        renderChip(item, selectedProvider === item.value, () => toggleProvider(item.value), true)
-                      )}
-                      {matchingProviders.length === 0 && (
-                        <p className={styles.filterEmpty}>No providers match “{providerQuery}”.</p>
-                      )}
-                    </div>
-                  </section>
-                )}
               </div>
     </>
   );
@@ -626,7 +585,7 @@ export default function ModelsRegistryPage() {
                   <X size={18} />
                 </button>
               </div>
-              <div className={styles.drawerBody}>{renderFilterContent("drawer-filters")}</div>
+              <div className={styles.drawerBody}>{renderFilterContent()}</div>
               <div className={styles.drawerFooter}>
                 <button type="button" onClick={closeFilters} className={styles.drawerApplyBtn}>
                   Show {totalFiltered.toLocaleString()} {totalFiltered === 1 ? "model" : "models"}
@@ -639,38 +598,34 @@ export default function ModelsRegistryPage() {
       <main className={styles.pageWrapper}>
         <div className={styles.container}>
           <header className={styles.pageHeader}>
-            <h1 className={styles.pageTitle}>Validated Model Registry</h1>
-            <p className={styles.pageSubtitle}>
-              Browse trust-scored models across providers and sizes.
-            </p>
+            <div className={styles.pageTitleRow}>
+              <h1 className={styles.pageTitle}>Models</h1>
+              <span className={styles.listCount} aria-live="polite">
+                {totalFiltered.toLocaleString("en-US")}
+              </span>
+            </div>
+            <p className={styles.pageSubtitle}>Compare AI models by how they scored in OpenVals tests.</p>
           </header>
           {/* MAIN GRID: SIDEBAR + CONTENT */}
           <div className={styles.mainGrid}>
-            {/* LIST HEADER: count · filter by name · sort */}
+            {/* LIST HEADER: search · sort */}
             <div className={styles.modelsToolbar}>
-              <h2 className={styles.listHeading}>
-                Models
-                <span className={styles.listCount} aria-live="polite">
-                  {totalFiltered.toLocaleString()}
-                </span>
-              </h2>
-
               <div className={styles.nameFilter}>
                 <Search className={styles.searchIcon} size={14} aria-hidden="true" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Filter by name"
+                  placeholder="Search by model, provider or size"
                   className={styles.searchInput}
-                  aria-label="Filter models by name, provider, or size"
+                  aria-label="Search models by name, provider or size"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
                     className={styles.clearSearchBtn}
-                    aria-label="Clear filter"
+                    aria-label="Clear search"
                   >
                     <X size={14} />
                   </button>
@@ -716,9 +671,9 @@ export default function ModelsRegistryPage() {
               </div>
             </div>
 
-            {/* FILTER COLUMN: tabs · chips · size range · min DRS */}
+            {/* FILTER COLUMN: chips · size range · min DRS */}
             <aside className={styles.sidebar} aria-label="Model filters">
-              {renderFilterContent("filters")}
+              {renderFilterContent()}
             </aside>
 
             {/* MAIN CONTENT AREA */}
@@ -748,57 +703,42 @@ export default function ModelsRegistryPage() {
                         prefetch={false}
                         className={styles.modelCard}
                       >
-                        {/* Row 1: avatar + provider/name (monospace, one line) */}
-                        <h3 className={styles.modelTitle}>
-                          <span className={styles.providerAvatar} aria-hidden="true">
-                            {model.provider.slice(0, 1)}
-                          </span>
-                          <span className={styles.modelTitleText}>
-                            <span className={styles.modelProvider}>{model.provider}</span>
-                            <span className={styles.modelDivider}>/</span>
-                            <span className={styles.modelName}>{model.name}</span>
-                          </span>
-                        </h3>
-
-                        {/* Row 2: one muted meta line, "·" separated */}
-                        <div className={styles.modelMeta}>
-                          <span className={styles.metaGroup}>
-                            <span className={styles.metaItem}>
-                              <span className={styles.metaArchitecture}>{model.architecture}</span>
-                            </span>
-                            {drsScore !== null && (
-                              <span className={styles.metaItem}>
-                                <span
-                                  className={styles.fitScore}
-                                  title={`DRS Trust Score (Decision Reliability Score): ${drsScore} out of 100`}
-                                  aria-label={`DRS Trust Score ${drsScore} out of 100`}
-                                >
-                                  <Gauge size={13} className={styles.gaugeIcon} aria-hidden="true" />
-                                  <span className={styles.fitScoreLabel}>DRS</span>
-                                  <span className={styles.fitScoreValue}>{drsScore}</span>
-                                  <span className={styles.fitScoreMax}>/100</span>
-                                  <span className={styles.fitScoreMeter} aria-hidden="true">
-                                    <span
-                                      className={styles.fitScoreMeterFill}
-                                      style={{ width: `${drsScore}%` }}
-                                    />
-                                  </span>
-                                </span>
-                              </span>
-                            )}
-                          </span>
-                          <span className={styles.metaGroup}>
-                            <span className={styles.metaItem} title="Accuracy">
-                              <span className={styles.metaLabel}>Acc</span> {model.accuracy}
-                            </span>
-                            <span className={styles.metaItem} title="Hallucination (HPI)">
-                              <span className={styles.metaLabel}>HPI</span> {model.hallucination}
-                            </span>
-                            <span className={styles.metaItem} title="Latency">
-                              <span className={styles.metaLabel}>Lat</span> {model.latency}
-                            </span>
-                          </span>
+                        <span className={styles.providerAvatar} aria-hidden="true">
+                          {model.provider.slice(0, 1)}
+                        </span>
+                        <div className={styles.modelMain}>
+                          <h2 className={styles.modelName} title={model.name}>
+                            {model.name}
+                          </h2>
+                          <p className={styles.modelSub}>
+                            {[model.provider, model.params && formatParams(model.params), model.size]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </p>
                         </div>
+                        <dl className={styles.metrics}>
+                          <div className={styles.metric}>
+                            <dt>Accuracy</dt>
+                            <dd>{formatScore(model.accuracy)}</dd>
+                          </div>
+                          <div className={styles.metric} title="Lower is better">
+                            <dt>Hallucination</dt>
+                            <dd>{formatScore(model.hallucination)}</dd>
+                          </div>
+                          <div className={styles.metric} title="Lower is better">
+                            <dt>Latency</dt>
+                            <dd>{formatLatency(model.latency)}</dd>
+                          </div>
+                        </dl>
+                        {drsScore !== null && (
+                          <div
+                            className={styles.score}
+                            title={`DRS Trust Score (Decision Reliability Score): ${drsScore} out of 100`}
+                          >
+                            <span className={styles.scoreValue}>{drsScore}</span>
+                            <span className={styles.scoreLabel}>DRS score</span>
+                          </div>
+                        )}
                       </Link>
                     );
                   })}
@@ -900,7 +840,7 @@ export default function ModelsRegistryPage() {
                   Full benchmarks, trade-off lenses, and audit trails are available in the workspace.
                 </p>
                 <Link
-                  href="https://prod.openvalidations.com/auth/signup"
+                  href={SIGNUP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.promoLink}

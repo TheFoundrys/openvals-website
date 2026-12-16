@@ -104,7 +104,7 @@
   }
 
   .mainGrid > .controlsBar,
-  .mainGrid > .contentArea {
+.mainGrid > .contentArea {
     grid-column: 1;
     grid-row: auto;
   }
@@ -147,45 +147,6 @@
   justify-content: space-between;
   gap: 12px;
   min-width: 0;
-}
-
-/* DATASETS GRID (2 COLUMNS) */
-
-.typeBadge {
-  font-size: var(--font-size-body-small);
-  font-weight: 500;
-  padding: 2px 8px;
-  border-radius: 6px;
-}
-
-.typeBenchmark {
-  background: rgba(245, 158, 11, 0.14);
-  color: #b45309;
-}
-
-:global(html.dark) .typeBenchmark {
-  background: rgba(245, 158, 11, 0.2);
-  color: #fbbf24;
-}
-
-.typeTraces {
-  background: rgba(168, 85, 247, 0.14);
-  color: #9333ea;
-}
-
-:global(html.dark) .typeTraces {
-  background: rgba(168, 85, 247, 0.2);
-  color: #c084fc;
-}
-
-.typeRL {
-  background: rgba(16, 185, 129, 0.14);
-  color: #059669;
-}
-
-:global(html.dark) .typeRL {
-  background: rgba(16, 185, 129, 0.2);
-  color: #34d399;
 }
 
 /* WORKSPACE PROMO CARD */
@@ -448,17 +409,6 @@
   font-family: var(--font-sans);
 }
 
-.listHeading {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 0;
-  font: var(--font-heading-medium);
-  letter-spacing: -0.01em;
-  color: var(--text-main);
-  white-space: nowrap;
-}
-
 .listCount {
   font-size: var(--font-size-body-medium);
   font-weight: 400;
@@ -514,61 +464,6 @@
   cursor: pointer;
 }
 
-.toggleBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: var(--control-h);
-  padding: 0 4px;
-  border: none;
-  background: transparent;
-  font-family: inherit;
-  font-size: var(--font-size-body-medium);
-  color: var(--text-muted);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.toggleBtnOn {
-  color: var(--text-main);
-}
-
-.toggleBtn:focus-visible {
-  outline: 2px solid var(--accent-light);
-  outline-offset: 2px;
-  border-radius: 6px;
-}
-
-.toggleTrack {
-  position: relative;
-  flex-shrink: 0;
-  width: 28px;
-  height: 16px;
-  border-radius: 9999px;
-  background: var(--border);
-  transition: background-color 0.15s ease;
-}
-
-.toggleThumb {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--card-bg);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
-  transition: transform 0.15s ease;
-}
-
-.toggleBtnOn .toggleTrack {
-  background: var(--accent-light);
-}
-
-.toggleBtnOn .toggleThumb {
-  transform: translateX(12px);
-}
-
 .sortControl {
   position: relative;
   display: inline-flex;
@@ -622,27 +517,6 @@
   container-type: inline-size;
 }
 
-/* Narrow list column — Row 1: "Datasets 24" ··· [Sort]
-                         Row 2: [Filter by name ·······] (◯ Search descriptions) */
-@container (max-width: 820px) {
-  .listHeading {
-    order: 1;
-  }
-
-  .sortControl {
-    order: 2;
-  }
-
-  .nameFilter {
-    order: 3;
-    flex: 1 1 calc(100% - 190px);
-  }
-
-  .toggleBtn {
-    order: 4;
-  }
-}
-
 /* Phone — Row 1: heading ··· sort · Row 2: filter · Row 3: switch */
 @container (max-width: 440px) {
   .nameFilter {
@@ -650,163 +524,6 @@
   }
 
   .sortControlPrefix {
-    display: none;
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════════════════
-   DATASET ROWS — slim Hugging Face-style list
-   ═══════════════════════════════════════════════════════════════════════ */
-.datasetsList {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  scroll-margin-top: 140px;
-}
-
-.datasetsList > li {
-  font-size: inherit;
-  line-height: inherit;
-}
-
-.datasetRow {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-  min-width: 0;
-  min-height: 68px;
-  padding: 12px 16px;
-  box-sizing: border-box;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--card-bg);
-  font-family: var(--font-sans);
-  cursor: pointer;
-  transition: border-color 0.15s ease;
-}
-
-.datasetRow:hover {
-  border-color: var(--accent-light);
-}
-
-.datasetRow:focus-visible {
-  outline: 2px solid var(--accent-light);
-  outline-offset: 2px;
-}
-
-.datasetTitle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  margin: 0;
-  font: var(--font-heading-small);
-  letter-spacing: -0.01em;
-}
-
-.datasetAvatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--tint);
-  color: var(--text-muted);
-}
-
-.datasetTitleText {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.datasetOwner {
-  color: var(--text-muted);
-}
-
-.datasetDivider {
-  color: var(--text-muted);
-  opacity: 0.6;
-}
-
-.datasetSlugName {
-  color: var(--text-main);
-}
-
-.datasetMetaLine {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  row-gap: 2px;
-  min-width: 0;
-  padding-left: 32px;
-  font-size: var(--font-size-body-medium);
-  line-height: 22px;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.metaGroup {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  min-width: 0;
-}
-
-/* "·" between groups when they sit on one line */
-.metaGroup + .metaGroup::before {
-  content: "·";
-  margin: 0 8px;
-  opacity: 0.6;
-}
-
-.metaItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.metaItem + .metaItem::before {
-  content: "·";
-  margin: 0 8px 0 4px;
-  opacity: 0.6;
-}
-
-.metaDateValue {
-  color: var(--text-main);
-}
-
-/* Narrow list column: the two meta groups stack instead of wrapping mid-group */
-@container (max-width: 640px) {
-  .datasetMetaLine {
-    flex-direction: column;
-    align-items: flex-start;
-    padding-left: 0;
-  }
-
-  .metaGroup + .metaGroup::before {
-    display: none;
-  }
-}
-
-/* Phone width: items wrap, so separate them with space instead of "·"
-   (a dot would otherwise start or end a wrapped line) */
-@container (max-width: 440px) {
-  .metaGroup {
-    column-gap: 14px;
-  }
-
-  .metaItem + .metaItem::before {
     display: none;
   }
 }
@@ -961,58 +678,11 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .datasetRow,
-  .toggleTrack,
-  .toggleThumb {
-    transition: none;
-  }
-}
-
 /* ═══════════════════════════════════════════════════════════════════════
    FILTER COLUMN — tabs, chips, size range (same as the model registry)
    ═══════════════════════════════════════════════════════════════════════ */
 .sidebar {
   font-family: var(--font-sans);
-}
-
-.filterTabsRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 32px;
-}
-
-.filterTabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.filterTab {
-  height: 28px;
-  padding: 0 10px;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  font-family: inherit;
-  font-size: var(--font-size-body-medium);
-  font-weight: 500;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.filterTab:hover {
-  color: var(--text-main);
-  background: var(--card-bg);
-}
-
-.filterTabActive,
-.filterTabActive:hover {
-  background: #2563eb;
-  color: #ffffff;
 }
 
 .clearFiltersBtn {
@@ -1027,7 +697,6 @@
   cursor: pointer;
 }
 
-.filterTab:focus-visible,
 .chip:focus-visible,
 .clearFiltersBtn:focus-visible {
   outline: 2px solid var(--accent-light);
@@ -1133,26 +802,6 @@
 .chipActive .chipCount,
 .chipActive .chipIcon {
   color: var(--accent-light);
-}
-
-/* Type chips carry the same colour as the type badge in each row */
-.typeDot {
-  display: block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-.typeDotBenchmark {
-  background: #f59e0b;
-}
-
-.typeDotTraces {
-  background: #a855f7;
-}
-
-.typeDotRL {
-  background: #10b981;
 }
 
 /* Two-handle size range */
@@ -1374,26 +1023,6 @@
   }
 }
 
-/* Narrow list column — Row 1: "Datasets 24" ··· [Filters] [Sort]
-                         Row 2: [Filter by name ·······] (◯ Search descriptions) */
-@container (max-width: 820px) {
-  .filtersBtn {
-    order: 2;
-  }
-
-  .sortControl {
-    order: 3;
-  }
-
-  .nameFilter {
-    order: 4;
-  }
-
-  .toggleBtn {
-    order: 5;
-  }
-}
-
 .drawerRoot {
   position: fixed;
   inset: 0;
@@ -1507,26 +1136,279 @@
 
 @media (prefers-reduced-motion: reduce) {
   .drawer,
-  .drawerBackdrop {
+.drawerBackdrop {
     animation: none;
   }
 }
 
-/* Phone — Row 1: "Datasets 24" ··· [Filters]
-           Row 2: [Filter by name ··················]
-           Row 3: (◯ Search descriptions) ···· [↕ Trending] */
-@container (max-width: 440px) {
-  .nameFilter {
+/* ── CATALOG LAYOUT ─────────────────────────────────────────────────────
+   Shared look of the Models and Datasets pages: compact heading with the
+   count, a plain filter column, and 10px-corner cards. */
+.pageHeader {
+  margin: 16px 0 28px;
+  max-width: none;
+}
+
+.pageTitleRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.pageTitleRow .pageTitle {
+  margin: 0;
+}
+
+.listCount {
+  font: var(--font-heading-medium);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pageSubtitle {
+  font-size: var(--font-size-body-large);
+  font-weight: 400;
+}
+
+.mainGrid {
+  grid-template-columns: 264px minmax(0, 1fr);
+  column-gap: 40px;
+}
+
+.mainGrid::before {
+  display: none;
+}
+
+.mainGrid > .sidebar {
+  padding: 0 4px 24px 0;
+  gap: 8px;
+}
+
+.filterHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+}
+
+.filterHeading {
+  margin: 0;
+  font: var(--font-heading-small);
+  color: var(--text-main);
+}
+
+.drawer .filterHeader {
+  min-height: 0;
+}
+
+/* The drawer has its own "Filters" title */
+.drawer .filterHeading {
+  display: none;
+}
+
+.filterPanel {
+  gap: 0;
+  padding-top: 0;
+}
+
+.filterSection {
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+
+.chip {
+  height: 32px;
+  border-radius: 8px;
+}
+
+.chipActive,
+.chipActive:hover {
+  color: var(--accent-light);
+}
+
+.controlsBar {
+  --control-h: 40px;
+  flex-wrap: nowrap;
+}
+
+.controlsBar .nameFilter {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 14px;
+  border-radius: 10px;
+}
+
+.controlsBar .filtersBtn,
+.controlsBar .sortControl {
+  flex-shrink: 0;
+  margin-left: 0;
+  border-radius: 10px;
+}
+
+@media (max-width: 1023px) {
+  .mainGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .pageHeader {
+    margin: 8px 0 20px;
+  }
+
+  .controlsBar {
+    flex-wrap: wrap;
+  }
+
+  .controlsBar .nameFilter {
+    order: 0;
     flex: 1 1 100%;
   }
 
-  .sortControl {
-    order: 6;
+  .controlsBar .filtersBtn {
+    order: 1;
+  }
+
+  .controlsBar .sortControl {
+    order: 2;
     margin-left: auto;
   }
 
-  /* Frees ~20px so the switch and sort share one row */
-  .sortControlIcon {
+  .sortControlPrefix {
     display: none;
+  }
+}
+
+/* DATASET CARDS: two per row when there is room */
+.datasetsList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  scroll-margin-top: 88px;
+}
+
+.datasetCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-bg);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.datasetCard:hover {
+  border-color: var(--accent-light);
+  background: var(--tint);
+}
+
+.datasetCard:has(.datasetOpen:focus-visible) {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
+}
+
+.datasetTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.datasetAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent-light) 10%, var(--card-bg));
+  color: var(--accent-light);
+}
+
+.datasetMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.datasetName {
+  margin: 0;
+  font: var(--font-heading-small);
+  letter-spacing: -0.01em;
+}
+
+.datasetOpen {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--text-main);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.datasetOpen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.datasetSub {
+  margin: 2px 0 0;
+  font-size: var(--font-size-body-medium);
+  line-height: 20px;
+  color: var(--text-muted);
+}
+
+.typeTag {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent-light) 10%, var(--card-bg));
+  color: var(--accent-light);
+  font-size: var(--font-size-body-small);
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.datasetDescription {
+  flex: 1;
+  margin: 14px 0;
+  font-size: var(--font-size-body-medium);
+  line-height: 22px;
+  color: var(--text-main);
+}
+
+.datasetMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: var(--font-size-body-small);
+  line-height: 16px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.datasetDate {
+  margin-left: auto;
+}
+
+@container (max-width: 600px) {
+  .datasetsList {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
