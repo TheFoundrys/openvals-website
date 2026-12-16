@@ -359,7 +359,7 @@
   font-size: var(--font-size-body-medium);
   font-weight: 500;
   color: #ffffff !important;
-  background: #090d16;
+  background: #2563eb;
   padding: 6px 16px;
   border-radius: 5px;
   text-decoration: none;
@@ -371,17 +371,8 @@
 }
 
 .headerSignUpPillBtn:hover {
-  background: #1e293b;
+  background: #1d4ed8;
   transform: translateY(-1px);
-}
-
-:global(html.dark) .headerSignUpPillBtn {
-  background: #ffffff;
-  color: #0b0f19 !important;
-}
-
-:global(html.dark) .headerSignUpPillBtn:hover {
-  background: #f1f5f9;
 }
 
 .headerCTAContainer {
@@ -1796,6 +1787,18 @@
 .primary:hover {
   background-color: transparent;
   color: var(--accent) !important;
+}
+
+/* "Get Free Assessment": same blue as Sign Up in the header */
+.primary.assessmentBtn {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+.primary.assessmentBtn:hover {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff !important;
 }
 
 .founderActions {

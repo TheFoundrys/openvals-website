@@ -1,3 +1,13 @@
+.pageWrapper,
+.drawer {
+  --tint: color-mix(in srgb, #2563eb 5%, var(--primary-bg));
+}
+
+:global(html.dark) .pageWrapper,
+:global(html.dark) .drawer {
+  --tint: color-mix(in srgb, #2563eb 12%, var(--primary-bg));
+}
+
 .pageWrapper {
   min-height: 100vh;
   position: relative;
@@ -62,7 +72,7 @@
   bottom: 0;
   right: calc(100% - (100% - var(--datasets-gutter)) / 3);
   width: 100vw;
-  background: var(--secondary-bg);
+  background: var(--tint);
   border-right: 1px solid var(--border);
   pointer-events: none;
 }
@@ -181,7 +191,7 @@
 /* WORKSPACE PROMO CARD */
 .workspacePromoCard {
   margin-top: 56px;
-  background: var(--secondary-bg);
+  background: var(--tint);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 28px 24px;
@@ -317,7 +327,7 @@
 }
 
 .modalCloseBtn:hover {
-  background: var(--secondary-bg);
+  background: var(--tint);
   color: var(--text-main);
 }
 
@@ -335,7 +345,7 @@
 }
 
 .modalStatCard {
-  background: var(--secondary-bg);
+  background: var(--tint);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 14px;
@@ -387,7 +397,7 @@
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   font-size: var(--font-size-body-medium);
-  background: var(--secondary-bg);
+  background: var(--tint);
   border: 1px solid var(--border);
   padding: 14px 16px;
   border-radius: 10px;
@@ -707,7 +717,7 @@
   height: 24px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: var(--secondary-bg);
+  background: var(--tint);
   color: var(--text-muted);
 }
 
@@ -854,7 +864,7 @@
 }
 
 .paginationNavBtn:hover:not(:disabled) {
-  background: var(--secondary-bg);
+  background: var(--tint);
   color: var(--text-main);
 }
 
@@ -888,15 +898,14 @@
 }
 
 .paginationPageBtn:hover {
-  background: var(--secondary-bg);
+  background: var(--tint);
   color: var(--text-main);
 }
 
-/* Inverted text colours, so it works in light and dark mode */
 .paginationPageBtnActive,
 .paginationPageBtnActive:hover {
-  background: var(--text-main);
-  color: var(--primary-bg);
+  background: #2563eb;
+  color: #ffffff;
 }
 
 .rowsPerPage {
@@ -1002,8 +1011,8 @@
 
 .filterTabActive,
 .filterTabActive:hover {
-  background: var(--text-main);
-  color: var(--primary-bg);
+  background: #2563eb;
+  color: #ffffff;
 }
 
 .clearFiltersBtn {
@@ -1407,7 +1416,7 @@
   display: flex;
   flex-direction: column;
   width: min(400px, 88vw);
-  background: var(--secondary-bg);
+  background: var(--tint);
   border-right: 1px solid var(--border);
   box-shadow: 12px 0 40px rgba(15, 23, 42, 0.18);
   color: var(--text-main);
@@ -1470,8 +1479,8 @@
   height: 44px;
   border: none;
   border-radius: 8px;
-  background: var(--text-main);
-  color: var(--primary-bg);
+  background: #2563eb;
+  color: #ffffff;
   font-family: inherit;
   font-size: var(--font-size-body-medium);
   font-weight: 600;

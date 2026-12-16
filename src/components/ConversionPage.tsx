@@ -892,7 +892,7 @@ export function LeadMagnetCta({ compact = false }: { compact?: boolean }) {
         Get a fast baseline of your model&apos;s reliability, safety, compliance, and deployment risk before you invest in a full validation program.
       </motion.p>
       <motion.div variants={FADE_UP}>
-        <Link href={leadMagnetHref} className={`${styles.button} ${styles.primary}`} style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
+        <Link href={leadMagnetHref} className={`${styles.button} ${styles.primary} ${styles.assessmentBtn}`} style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
           Get Free Assessment <ArrowRight size={18} />
         </Link>
       </motion.div>

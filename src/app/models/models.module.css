@@ -1,3 +1,14 @@
+/* Panels tinted with the app's blue */
+.pageWrapper,
+.drawer {
+  --tint: color-mix(in srgb, #2563eb 5%, var(--primary-bg));
+}
+
+:global(html.dark) .pageWrapper,
+:global(html.dark) .drawer {
+  --tint: color-mix(in srgb, #2563eb 12%, var(--primary-bg));
+}
+
 .pageWrapper {
   min-height: 100vh;
   position: relative;
@@ -410,7 +421,7 @@
   bottom: 0;
   right: calc(100% - (100% - var(--models-gutter)) / 3);
   width: 100vw;
-  background: var(--secondary-bg);
+  background: var(--tint);
   border-right: 1px solid var(--border);
   pointer-events: none;
 }
@@ -463,8 +474,8 @@
 
 .filterTabActive,
 .filterTabActive:hover {
-  background: var(--text-main);
-  color: var(--primary-bg);
+  background: #2563eb;
+  color: #ffffff;
 }
 
 .filterTab:focus-visible,
@@ -574,7 +585,7 @@
   height: 16px;
   margin-left: -4px;
   border-radius: 4px;
-  background: var(--secondary-bg);
+  background: var(--tint);
   border: 1px solid var(--border);
   color: var(--text-muted);
   font-size: var(--font-size-body-small);
@@ -967,7 +978,7 @@
   height: 24px;
   border-radius: 6px;
   border: 1px solid var(--border);
-  background: var(--secondary-bg);
+  background: var(--tint);
   color: var(--text-muted);
   font-family: var(--font-sans);
   font-size: var(--font-size-body-small);
@@ -1183,7 +1194,7 @@
 }
 
 .paginationNavBtn:hover:not(:disabled) {
-  background: var(--secondary-bg);
+  background: var(--tint);
   color: var(--text-main);
 }
 
@@ -1215,18 +1226,14 @@
 }
 
 .paginationPageBtn:hover {
-  background: var(--secondary-bg);
+  background: var(--tint);
   color: var(--text-main);
 }
 
 .paginationPageBtnActive {
-  background: #0f172a !important;
+  background: #2563eb !important;
   color: #ffffff !important;
   font-weight: 500;
-}
-
-:global(html.dark) .paginationPageBtnActive {
-  background: #2563eb !important;
 }
 
 .paginationEllipsis {
@@ -1238,7 +1245,7 @@
 /* WORKSPACE PROMO CARD */
 .workspacePromoCard {
   margin-top: 56px;
-  background: var(--secondary-bg);
+  background: var(--tint);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 28px 24px;
@@ -1352,7 +1359,7 @@
   display: flex;
   flex-direction: column;
   width: min(400px, 88vw);
-  background: var(--secondary-bg);
+  background: var(--tint);
   border-right: 1px solid var(--border);
   box-shadow: 12px 0 40px rgba(15, 23, 42, 0.18);
   color: var(--text-main);
@@ -1415,8 +1422,8 @@
   height: 40px;
   border: none;
   border-radius: 8px;
-  background: var(--text-main);
-  color: var(--primary-bg);
+  background: #2563eb;
+  color: #ffffff;
   font-size: var(--font-size-body-medium);
   font-weight: 600;
   cursor: pointer;

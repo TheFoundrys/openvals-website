@@ -1,12 +1,13 @@
 /* Daily Papers — laid out like huggingface.co/papers (same grid, sizes and
    spacing), coloured with the site's theme tokens so light/dark both work.
-   HF grays map to: gray-50 → --secondary-bg, white → --card-bg,
+   HF grays map to: gray-50 → --tint (light blue), white → --card-bg,
    gray-200 border → --border, gray-500 text → --text-muted.
    globals.css sets font-size on p/li/label, so sizes here are explicit. */
 
 .pageWrapper {
-  --pp-soft: color-mix(in srgb, var(--text-main) 5%, var(--card-bg));
-  --pp-softer: color-mix(in srgb, var(--text-main) 10%, var(--card-bg));
+  --tint: color-mix(in srgb, #2563eb 5%, var(--primary-bg));
+  --pp-soft: color-mix(in srgb, #2563eb 8%, var(--card-bg));
+  --pp-softer: color-mix(in srgb, #2563eb 16%, var(--card-bg));
   --pp-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
   min-height: 100vh;
   position: relative;
@@ -15,6 +16,10 @@
   font-family: var(--font-sans);
   overflow-x: clip;
   z-index: 1;
+}
+
+:global(html.dark) .pageWrapper {
+  --tint: color-mix(in srgb, #2563eb 12%, var(--primary-bg));
 }
 
 .container {
@@ -40,7 +45,7 @@
   gap: 8px 12px;
   padding: 8px var(--container-padding);
   border-bottom: 1px solid var(--border);
-  background: var(--secondary-bg);
+  background: var(--tint);
   font-size: var(--font-size-body-medium);
   line-height: 20px;
 }
@@ -309,8 +314,8 @@
 
 .tabActive,
 .tabActive:hover {
-  background: var(--text-main);
-  color: var(--primary-bg);
+  background: #2563eb;
+  color: #ffffff;
 }
 
 /* Date navigator: ◀ Nov 27 ▶ */
@@ -535,7 +540,7 @@ a.dateNavBtn:hover {
   display: flex;
   margin-top: -8px;
   padding: 32px 24px 24px;
-  background: linear-gradient(to bottom, var(--secondary-bg), var(--card-bg));
+  background: linear-gradient(to bottom, var(--tint), var(--card-bg));
 }
 
 .cardInner {
@@ -841,9 +846,9 @@ a.cardTag:hover {
 
 .topicChipActive,
 .topicChipActive:hover {
-  border-color: var(--text-main);
-  background: var(--text-main);
-  color: var(--primary-bg);
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #ffffff;
 }
 
 .topicCount {
@@ -1038,7 +1043,7 @@ a.cardTag:hover {
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--secondary-bg);
+  background: var(--tint);
 }
 
 .paperMedia img,
@@ -1154,7 +1159,7 @@ a.cardTag:hover {
   height: 72px;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background: var(--secondary-bg);
+  background: var(--tint);
   font: var(--font-heading-large);
   color: var(--text-muted);
 }
@@ -1186,18 +1191,18 @@ a.cardTag:hover {
   min-width: 104px;
   height: 38px;
   padding: 0 18px;
-  border: 1px solid var(--text-main);
+  border: 1px solid #2563eb;
   border-radius: 10px;
-  background: var(--text-main);
+  background: #2563eb;
   font-family: var(--font-sans);
   font-size: var(--font-size-body-medium);
   font-weight: 500;
-  color: var(--primary-bg);
+  color: #ffffff;
   cursor: pointer;
 }
 
-.followBtn:hover {
-  opacity: 0.88;
+.followBtn:not([data-subscribed]):hover {
+  background: #1d4ed8;
 }
 
 /* Already following */

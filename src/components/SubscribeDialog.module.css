@@ -484,11 +484,11 @@
   height: 44px;
   border: 0;
   border-radius: 10px;
-  background: var(--text-main);
+  background: #2563eb;
   font-family: var(--font-sans);
   font-size: var(--font-size-body-medium);
   font-weight: 600;
-  color: var(--primary-bg);
+  color: #ffffff;
   cursor: pointer;
   transition: opacity 0.15s ease, transform 0.15s ease;
 }

@@ -1,6 +1,14 @@
 /* One model's page: name and tags, tabs, then the model card beside the key facts */
 
 .page {
+  --tint: color-mix(in srgb, #2563eb 5%, var(--primary-bg));
+}
+
+:global(html.dark) .page {
+  --tint: color-mix(in srgb, #2563eb 12%, var(--primary-bg));
+}
+
+.page {
   min-height: 100vh;
   overflow-x: clip;
   background: var(--primary-bg);
@@ -38,7 +46,7 @@
   height: 32px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--secondary-bg);
+  background: var(--tint);
   font: var(--font-heading-xsmall);
   color: var(--text-muted);
 }
@@ -82,7 +90,7 @@
 }
 
 .copyBtn:hover {
-  background: var(--secondary-bg);
+  background: var(--tint);
   color: var(--text-main);
 }
 
@@ -163,14 +171,14 @@
   height: 36px;
   padding: 0 14px;
   border-radius: 8px;
-  background: var(--text-main);
+  background: #2563eb;
   font: var(--font-heading-xsmall);
-  color: var(--primary-bg);
+  color: #ffffff;
   text-decoration: none;
 }
 
 .primaryBtn:hover {
-  opacity: 0.9;
+  background: #1d4ed8;
 }
 
 /* ── Model card and key facts ── */
@@ -354,7 +362,7 @@
 }
 
 .table thead th {
-  background: var(--secondary-bg);
+  background: var(--tint);
   font-weight: 500;
   white-space: nowrap;
 }
