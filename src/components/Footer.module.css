@@ -1,194 +1,138 @@
 .footer {
+  width: 100%;
   margin-top: clamp(40px, 6vw, 72px);
-  padding: clamp(24px, 3.5vw, 36px) 0 clamp(20px, 3vw, 28px);
-  background: var(--primary-bg);
   border-top: 1px solid var(--border);
+  background: var(--secondary-bg);
   color: var(--text-muted);
   font-family: var(--font-sans);
   font-size: var(--font-size-body-large);
-  font-weight: 400;
-  line-height: 1.5;
-  width: 100%;
+  line-height: 24px;
   box-sizing: border-box;
 }
 
-.footerContainer {
+.container {
   width: 100%;
   max-width: var(--layout-max-width);
   margin: 0 auto;
-  padding-left: var(--container-padding);
-  padding-right: var(--container-padding);
+  padding: 48px var(--container-padding) 20px;
   box-sizing: border-box;
+}
+
+.main {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-  align-items: start;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 48px;
 }
 
-@media (min-width: 768px) {
-  .footerContainer {
-    grid-template-columns: minmax(220px, auto) minmax(0, 1fr);
-    gap: clamp(24px, 4vw, 48px);
-    align-items: end;
-  }
+.logo {
+  font-size: var(--font-size-heading-large) !important;
 }
 
-.brandSide {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
+.tagline {
+  max-width: 300px;
+  margin: 12px 0 0;
 }
 
-.footerLogo {
-  font-size: var(--font-size-heading-medium) !important;
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 24px;
 }
 
-.footerMetaRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0;
-  row-gap: 8px;
-}
-
-
-.copyright {
-  color: var(--text-muted);
-  font-size: var(--font-size-body-large);
-  font-weight: 400;
-  line-height: 1.5;
-  margin: 0;
-  white-space: normal;
-}
-
-.metaLink {
-  color: var(--text-muted);
-  font-size: var(--font-size-body-large);
-  font-weight: 400;
-  line-height: 1.5;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.15s ease;
-}
-
-.metaLink:hover {
+.columnTitle {
+  margin: 0 0 12px;
+  font-weight: 500;
   color: var(--text-main);
 }
 
+.links {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.link:hover {
+  color: var(--accent-light);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: var(--font-size-body-medium);
+}
+
+.copyright {
+  margin: 0;
+  font-size: inherit;
+}
+
+.legal {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Also used by ThemeToggle on the login pages */
 .themeToggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0;
-  padding: 6px;
-  width: 32px;
-  height: 32px;
-  box-sizing: border-box;
-  margin: 0;
-  border: none;
-  border-radius: 5px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
   background: transparent;
-  color: var(--text-main);
-  font-size: inherit;
-  font-weight: inherit;
-  font-family: inherit;
+  color: var(--text-muted);
   cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .themeToggle:hover {
-  background: var(--secondary-bg);
-  color: var(--text-main);
+  color: var(--accent-light);
 }
 
-.aboutBlock {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-  min-width: 0;
-  width: 100%;
+/* Lines the icon itself up with the links and the right edge */
+.legal .themeToggle {
+  margin: 0 -10px;
 }
 
-.footerLegalRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0;
-  width: 100%;
-}
-
-/* Same distance as between the two links */
-.footerThemeToggle {
-  margin-left: clamp(20px, 3vw, 32px);
-}
-
-.aboutNav {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  min-width: 0;
-  width: 100%;
-}
-
-.aboutNav::-webkit-scrollbar {
-  display: none;
-}
-
-.aboutNavLink {
-  color: var(--text-muted);
-  font-size: var(--font-size-body-large);
-  font-weight: 400;
-  line-height: 1.5;
-  text-decoration: none;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: color 0.15s ease;
-}
-
-.aboutNavLink:not(:last-child)::after,
-.footerLegalRow .metaLink:not(:last-of-type)::after {
-  content: "·";
-  margin: 0 clamp(10px, 1.5vw, 16px);
-  color: var(--border);
-  pointer-events: none;
-}
-
-.aboutNavLink:hover {
-  color: var(--text-main);
+.themeToggle:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
 }
 
 @media (max-width: 767px) {
-  .brandSide {
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--border);
+  .container {
+    padding-top: 40px;
   }
 
-  .aboutBlock {
-    gap: 10px;
-    align-items: flex-start;
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
   }
+}
 
-  .footerLegalRow {
-    justify-content: flex-start;
-  }
-
-  .aboutNav {
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    overflow-x: visible;
-    row-gap: 6px;
-  }
-
-  .aboutNavLink:not(:last-child)::after {
-    margin: 0 10px;
+@media (max-width: 480px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
