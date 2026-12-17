@@ -1,29 +1,31 @@
 /**
- * Daily Papers lists: arXiv's own daily Computer Science listing, exactly as
- * arXiv announces it. arxiv.org/catchup/cs/<day> is the listing for one
- * announcement day: its "New submissions" and "Cross submissions" sections
- * (replacements are left out, as on arxiv.org/list/cs/new). Each entry has
- * id, title, authors, comments, subjects and abstract.
+ * Daily Papers lists: every arXiv paper in every field, under the day it was
+ * submitted (UTC, the date arXiv prints on the paper), read from arXiv's API.
+ * Weekends are days like any other. arXiv releases a submission a day or more
+ * later, so the newest day is latestPapersDay(), not today.
  *
- * Why not the arXiv API: it can only filter by submission time. Papers held
- * for moderation and older papers newly cross-listed to cs are announced days
- * after they were submitted, so a submission-time window misses about 1 in 7
- * of a day's papers. The catchup page is the listing itself.
+ * Why not arXiv's own daily listing pages: they go by announcement. About 1 in
+ * 8 papers there was submitted weeks or months earlier and held for
+ * moderation, so a July paper would show as today's. They also only go back 90
+ * days. The listing pages (arxiv.org/catchup/<archive>/<day>) are the fallback
+ * when the API can't be reached for a single day; they carry no submission
+ * dates, so the page says so and the cards show none.
  *
- * A listing never changes once announced, so each day is fetched once and
- * kept for a week. arXiv takes about 30 seconds to build a day's page, so only
- * the first visit to a day waits for it. Weeks and months are built from
- * their days; if a day can't be loaded, the others are still shown.
- * Filtering, search and paging run here, over the whole period, so counts and
- * "Showing 1–200 of N" are exact.
+ * Days are cached for a week, the newest ones for less (see cacheSeconds).
+ * Weeks and months are built from their days; if a day can't be loaded, the
+ * others are still shown. Filtering, search and paging run here, over the
+ * whole period, so counts and "Showing 1–200 of N" are exact.
  */
 
 import { unstable_cache } from "next/cache";
-import { stepListingDay, keyStartDay, keyEndDay, isListingDay, type Period } from "./papersDates";
+import { addDaysToDay, keyStartDay, keyEndDay, listingDayOf, type Period } from "./papersDates";
 import { OPENVALS_TOPICS, openValsTopics, type OpenValsTopic } from "./papersTopics";
-import type { ResearchPaper } from "./papersSource";
+import { ARXIV_ARCHIVES, ARXIV_FIELDS, fieldOfSubject, type FieldCode } from "./papersFields";
+import { loadSubmittedDay, WINDOW_PAGE_SIZE, type ResearchPaper } from "./papersSource";
 
-const CATCHUP_URL = "https://arxiv.org/catchup/cs";
+const CATCHUP_URL = "https://arxiv.org/catchup";
+/** Computer Science, the biggest archive: an empty listing there means the day isn't announced yet */
+const SENTINEL_ARCHIVE = "cs";
 const HEADERS = { Accept: "text/html", "User-Agent": "openvals-website (daily papers)" };
 /** arXiv takes ~30 s to build a day's page with abstracts; allow for a slow day */
 const FETCH_TIMEOUT_MS = 90000;
@@ -32,10 +34,12 @@ const LIST_ABSTRACT_MAX = 400;
 /** Papers per page */
 export const LISTING_PAGE_SIZE = 200;
 /** Days fetched at once when building a week or month */
-const DAY_CONCURRENCY = 3;
+const DAY_CONCURRENCY = 2;
+/** Archive listings fetched at once for one day (so at most 2 × 4 requests to arXiv at a time) */
+const ARCHIVE_CONCURRENCY = 4;
 
 export type ListingPaper = ResearchPaper & {
-  /** Listed in cs as a cross-list (its primary subject is outside cs) */
+  /** Only a cross-list in the listings it appeared in (e.g. an older paper newly cross-listed) */
   crossList: boolean;
   comment: string | null;
 };
@@ -44,7 +48,7 @@ export type Subject = { code: string; name: string };
 
 type Listing = { papers: ListingPaper[]; subjects: Subject[] };
 
-/* ── Parsing arxiv.org/catchup/cs/<day>?abs=True ───────────────────────── */
+/* ── Parsing arxiv.org/catchup/<archive>/<day>?abs=True─────────────────────── */
 
 const decode = (s: string) =>
   s
@@ -124,7 +128,8 @@ function expand(row: Row, day: string): ListingPaper {
     title,
     url: `https://arxiv.org/abs/${id}`,
     pdfUrl: `https://arxiv.org/pdf/${id}`,
-    publishedAt: `${day}T00:00:00.000Z`,
+    // The listing page doesn't say when it was submitted; so the card shows no date
+    publishedAt: null,
     day,
     authors,
     abstract: abstract || null,
@@ -144,8 +149,8 @@ export function parseCatchup(html: string, day: string): Listing {
   return { papers: page.rows.map((r) => expand(r, day)), subjects: page.subjects.map(([code, name]) => ({ code, name })) };
 }
 
-async function fetchCatchupPage(day: string, page: number): Promise<CatchupPage> {
-  const url = `${CATCHUP_URL}/${day}?abs=True&page=${page}`;
+async function fetchCatchupPage(archive: string, day: string, page: number): Promise<CatchupPage> {
+  const url = `${CATCHUP_URL}/${archive}/${day}?abs=True&page=${page}`;
   // A page is up to ~6 MB, over the fetch cache's limit: the parsed page is cached instead
   const get = () => fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS), cache: "no-store" });
   let res: Response;
@@ -156,44 +161,134 @@ async function fetchCatchupPage(day: string, page: number): Promise<CatchupPage>
     // One retry for a timeout or a server error
     res = await get();
   }
-  if (!res.ok) throw new Error(`HTTP ${res.status} from arxiv.org/catchup/cs/${day}?page=${page}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status} from arxiv.org/catchup/${archive}/${day}?page=${page}`);
   const parsed = parseCatchupPage(await res.text());
-  // An empty first page means the day isn't announced yet: throw so it isn't cached
-  if (page === 1 && parsed.rows.length === 0) throw new Error(`arxiv.org/catchup/cs/${day} has no entries yet`);
+  // An empty first cs page means the day isn't announced yet: throw so it isn't
+  // cached. Small archives (nucl-ex, hep-lat) can have an empty day.
+  if (archive === SENTINEL_ARCHIVE && page === 1 && parsed.rows.length === 0) {
+    throw new Error(`arxiv.org/catchup/${archive}/${day} has no entries yet`);
+  }
   return parsed;
 }
 
 /** arXiv shows 2,000 entries a page; big days continue on page 2, 3, … */
 const MAX_PAGES = 5;
 
-async function loadListing(day: string): Promise<Listing> {
-  const rows: Row[] = [];
-  const subjects = new Map<string, string>();
-  for (let page = 1; page <= MAX_PAGES; page++) {
-    const part = await unstable_cache(
-      () => fetchCatchupPage(day, page),
-      // A listing never changes once announced; an unannounced day throws and isn't cached
-      ["arxiv-catchup-cs", day, String(page)],
-      { revalidate: 7 * 86400 },
-    )();
-    rows.push(...part.rows);
-    for (const [code, name] of part.subjects) subjects.set(code, name);
-    if (part.done || part.rows.length === 0) break;
-  }
-  return { papers: rows.map((r) => expand(r, day)), subjects: Array.from(subjects, ([code, name]) => ({ code, name })) };
+/**
+ * Seconds a day is cached. arXiv fills the newest days over several hours and
+ * still adds papers it held to the last week, so those are refreshed; older
+ * days hardly change.
+ */
+function cacheSeconds(day: string): number {
+  const today = new Date().toISOString().slice(0, 10);
+  if (day >= addDaysToDay(today, -4)) return 1800;
+  return day >= addDaysToDay(today, -7) ? 6 * 3600 : 7 * 86400;
 }
 
-/** Listing days in a day, week or month, newest first, up to `latest` */
-function listingDays(key: string, period: Period, latest: string): string[] {
-  if (period === "day") return isListingDay(key) && key <= latest ? [key] : [];
+/** One archive's listing for a day, every page */
+async function loadArchiveDay(archive: string, day: string): Promise<CatchupPage> {
+  const rows: Row[] = [];
+  const subjects: [string, string][] = [];
+  for (let page = 1; page <= MAX_PAGES; page++) {
+    const part = await unstable_cache(
+      () => fetchCatchupPage(archive, day, page),
+      // An unannounced day throws and isn't cached
+      ["arxiv-announced", archive, day, String(page)],
+      { revalidate: cacheSeconds(day) },
+    )();
+    rows.push(...part.rows);
+    subjects.push(...part.subjects);
+    if (part.done || part.rows.length === 0) break;
+  }
+  return { rows, subjects, done: true };
+}
+
+/**
+ * Every archive's listing for a day, merged. Computer Science is loaded first:
+ * if arXiv hasn't announced the day, that throws and nothing else is fetched.
+ * Another archive that fails is left out this time (and tried again next
+ * visit, since failures aren't cached).
+ */
+async function loadAnnounced(submittedDay: string): Promise<Listing> {
+  // The announcement that released most of that day's submissions
+  const day = listingDayOf(`${submittedDay}T12:00:00Z`);
+  const parts: CatchupPage[] = [await loadArchiveDay(SENTINEL_ARCHIVE, day)];
+  const rest = ARXIV_ARCHIVES.filter((a) => a !== SENTINEL_ARCHIVE);
+  for (let i = 0; i < rest.length; i += ARCHIVE_CONCURRENCY) {
+    const batch = rest.slice(i, i + ARCHIVE_CONCURRENCY);
+    const loaded = await Promise.allSettled(batch.map((a) => loadArchiveDay(a, day)));
+    loaded.forEach((r, j) => {
+      if (r.status === "fulfilled") parts.push(r.value);
+      else console.error(`Failed to load arXiv's ${batch[j]} listing for ${day}`, r.reason);
+    });
+  }
+
+  // A cross-listed paper appears in several archives: keep it once, preferring
+  // the listing where it is a new submission
+  const byId = new Map<string, Row>();
+  const subjects = new Map<string, string>();
+  for (const part of parts) {
+    for (const row of part.rows) {
+      const seen = byId.get(row[0]);
+      if (!seen || (seen[6] === 1 && row[6] === 0)) byId.set(row[0], row);
+    }
+    for (const [code, name] of part.subjects) subjects.set(code, name);
+  }
+  return {
+    papers: Array.from(byId.values(), (r) => expand(r, submittedDay)),
+    subjects: Array.from(subjects, ([code, name]) => ({ code, name })),
+  };
+}
+
+type WindowRow = [...Row, string];
+
+/** Everything submitted on a day, newest first */
+async function loadSubmitted(day: string): Promise<Listing> {
+  const papers: ListingPaper[] = [];
+  for (let page = 1; ; page++) {
+    const part = await unstable_cache(
+      async () => {
+        const { total, papers: found } = await loadSubmittedDay(day, page);
+        // arXiv's API sometimes sends an empty page: throw so it isn't cached
+        if (found.length === 0) throw new Error(`arXiv's API sent no papers for ${day}, page ${page}`);
+        const rows = found.map((p): WindowRow => [
+          p.id,
+          p.title,
+          p.authors,
+          cutAbstract(p.abstract ?? ""),
+          p.tags,
+          p.topics.map((t) => OPENVALS_TOPICS.findIndex((x) => x.label === t)),
+          0,
+          "",
+          p.publishedAt ?? "",
+        ]);
+        return { total, rows };
+      },
+      ["arxiv-submitted-day", day, String(page)],
+      { revalidate: cacheSeconds(day) },
+    )();
+    for (const row of part.rows) {
+      const [id, title, authors, abstract, tags, topics, cross, comment, submitted] = row;
+      papers.push({
+        ...expand([id, title, authors, abstract, tags, topics, cross, comment], day),
+        publishedAt: submitted || null,
+      });
+    }
+    if (page * WINDOW_PAGE_SIZE >= part.total) break;
+  }
+  return { papers, subjects: [] };
+}
+
+/** Days in a day, week or month, newest first, up to `latest` */
+function periodDays(key: string, period: Period, latest: string): string[] {
+  if (period === "day") return key <= latest ? [key] : [];
   const start = keyStartDay(key, period);
   const endKey = keyEndDay(key, period);
   let d = endKey < latest ? endKey : latest;
-  if (!isListingDay(d)) d = stepListingDay(d, -1);
   const days: string[] = [];
   while (d >= start) {
     days.push(d);
-    d = stepListingDay(d, -1);
+    d = addDaysToDay(d, -1);
   }
   return days;
 }
@@ -203,10 +298,10 @@ async function loadDays(days: string[]): Promise<(Listing | null)[]> {
   const out: (Listing | null)[] = new Array(days.length).fill(null);
   for (let i = 0; i < days.length; i += DAY_CONCURRENCY) {
     const batch = days.slice(i, i + DAY_CONCURRENCY);
-    const loaded = await Promise.allSettled(batch.map((d) => loadListing(d)));
+    const loaded = await Promise.allSettled(batch.map((d) => loadSubmitted(d)));
     loaded.forEach((r, j) => {
       if (r.status === "fulfilled") out[i + j] = r.value;
-      else console.error(`Failed to load arXiv's listing for ${batch[j]}`, r.reason);
+      else console.error(`Failed to load arXiv's papers for ${batch[j]}`, r.reason);
     });
   }
   return out;
@@ -215,6 +310,8 @@ async function loadDays(days: string[]): Promise<(Listing | null)[]> {
 /* ── Filtering, search and paging ──────────────────────────────────────── */
 
 export type ListingFilters = {
+  /** arXiv field, e.g. "physics" (primary or cross-listed) */
+  field: FieldCode | null;
   /** arXiv subject class, e.g. "cs.CR" (primary or cross-listed) */
   subject: string | null;
   topic: OpenValsTopic | null;
@@ -228,17 +325,30 @@ export type ListingResult = {
   papers: ListingPaper[];
   /** Papers matching the filters */
   total: number;
-  /** Every paper in the period's listings */
+  /** Every paper in the period */
   listed: number;
-  /** cs subject classes in the period, largest first, counted within the topic and search */
+  /** arXiv fields, counted within the topic and search (a cross-listed paper counts in each of its fields) */
+  fields: { code: FieldCode; name: string; count: number }[];
+  /** Subject classes in the period (within the field), largest first, counted within the topic and search */
   subjects: (Subject & { count: number })[];
   /** OpenVals topics, counted within the subject and search */
   topics: { label: OpenValsTopic; count: number }[];
+  /** arXiv's API failed: this is its announcement listing, without submission dates */
+  undated: boolean;
   /** Days in the period arXiv couldn't send (the rest are shown) */
   missingDays: string[];
 };
 
-const EMPTY: Omit<ListingResult, "status"> = { papers: [], total: 0, listed: 0, subjects: [], topics: [], missingDays: [] };
+const EMPTY: Omit<ListingResult, "status"> = {
+  papers: [],
+  total: 0,
+  listed: 0,
+  fields: [],
+  subjects: [],
+  topics: [],
+  undated: false,
+  missingDays: [],
+};
 
 function matchesQuery(p: ListingPaper, words: string[]): boolean {
   if (words.length === 0) return true;
@@ -253,10 +363,15 @@ export async function loadListingPeriod(
   filters: ListingFilters,
   page = 1,
 ): Promise<ListingResult> {
-  const days = listingDays(key, period, latest);
+  const days = periodDays(key, period, latest);
   if (days.length === 0) return { status: "ok", ...EMPTY };
 
   const loaded = await loadDays(days);
+  let undated = false;
+  if (period === "day" && loaded[0] === null) {
+    loaded[0] = await loadAnnounced(days[0]).catch(() => null);
+    undated = loaded[0] !== null;
+  }
   const listings = loaded.filter((l): l is Listing => l !== null);
   const missingDays = days.filter((_, i) => loaded[i] === null);
   if (listings.length === 0) return { status: "error", ...EMPTY, missingDays };
@@ -265,31 +380,44 @@ export async function loadListingPeriod(
   const names = new Map(listings.flatMap((l) => l.subjects.map((s) => [s.code, s.name] as const)));
   const words = filters.q.toLowerCase().split(/\s+/).filter(Boolean);
   const searched = all.filter((p) => matchesQuery(p, words));
+  const inField = (p: ListingPaper) => !filters.field || p.tags.some((t) => fieldOfSubject(t) === filters.field);
   const inSubject = (p: ListingPaper) => !filters.subject || p.tags.includes(filters.subject);
   const inTopic = (p: ListingPaper) => !filters.topic || p.topics.includes(filters.topic);
 
+  const fieldCount = new Map<FieldCode, number>();
   const subjectCount = new Map<string, number>();
   for (const p of searched) {
     if (!inTopic(p)) continue;
-    for (const t of p.tags) if (t.startsWith("cs.")) subjectCount.set(t, (subjectCount.get(t) ?? 0) + 1);
+    const fieldsOfPaper = new Set(p.tags.map(fieldOfSubject).filter((f): f is FieldCode => f !== null));
+    for (const f of fieldsOfPaper) fieldCount.set(f, (fieldCount.get(f) ?? 0) + 1);
+    if (!inField(p)) continue;
+    for (const t of p.tags) {
+      if (filters.field && fieldOfSubject(t) !== filters.field) continue;
+      subjectCount.set(t, (subjectCount.get(t) ?? 0) + 1);
+    }
   }
+  const fields = ARXIV_FIELDS.map((f) => ({ code: f.code, name: f.name, count: fieldCount.get(f.code) ?? 0 })).filter(
+    (f) => f.count > 0,
+  );
   const subjects = Array.from(subjectCount, ([code, count]) => ({ code, name: names.get(code) ?? code, count })).sort(
     (a, b) => b.count - a.count || a.code.localeCompare(b.code),
   );
   const topics = OPENVALS_TOPICS.map((t) => ({
     label: t.label as OpenValsTopic,
-    count: searched.filter((p) => inSubject(p) && p.topics.includes(t.label)).length,
+    count: searched.filter((p) => inField(p) && inSubject(p) && p.topics.includes(t.label)).length,
   })).filter((t) => t.count > 0);
 
-  const matching = searched.filter((p) => inSubject(p) && inTopic(p));
+  const matching = searched.filter((p) => inField(p) && inSubject(p) && inTopic(p));
   const start = (Math.max(1, page) - 1) * LISTING_PAGE_SIZE;
   return {
     status: "ok",
     papers: matching.slice(start, start + LISTING_PAGE_SIZE),
     total: matching.length,
     listed: all.length,
+    fields,
     subjects,
     topics,
+    undated,
     missingDays,
   };
 }

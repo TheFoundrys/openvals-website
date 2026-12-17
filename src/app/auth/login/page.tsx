@@ -1,37 +1,37 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
 import Logo from "@/components/Logo";
+import LoginForm from "@/components/LoginForm";
+import SubscribeButton from "@/components/SubscribeDialog";
 import ThemeToggle from "@/components/ThemeToggle";
+import { WORKSPACE_URL } from "@/lib/account/appAuth";
+import { logOut } from "@/lib/account/sharedLogin";
+import { useAccount } from "@/lib/account/useAccount";
 import styles from "../auth.module.css";
 
-const APP_ORIGIN =
-  process.env.NEXT_PUBLIC_OPENVALS_APP_URL ?? "https://prod.openvalidations.com";
-
-export default function LoginPage() {
-  const [pending, setPending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setPending(true);
-    setError(null);
-
-    const fd = new FormData(e.currentTarget);
-    const email = String(fd.get("email") ?? "").trim();
-    const password = String(fd.get("password") ?? "");
-
-    if (!email || !password) {
-      setError("Enter your email and password.");
-      setPending(false);
-      return;
-    }
-
-    void email;
-    void password;
-    window.location.assign(`${APP_ORIGIN}/auth/login`);
+/** ?next=: the page Log In was clicked on. Only pages of this site, never the login itself */
+function nextPage(): string {
+  const fallback = "/papers";
+  try {
+    const url = new URL(new URLSearchParams(window.location.search).get("next") || fallback, window.location.origin);
+    if (url.origin !== window.location.origin || url.pathname.startsWith("/auth")) return fallback;
+    return url.pathname + url.search;
+  } catch {
+    return fallback;
   }
+}
+
+/**
+ * Log in here, for one-click subscribing and following. With shared login on
+ * (appAuth) this also logs in to the workspace; otherwise it may ask again.
+ */
+export default function LoginPage() {
+  const account = useAccount();
+  const router = useRouter();
+  const [failed, setFailed] = useState(false);
 
   return (
     <div className={styles.authPage}>
@@ -42,63 +42,33 @@ export default function LoginPage() {
 
       <main className={styles.authMain}>
         <div className={styles.authCard}>
-          <h1 className={styles.authTitle}>Log in</h1>
-          <p className={styles.authLead}>Sign in to your OpenVals workspace.</p>
-
-          <form className={styles.authForm} onSubmit={onSubmit}>
-            <div className={styles.field}>
-              <label className={styles.label} htmlFor="email">
-                Email
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                className={styles.input}
-                placeholder="you@company.com"
-              />
-            </div>
-
-            <div className={styles.field}>
-              <div className={styles.passwordRow}>
-                <label className={styles.label} htmlFor="password">
-                  Password
-                </label>
-                <a
-                  className={styles.forgotLink}
-                  href={`${APP_ORIGIN}/auth/forgot-password`}
-                >
-                  Forgot password?
+          {account?.loggedIn ? (
+            <>
+              <h1 className={styles.authTitle}>You’re all set</h1>
+              <p className={styles.authLead}>One-click emails go to {account.profile.email}</p>
+              <div className={styles.authForm}>
+                <SubscribeButton list="papers" label="Subscribe to Daily Papers" className={styles.submitBtn} />
+                <Link href="/papers" className={styles.forgotLink}>
+                  Browse Daily Papers
+                </Link>
+                <a href={WORKSPACE_URL} className={styles.forgotLink}>
+                  Open your OpenVals workspace
                 </a>
               </div>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                required
-                className={styles.input}
-                placeholder="••••••••"
-              />
-            </div>
-
-            {error ? (
-              <p className={styles.error} role="alert">
-                {error}
+              <p className={styles.authFooter}>
+                Not you?{" "}
+                <button type="button" onClick={async () => setFailed(!(await logOut()))} className={styles.linkButton}>
+                  {failed ? "Couldn’t log out. Try again" : "Use another account"}
+                </button>
               </p>
-            ) : null}
-
-            <button type="submit" className={styles.submitBtn} disabled={pending}>
-              {pending ? "Redirecting…" : "Log in"}
-            </button>
-          </form>
-
-          <p className={styles.authFooter}>
-            Don&apos;t have an account?{" "}
-            <Link href="/auth/signup">Sign up</Link>
-          </p>
+            </>
+          ) : (
+            <>
+              <h1 className={styles.authTitle}>Log in</h1>
+              <p className={styles.authLead}>Use your OpenVals account to subscribe and follow authors with one click.</p>
+              <LoginForm onLoggedIn={() => router.replace(nextPage())} />
+            </>
+          )}
         </div>
       </main>
     </div>

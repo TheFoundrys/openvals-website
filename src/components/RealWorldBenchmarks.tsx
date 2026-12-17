@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, Variants } from "framer-motion";
 import {
   ArrowLeftRight,
-  ExternalLink,
+  ArrowRight,
   Layers,
   CheckCircle2,
   AlertTriangle,
@@ -15,6 +15,7 @@ import {
   Check,
   ChevronUp,
 } from "lucide-react";
+import { modelHref } from "@/lib/modelFormat";
 import styles from "./RealWorldBenchmarks.module.css";
 
 import {
@@ -115,202 +116,6 @@ const METRICS: MetricOption[] = [
   },
 ];
 
-// Lab Brand Icons
-function LabIcon({ lab, id }: { lab?: string; id?: string }) {
-  const normLab = (lab || "").toLowerCase();
-  const normId = (id || "").toLowerCase();
-
-  if (normLab.includes("agentica") || normId.includes("deepscaler")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M12 2.5l2.4 5.3 5.8.8-4.2 4.1 1 5.8-5-2.7-5 2.7 1-5.8-4.2-4.1 5.8-.8z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("tencent") || normId.includes("hunyuan")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M11 3h2v6h5v2h-5v10h-2V11H6V9h5V3z" />;
-      </svg>
-    );
-  }
-  if (normLab.includes("ibm") || normId.includes("granite")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <rect x="3" y="4" width="18" height="2.5" rx="1" />
-        <rect x="3" y="8" width="18" height="2.5" rx="1" />
-        <rect x="3" y="12" width="18" height="2.5" rx="1" />
-        <rect x="3" y="16" width="18" height="2.5" rx="1" />
-      </svg>
-    );
-  }
-  if (normLab.includes("prism") || normId.includes("bonsai")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M12 3L2 20h20L12 3zm0 4.5l6.5 11h-13L12 7.5z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("liquid") || normId.includes("lfm")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M12 2.7c-4 5.3-7 9.8-7 13.3a7 7 0 0 0 14 0c0-3.5-3-8-7-13.3z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("qvac") || normId.includes("medpsy")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2">
-        <path d="M3 12h4.5l2.5-6 4 12 2.5-6H21" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    );
-  }
-  if (normLab.includes("hugging") || normId.includes("smollm")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8" />
-        <circle cx="9" cy="10" r="1.5" />
-        <circle cx="15" cy="10" r="1.5" />
-        <path d="M8 14.5c1.2 1.8 4.8 1.8 6 0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (normLab.includes("google") || normId.includes("gemma")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c5.52 0 10-4.48 10-10h-10v3.8h5.9c-.8 2.2-2.9 3.8-5.9 3.8-3.5 0-6.4-2.9-6.4-6.4s2.9-6.4 6.4-6.4c1.6 0 3 .6 4.1 1.6l2.8-2.8C17.3 3.6 14.8 2 12 2z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("meta") || normId.includes("llama")) {
-    return (
-      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2.2">
-        <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.267-8-12.356-8-5.096 0-5.096 8 0 8 5.09 0 7.261-8 12.356-8Z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("microsoft") || normId.includes("phi")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <rect x="3" y="3" width="8" height="8" rx="1" />
-        <rect x="13" y="3" width="8" height="8" rx="1" />
-        <rect x="3" y="13" width="8" height="8" rx="1" />
-        <rect x="13" y="13" width="8" height="8" rx="1" />
-      </svg>
-    );
-  }
-  if (normLab.includes("open") || normId.includes("openchat")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M12 3a9 9 0 0 0-9 9c0 4.1 2.8 7.6 6.6 8.7L12 18c-3 0-5.5-2.5-5.5-5.5S9 7 12 7s5.5 2.5 5.5 5.5c0 1.5-.6 2.9-1.6 3.9l1.8 1.8A8 8 0 0 0 20 12a9 9 0 0 0-8-9z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("alibaba") || normId.includes("qwen")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="2" />
-        <circle cx="12" cy="12" r="3" />
-      </svg>
-    );
-  }
-  if (normLab.includes("tii") || normId.includes("falcon")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M2.5 6.5C5 9 8 10 12 10s7-1 9.5-3.5C19 12 16 18 12 21c-4-3-7-9-9.5-14.5z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("01") || normId.includes("yi")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
-        <circle cx="12" cy="12" r="8" />
-        <path d="M12 8v8M9 10l3-2" />
-      </svg>
-    );
-  }
-  if (normLab.includes("deepseek")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8" />
-        <path d="M7 13c1.5 2 3.5 3 5 3s3.5-1 5-3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (normLab.includes("mistral")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M3 4h4v4H3zm14 0h4v4h-4zM7 8h4v4H7zm6 0h4v4h-4zm-3 4h4v4h-4zm-7 4h4v4H3zm14 0h4v4h-4z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("stability")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <circle cx="12" cy="12" r="3" />
-        <path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (normLab.includes("nous") || normId.includes("hermes")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <circle cx="8" cy="8" r="3" />
-        <circle cx="16" cy="8" r="3" />
-        <circle cx="12" cy="16" r="3" />
-        <path d="M8 8l8 0M8 8l4 8M16 8l-4 8" stroke="currentColor" strokeWidth="1.5" />
-      </svg>
-    );
-  }
-  if (normLab.includes("doey") || normId.includes("onellm")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M6 4h6a6 6 0 0 1 6 6 6 6 0 0 1-6 6H6V4zm3 3v6h3a3 3 0 0 0 3-3 3 3 0 0 0-3-3H9z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("big") || normId.includes("bloom")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <circle cx="12" cy="12" r="3" />
-        <circle cx="12" cy="6" r="2.5" />
-        <circle cx="12" cy="18" r="2.5" />
-        <circle cx="6" cy="12" r="2.5" />
-        <circle cx="18" cy="12" r="2.5" />
-      </svg>
-    );
-  }
-  if (normLab.includes("supra")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M13 2L4 14h7v8l9-12h-7z" />
-      </svg>
-    );
-  }
-  if (normLab.includes("promtech") || normId.includes("asena")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <rect x="5" y="5" width="14" height="14" rx="2" />
-        <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" stroke="currentColor" strokeWidth="1.5" />
-      </svg>
-    );
-  }
-  if (normLab.includes("north") || normId.includes("willow")) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <circle cx="12" cy="12" r="9" />
-        <ellipse cx="12" cy="12" rx="4" ry="9" />
-        <line x1="3" y1="12" x2="21" y2="12" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-      <circle cx="12" cy="12" r="6" />
-    </svg>
-  );
-}
-
 /** Generated by the tracker sync (scripts/leaderboard.js); 0–100 scales */
 type LeaderRow = LeaderboardRow;
 const LEADER_ROWS: LeaderRow[] = RANKED_MODELS;
@@ -330,13 +135,11 @@ function latencyFraction(ms: number): number {
   return 1 - Math.min(1, Math.max(0, (v - LATENCY_LOG_MIN) / (LATENCY_LOG_MAX - LATENCY_LOG_MIN)));
 }
 
-/** Axis labels at 0 / 25 / 50 / 75 / 100% of the bar track */
-function axisTicks(metric: MetricType): string[] {
-  if (metric === "latency") return ["1000s", "100s", "10s", "1s", "0.1s"];
-  if (metric === "drs") return ["0", "25", "50", "75", "100"];
-  if (metric === "hallucination") return ["100%", "75%", "50%", "25%", "0%"]; // risk: bar grows as it falls
-  return ["0%", "25%", "50%", "75%", "100%"];
-}
+/** Said next to the list when a longer bar doesn't simply mean a bigger number */
+const BAR_HINTS: Partial<Record<MetricType, string>> = {
+  latency: "Longer bar = faster",
+  hallucination: "Longer bar = lower risk",
+};
 
 function RankChange({ row }: { row: LeaderRow }) {
   if (row.isNew) return <span className={styles.rankChangeNew}>New</span>;
@@ -352,6 +155,9 @@ function RankChange({ row }: { row: LeaderRow }) {
     </span>
   );
 }
+
+/** The first models get large cards, the rest are rows */
+const LEADER_COUNT = 3;
 
 const formatPct = (n: number | null) => (n === null ? "—" : `${n.toFixed(1)}%`);
 
@@ -488,6 +294,12 @@ export default function RealWorldBenchmarks() {
     }
   };
 
+  const isDrsView = activeMetric === "drs";
+  /** DRS has real ranks with ties; other metrics just number the sorted list */
+  const positionOf = (model: LeaderRow, index: number) => (isDrsView ? model.rank : index + 1);
+  const leaders = displayedModels.slice(0, LEADER_COUNT);
+  const others = displayedModels.slice(LEADER_COUNT);
+
   const toggleRowExpansion = (modelId: string) => {
     setExpandedModelId((prev) => (prev === modelId ? null : modelId));
   };
@@ -514,8 +326,20 @@ export default function RealWorldBenchmarks() {
         </p>
       </motion.div>
 
-      {/* FILTER & METRIC CONTROLS BAR */}
-      <div className={styles.controlBar}>
+      <section className={styles.board} aria-labelledby="leaderboard-title">
+        <div className={styles.boardHeader}>
+          <div>
+            <h3 id="leaderboard-title" className={styles.boardTitle}>
+              Model leaderboard
+            </h3>
+            <p className={styles.boardSubtitle}>
+              {LEADER_ROWS.length} models ranked by {currentMetricObj.label.replace(" %", "")} ·{" "}
+              <span title={`Leaderboard version ${LEADERBOARD_META.version}: date of the latest evaluation run`}>
+                Updated {LEADERBOARD_META.date}
+              </span>
+            </p>
+          </div>
+          <div className={styles.boardControls}>
         {/* METRIC SELECTION DROPDOWN */}
         <div className={styles.metricDropdownWrapper} ref={dropdownRef}>
           <button
@@ -529,9 +353,6 @@ export default function RealWorldBenchmarks() {
             aria-label="Select benchmark metric"
           >
             <span className={styles.metricPrefix}>Metric:</span>
-            <span className={styles.metricTriggerIcon}>
-              {currentMetricObj.renderIcon(true)}
-            </span>
             <span className={styles.metricTriggerLabel}>
               {currentMetricObj.label}
             </span>
@@ -585,38 +406,6 @@ export default function RealWorldBenchmarks() {
           )}
         </div>
 
-        <div className={styles.metaGroup}>
-          <div className={styles.indexInfoRow}>
-            <Link
-              href="/openvals-index"
-              className={styles.valsIndexBadge}
-              title="Explore full OpenVals Index benchmark"
-            >
-              <div className={styles.valsLogoIcon}>
-                <svg viewBox="0 0 20 20" width="16" height="16" fill="none">
-                  <circle cx="10" cy="10" r="8.5" stroke="#10b981" strokeWidth="1.6" />
-                  <path
-                    d="M6.5 7L10 14L13.5 7"
-                    stroke="#10b981"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-              <span>OPENVALS INDEX ↗</span>
-            </Link>
-
-            <span className={styles.metaDot}>•</span>
-            <span
-              className={styles.dateLabel}
-              title={`Leaderboard version ${LEADERBOARD_META.version} — date of the latest evaluation run`}
-            >
-              Updated {LEADERBOARD_META.date}
-            </span>
-          </div>
-
-          <div className={styles.viewControlsWrapper}>
             <div className={styles.viewModeGroup} role="group" aria-label="Models display count">
               <button
                 type="button"
@@ -651,35 +440,58 @@ export default function RealWorldBenchmarks() {
             </div>
           </div>
         </div>
-      </div>
 
-      {/* HORIZONTAL BAR GRAPH CONTAINER */}
-      <div className={styles.chartOuterWrapper}>
-        {/* Table Column Header */}
-        <div className={styles.chartTableHeader}>
-          <div className={styles.headerColLeft}>
-            <span># Rank &amp; Model</span>
-          </div>
-          <div className={styles.headerColMid} aria-hidden="true">
-            {axisTicks(activeMetric).map((tick) => (
-              <span key={tick} className={styles.headerTick}>
-                {tick}
-              </span>
-            ))}
-          </div>
-          <div className={styles.headerColRight}>
-            <span>{activeMetric === "drs" ? "DRS ± CI" : currentMetricObj.shortLabel}</span>
-          </div>
+        {/* TOP THREE */}
+        <ol className={styles.leaders}>
+          {leaders.map((model, idx) => {
+            const position = positionOf(model, idx);
+            const isTied = isDrsView && RANK_COUNTS[model.rank] > 1;
+            return (
+              <li key={model.id}>
+                <Link
+                  href={modelHref(model.id)}
+                  prefetch={false}
+                  className={`${styles.leaderCard} ${idx === 0 ? styles.leaderFirst : ""}`}
+                >
+                  <span className={styles.leaderRank} title={isTied ? "Shared rank" : undefined}>
+                    {isTied ? "=" : "#"}
+                    {position}
+                  </span>
+                  <span className={styles.leaderName} title={model.name}>
+                    {model.name}
+                  </span>
+                  <span className={styles.leaderMeta}>
+                    {model.lab} · {model.runs} runs
+                  </span>
+                  <span className={styles.leaderScoreRow}>
+                    <span className={styles.leaderScore}>{getMetricTopLabel(model)}</span>
+                    <span className={styles.leaderScoreLabel}>
+                      {currentMetricObj.shortLabel}
+                      {isDrsView && model.drsCi !== null && ` ±${model.drsCi.toFixed(1)}`}
+                    </span>
+                  </span>
+                  <span className={styles.leaderBar} aria-hidden="true">
+                    <span style={{ width: calculateWidth(model) }} />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+
+        {/* EVERYONE ELSE */}
+        <div className={styles.listHeader} aria-hidden="true">
+          <span>Rank and model</span>
+          <span className={styles.listHeaderHint}>{BAR_HINTS[activeMetric]}</span>
+          <span className={styles.listHeaderScore}>{currentMetricObj.shortLabel}</span>
         </div>
 
-        {/* Horizontal Model Rows */}
         <div className={styles.horizontalRowsList}>
-          {displayedModels.map((model, idx) => {
+          {others.map((model, idx) => {
             const widthVal = calculateWidth(model);
             const metricLabel = getMetricTopLabel(model);
             const isExpanded = expandedModelId === model.id;
-            const position = activeMetric === "drs" ? model.rank : idx + 1;
-            const isDrsView = activeMetric === "drs";
+            const position = positionOf(model, idx + LEADER_COUNT);
             const isTied = isDrsView && RANK_COUNTS[model.rank] > 1;
 
             return (
@@ -695,7 +507,7 @@ export default function RealWorldBenchmarks() {
                   role="button"
                   tabIndex={0}
                   aria-expanded={isExpanded}
-                  aria-label={`${model.name}${model.params ? ` ${model.params}` : ""}, rank ${model.rank}${isTied ? " (tied)" : ""}, DRS ${model.drs.toFixed(1)}. Show details`}
+                  aria-label={`${model.name}${model.params ? ` ${model.params}` : ""}, rank ${position}${isTied ? " (tied)" : ""}, ${currentMetricObj.label} ${metricLabel}. Show details`}
                   onClick={() => toggleRowExpansion(model.id)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
@@ -705,12 +517,10 @@ export default function RealWorldBenchmarks() {
                   }}
                   title="Click to view detailed metrics breakdown"
                 >
-                  {/* Left: Rank, Brand Icon, Name */}
+                  {/* Left: Rank, Name */}
                   <div className={styles.rowModelInfo}>
                     <span
-                      className={`${styles.rankBadge} ${
-                        position <= 3 ? styles.rankTop3 : ""
-                      }`}
+                      className={styles.rankBadge}
                       title={
                         isTied
                           ? `Tied for #${model.rank} with ${RANK_COUNTS[model.rank] - 1} other ${
@@ -722,9 +532,6 @@ export default function RealWorldBenchmarks() {
                       {isTied ? "=" : "#"}
                       {position}
                     </span>
-                    <div className={styles.modelIconWrap}>
-                      <LabIcon lab={model.lab} id={model.id} />
-                    </div>
                     <div className={styles.modelNameBlock}>
                       <div className={styles.modelTitleRow}>
                         <span className={styles.modelName}>{model.name}</span>
@@ -745,20 +552,9 @@ export default function RealWorldBenchmarks() {
                     </div>
                   </div>
 
-                  {/* Center: Horizontal Bar with Single Emerald Fill */}
-                  <div className={styles.barTrackCol}>
-                    <div className={styles.barTrackBg}>
-                      {/* Vertical Reference Grid Lines */}
-                      <div className={styles.trackGridGuide} style={{ left: "25%" }} />
-                      <div className={styles.trackGridGuide} style={{ left: "50%" }} />
-                      <div className={styles.trackGridGuide} style={{ left: "75%" }} />
-
-                      {/* Single Unified Color Bar Fill */}
-                      <div
-                        className={styles.barFill}
-                        style={{ width: widthVal }}
-                      />
-                    </div>
+                  {/* Center: score bar */}
+                  <div className={styles.barTrack} aria-hidden="true">
+                    <div className={styles.barFill} style={{ width: widthVal }} />
                   </div>
 
                   {/* Right: Score Value */}
@@ -791,7 +587,6 @@ export default function RealWorldBenchmarks() {
                       <span className={styles.drawerMetricLabel}>DRS Trust Score</span>
                       <span
                         className={styles.drawerMetricVal}
-                        style={{ color: "#06b6d4" }}
                       >
                         {model.drs.toFixed(1)}
                         {model.drsCi !== null && ` ± ${model.drsCi.toFixed(1)}`}
@@ -811,7 +606,6 @@ export default function RealWorldBenchmarks() {
                       <span className={styles.drawerMetricLabel}>Accuracy</span>
                       <span
                         className={styles.drawerMetricVal}
-                        style={{ color: "#10b981" }}
                       >
                         {formatPct(model.accuracy)}
                       </span>
@@ -840,34 +634,22 @@ export default function RealWorldBenchmarks() {
           })}
         </div>
 
-        {/* BOTTOM METADATA BAR */}
-        <div className={styles.bottomBar}>
-          <div className={styles.bottomInfo}>
-            <span className={styles.infoIcon}>i</span>
-            <span>
-              Showing {displayedModels.length} of {LEADER_ROWS.length} ranked models ({MIN_RUNS_TO_RANK}+ evaluation runs), sorted by {currentMetricObj.label}.{" "}
-              Scores show a 95% confidence interval (±), and &ldquo;=&rdquo; marks a
-              shared rank.{" "}
-              {PRELIMINARY_COUNT} more models with fewer runs are listed as preliminary in the{" "}
-              <Link href="/models" className={styles.inlineLink}>
-                model registry
-              </Link>
-              .
-            </span>
-          </div>
-
-          <div className={styles.bottomActions}>
-            <Link
-              href="/openvals-index"
-              className={styles.viewFullLink}
-              title="Full leaderboard, methodology and latency chart"
-            >
-              <span>View full leaderboard</span>
-              <ExternalLink size={14} />
+        <div className={styles.boardFooter}>
+          <p className={styles.boardNote}>
+            Only models with {MIN_RUNS_TO_RANK} or more test runs are ranked.{" "}
+            {isDrsView && "± is the 95% confidence range, and = marks a shared rank. "}
+            {PRELIMINARY_COUNT} more are on the{" "}
+            <Link href="/models" className={styles.inlineLink}>
+              Models page
             </Link>
-          </div>
+            .
+          </p>
+          <Link href="/openvals-index" className={styles.viewFullLink}>
+            View full leaderboard
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

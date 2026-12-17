@@ -11,14 +11,10 @@ import {
   ArrowRight,
   ArrowUpDown,
   X,
-  Eye,
-  ShieldCheck,
   ExternalLink,
   Link2,
   Check,
   ListFilter,
-  Rows3,
-  Activity,
   FileText,
   Image as ImageIcon,
   AudioLines,
@@ -28,6 +24,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { SIGNUP_URL } from "@/lib/account/appAuth";
 import allDatasetsJson from "@/data/allDatasetsData.json";
 import styles from "./datasets.module.css";
 
@@ -57,13 +54,6 @@ interface Facets {
   formats: FacetItem[];
   dtypes: FacetItem[];
 }
-
-const TABS = [
-  { key: "all", label: "Main" },
-  { key: "modalities", label: "Modalities" },
-  { key: "format", label: "Format" },
-  { key: "type", label: "Type" },
-];
 
 /** Row-count boundaries for the size range (like Hugging Face's "Size (rows)") */
 const SIZE_STOPS = [0, 1_000, 10_000, 100_000, 1_000_000, 100_000_000, Infinity];
@@ -138,10 +128,8 @@ export default function DatasetsPage() {
   );
 
   // Filters & State
-  const [activeTab, setActiveTab] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [debouncedQuery, setDebouncedQuery] = useState<string>("");
-  const [fullText, setFullText] = useState<boolean>(false);
   const [sort, setSort] = useState<string>("trending");
 
   const [selectedModality, setSelectedModality] = useState<string | undefined>(undefined);
@@ -350,19 +338,13 @@ export default function DatasetsPage() {
         const matchesDesc = ds.description.toLowerCase().includes(q);
         const matchesType = ds.dtype.toLowerCase().includes(q);
 
-        if (fullText) {
-          if (!matchesName && !matchesOwner && !matchesDesc && !matchesType) {
-            return false;
-          }
-        } else {
-          if (!matchesName && !matchesOwner) {
-            return false;
-          }
+        if (!matchesName && !matchesOwner && !matchesDesc && !matchesType) {
+          return false;
         }
       }
       return true;
     });
-  }, [allDatasets, selectedModality, selectedFormat, selectedType, sizeRange, debouncedQuery, fullText]);
+  }, [allDatasets, selectedModality, selectedFormat, selectedType, sizeRange, debouncedQuery]);
 
   // Sort datasets
   const sortedDatasets = useMemo(() => {
@@ -382,7 +364,7 @@ export default function DatasetsPage() {
   // Any filter, search or sort change starts again from page 1
   useEffect(() => {
     setPage(1);
-  }, [selectedModality, selectedFormat, selectedType, sizeRange, debouncedQuery, fullText, sort, pageSize]);
+  }, [selectedModality, selectedFormat, selectedType, sizeRange, debouncedQuery, sort, pageSize]);
 
   const totalFiltered = sortedDatasets.length;
   const totalPages = Math.max(1, Math.ceil(totalFiltered / pageSize));
@@ -407,8 +389,7 @@ export default function DatasetsPage() {
     selectedFormat ||
     selectedType ||
     isSizeFilterActive ||
-    debouncedQuery.trim() ||
-    fullText
+    debouncedQuery.trim()
   );
 
   const clearAllFilters = () => {
@@ -418,7 +399,6 @@ export default function DatasetsPage() {
     setSizeRange([0, SIZE_MAX_INDEX]);
     setSearchQuery("");
     setDebouncedQuery("");
-    setFullText(false);
   };
 
   const renderChip = (
@@ -536,69 +516,30 @@ export default function DatasetsPage() {
       <h3 className={styles.filterSectionTitle}>Type</h3>
       <div className={styles.chipList}>
         {facets.dtypes.map((item) =>
-          renderChip(
-            item,
-            selectedType === item.value,
-            () => setSelectedType(selectedType === item.value ? undefined : item.value),
-            <span
-              className={`${styles.typeDot} ${
-                item.value === "Benchmark"
-                  ? styles.typeDotBenchmark
-                  : item.value === "Traces"
-                    ? styles.typeDotTraces
-                    : styles.typeDotRL
-              }`}
-            />
+          renderChip(item, selectedType === item.value, () =>
+            setSelectedType(selectedType === item.value ? undefined : item.value)
           )
         )}
       </div>
     </section>
   );
 
-  // Filter UI — tabs, then the sections for the active tab
-  const renderFilterContent = (idPrefix: string) => (
+  // Filter UI, shared by the desktop column and the compact-screen drawer
+  const renderFilterContent = () => (
     <>
-      <div className={styles.filterTabsRow}>
-        <div className={styles.filterTabs} role="tablist" aria-label="Filter categories">
-          {TABS.map((tab) => (
-            <button
-              key={tab.key}
-              type="button"
-              role="tab"
-              id={`${idPrefix}-tab-${tab.key}`}
-              aria-selected={activeTab === tab.key}
-              aria-controls={`${idPrefix}-panel`}
-              onClick={() => setActiveTab(tab.key)}
-              className={`${styles.filterTab} ${activeTab === tab.key ? styles.filterTabActive : ""}`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+      <div className={styles.filterHeader}>
+        <h2 className={styles.filterHeading}>Filters</h2>
         {hasActiveFilters && (
           <button type="button" onClick={clearAllFilters} className={styles.clearFiltersBtn}>
             Clear all
           </button>
         )}
       </div>
-
-      <div
-        id={`${idPrefix}-panel`}
-        role="tabpanel"
-        aria-labelledby={`${idPrefix}-tab-${activeTab}`}
-        className={styles.filterPanel}
-      >
-        {activeTab === "all" && (
-          <>
-            {modalitySection}
-            {sizeSection}
-            {formatSection}
-            {typeSection}
-          </>
-        )}
-        {activeTab === "modalities" && modalitySection}
-        {activeTab === "format" && formatSection}
-        {activeTab === "type" && typeSection}
+      <div className={styles.filterPanel}>
+        {typeSection}
+        {modalitySection}
+        {sizeSection}
+        {formatSection}
       </div>
     </>
   );
@@ -632,7 +573,7 @@ export default function DatasetsPage() {
                   <X size={18} />
                 </button>
               </div>
-              <div className={styles.drawerBody}>{renderFilterContent("drawer-filters")}</div>
+              <div className={styles.drawerBody}>{renderFilterContent()}</div>
               <div className={styles.drawerFooter}>
                 <button type="button" onClick={closeFilters} className={styles.drawerApplyBtn}>
                   Show {totalFiltered.toLocaleString()} {totalFiltered === 1 ? "dataset" : "datasets"}
@@ -645,58 +586,42 @@ export default function DatasetsPage() {
       <main className={styles.pageWrapper}>
         <div className={styles.container}>
           <header className={styles.pageHeader}>
-            <h1 className={styles.pageTitle}>Datasets</h1>
+            <div className={styles.pageTitleRow}>
+              <h1 className={styles.pageTitle}>Datasets</h1>
+              <span className={styles.listCount} aria-live="polite">
+                {totalFiltered.toLocaleString("en-US")}
+              </span>
+            </div>
             <p className={styles.pageSubtitle}>
-              Benchmarks, traces and evaluation environments used to validate AI models on OpenVals.
+              The benchmarks, traces and test environments behind OpenVals scores.
             </p>
           </header>
 
           {/* MAIN GRID: SIDEBAR + CONTENT */}
           <div className={styles.mainGrid}>
-            {/* LIST HEADER: count · filter by name · search descriptions · sort */}
+            {/* LIST HEADER: search · sort */}
             <div className={styles.controlsBar}>
-              <h2 className={styles.listHeading}>
-                Datasets
-                <span className={styles.listCount} aria-live="polite">
-                  {totalFiltered.toLocaleString()}
-                </span>
-              </h2>
-
               <div className={styles.nameFilter}>
                 <Search className={styles.nameFilterIcon} size={14} aria-hidden="true" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={fullText ? "Search names and descriptions" : "Filter by name"}
+                  placeholder="Search datasets"
                   className={styles.nameFilterInput}
-                  aria-label={fullText ? "Search dataset names and descriptions" : "Filter datasets by name"}
+                  aria-label="Search datasets by name, description or type"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
                     className={styles.nameFilterClear}
-                    aria-label="Clear filter"
+                    aria-label="Clear search"
                   >
                     <X size={14} />
                   </button>
                 )}
               </div>
-
-              <button
-                type="button"
-                role="switch"
-                aria-checked={fullText}
-                onClick={() => setFullText(!fullText)}
-                className={`${styles.toggleBtn} ${fullText ? styles.toggleBtnOn : ""}`}
-                title="Also match descriptions and dataset types"
-              >
-                <span className={styles.toggleTrack} aria-hidden="true">
-                  <span className={styles.toggleThumb} />
-                </span>
-                Search descriptions
-              </button>
 
               <button
                 ref={filtersBtnRef}
@@ -736,9 +661,9 @@ export default function DatasetsPage() {
               </div>
             </div>
 
-            {/* FILTER COLUMN: tabs · modality chips · size range · format · type */}
+            {/* FILTER COLUMN: type · modality · size range · format */}
             <aside className={styles.sidebar} aria-label="Dataset filters">
-              {renderFilterContent("filters")}
+              {renderFilterContent()}
             </aside>
 
             {/* CONTENT AREA */}
@@ -757,82 +682,41 @@ export default function DatasetsPage() {
               ) : (
                 <ul className={styles.datasetsList} id="datasets-list">
                   {pagedDatasets.map((dataset) => (
-                    <li key={dataset.slug}>
-                      <div
-                        className={styles.datasetRow}
-                        onClick={() => openDataset(dataset)}
-                        role="button"
-                        tabIndex={0}
-                        aria-label={`${dataset.slug} — open details`}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            openDataset(dataset);
-                          }
-                        }}
-                      >
-                        {/* Row 1: modality icon + owner/slug (monospace, one line) */}
-                        <h3 className={styles.datasetTitle} title={dataset.name}>
-                          <span className={styles.datasetAvatar} title={dataset.modality}>
-                            <ModalityIcon modality={dataset.modality} />
-                          </span>
-                          <span className={styles.datasetTitleText}>
-                            <span className={styles.datasetOwner}>{dataset.slug.split("/")[0]}</span>
-                            <span className={styles.datasetDivider}>/</span>
-                            <span className={styles.datasetSlugName}>
-                              {dataset.slug.split("/").slice(1).join("/") || dataset.name}
-                            </span>
-                          </span>
-                        </h3>
-
-                        {/* Row 2: one muted meta line, "·" separated */}
-                        <div className={styles.datasetMetaLine}>
-                          <span className={styles.metaGroup}>
-                            <span className={styles.metaItem}>
-                              <span
-                                className={`${styles.typeBadge} ${
-                                  dataset.dtype === "Benchmark"
-                                    ? styles.typeBenchmark
-                                    : dataset.dtype === "Traces"
-                                      ? styles.typeTraces
-                                      : styles.typeRL
-                                }`}
-                              >
-                                {dataset.dtype}
-                              </span>
-                            </span>
-                            {dataset.preview && (
-                              <span className={styles.metaItem} title="Rows can be previewed">
-                                <Eye size={13} aria-hidden="true" /> Preview
-                              </span>
-                            )}
-                            {dataset.gateReady && (
-                              <span className={styles.metaItem} title="Ready to use as a release gate">
-                                <ShieldCheck size={13} aria-hidden="true" /> Gate-ready
-                              </span>
-                            )}
-                          </span>
-                          <span className={styles.metaGroup}>
-                            <span className={styles.metaItem}>
-                              Updated{" "}
-                              <time dateTime={dataset.updatedAt} className={styles.metaDateValue}>
-                                {formatDate(dataset.updatedAt)}
-                              </time>
-                            </span>
-                            <span
-                              className={styles.metaItem}
-                              title={`${dataset.rows.toLocaleString("en-US")} rows`}
+                    <li key={dataset.slug} className={styles.datasetCard}>
+                      <div className={styles.datasetTop}>
+                        <span className={styles.datasetAvatar} aria-hidden="true">
+                          <ModalityIcon modality={dataset.modality} size={18} />
+                        </span>
+                        <div className={styles.datasetMain}>
+                          <h2 className={styles.datasetName}>
+                            {/* The button covers the whole card */}
+                            <button
+                              type="button"
+                              className={styles.datasetOpen}
+                              onClick={() => openDataset(dataset)}
+                              aria-haspopup="dialog"
+                              title={dataset.name}
                             >
-                              <Rows3 size={13} aria-hidden="true" /> {formatCompact(dataset.rows)} rows
-                            </span>
-                            <span
-                              className={styles.metaItem}
-                              title={`Used in ${dataset.uses.toLocaleString("en-US")} evaluations`}
-                            >
-                              <Activity size={13} aria-hidden="true" /> {formatCompact(dataset.uses)} uses
-                            </span>
-                          </span>
+                              {dataset.name}
+                            </button>
+                          </h2>
+                          <p className={styles.datasetSub}>
+                            {dataset.modality} · {dataset.format}
+                          </p>
                         </div>
+                        <span className={styles.typeTag}>{dataset.dtype}</span>
+                      </div>
+                      <p className={styles.datasetDescription}>{dataset.description}</p>
+                      <div className={styles.datasetMeta}>
+                        <span title={`${dataset.rows.toLocaleString("en-US")} rows`}>
+                          {formatCompact(dataset.rows)} rows
+                        </span>
+                        <span title={`Used in ${dataset.uses.toLocaleString("en-US")} evaluations`}>
+                          {formatCompact(dataset.uses)} uses
+                        </span>
+                        <span className={styles.datasetDate}>
+                          Updated <time dateTime={dataset.updatedAt}>{formatDate(dataset.updatedAt)}</time>
+                        </span>
                       </div>
                     </li>
                   ))}
@@ -919,7 +803,7 @@ export default function DatasetsPage() {
                   Full benchmarks, trade-off lenses, and audit trails are available in the workspace.
                 </p>
                 <Link
-                  href="https://prod.openvalidations.com/auth/signup"
+                  href={SIGNUP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.promoLink}
@@ -1034,7 +918,7 @@ export default function DatasetsPage() {
                   <span aria-live="polite">{linkCopied ? "Link copied" : "Copy link"}</span>
                 </button>
                 <Link
-                  href="https://prod.openvalidations.com/auth/signup"
+                  href={SIGNUP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.modalCtaBtn}

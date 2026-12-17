@@ -94,17 +94,6 @@ export const METRIC_STATS: MetricStats[] = METRICS.map((def) => {
   };
 });
 
-/** Lifecycle stages, the same DRS thresholds the model registry uses */
-export const LIFECYCLE_STAGES = [
-  { name: "Production Ready", rule: "DRS ≥ 0.75", test: (drs: number) => drs >= 0.75 },
-  { name: "Active Benchmark", rule: "0.55 ≤ DRS < 0.75", test: (drs: number) => drs >= 0.55 && drs < 0.75 },
-  { name: "High Risk Candidate", rule: "DRS < 0.55", test: (drs: number) => drs < 0.55 },
-].map((stage) => ({
-  name: stage.name,
-  rule: stage.rule,
-  models: AGGREGATED_MODELS.filter((m) => stage.test(m.drsNum)).length,
-}));
-
 const dates = ALL_BENCHMARK_RUNS.map((r) => r.date).filter((d): d is string => Boolean(d)).sort();
 
 export const DATA_SUMMARY = {

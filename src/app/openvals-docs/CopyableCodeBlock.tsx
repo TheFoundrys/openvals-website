@@ -13,7 +13,7 @@ export default function CopyableCodeBlock({ children }: { children: string }) {
   };
 
   return (
-    <div style={{ position: "relative", margin: "18px 0 0" }}>
+    <div style={{ position: "relative", margin: "16px 0 20px" }}>
       <pre
         style={{
           margin: 0,
@@ -22,8 +22,7 @@ export default function CopyableCodeBlock({ children }: { children: string }) {
           color: "var(--docs-text)",
           font: "var(--font-code)",
           background: "var(--docs-code-bg)",
-          border: "1px solid var(--docs-border)",
-          borderRadius: "14px",
+          borderRadius: "12px",
         }}
       >
         <code style={{ fontFamily: "inherit", fontSize: "inherit", fontWeight: "inherit" }}>{children}</code>
@@ -42,9 +41,9 @@ export default function CopyableCodeBlock({ children }: { children: string }) {
           display: "grid",
           placeItems: "center",
           borderRadius: "8px",
-          border: "1px solid var(--docs-border)",
-          background: "var(--docs-card)",
-          color: "var(--docs-text)",
+          border: "none",
+          background: "transparent",
+          color: "var(--docs-muted)",
           cursor: "pointer"
         }}
       >

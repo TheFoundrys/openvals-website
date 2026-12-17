@@ -26,7 +26,7 @@ export default function NotFound() {
         <h1
           style={{
             font: "var(--font-display-large)",
-            color: "var(--accent, #00d4ff)",
+            color: "var(--accent, #60a5fa)",
             margin: "0 0 16px",
           }}
         >
@@ -50,7 +50,7 @@ export default function NotFound() {
           <Link
             href="/"
             style={{
-              background: "var(--accent, #00d4ff)",
+              background: "var(--accent, #60a5fa)",
               color: "#050505",
               fontWeight: 500,
               padding: "12px 24px",

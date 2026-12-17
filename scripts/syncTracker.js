@@ -650,7 +650,7 @@ export const VALS_INDEX_MODELS: ValsIndexModel[] = ${JSON.stringify(valsIndex.mo
 export interface ReportFeedEntry {
   /** Evaluation day, YYYY-MM-DD */
   date: string;
-  /** AGGREGATED_MODELS id (links to /models?model=…) */
+  /** AGGREGATED_MODELS id (its page is /models/<id>) */
   modelId: string;
   key: string;
   name: string;

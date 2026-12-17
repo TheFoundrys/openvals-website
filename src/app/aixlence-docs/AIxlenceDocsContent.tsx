@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { CopyPageButton, DOCS_LAYOUT_CSS, DocsPager, DocsToc, useActiveHeading, useSidebarActiveInView } from "@/components/DocsLayout";
+import { DOCS_LAYOUT_CSS, DocsPageActions, DocsPager, DocsToc, useActiveHeading, useSidebarActiveInView, useTocOpen } from "@/components/DocsLayout";
 import DocsGlobalHeader from "@/components/DocsGlobalHeader";
 import { DocsTabItem } from "@/components/DocsTopNavTabs";
 
@@ -49,7 +49,7 @@ function Paragraph({ children }: { children: React.ReactNode }) {
     <p
       className="docsParagraph"
       style={{
-        color: "var(--docs-muted)",
+        color: "var(--docs-text)",
         font: "var(--font-body-large)",
         margin: "0 0 16px",
       }}
@@ -136,10 +136,10 @@ function Callout({
   children: React.ReactNode;
 }) {
   const stylesMap = {
-    info: { border: "rgba(59, 130, 246, 0.35)", bg: "rgba(59, 130, 246, 0.06)", badge: "#3b82f6" },
+    info: { border: "rgba(37, 99, 235, 0.35)", bg: "rgba(37, 99, 235, 0.06)", badge: "#2563eb" },
     warning: { border: "rgba(245, 158, 11, 0.35)", bg: "rgba(245, 158, 11, 0.06)", badge: "#f59e0b" },
     success: { border: "rgba(16, 185, 129, 0.35)", bg: "rgba(16, 185, 129, 0.06)", badge: "#10b981" },
-    tip: { border: "rgba(139, 92, 246, 0.35)", bg: "rgba(139, 92, 246, 0.06)", badge: "#8b5cf6" },
+    tip: { border: "rgba(37, 99, 235, 0.35)", bg: "rgba(37, 99, 235, 0.06)", badge: "#2563eb" },
   };
 
   const theme = stylesMap[type];
@@ -245,32 +245,32 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
             rows={[
               [
                 <strong key="p1" style={{ color: "var(--docs-heading)" }}>1. AI Strategy & Readiness</strong>,
-                <span key="w1" style={{ fontWeight: 500, color: "#3b82f6" }}>20%</span>,
+                <span key="w1" style={{ fontWeight: 500, color: "#2563eb" }}>20%</span>,
                 "Business value alignment, executive sponsorship, portfolio visibility, and 12–24 month strategic roadmap.",
               ],
               [
                 <strong key="p2" style={{ color: "var(--docs-heading)" }}>2. Private AI / LLM Transformation</strong>,
-                <span key="w2" style={{ fontWeight: 500, color: "#10b981" }}>15%</span>,
+                <span key="w2" style={{ fontWeight: 500, color: "#2563eb" }}>15%</span>,
                 "Sovereign LLM deployment, private RAG architecture, model selection and routing, prompt and output security gates.",
               ],
               [
                 <strong key="p3" style={{ color: "var(--docs-heading)" }}>3. Data Intelligence & Knowledge Systems</strong>,
-                <span key="w3" style={{ fontWeight: 500, color: "#f59e0b" }}>20%</span>,
+                <span key="w3" style={{ fontWeight: 500, color: "#2563eb" }}>20%</span>,
                 "Data ownership, observable data pipelines, semantic lineage, high-recall vector retrieval, and dataset governance.",
               ],
               [
                 <strong key="p4" style={{ color: "var(--docs-heading)" }}>4. AI Security & Cyber Transformation</strong>,
-                <span key="w4" style={{ fontWeight: 500, color: "#ef4444" }}>20%</span>,
+                <span key="w4" style={{ fontWeight: 500, color: "#2563eb" }}>20%</span>,
                 "AI threat modeling, prompt-injection defenses, least-privilege token access, automated red teaming, and incident monitoring.",
               ],
               [
                 <strong key="p5" style={{ color: "var(--docs-heading)" }}>5. AI Validation & Assurance</strong>,
-                <span key="w5" style={{ fontWeight: 500, color: "#8b5cf6" }}>15%</span>,
+                <span key="w5" style={{ fontWeight: 500, color: "#2563eb" }}>15%</span>,
                 "Production acceptance gates, multi-dimensional benchmarking, DRS and hallucination drift monitoring, reproducible evidence packs.",
               ],
               [
                 <strong key="p6" style={{ color: "var(--docs-heading)" }}>6. AI Operating Model & CoE</strong>,
-                <span key="w6" style={{ fontWeight: 500, color: "#06b6d4" }}>10%</span>,
+                <span key="w6" style={{ fontWeight: 500, color: "#2563eb" }}>10%</span>,
                 "Decision rights, governance gatekeeping, reusable deployment templates, workforce skills enablement, and KPI cadences.",
               ],
             ]}
@@ -295,16 +295,16 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
             rows={[
               [
                 <div key="l1">
-                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#3b82f6", color: "#fff", marginRight: "8px" }}>L1</span>
+                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#2563eb", color: "#fff", marginRight: "8px" }}>L1</span>
                   <strong style={{ color: "var(--docs-heading)" }}>Baseline</strong>
                 </div>,
-                "Organization metadata, base and display currency, and financial parameters are configured and stored.",
+                "Organization metadata and financial parameters are configured and stored.",
                 <code key="v1">Organisation Profile</code>,
-                <span key="r1" style={{ color: "#10b981", fontWeight: 500 }}>None. Start here.</span>,
+                <span key="r1" style={{ color: "#2563eb", fontWeight: 500 }}>None. Start here.</span>,
               ],
               [
                 <div key="l2">
-                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#f59e0b", color: "#fff", marginRight: "8px" }}>L2</span>
+                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#2563eb", color: "#fff", marginRight: "8px" }}>L2</span>
                   <strong style={{ color: "var(--docs-heading)" }}>Diagnose</strong>
                 </div>,
                 "All 36 capability statements scored on the 1–5 evidence scale, with supporting audit notes and artifacts.",
@@ -313,12 +313,12 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
               ],
               [
                 <div key="l3">
-                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#10b981", color: "#fff", marginRight: "8px" }}>L3</span>
+                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#2563eb", color: "#fff", marginRight: "8px" }}>L3</span>
                   <strong style={{ color: "var(--docs-heading)" }}>Analyze & Act</strong>
                 </div>,
                 "Maturity analytics, 6-axis radar charts, 4-horizon roadmap, risk-adjusted ROI simulation, intervention mapping, and executive reporting.",
                 "Pillar Summary, Roadmap, Investment Simulator, Service Mapping, Executive Dashboard",
-                <strong key="r3" style={{ color: "#ef4444" }}>All 36 questions scored and saved.</strong>,
+                <strong key="r3" style={{ color: "#2563eb" }}>All 36 questions scored and saved.</strong>,
               ],
             ]}
           />
@@ -341,11 +341,11 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
             headers={["View", "Route", "Primary Objective"]}
             rows={[
               [<strong key="v1">Overview</strong>, <code key="r1">/aixlence</code>, "Methodology introduction, strategic pillars, and suite overview."],
-              [<strong key="v2">Organisation Profile</strong>, <code key="r2">/aixlence/organization-profile</code>, "Legal entity metadata, multi-currency settings, and AI financial constraints."],
+              [<strong key="v2">Organisation Profile</strong>, <code key="r2">/aixlence/organization-profile</code>, "Legal entity metadata and AI financial constraints."],
               [<strong key="v3">Assessment</strong>, <code key="r3">/aixlence/assessment</code>, "36 capability diagnostic statements across 6 tabs with evidence audit inputs."],
               [<strong key="v4">Pillar Summary</strong>, <code key="r4">/aixlence/pillar-summary</code>, "6-axis radar chart, normalized maturity scores, target slider, and execution risk index."],
               [<strong key="v5">Roadmap</strong>, <code key="r5">/aixlence/roadmap</code>, "4-horizon transformation sequencing and solution accelerators."],
-              [<strong key="v6">Investment Simulator</strong>, <code key="r6">/aixlence/investment-simulator</code>, "DrPinnacle Value Realization Curve, risk-adjusted ROI, and currency conversion."],
+              [<strong key="v6">Investment Simulator</strong>, <code key="r6">/aixlence/investment-simulator</code>, "DrPinnacle Value Realization Curve and risk-adjusted ROI."],
               [<strong key="v7">Service Mapping</strong>, <code key="r7">/aixlence/service-mapping</code>, "Diagnosis First, Service Second intervention triggers and delivery pod scoping."],
               [<strong key="v8">Executive Dashboard</strong>, <code key="r8">/aixlence/executive-dashboard</code>, "CXO headline metrics, pillar benchmark grid, and Top 3 Next Best Actions."],
             ]}
@@ -357,7 +357,7 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
               {
                 step: "1",
                 title: "Anchor Enterprise Metadata & Budget",
-                desc: "Complete the Organisation Profile with headcount, regulatory exposures, currency, and AI capital allocation.",
+                desc: "Complete the Organisation Profile with headcount, regulatory exposures, and AI capital allocation.",
               },
               {
                 step: "2",
@@ -418,7 +418,7 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
             <strong>Route:</strong> <code>/aixlence/organization-profile</code>
           </Paragraph>
           <Paragraph>
-            The profile anchors your assessment with company metadata, currency settings, and financial parameters. All analytics across the entire platform depend on these foundational inputs.
+            The profile anchors your assessment with company metadata and financial parameters. All analytics across the entire platform depend on these foundational inputs.
           </Paragraph>
 
           <H2>Enterprise Metadata Parameters</H2>
@@ -437,16 +437,6 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
             ]}
           />
 
-          <H2>Multi-Currency Normalization</H2>
-          <Paragraph>
-            All calculations inside the calculation engine run in <strong>USD</strong> to enable consistent cross-region and cross-business-unit benchmarking, with dynamic localized display:
-          </Paragraph>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
-            <li><strong>Base Currency:</strong> Fixed to USD for uniform valuation logic.</li>
-            <li><strong>Display Currency:</strong> INR, EUR, GBP, AED, SGD, CAD, JPY, CHF, or AUD.</li>
-            <li><strong>Exchange Rate (FX per USD):</strong> Live or configured exchange rate (e.g. 83.00 for USD/INR, 0.92 for USD/EUR).</li>
-          </ul>
-
           <H2>AI Financial Parameters</H2>
           <DocsTable
             headers={["Parameter", "Description", "Role in Engine"]}
@@ -458,7 +448,7 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
           />
 
           <Callout type="success" title="Persistence & Sync">
-            Clicking <strong>Save Profile</strong> synchronizes conversions across the investment simulator, executive dashboard, and printable exports immediately.
+            Clicking <strong>Save Profile</strong> synchronizes the profile across the investment simulator, executive dashboard, and printable exports immediately.
           </Callout>
         </>
       );
@@ -760,17 +750,17 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
             headers={["Modality", "Operational Scope", "Typical Deliverables"]}
             rows={[
               [
-                <strong key="mod1" style={{ color: "#3b82f6" }}>1. Advisory</strong>,
+                <strong key="mod1" style={{ color: "#2563eb" }}>1. Advisory</strong>,
                 "Executive alignment, policy formulation, ethical gatekeeping, and organizational design.",
                 "Portfolio priority maps, AI ethics frameworks, threat modeling matrices, decision-rights charters.",
               ],
               [
-                <strong key="mod2" style={{ color: "#10b981" }}>2. Transformation / Build Pod</strong>,
+                <strong key="mod2" style={{ color: "#2563eb" }}>2. Transformation / Build Pod</strong>,
                 "Embedded senior engineering squads deploying production-ready architectures alongside client staff.",
                 "Sovereign LLM gateways, private RAG pipelines, data lineage collectors, prompt firewall proxies.",
               ],
               [
-                <strong key="mod3" style={{ color: "#8b5cf6" }}>3. Validation Lab / Managed Assurance</strong>,
+                <strong key="mod3" style={{ color: "#2563eb" }}>3. Validation Lab / Managed Assurance</strong>,
                 "Independent continuous testing, red teaming, and release-gate verification.",
                 "Automated DRS benchmark runners, prompt-injection penetration tests, Trust Reports for auditors.",
               ],
@@ -903,7 +893,7 @@ function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
               ],
               [
                 <strong key="f8">Assessment Cadence</strong>,
-                <span key="c5" style={{ fontWeight: 500, color: "#10b981" }}>Every 90 days</span>,
+                <span key="c5" style={{ fontWeight: 500, color: "#2563eb" }}>Every 90 days</span>,
                 "Quarterly re-assessment recommended to capture capability progression.",
               ],
             ]}
@@ -930,6 +920,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
   }, [pageId]);
   const activeHeading = useActiveHeading(contentRef, headings.map((h) => h.id), pageId);
   useSidebarActiveInView(pageId);
+  const showToc = useTocOpen() && headings.length > 0;
 
   const pagerLabel = (id?: AIxlenceDocsPageId) =>
     id ? (aixlenceNavSections.flatMap((section) => section.items).find((item) => item.id === id)?.label ?? aixlencePageMeta[id]?.title ?? "") : "";
@@ -961,77 +952,6 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
       <style
         dangerouslySetInnerHTML={{
           __html: `
-            :root {
-              --docs-bg: #ffffff;
-              --docs-panel: #ffffff;
-              --docs-header: rgba(255, 255, 255, 0.94);
-              --docs-card: #ffffff;
-              --docs-code-bg: #f8fafc;
-              --docs-heading: #111827;
-              --docs-text: #1f2937;
-              --docs-muted: #6b7280;
-              --docs-border: #e5e7eb;
-              --docs-border-soft: #f1f5f9;
-              --docs-zebra: #f8fafc;
-              --docs-accent: #2563eb;
-              --docs-accent-subtle: rgba(37, 99, 235, 0.08);
-              --docs-pill-bg: #f1f5f9;
-              --docs-pill-border: #cbd5e1;
-              --docs-pill-border-hover: #94a3b8;
-              --docs-dropdown-bg: #ffffff;
-              --docs-dropdown-border: #e2e8f0;
-              --docs-dropdown-shadow: 0 14px 34px -4px rgba(0, 0, 0, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.06);
-              --accent: #2563eb;
-            }
-
-            @media (prefers-color-scheme: dark) {
-              :root {
-                --docs-bg: #07090e;
-                --docs-panel: #07090e;
-                --docs-header: rgba(7, 9, 14, 0.94);
-                --docs-card: #0e111a;
-                --docs-code-bg: #131722;
-                --docs-heading: #f8fafc;
-                --docs-text: #cbd5e1;
-                --docs-muted: #94a3b8;
-                --docs-border: #1e2433;
-                --docs-border-soft: #141824;
-                --docs-zebra: #0d1018;
-                --docs-accent: #3b82f6;
-                --docs-accent-subtle: rgba(59, 130, 246, 0.14);
-                --docs-pill-bg: #12151f;
-                --docs-pill-border: #232a3b;
-                --docs-pill-border-hover: #3b82f6;
-                --docs-dropdown-bg: #0e111a;
-                --docs-dropdown-border: #232a3b;
-                --docs-dropdown-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.3);
-                --accent: #3b82f6;
-              }
-            }
-
-            html.dark :root {
-              --docs-bg: #07090e;
-              --docs-panel: #07090e;
-              --docs-header: rgba(7, 9, 14, 0.94);
-              --docs-card: #0e111a;
-              --docs-code-bg: #131722;
-              --docs-heading: #f8fafc;
-              --docs-text: #cbd5e1;
-              --docs-muted: #94a3b8;
-              --docs-border: #1e2433;
-              --docs-border-soft: #141824;
-              --docs-zebra: #0d1018;
-              --docs-accent: #3b82f6;
-              --docs-accent-subtle: rgba(59, 130, 246, 0.14);
-              --docs-pill-bg: #12151f;
-              --docs-pill-border: #232a3b;
-              --docs-pill-border-hover: #3b82f6;
-              --docs-dropdown-bg: #0e111a;
-              --docs-dropdown-border: #232a3b;
-              --docs-dropdown-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.3);
-              --accent: #3b82f6;
-            }
-
             html, body {
               background: var(--docs-bg) !important;
               color-scheme: light dark;
@@ -1200,12 +1120,6 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
                 border-color: var(--docs-border-strong);
               }
 
-              .docsMobileNavItem.isActive {
-                border-color: var(--docs-accent, #2563eb);
-                color: var(--docs-accent, #2563eb);
-                background: var(--docs-accent-subtle, rgba(37, 99, 235, 0.12));
-                font-weight: 500;
-              }
 
               .docsPageWrap {
                 width: 100% !important;
@@ -1384,15 +1298,14 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
           </nav>
 
           {/* Page: article + "On this page" */}
-          <div className="docsPageWrap" style={{ maxWidth: "1180px", margin: "0 auto", padding: "40px 48px 96px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 240px", gap: "56px", alignItems: "start" }}>
-            <div style={{ minWidth: 0, width: "100%", maxWidth: "760px", justifySelf: "center" }}>
+          <div className={`docsPageWrap${showToc ? " hasToc" : ""}`} style={{ maxWidth: "1180px", margin: "0 auto", padding: "40px 48px 96px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 240px", gap: "56px", alignItems: "start" }}>
+            <div className="docsMain">
               <article ref={articleRef} className="docsArticle" style={{ minWidth: 0 }}>
-                <div className="docsEyebrow">{meta.group}</div>
                 <div className="docsTitleRow" style={{ marginBottom: meta.subtitle ? "12px" : undefined }}>
-                  <h1 className="docsTitle" style={{ fontSize: "var(--font-size-heading-xxlarge)", lineHeight: 1.15, fontWeight: 600, margin: 0, color: "var(--docs-heading)", letterSpacing: "-0.02em" }}>
+                  <h1 className="docsTitle" style={{ fontSize: "var(--font-size-heading-xxlarge)", lineHeight: 1.15, fontWeight: 500, margin: 0, color: "var(--docs-heading)", letterSpacing: "-0.02em" }}>
                     {meta.title}
                   </h1>
-                  <CopyPageButton articleRef={articleRef} />
+                  <DocsPageActions articleRef={articleRef} hasToc={headings.length > 0} />
                 </div>
 
                 {meta.subtitle && (
@@ -1410,7 +1323,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
               />
             </div>
 
-            <DocsToc items={headings} activeId={activeHeading} />
+            {showToc && <DocsToc items={headings} activeId={activeHeading} />}
           </div>
         </section>
       </div>

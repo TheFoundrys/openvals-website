@@ -79,7 +79,7 @@ export default async function BlogIndex() {
                       style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
                     />
                   ) : (
-                    <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,212,255,0.05)", color: "var(--accent)" }}>
+                    <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(96, 165, 250,0.05)", color: "var(--accent)" }}>
                       OpenVals Research
                     </div>
                   )}
@@ -96,7 +96,7 @@ export default async function BlogIndex() {
                       })}
                     </p>
                     <div style={{ display: "flex", alignItems: "center", gap: "12px", borderTop: "1px solid var(--border)", paddingTop: "20px" }}>
-                      <div style={{ width: "32px", height: "32px", borderRadius: "50%", overflow: "hidden", background: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "500", fontSize: "var(--font-size-body-small)", color: "#fff" }}>
+                      <div style={{ width: "32px", height: "32px", borderRadius: "50%", overflow: "hidden", background: "var(--accent-fill)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "500", fontSize: "var(--font-size-body-small)", color: "#fff" }}>
                         {post.author?.name?.charAt(0) || "O"}
                       </div>
                       <span style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500 }}>{post.author?.name}</span>

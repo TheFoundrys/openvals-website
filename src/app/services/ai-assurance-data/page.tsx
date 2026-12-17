@@ -58,7 +58,7 @@ export default function AIAssuranceDataPage() {
             {/* AI Assurance Section */}
             <div style={{ marginBottom: "120px" }}>
               <motion.div variants={FADE_UP} style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "40px" }}>
-                <div style={{ padding: "12px", background: "rgba(245, 158, 11, 0.1)", borderRadius: "12px", color: "#f59e0b" }}>
+                <div style={{ padding: "12px", background: "rgba(37, 99, 235, 0.1)", borderRadius: "12px", color: "#2563eb" }}>
                   <ShieldCheck size={32} />
                 </div>
                 <h2 style={{ font: "var(--font-display-medium)" }}>AI Assurance & Governance</h2>
@@ -103,7 +103,7 @@ export default function AIAssuranceDataPage() {
             {/* AI Quality & Data Section */}
             <div>
               <motion.div variants={FADE_UP} style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "40px" }}>
-                <div style={{ padding: "12px", background: "rgba(153, 27, 27, 0.1)", borderRadius: "12px", color: "#991b1b" }}>
+                <div style={{ padding: "12px", background: "rgba(37, 99, 235, 0.1)", borderRadius: "12px", color: "#2563eb" }}>
                   <ShieldAlert size={32} />
                 </div>
                 <h2 style={{ font: "var(--font-display-medium)" }}>AI Quality & Data Excellence</h2>

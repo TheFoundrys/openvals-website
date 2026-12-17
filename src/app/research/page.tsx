@@ -124,7 +124,7 @@ export default function ResearchPage() {
               {PUBLICATIONS.map((category, idx) => (
                 <motion.div key={idx} variants={FADE_UP} style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "12px", borderBottom: "1px solid var(--border)", paddingBottom: "16px" }}>
-                    <div style={{ color: "var(--accent)", background: "rgba(0, 212, 255, 0.1)", padding: "10px", borderRadius: "10px" }}>
+                    <div style={{ color: "var(--accent)", background: "rgba(96, 165, 250, 0.1)", padding: "10px", borderRadius: "10px" }}>
                       <FileText size={24} />
                     </div>
                     <h2 style={{ font: "var(--font-heading-medium)", margin: 0 }}>{category.category}</h2>

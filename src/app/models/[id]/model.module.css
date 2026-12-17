@@ -1,0 +1,461 @@
+/* One model's page: name and tags, tabs, then the model card beside the key facts */
+
+.page {
+  --tint: color-mix(in srgb, #2563eb 5%, var(--primary-bg));
+}
+
+:global(html.dark) .page {
+  --tint: color-mix(in srgb, #2563eb 12%, var(--primary-bg));
+}
+
+.page {
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--primary-bg);
+  color: var(--text-main);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 72px var(--container-padding) 80px;
+  box-sizing: border-box;
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Name ── */
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--tint);
+  font: var(--font-heading-xsmall);
+  color: var(--text-muted);
+}
+
+.title {
+  min-width: 0;
+  margin: 0;
+  font: var(--font-heading-large);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.title a {
+  font-weight: 400;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.title a:hover {
+  color: var(--accent-light);
+}
+
+.slash {
+  margin: 0 4px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.copyBtn:hover {
+  background: var(--tint);
+  color: var(--text-main);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  font: var(--font-body);
+  color: var(--text-muted);
+}
+
+/* ── Tabs ── */
+.tabBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs {
+  display: flex;
+  gap: 24px;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: -1px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: var(--font-body);
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab:hover,
+.tab[aria-selected="true"] {
+  color: var(--text-main);
+}
+
+.tab[aria-selected="true"] {
+  border-bottom-color: var(--text-main);
+}
+
+.tabCount {
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text-main) 8%, transparent);
+  font: var(--font-body-small);
+}
+
+.actions {
+  padding-bottom: 8px;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #2563eb;
+  font: var(--font-heading-xsmall);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.primaryBtn:hover {
+  background: #1d4ed8;
+}
+
+/* ── Model card and key facts ── */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+}
+
+.card {
+  min-width: 0;
+  padding: 32px 40px 0 0;
+}
+
+.side {
+  min-width: 0;
+  padding-left: 32px;
+  border-left: 1px solid var(--border);
+}
+
+.sideSection {
+  padding: 28px 0;
+}
+
+.sideSection + .sideSection {
+  border-top: 1px solid var(--border);
+}
+
+.sectionTitle {
+  margin: 0 0 12px;
+  font: var(--font-heading-medium);
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  max-width: 70ch;
+  margin: 0 0 32px;
+  font: var(--font-body-large);
+  color: var(--text-muted);
+}
+
+.lead strong {
+  font-weight: 600;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin: 12px 0 0;
+  font: var(--font-body);
+  color: var(--text-muted);
+}
+
+.note a,
+.facts a,
+.allLink {
+  color: var(--accent-light);
+  text-decoration: none;
+}
+
+.note a:hover,
+.facts a:hover,
+.allLink:hover {
+  text-decoration: underline;
+}
+
+.sideTitle {
+  margin: 0 0 14px;
+  font: var(--font-heading-small);
+}
+
+.score {
+  margin: 0 0 10px;
+  font: var(--font-metric-large);
+  font-variant-numeric: tabular-nums;
+}
+
+.score span {
+  font: var(--font-body);
+  color: var(--text-muted);
+}
+
+.meter {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--border);
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent-light);
+}
+
+.facts {
+  margin: 0;
+}
+
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  font: var(--font-body);
+}
+
+.facts dt {
+  color: var(--text-muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+}
+
+.more {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more li + li {
+  margin-top: 8px;
+}
+
+.more a {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  font: var(--font-body);
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.more a:hover {
+  border-color: var(--accent-light);
+}
+
+.moreName {
+  display: block;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.moreMeta {
+  color: var(--text-muted);
+}
+
+.allLink {
+  display: inline-block;
+  margin-top: 14px;
+  font: var(--font-body);
+}
+
+/* ── Tables ── */
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.table thead th {
+  background: var(--tint);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.table tbody th {
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.table tbody tr {
+  border-top: 1px solid var(--border);
+}
+
+.table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table .value {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.metricNote {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.runs {
+  padding-top: 32px;
+}
+
+.runs .lead {
+  margin-bottom: 20px;
+}
+
+.runsTable {
+  min-width: 920px;
+}
+
+.runsTable td {
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    padding-right: 0;
+  }
+
+  .side {
+    margin-top: 32px;
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .titleRow {
+    align-items: flex-start;
+  }
+
+  .actions,
+  .primaryBtn {
+    width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  /* Tabs sit on the line, so the button goes above them */
+  .tabBar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .table th,
+  .table td {
+    padding: 10px 6px;
+  }
+
+  .table thead th {
+    vertical-align: bottom;
+    white-space: normal;
+  }
+
+  /* No room beside the numbers; "How we measure" explains each metric */
+  .metricNote {
+    display: none;
+  }
+}

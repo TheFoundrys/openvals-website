@@ -5,42 +5,77 @@ import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import styles from "./Footer.module.css";
 
-const ABOUT_NAV_LINKS = [
-  { href: "/about", label: "About Us" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/faqs", label: "FAQs" },
-  { href: "/contact", label: "Contact Us" },
-  { href: "/blog", label: "Resources" },
+const COLUMNS = [
+  {
+    title: "Explore",
+    links: [
+      { href: "/models", label: "Models" },
+      { href: "/datasets", label: "Datasets" },
+      { href: "/papers", label: "Daily Papers" },
+      { href: "/openvals-index", label: "OpenVals Index" },
+    ],
+  },
+  {
+    title: "Products",
+    links: [
+      { href: "/aixlence", label: "AIxLence" },
+      { href: "/openlxm", label: "OpenLxM" },
+      { href: "/redshield", label: "RedShield" },
+      { href: "/docs", label: "Docs" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { href: "/about", label: "About us" },
+      { href: "/blog", label: "Blog" },
+      { href: "/book-a-demo", label: "Book a demo" },
+      { href: "/contact", label: "Contact us" },
+    ],
+  },
 ] as const;
 
 export default function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.footerContainer}>
-        <div className={styles.brandSide}>
-          <Logo size="sm" font="serif" className={styles.footerLogo} />
-          <div className={styles.footerMetaRow}>
-            <span className={styles.copyright}>&copy; 2026 OpenVals. All rights reserved.</span>
+      <div className={styles.container}>
+        <div className={styles.main}>
+          <div className={styles.brand}>
+            <Logo size="sm" font="serif" className={styles.logo} />
+            <p className={styles.tagline}>The Trust Layer for AI</p>
           </div>
-        </div>
 
-        <div className={styles.aboutBlock}>
-          <nav className={styles.aboutNav} aria-label="About Us">
-            {ABOUT_NAV_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className={styles.aboutNavLink}>
-                {link.label}
-              </Link>
+          <nav className={styles.columns} aria-label="Footer">
+            {COLUMNS.map((column) => (
+              <div key={column.title}>
+                <p className={styles.columnTitle} id={`footer-${column.title}`}>
+                  {column.title}
+                </p>
+                <ul className={styles.links} aria-labelledby={`footer-${column.title}`}>
+                  {column.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className={styles.link}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </nav>
-          <nav className={styles.footerLegalRow} aria-label="Legal">
-            <Link href="/privacy" className={styles.metaLink}>
+        </div>
+
+        <div className={styles.bottom}>
+          <p className={styles.copyright}>&copy; 2026 OpenVals. All rights reserved.</p>
+          <div className={styles.legal}>
+            <Link href="/privacy" className={styles.link}>
               Privacy Policy
             </Link>
-            <Link href="/terms" className={styles.metaLink}>
+            <Link href="/terms" className={styles.link}>
               Terms of Use
             </Link>
-            <ThemeToggle className={styles.footerThemeToggle} />
-          </nav>
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </footer>

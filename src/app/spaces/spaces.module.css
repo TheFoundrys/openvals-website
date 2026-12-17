@@ -33,7 +33,7 @@
 }
 
 .headerIcon {
-  color: #2563eb;
+  color: var(--accent-light);
   align-self: center;
 }
 
@@ -61,7 +61,7 @@
   gap: 6px;
   font-size: var(--font-size-body-medium);
   font-weight: 500;
-  color: #2563eb;
+  color: var(--accent-light);
   background: rgba(37, 99, 235, 0.08);
   border: 1px solid rgba(37, 99, 235, 0.25);
   padding: 6px 14px;
@@ -177,13 +177,8 @@
 }
 
 .categoryPillActive {
-  background: #0f172a !important;
-  color: #ffffff !important;
-  border-color: #0f172a !important;
-}
-
-:global(html.dark) .categoryPillActive {
   background: #2563eb !important;
+  color: #ffffff !important;
   border-color: #2563eb !important;
 }
 
@@ -210,7 +205,7 @@
 }
 
 .flameIcon {
-  color: #f97316;
+  color: var(--accent-light);
 }
 
 .sectionTitle {
@@ -245,24 +240,30 @@
 /* CARD COMMON STYLES */
 .featuredCard,
 .spaceCard {
-  border-radius: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
   padding: 18px 20px;
-  color: #ffffff;
+  background: var(--card-bg);
+  color: var(--text-main);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 175px;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.15s ease;
   position: relative;
   overflow: hidden;
 }
 
 .featuredCard:hover,
 .spaceCard:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16);
+  border-color: var(--accent-light);
+}
+
+.featuredCard:focus-visible,
+.spaceCard:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
 }
 
 .cardTopRow {
@@ -285,9 +286,8 @@
   gap: 5px;
   font-size: var(--font-size-body-small);
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.95);
-  background: rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(4px);
+  color: var(--text-muted);
+  background: var(--secondary-bg);
   padding: 2px 8px;
   border-radius: 9999px;
 }
@@ -302,8 +302,8 @@
 .featuredTag {
   font-size: var(--font-size-body-small);
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.95);
-  background: rgba(255, 255, 255, 0.2);
+  color: var(--accent-light);
+  background: color-mix(in srgb, var(--accent-light) 10%, transparent);
   padding: 2px 8px;
   border-radius: 9999px;
 }
@@ -314,7 +314,7 @@
   gap: 4px;
   font-size: var(--font-size-body-small);
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--text-muted);
 }
 
 .cardBody {
@@ -323,13 +323,13 @@
 
 .cardTitle {
   font: var(--font-heading-small);
-  color: #ffffff;
+  color: var(--text-main);
   margin: 0 0 6px 0;
 }
 
 .cardDesc {
-  font-size: var(--font-size-body-small);
-  color: rgba(255, 255, 255, 0.88);
+  font-size: var(--font-size-body-medium);
+  color: var(--text-muted);
   line-height: 1.45;
   margin: 0;
   display: -webkit-box;
@@ -343,7 +343,7 @@
   align-items: center;
   justify-content: space-between;
   font-size: var(--font-size-body-small);
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--text-muted);
   padding-top: 6px;
 }
 
@@ -351,7 +351,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--text-main);
   font-weight: 500;
 }
 
@@ -359,12 +359,13 @@
   width: 12px;
   height: 12px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.4);
-  border: 2px solid rgba(255, 255, 255, 0.8);
+  background: var(--accent-light);
+  border: 3px solid color-mix(in srgb, var(--accent-light) 25%, var(--card-bg));
+  box-sizing: border-box;
 }
 
 .daysAgo {
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--text-muted);
 }
 
 /* ALL VALIDATION APPS SECTION */
@@ -502,7 +503,7 @@
   gap: 6px;
   font-size: var(--font-size-body-medium);
   font-weight: 500;
-  color: #2563eb;
+  color: var(--accent-light);
   text-decoration: none;
   transition: gap 0.15s ease;
 }
@@ -572,7 +573,8 @@
   align-items: flex-start;
   justify-content: space-between;
   padding: 28px 24px 20px;
-  color: #ffffff;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-main);
 }
 
 .modalHeaderBadges {
@@ -585,7 +587,8 @@
 .modalRuntimeBadge {
   font-size: var(--font-size-body-small);
   font-weight: 500;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--secondary-bg);
+  color: var(--text-muted);
   padding: 2px 8px;
   border-radius: 9999px;
 }
@@ -593,27 +596,28 @@
 .modalCategoryBadge {
   font-size: var(--font-size-body-small);
   font-weight: 500;
-  background: rgba(255, 255, 255, 0.25);
+  background: color-mix(in srgb, var(--accent-light) 10%, transparent);
+  color: var(--accent-light);
   padding: 2px 8px;
   border-radius: 9999px;
 }
 
 .modalTitle {
   font: var(--font-heading-medium);
-  color: #ffffff;
+  color: var(--text-main);
   margin: 0 0 4px 0;
 }
 
 .modalSubtitle {
   font-size: var(--font-size-body-small);
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-muted);
   margin: 0;
 }
 
 .modalCloseBtn {
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--secondary-bg);
   border: none;
-  color: #ffffff;
+  color: var(--text-main);
   cursor: pointer;
   padding: 6px;
   border-radius: 8px;
@@ -624,7 +628,7 @@
 }
 
 .modalCloseBtn:hover {
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--border);
 }
 
 .modalBody {

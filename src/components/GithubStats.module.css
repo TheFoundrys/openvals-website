@@ -1,0 +1,17 @@
+.stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Outline icons: the GitHub buttons fill every svg inside them, so unfill the shapes */
+.stat svg * {
+  fill: none;
+}

@@ -242,7 +242,7 @@ export default function FAQSection({ wide = false, asPageTitle = false }: { wide
             style={{
               display: "inline-block",
               padding: "12px 32px",
-              backgroundColor: "var(--accent)",
+              backgroundColor: "var(--accent-fill)",
               color: "#fff",
               borderRadius: "12px",
               fontWeight: 500,

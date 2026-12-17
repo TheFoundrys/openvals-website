@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "../components/ThemeProvider";
 import Analytics from "../components/Analytics";
+import SharedLoginSync from "../components/SharedLoginSync";
 import JsonLdScript from "../components/JsonLd";
 import {
   DEFAULT_OG_IMAGE,
@@ -116,6 +117,7 @@ export default function RootLayout({
         <ThemeProvider>
           {children}
         </ThemeProvider>
+        <SharedLoginSync />
         <Analytics />
       </body>
     </html>

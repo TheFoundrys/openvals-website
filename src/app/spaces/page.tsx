@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { SIGNUP_URL } from "@/lib/account/appAuth";
 import AmbientGrid from "@/components/AmbientGrid";
 import allSpacesJson from "@/data/allSpacesData.json";
 import styles from "./spaces.module.css";
@@ -45,23 +46,6 @@ const CATEGORIES = [
   { name: "Observability", icon: "📈" },
   { name: "Performance", icon: "⚡" },
 ];
-
-const GRADIENTS: Record<string, string> = {
-  blue: "linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #2563eb 100%)",
-  red: "linear-gradient(135deg, #881337 0%, #be123c 50%, #e11d48 100%)",
-  purple: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 50%, #7c3aed 100%)",
-  violet: "linear-gradient(135deg, #5b21b6 0%, #7c3aed 50%, #8b5cf6 100%)",
-  indigo: "linear-gradient(135deg, #312e81 0%, #4338ca 50%, #4f46e5 100%)",
-  rose: "linear-gradient(135deg, #9f1239 0%, #be123c 50%, #e11d48 100%)",
-  amber: "linear-gradient(135deg, #78350f 0%, #b45309 50%, #d97706 100%)",
-  slate: "linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%)",
-  teal: "linear-gradient(135deg, #134e4a 0%, #0f766e 50%, #0d9488 100%)",
-  emerald: "linear-gradient(135deg, #064e3b 0%, #047857 50%, #059669 100%)",
-  sky: "linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0284c7 100%)",
-  green: "linear-gradient(135deg, #14532d 0%, #15803d 50%, #16a34a 100%)",
-  pink: "linear-gradient(135deg, #831843 0%, #be185d 50%, #db2777 100%)",
-  orange: "linear-gradient(135deg, #7c2d12 0%, #c2410c 50%, #ea580c 100%)",
-};
 
 const SORT_OPTIONS = [
   { value: "trending", label: "Sort: Trending" },
@@ -167,7 +151,7 @@ export default function SpacesPage() {
 
             <div className={styles.headerRight}>
               <Link
-                href="https://prod.openvalidations.com/auth/signup"
+                href={SIGNUP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.newSpaceBtn}
@@ -246,12 +230,10 @@ export default function SpacesPage() {
 
               <div className={styles.featuredGrid}>
                 {featuredSpaces.map((space) => {
-                  const bg = GRADIENTS[space.gradient] || GRADIENTS.blue;
                   return (
                     <div
                       key={`feat-${space.slug}`}
                       className={styles.featuredCard}
-                      style={{ background: bg }}
                       onClick={() => setSelectedSpace(space)}
                       role="button"
                       tabIndex={0}
@@ -361,12 +343,10 @@ export default function SpacesPage() {
             ) : (
               <div className={styles.spacesGrid}>
                 {sortedSpaces.map((space) => {
-                  const bg = GRADIENTS[space.gradient] || GRADIENTS.blue;
                   return (
                     <div
                       key={space.slug}
                       className={styles.spaceCard}
-                      style={{ background: bg }}
                       onClick={() => setSelectedSpace(space)}
                       role="button"
                       tabIndex={0}
@@ -411,7 +391,7 @@ export default function SpacesPage() {
                 Full benchmarks, trade-off lenses, and audit trails are available in the workspace.
               </p>
               <Link
-                href="https://prod.openvalidations.com/auth/signup"
+                href={SIGNUP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.promoLink}
@@ -436,7 +416,6 @@ export default function SpacesPage() {
             >
               <div
                 className={styles.modalHeader}
-                style={{ background: GRADIENTS[selectedSpace.gradient] || GRADIENTS.blue }}
               >
                 <div>
                   <div className={styles.modalHeaderBadges}>
@@ -485,7 +464,7 @@ export default function SpacesPage() {
 
               <div className={styles.modalFooter}>
                 <Link
-                  href="https://prod.openvalidations.com/auth/signup"
+                  href={SIGNUP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.modalCtaBtn}

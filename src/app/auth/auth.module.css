@@ -173,3 +173,16 @@
 :global(html.dark) .error {
   color: #f87171;
 }
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent-light);
+  cursor: pointer;
+}
+
+.linkButton:hover {
+  text-decoration: underline;
+}

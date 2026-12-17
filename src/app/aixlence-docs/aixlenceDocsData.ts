@@ -27,7 +27,7 @@ export const aixlenceNavSections: Array<{
   {
     title: "User Guide (Steps 1–8)",
     items: [
-      { id: "organization-profile", label: "Step 1: Org Profile & Currency" },
+      { id: "organization-profile", label: "Step 1: Org Profile" },
       { id: "assessment", label: "Step 2: 36-Question Diagnostic" },
       { id: "pillar-summary", label: "Step 3: Radar & Pillar Summary" },
       { id: "roadmap", label: "Step 4: Transformation Roadmap" },
@@ -74,8 +74,8 @@ export const aixlencePageMeta: Record<
   },
   "organization-profile": {
     group: "User Guide",
-    title: "Step 1: Organisation Profile & Currency Configuration",
-    subtitle: "Anchoring assessments with enterprise metadata, multi-currency normalization, and financial parameters.",
+    title: "Step 1: Organisation Profile",
+    subtitle: "Anchoring assessments with enterprise metadata and financial parameters.",
     prev: "navigation",
     next: "assessment",
   },

@@ -75,9 +75,9 @@ export default function ValidationCore() {
             inset: 0,
             x: translateXOuter,
             y: translateYOuter,
-            border: "1px solid rgba(0, 212, 255, 0.2)",
+            border: "1px solid rgba(96, 165, 250, 0.2)",
             borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(0,212,255,0.05) 0%, rgba(255,255,255,0) 70%)",
+            background: "radial-gradient(circle, rgba(96, 165, 250,0.05) 0%, rgba(255,255,255,0) 70%)",
             transform: "translateZ(-50px)",
           }}
         />
@@ -87,7 +87,7 @@ export default function ValidationCore() {
           style={{
             position: "absolute",
             inset: "10%",
-            border: "2px dashed rgba(0, 212, 255, 0.3)",
+            border: "2px dashed rgba(96, 165, 250, 0.3)",
             borderRadius: "40% 60% 70% 30% / 40% 50% 60% 50%",
             transform: "translateZ(0px)",
           }}
@@ -108,11 +108,11 @@ export default function ValidationCore() {
             inset: "30%",
             x: translateXInner,
             y: translateYInner,
-            background: "linear-gradient(135deg, rgba(0, 212, 255, 0.4) 0%, rgba(0, 120, 255, 0.1) 100%)",
+            background: "linear-gradient(135deg, rgba(96, 165, 250, 0.4) 0%, rgba(0, 120, 255, 0.1) 100%)",
             borderRadius: "50%",
             backdropFilter: "blur(4px)",
-            border: "1px solid rgba(0, 212, 255, 0.5)",
-            boxShadow: "0 0 40px rgba(0, 212, 255, 0.2)",
+            border: "1px solid rgba(96, 165, 250, 0.5)",
+            boxShadow: "0 0 40px rgba(96, 165, 250, 0.2)",
             transform: "translateZ(50px)",
           }}
         />

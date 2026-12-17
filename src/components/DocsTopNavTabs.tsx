@@ -41,7 +41,7 @@ export default function DocsTopNavTabs({
             height: "100%",
             fontFamily: "var(--font-sans)",
             fontSize: "var(--font-size-body-medium)",
-            fontWeight: tab.active ? 600 : 500,
+            fontWeight: 500,
             color: tab.active
               ? "var(--docs-heading, #ffffff)"
               : "var(--docs-muted, #9ca3af)",
@@ -70,7 +70,7 @@ export default function DocsTopNavTabs({
                 left: 0,
                 right: 0,
                 height: "2px",
-                background: "var(--docs-accent, #2563eb)",
+                background: "var(--docs-heading, #181818)",
                 borderRadius: "2px 2px 0 0",
               }}
             />

@@ -129,9 +129,9 @@ export default function TrustLayerGraphic() {
       >
         <defs>
           <linearGradient id="refOrbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.8" />
-            <stop offset="50%" stopColor="#0ea5e9" stopOpacity="0.3" />
-            <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.75" />
+            <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.8" />
+            <stop offset="50%" stopColor="#2563eb" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="#60a5fa" stopOpacity="0.75" />
           </linearGradient>
         </defs>
 
@@ -150,7 +150,7 @@ export default function TrustLayerGraphic() {
           />
 
           {/* Traveling particle on ring */}
-          <circle r="4" fill="#38bdf8" className={styles.sphereOrbitParticle}>
+          <circle r="4" fill="#60a5fa" className={styles.sphereOrbitParticle}>
             <animateMotion
               path="M 505 270 A 235 110 0 1 0 35 270 A 235 110 0 1 0 505 270"
               dur="20s"
@@ -170,10 +170,10 @@ export default function TrustLayerGraphic() {
         </g>
 
         {/* Subtle celestial stars around the sphere */}
-        <circle cx="95" cy="180" r="1.5" fill="#38bdf8" opacity="0.65" />
+        <circle cx="95" cy="180" r="1.5" fill="#60a5fa" opacity="0.65" />
         <circle cx="445" cy="120" r="1.75" fill="#ffffff" opacity="0.75" />
-        <circle cx="485" cy="290" r="1.25" fill="#38bdf8" opacity="0.55" />
-        <circle cx="80" cy="380" r="2" fill="#38bdf8" opacity="0.7" />
+        <circle cx="485" cy="290" r="1.25" fill="#60a5fa" opacity="0.55" />
+        <circle cx="80" cy="380" r="2" fill="#60a5fa" opacity="0.7" />
         <circle cx="430" cy="420" r="1.5" fill="#f43f5e" opacity="0.5" />
         <circle cx="270" cy="45" r="1.5" fill="#ffffff" opacity="0.6" />
       </svg>

@@ -51,7 +51,7 @@ export default function ServicesPage() {
       <main style={{ background: "var(--primary-bg)", minHeight: "100vh" }}>
         <section className={styles.section} style={{ paddingTop: "120px", position: "relative", overflow: "hidden" }}>
           <AmbientGrid />
-          <div style={{ position: "absolute", top: 0, left: "-10%", width: "40%", height: "40%", background: "radial-gradient(circle, rgba(0,212,255,0.05) 0%, transparent 70%)", pointerEvents: "none" }}></div>
+          <div style={{ position: "absolute", top: 0, left: "-10%", width: "40%", height: "40%", background: "radial-gradient(circle, rgba(96, 165, 250,0.05) 0%, transparent 70%)", pointerEvents: "none" }}></div>
           
           <motion.div 
             initial="hidden" 

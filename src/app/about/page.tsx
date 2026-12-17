@@ -76,7 +76,7 @@ export default function About() {
                 "Speed is replacing safety."
               ].map((text, i) => (
                 <motion.div key={i} variants={FADE_UP} style={{ display: "flex", alignItems: "center", gap: "16px", fontSize: "var(--font-size-body-large)", fontWeight: 500 }}>
-                  <div style={{ width: "8px", height: "8px", borderRadius: "50%", background: "var(--accent)" }} />
+                  <div style={{ width: "8px", height: "8px", borderRadius: "50%", background: "var(--accent-fill)" }} />
                   {text}
                 </motion.div>
               ))}
@@ -87,7 +87,7 @@ export default function About() {
               whileInView="show"
               viewport={{ once: true }}
               variants={FADE_UP}
-              style={{ padding: "40px", borderLeft: "2px solid var(--accent)", background: "rgba(0, 212, 255, 0.03)" }}
+              style={{ padding: "40px", borderLeft: "2px solid var(--accent)", background: "rgba(96, 165, 250, 0.03)" }}
             >
               <h2 style={{ font: "var(--font-display-medium)", marginBottom: "24px" }}>
                 OpenVals was built <br />to change that.
@@ -230,7 +230,7 @@ export default function About() {
               Ready to ensure your AI is <br /> as trustworthy as it is smart?
             </motion.h2>
             <motion.div variants={FADE_UP}>
-              <a href="/assessment" className={`${styles.button} ${styles.primary}`} style={{ backgroundColor: "var(--accent)", borderColor: "var(--accent)", color: "#fff" }}>
+              <a href="/assessment" className={`${styles.button} ${styles.primary}`} style={{ backgroundColor: "var(--accent-fill)", borderColor: "var(--accent)", color: "#fff" }}>
                 Start Your Validation
               </a>
             </motion.div>

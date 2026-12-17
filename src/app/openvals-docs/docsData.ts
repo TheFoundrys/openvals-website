@@ -2,7 +2,8 @@ export type DocsPageId =
   | "welcome"
   | "why-openvals"
   | "installation"
-  | "quick-start"
+  // | "playground" (Playground docs are hidden for now: uncomment every "playground" line in this folder to bring them back)
+  | "quickstart"
   | "drs"
   | "model-evaluation"
   | "factuality-engine"
@@ -38,9 +39,11 @@ export const navSections: Array<{ title: string; items: Array<{ id: DocsPageId; 
   {
     title: "1. Start here",
     items: [
-      { id: "welcome", label: "Quickstart" },
+      { id: "welcome", label: "Overview" },
+      { id: "quickstart", label: "Quickstart" },
       { id: "why-openvals", label: "Why OpenVals" },
       { id: "installation", label: "Install" },
+      // { id: "playground", label: "Playground" },
     ],
   },
   {
@@ -101,28 +104,27 @@ export const navSections: Array<{ title: string; items: Array<{ id: DocsPageId; 
 ];
 
 export const docsPageMeta: Record<DocsPageId, { group: string; title: string; onThisPage: string[] }> = {
-  welcome: {
-    group: "1. Start here",
-    title: "Quickstart",
-    onThisPage: [
-      "Set up a Python environment",
-      "1. Environment readiness",
-      "2. Provider discovery",
-      "3. Model discovery",
-      "4. Dataset discovery",
-      "5. Recommend a model",
-      "6. Benchmark and get a trust verdict",
-      "The whole flow, end to end",
-      "Next steps",
-    ],
-  },
+  welcome: { group: "1. Start here", title: "OpenVals Docs", onThisPage: [] },
   "why-openvals": { group: "1. Start here", title: "Why OpenVals", onThisPage: ["Problem", "Why OpenVals?", "Enterprise Use Cases", "What It Solves"] },
-  installation: { group: "1. Start here", title: "Installation", onThisPage: ["Set up a Python environment", "Requirements"] },
-  "quick-start": {
+  installation: { group: "1. Start here", title: "Installation", onThisPage: ["Install OpenVals", "Requirements"] },
+//   playground: {
+//     group: "1. Start here",
+//     title: "Playground",
+//     onThisPage: [
+//       "What is the Playground?",
+//       "Why use it",
+//       "When to use it",
+//       "How to use it",
+//       "Call the API from your code",
+//       "Keys and credits",
+//       "Common problems",
+//     ],
+//   },
+  quickstart: {
     group: "1. Start here",
     title: "Quickstart",
     onThisPage: [
-      "Set up a Python environment",
+      "Install OpenVals",
       "1. Environment readiness",
       "2. Provider discovery",
       "3. Model discovery",
@@ -194,7 +196,7 @@ export const docsPageMeta: Record<DocsPageId, { group: string; title: string; on
       "The six foundation pillars",
       "Capability levels",
       "2. User Guide: Navigating the Suite",
-      "Step 1: Organisation Profile & Currency Configuration",
+      "Step 1: Organisation Profile",
       "Step 2: The 36-Question Diagnostic Assessment",
       "Step 3: Pillar Summary & Radar Diagnostics",
       "Step 4: Transformation Roadmap",
@@ -300,6 +302,35 @@ export const docsPageMeta: Record<DocsPageId, { group: string; title: string; on
     title: "Case Study 005 · Shadow AI Identification",
     onThisPage: ["Evidence status", "Results", "Method", "Enterprise application", "Proposed 4-week pilot", "Run it"],
   },
+};
+
+/** The line under a page's title. Pages without one already open with an introduction */
+export const docsPageLead: Partial<Record<DocsPageId, string>> = {
+  welcome: "Guides and reference for evaluating, comparing and trusting AI models with OpenVals.",
+  "why-openvals": "What ordinary benchmarks miss, and what OpenVals adds before you put a model into production.",
+  installation: "Install the OpenVals command line tool and check that it works.",
+  // playground: "Try the OpenVals APIs in your browser before you write any code.",
+  drs: "One score that shows whether a model can be trusted in production.",
+  "model-evaluation": "The signals OpenVals measures each time it evaluates a model.",
+  "factuality-engine": "Check that a model's answers match the facts and don't contradict themselves.",
+  hpi: "Estimate how likely it is that a response contains made-up or unreliable content.",
+  "dataset-intelligence": "Check the health and quality of a dataset before you use it to judge a model.",
+  benchmarking: "Compare several models on the same dataset, under the same conditions.",
+  metrics: "What each metric means, which direction is better and what a good value looks like.",
+  "parallel-execution": "Run several models and prompts at once to finish benchmarks faster.",
+  "semantic-intelligence": "How OpenVals compares the meaning of an answer, not just its wording.",
+  reporting: "Turn evaluation results into reports for technical and business readers.",
+  roadmap: "What is in the current release and what is planned next.",
+  vision: "Why OpenVals exists, and how validation differs from evaluation.",
+  contributing: "How to contribute to OpenVals, and the license it uses.",
+  "code-of-conduct": "The ground rules for everyone who takes part in the OpenVals community.",
+  "security-policy": "Which versions get security updates, and how to report a vulnerability privately.",
+  "case-studies": "Open research on AI evaluation, with methods and evidence you can check.",
+  "case-study-llm-judge": "Can the order or length of answers sway an AI judge? A synthetic demonstration.",
+  "case-study-php2shell": "Security triage for the PHP2Shell vulnerabilities, shown on synthetic data.",
+  "case-study-prompt-injection": "Does untrusted text change a model's answer? An offline simulation.",
+  "case-study-prompt-perturbations": "Does a model still answer correctly when a question is reworded or reformatted?",
+  "case-study-shadow-ai": "Measuring an explainable Shadow AI detector on 100,000 synthetic events.",
 };
 
 export const docsPageIds = Object.keys(docsPageMeta) as DocsPageId[];

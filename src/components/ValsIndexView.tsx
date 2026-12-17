@@ -191,7 +191,7 @@ export default function ValsIndexView() {
                 onClick={() => setViewMode("latency")}
                 title="View Speed Frontier: Accuracy vs Latency"
               >
-                <Zap size={13} color="#10b981" />
+                <Zap size={13} color="#2563eb" />
                 <span>Accuracy vs Latency</span>
                 <span className={styles.segmentTag}>Speed Frontier</span>
               </button>
@@ -204,11 +204,11 @@ export default function ValsIndexView() {
                 onClick={() => setViewMode("drs")}
                 title="View Trust Frontier: Accuracy vs Decision Reliability Score (DRS)"
               >
-                <ShieldCheck size={13} color="#06b6d4" />
+                <ShieldCheck size={13} color="#2563eb" />
                 <span>Accuracy vs DRS</span>
                 <span
                   className={styles.segmentTag}
-                  style={{ background: "rgba(6, 182, 212, 0.12)", color: "#06b6d4" }}
+                  style={{ background: "rgba(37, 99, 235, 0.12)", color: "#2563eb" }}
                 >
                   Trust Frontier
                 </span>
@@ -236,11 +236,11 @@ export default function ValsIndexView() {
 
           <div className={styles.takeawaysGrid}>
             <article className={styles.takeawayCard}>
-              <div className={styles.takeawayCardTopBar} style={{ background: "#10b981" }} />
+              <div className={styles.takeawayCardTopBar} style={{ background: "#2563eb" }} />
               <div className={styles.takeawayCardTitle}>
                 <div
                   className={styles.takeawayIconWrap}
-                  style={{ background: "rgba(16, 185, 129, 0.12)", color: "#10b981" }}
+                  style={{ background: "rgba(37, 99, 235, 0.12)", color: "#2563eb" }}
                 >
                   <TrendingUp size={18} />
                 </div>
@@ -260,11 +260,11 @@ export default function ValsIndexView() {
             </article>
 
             <article className={styles.takeawayCard}>
-              <div className={styles.takeawayCardTopBar} style={{ background: "#06b6d4" }} />
+              <div className={styles.takeawayCardTopBar} style={{ background: "#2563eb" }} />
               <div className={styles.takeawayCardTitle}>
                 <div
                   className={styles.takeawayIconWrap}
-                  style={{ background: "rgba(6, 182, 212, 0.12)", color: "#06b6d4" }}
+                  style={{ background: "rgba(37, 99, 235, 0.12)", color: "#2563eb" }}
                 >
                   <Zap size={18} />
                 </div>
@@ -287,11 +287,11 @@ export default function ValsIndexView() {
             </article>
 
             <article className={styles.takeawayCard}>
-              <div className={styles.takeawayCardTopBar} style={{ background: "#eab308" }} />
+              <div className={styles.takeawayCardTopBar} style={{ background: "#2563eb" }} />
               <div className={styles.takeawayCardTitle}>
                 <div
                   className={styles.takeawayIconWrap}
-                  style={{ background: "rgba(234, 179, 8, 0.12)", color: "#eab308" }}
+                  style={{ background: "rgba(37, 99, 235, 0.12)", color: "#2563eb" }}
                 >
                   <Cpu size={18} />
                 </div>
@@ -311,11 +311,11 @@ export default function ValsIndexView() {
             </article>
 
             <article className={styles.takeawayCard}>
-              <div className={styles.takeawayCardTopBar} style={{ background: "#f43f5e" }} />
+              <div className={styles.takeawayCardTopBar} style={{ background: "#2563eb" }} />
               <div className={styles.takeawayCardTitle}>
                 <div
                   className={styles.takeawayIconWrap}
-                  style={{ background: "rgba(244, 63, 94, 0.12)", color: "#f43f5e" }}
+                  style={{ background: "rgba(37, 99, 235, 0.12)", color: "#2563eb" }}
                 >
                   <ShieldCheck size={18} />
                 </div>

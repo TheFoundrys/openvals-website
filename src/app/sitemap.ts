@@ -3,6 +3,8 @@ import { absoluteUrl, isProductionIndexingEnabled, publicSitemapEntries } from "
 import { localBlogPosts } from "@/app/blog/localPosts";
 import { docsPageIds } from "@/app/openvals-docs/docsData";
 import { aixlencePageIds } from "@/app/aixlence-docs/aixlenceDocsData";
+import { AGGREGATED_MODELS } from "@/components/modelBenchmarkData";
+import { modelHref } from "@/lib/modelFormat";
 
 export const dynamic = "force-static";
 
@@ -47,6 +49,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.65,
+    });
+  }
+
+  for (const model of AGGREGATED_MODELS) {
+    entries.push({
+      url: absoluteUrl(modelHref(model.id)),
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.5,
     });
   }
 

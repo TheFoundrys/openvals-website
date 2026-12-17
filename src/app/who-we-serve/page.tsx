@@ -141,7 +141,7 @@ export default function WhoWeServePage() {
         {/* Hero Section */}
         <section className={styles.section} style={{ paddingTop: "140px", paddingBottom: "60px", position: "relative", overflow: "hidden" }}>
           <AmbientGrid />
-          <div style={{ position: "absolute", top: 0, left: "20%", width: "50%", height: "50%", background: "radial-gradient(circle, rgba(0,212,255,0.04) 0%, transparent 70%)", pointerEvents: "none" }}></div>
+          <div style={{ position: "absolute", top: 0, left: "20%", width: "50%", height: "50%", background: "radial-gradient(circle, rgba(96, 165, 250,0.04) 0%, transparent 70%)", pointerEvents: "none" }}></div>
           
           <motion.div 
             initial="hidden" 
@@ -156,8 +156,8 @@ export default function WhoWeServePage() {
                   display: "inline-flex", 
                   alignItems: "center", 
                   gap: "8px", 
-                  background: "rgba(0, 212, 255, 0.08)", 
-                  border: "1px solid rgba(0, 212, 255, 0.2)", 
+                  background: "rgba(96, 165, 250, 0.08)", 
+                  border: "1px solid rgba(96, 165, 250, 0.2)", 
                   padding: "6px 14px", 
                   borderRadius: "100px",
                   fontSize: "var(--font-size-body-medium)",
@@ -284,16 +284,16 @@ function DomainCard({ domain }: { domain: DomainItem }) {
         height: "100%",
         transition: "border-color 0.2s ease, transform 0.2s ease"
       }}
-      whileHover={{ borderColor: "rgba(0, 212, 255, 0.4)", y: -4 }}
+      whileHover={{ borderColor: "rgba(96, 165, 250, 0.4)", y: -4 }}
     >
       <div>
         <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
           <div style={{ 
             color: "var(--accent)", 
-            background: "rgba(0, 212, 255, 0.06)", 
+            background: "rgba(96, 165, 250, 0.06)", 
             padding: "8px 10px", 
             borderRadius: "10px",
-            border: "1px solid rgba(0, 212, 255, 0.12)",
+            border: "1px solid rgba(96, 165, 250, 0.12)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center"

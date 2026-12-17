@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/openvals-docs/quick-start",
-        destination: "/openvals-docs",
+        destination: "/openvals-docs/quickstart",
         permanent: true,
       },
       {

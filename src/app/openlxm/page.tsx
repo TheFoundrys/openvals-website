@@ -99,15 +99,15 @@ export default function OpenLxMPage() {
                 </p>
                 <div className={styles.capFeaturesList}>
                   <div className={styles.capFeatureItem}>
-                    <CheckCircle2 size={16} color="#059669" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Air-gapped and offline installation support</span>
                   </div>
                   <div className={styles.capFeatureItem}>
-                    <CheckCircle2 size={16} color="#059669" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Cryptographic boundary isolation</span>
                   </div>
                   <div className={styles.capFeatureItem}>
-                    <CheckCircle2 size={16} color="#059669" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Zero training on your proprietary enterprise data</span>
                   </div>
                 </div>
@@ -125,15 +125,15 @@ export default function OpenLxMPage() {
                 </p>
                 <div className={styles.capFeaturesList}>
                   <div className={styles.capFeatureItem}>
-                    <CheckCircle2 size={16} color="#059669" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>PagedAttention with continuous request batching</span>
                   </div>
                   <div className={styles.capFeatureItem}>
-                    <CheckCircle2 size={16} color="#059669" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Sub-millisecond token generation latencies</span>
                   </div>
                   <div className={styles.capFeatureItem}>
-                    <CheckCircle2 size={16} color="#059669" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Auto-scaling inference swarms on Kubernetes</span>
                   </div>
                 </div>
@@ -151,15 +151,15 @@ export default function OpenLxMPage() {
                 </p>
                 <div className={styles.capFeaturesList}>
                   <div className={styles.capFeatureItem}>
-                    <CheckCircle2 size={16} color="#059669" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>LoRA, QLoRA, and DPO alignment pipelines</span>
                   </div>
                   <div className={styles.capFeatureItem}>
-                    <CheckCircle2 size={16} color="#059669" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>FP8, AWQ, and INT4 weight compression</span>
                   </div>
                   <div className={styles.capFeatureItem}>
-                    <CheckCircle2 size={16} color="#059669" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Deterministic structured output &amp; grammar enforcement</span>
                   </div>
                 </div>
@@ -177,15 +177,15 @@ export default function OpenLxMPage() {
                 </p>
                 <div className={styles.capFeaturesList}>
                   <div className={styles.capFeatureItem}>
-                    <CheckCircle2 size={16} color="#059669" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Role-based access control (RBAC) &amp; mTLS endpoints</span>
                   </div>
                   <div className={styles.capFeatureItem}>
-                    <CheckCircle2 size={16} color="#059669" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Pre-execution prompt firewalls &amp; PII redaction</span>
                   </div>
                   <div className={styles.capFeatureItem}>
-                    <CheckCircle2 size={16} color="#059669" />
+                    <CheckCircle2 size={16} color="var(--accent-light)" />
                     <span>Tamper-evident audit logging and token billing tracking</span>
                   </div>
                 </div>

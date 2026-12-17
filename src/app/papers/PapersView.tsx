@@ -7,15 +7,14 @@ import SubscribeButton from "@/components/SubscribeDialog";
 import PapersBrowser from "./PapersBrowser";
 import { loadListingPeriod, LISTING_PAGE_SIZE, type ListingFilters } from "./papersListing";
 import { OPENVALS_TOPICS, type OpenValsTopic } from "./papersTopics";
+import { isFieldCode } from "./papersFields";
 import {
-  isListingDay,
   keyStartDay,
-  latestListingDay,
+  latestPapersDay,
   periodHref,
   periodKey,
   periodTitle,
   shiftKey,
-  stepListingDay,
   type Period,
 } from "./papersDates";
 import styles from "./papers.module.css";
@@ -24,13 +23,16 @@ export type SearchParams = Record<string, string | string[] | undefined>;
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
-/** ?subject=cs.CR&topic=Safety&q=…&page=2 → validated filters and page */
+/** ?field=physics&subject=cs.CR&topic=Safety&q=…&page=2 → validated filters and page */
 function readParams(sp: SearchParams): { filters: ListingFilters; page: number } {
+  const field = one(sp.field);
   const subject = one(sp.subject);
   const topic = one(sp.topic);
   return {
     filters: {
-      subject: /^cs\.[A-Z]{2}$/.test(subject) ? subject : null,
+      field: isFieldCode(field) ? field : null,
+      // Any arXiv subject code: cs.CR, cond-mat.str-el, hep-th, q-bio.NC
+      subject: /^[a-z-]{2,10}(\.[A-Za-z-]{2,10})?$/.test(subject) ? subject : null,
       topic: OPENVALS_TOPICS.some((t) => t.label === topic) ? (topic as OpenValsTopic) : null,
       q: one(sp.q).trim().slice(0, 250),
     },
@@ -41,6 +43,7 @@ function readParams(sp: SearchParams): { filters: ListingFilters; page: number }
 /** A period URL with the filters (and page) kept in its query string */
 function withQuery(path: string, filters: ListingFilters, page = 1): string {
   const qs = new URLSearchParams();
+  if (filters.field) qs.set("field", filters.field);
   if (filters.subject) qs.set("subject", filters.subject);
   if (filters.topic) qs.set("topic", filters.topic);
   if (filters.q) qs.set("q", filters.q);
@@ -50,10 +53,10 @@ function withQuery(path: string, filters: ListingFilters, page = 1): string {
 }
 
 /**
- * Daily Papers for one day, ISO week or month: arXiv's Computer Science
- * listings, every new and cross-listed paper (see papersListing.ts).
+ * Daily Papers for one day, ISO week or month: every arXiv paper, in every
+ * field, under the day it was submitted (see papersListing.ts).
  * `periodKeyValue` is the period key (see papersDates.ts); null means arXiv's
- * newest listing, as on arxiv.org/list/cs/new. Subject, topic, search and page
+ * newest listing. Field, subject, topic, search and page
  * come from the query string and are applied to the whole period.
  */
 export default async function PapersView({
@@ -66,19 +69,18 @@ export default async function PapersView({
   searchParams?: SearchParams;
 }) {
   const { filters, page } = readParams(searchParams);
-  const latest = latestListingDay();
+  const latest = latestPapersDay();
   const today = periodKey(latest, period);
   const currentKey = periodKeyValue ?? today;
   const result = await loadListingPeriod(period, currentKey, latest, filters, page);
   const { status, papers, total } = result;
 
-  /* Previous / Next step one listing (arXiv has none on weekends or
-     holidays), week or month; Next stops at the newest listing. Filters
-     carry over. */
-  const olderKey = period === "day" ? stepListingDay(currentKey, -1) : shiftKey(currentKey, period, -1);
-  const nextKey = period === "day" ? stepListingDay(currentKey, 1) : shiftKey(currentKey, period, 1);
+  /* Previous / Next step one day, week or month; Next stops at the newest day
+     with papers. Filters carry over. */
+  const olderKey = shiftKey(currentKey, period, -1);
+  const nextKey = shiftKey(currentKey, period, 1);
   const newerKey = nextKey <= today ? nextKey : undefined;
-  const noListing = period === "day" && !isListingDay(currentKey);
+  const notReleased = currentKey > today;
 
   /* Switching tabs keeps you on the same stretch of time */
   const anchorDay = period === "day" ? currentKey : keyStartDay(currentKey, period);
@@ -110,12 +112,16 @@ export default async function PapersView({
     listed: result.listed,
     total,
     searchAction: base,
+    // Picking a field drops a subject from another field
+    fields: result.fields.map((f) => ({ ...f, href: href({ field: filters.field === f.code ? null : f.code, subject: null }) })),
+    allFieldsHref: href({ field: null, subject: null }),
     subjects: result.subjects.map((s) => ({ ...s, href: href({ subject: s.code }) })),
     allSubjectsHref: href({ subject: null }),
     topics: result.topics.map((t) => ({ ...t, href: href({ topic: filters.topic === t.label ? null : t.label }) })),
     allTopicsHref: href({ topic: null }),
     clearSearchHref: href({ q: "" }),
     clearAllHref: base,
+    undated: result.undated,
     missingDays: result.missingDays,
   };
 
@@ -166,7 +172,7 @@ export default async function PapersView({
             newerHref={newerKey ? withQuery(periodHref(newerKey, period), filters) : null}
             tabHrefs={tabHrefs}
             pager={pager}
-            noListing={noListing}
+            notReleased={notReleased}
             filterBar={filterBar}
           />
         </div>

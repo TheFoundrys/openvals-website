@@ -2,9 +2,10 @@
 
 import { useRef, useState } from "react";
 import { ExternalLink, ArrowRight } from "lucide-react";
-import { CopyPageButton, DOCS_LAYOUT_CSS, DocsPager, DocsToc, sectionLabel, useActiveHeading, useSidebarActiveInView } from "@/components/DocsLayout";
+import { DOCS_LAYOUT_CSS, DocsPageActions, DocsPager, DocsToc, sectionLabel, useActiveHeading, useSidebarActiveInView, useTocOpen } from "@/components/DocsLayout";
 import Link from "next/link";
 import CopyableCodeBlock from "./CopyableCodeBlock";
+import DocsHome from "./DocsHome";
 import {
   PlatformApiSpecPage,
   PlatformArchitecturePage,
@@ -15,6 +16,7 @@ import { DocsTabItem } from "@/components/DocsTopNavTabs";
 
 import {
   type DocsPageId,
+  docsPageLead,
   docsPageMeta,
   navSections,
   pagePath,
@@ -212,9 +214,7 @@ function DocsCallout({ title, children }: { title: string; children: React.React
         margin: "18px 0 22px",
         padding: "16px 18px",
         border: "1px solid var(--docs-border)",
-        borderLeft: "4px solid var(--docs-accent)",
-        borderRadius: "0 12px 12px 0",
-        background: "var(--docs-code-bg)",
+        borderRadius: "12px",
       }}
     >
       <div className="docsCalloutTitle" style={{ font: "var(--font-heading-xsmall)", color: "var(--docs-heading)", marginBottom: "8px" }}>
@@ -225,52 +225,128 @@ function DocsCallout({ title, children }: { title: string; children: React.React
   );
 }
 
-/** Python version, virtual environment, install and check: shared by Quickstart and Installation */
-function PythonEnvironmentSteps() {
+/** Install and check: shared by Quickstart and Installation */
+function InstallSteps() {
   return (
     <>
-      <H2>Set up a Python environment</H2>
-      <Paragraph>
-        Install OpenVals inside its own virtual environment. This keeps OpenVals and its dependencies
-        (such as sentence-transformers) separate from your system Python and from other projects.
-      </Paragraph>
-      <Paragraph>Check your Python version first. Use Python 3.10 or newer:</Paragraph>
-      <CodeBlock>{`python3 --version`}</CodeBlock>
-
-      <Paragraph>Create and activate a virtual environment in your project folder.</Paragraph>
-      <Paragraph>
-        <strong>macOS / Linux</strong>
-      </Paragraph>
-      <CodeBlock>{`python3 -m venv .venv
-source .venv/bin/activate`}</CodeBlock>
-      <Paragraph>
-        <strong>Windows (PowerShell)</strong>
-      </Paragraph>
-      <CodeBlock>{`py -m venv .venv
-.venv\\Scripts\\Activate.ps1`}</CodeBlock>
-
-      <Paragraph>With the environment active, upgrade pip and install OpenVals:</Paragraph>
-      <CodeBlock>{`python -m pip install --upgrade pip
-pip install openvals`}</CodeBlock>
+      <H2>Install OpenVals</H2>
+      <CodeBlock>{`pip install openvals`}</CodeBlock>
+      <Paragraph>Or, if you use uv:</Paragraph>
+      <CodeBlock>{`uv pip install openvals`}</CodeBlock>
       <Paragraph>Check that the CLI is installed:</Paragraph>
       <CodeBlock>{`openvals version`}</CodeBlock>
-
-      <DocsCallout title="Using uv instead">
-        <code>uv venv</code> creates the environment; activate it the same way, then run{" "}
-        <code>uv pip install openvals</code>.
-      </DocsCallout>
-      <DocsCallout title="Each new terminal">
-        Activate the environment again (<code>source .venv/bin/activate</code>, or{" "}
-        <code>{".venv\\Scripts\\Activate.ps1"}</code> on Windows) before running <code>openvals</code>. Run{" "}
-        <code>deactivate</code> to leave it.
-      </DocsCallout>
-      <DocsCallout title="Python version">
-        The release on PyPI (v0.5.5) supports Python 3.8 and newer. The next release, v0.6.0, needs
-        Python 3.10 or newer, so start with 3.10+ to avoid recreating the environment later.
-      </DocsCallout>
     </>
   );
 }
+
+// Playground page: hidden for now (see docsData.ts)
+// const PLAYGROUND_URL = "https://playground.openvalidations.com";
+//
+// /** Facts come from the Playground itself: its Getting started, API Keys, Playground and Billing pages */
+// function PlaygroundPage() {
+//   return (
+//     <>
+//       <H2>What is the Playground?</H2>
+//       <Paragraph>
+//         The <TextLink href={PLAYGROUND_URL}>OpenVals Playground</TextLink> is where you try the OpenVals APIs in
+//         your browser. Pick an API, fill in the request, press Send and read the real response. The same site is
+//         where you create API keys, read the API documentation, and follow your usage and credits.
+//       </Paragraph>
+//
+//       <H2>Why use it</H2>
+//       <BulletList
+//         items={[
+//           "Nothing to install: it runs in the browser.",
+//           "See the real response, how long it took and the credits it cost before you write any code.",
+//           "Copy the exact request as code when it works. Your key is replaced with a placeholder.",
+//           "Keep control: each key can call only the APIs you choose for it.",
+//         ]}
+//       />
+//
+//       <H2>When to use it</H2>
+//       <DocsTable
+//         headers={["You want to", "Use"]}
+//         rows={[
+//           ["Try an OpenVals API, or check a request that fails", "Playground"],
+//           ["Connect your own app or service to OpenVals", "Playground first, then the same request from your code"],
+//           [
+//             "Evaluate models from your terminal or a script",
+//             <span key="cli">
+//               The CLI: see <TextLink href={pagePath("installation")}>Install</TextLink>
+//             </span>,
+//           ],
+//           [
+//             "Get model recommendations and reports without using an API",
+//             <TextLink key="advisor" href={pagePath("use-case-advisor")}>
+//               Use Case Advisor
+//             </TextLink>,
+//           ],
+//         ]}
+//       />
+//
+//       <H2>How to use it</H2>
+//       <ol style={{ margin: "0 0 28px", paddingLeft: "22px", display: "grid", gap: "12px", font: "var(--font-body-large)", color: "var(--docs-text)" }}>
+//         <li>
+//           <TextLink href={`${PLAYGROUND_URL}/signup`}>Create an account</TextLink>, or sign in with your email,
+//           Google or GitHub.
+//         </li>
+//         <li>
+//           Open <strong>Credits &amp; billing</strong> and check your balance. Calls use prepaid credits.
+//         </li>
+//         <li>
+//           Open <strong>API Keys</strong> and create a secret key. Choose Development, then select the APIs it can
+//           call. Copy the key straight away: it is shown only once.
+//         </li>
+//         <li>
+//           Open <strong>Playground</strong>, then choose a category and an API.
+//         </li>
+//         <li>Paste your key and fill in the request. Use Example to start from a sample body where there is one.</li>
+//         <li>
+//           Press <strong>Send</strong> (Ctrl or ⌘ + Enter). You see the response, its timing and the credits charged.
+//         </li>
+//         <li>Copy the request as code and use it in your app.</li>
+//       </ol>
+//
+//       <H2>Call the API from your code</H2>
+//       <Paragraph>
+//         Send your key in the <code>Authorization: Bearer</code> header on every request. For example, this lists
+//         the validation suites:
+//       </Paragraph>
+//       <CodeBlock>{`curl "${PLAYGROUND_URL}/api/v1/validation/suites" \\
+//   -H "Authorization: Bearer ov_test_YOUR_KEY"`}</CodeBlock>
+//       <Paragraph>
+//         Responses have the same outer shape: <code>{"{ data, meta, error }"}</code>. Use an API key here, not your
+//         OpenVals login token.
+//       </Paragraph>
+//
+//       <H2>Keys and credits</H2>
+//       <DocsTable
+//         headers={["Key", "Use it for", "Good to know"]}
+//         rows={[
+//           [<code key="test">ov_test_…</code>, "Building and testing", "Lower rate limit. Costs the same credits as a live key."],
+//           [<code key="live">ov_live_…</code>, "Production", "Set an expiry date, and limit it to your IP addresses if you can."],
+//         ]}
+//       />
+//       <Paragraph>
+//         Each successful call uses the credits shown on that API. Follow your spending under Usage and Request logs.
+//       </Paragraph>
+//       <DocsCallout title="Keep keys secret">
+//         Never put a key in browser code or a public repository. If one leaks, revoke or rotate it under API Keys.
+//       </DocsCallout>
+//
+//       <H2>Common problems</H2>
+//       <DocsTable
+//         headers={["What you see", "What to do"]}
+//         rows={[
+//           ["Send is not available", "Add your API key and fill in every required field."],
+//           ["The key is refused", "Check that it has not expired or been revoked, that it can call this API, and that your IP address is allowed."],
+//           ["No APIs to try yet", "An administrator must enable API products first."],
+//           ["You lost the key", "It cannot be shown again. Rotate it, or create a new one."],
+//         ]}
+//       />
+//     </>
+//   );
+// }
 
 function QuickstartPage() {
   const flow = [
@@ -288,14 +364,14 @@ function QuickstartPage() {
   return (
     <>
       <Paragraph>
-        Set up a Python environment, install OpenVals into it, then run the recommended CLI journey:
+        Install OpenVals, then run the recommended CLI journey:
         check readiness, discover providers and models, analyze the use case, recommend a model, and
         finish with a TRI + DRS trust verdict.
       </Paragraph>
 
-      <PythonEnvironmentSteps />
+      <InstallSteps />
       <Paragraph>
-        When the install finishes, run the steps below in order, in the same activated environment.
+        When the install finishes, run the steps below in order.
         Use the same problem description for recommendation and trust-advisor.
       </Paragraph>
 
@@ -562,7 +638,7 @@ function Paragraph({ children }: { children: React.ReactNode }) {
       className="docsParagraph"
       style={{
         fontFamily: "var(--font-sans)",
-        color: "var(--docs-muted)",
+        color: "var(--docs-text)",
         fontSize: "var(--font-size-body-large)",
         fontWeight: 400,
         lineHeight: 1.75,
@@ -590,7 +666,7 @@ function BulletList({ items }: { items: string[] }) {
       className="docsList"
       style={{
         fontFamily: "var(--font-sans)",
-        color: "var(--docs-muted)",
+        color: "var(--docs-text)",
         fontSize: "var(--font-size-body-large)",
         fontWeight: 400,
         lineHeight: 1.75,
@@ -1529,8 +1605,7 @@ function CaseStudiesOverview() {
 cd openvals-case-studies`}</CodeBlock>
       <Paragraph>
         Pick a study and follow that study&apos;s README for prerequisites and commands; they are not shared
-        across studies. Most need only Python 3.10+ and its standard library. Use a virtual environment as in
-        the <TextLink href={pagePath("installation")}>installation guide</TextLink>.
+        across studies. Most need only Python 3.10+ and its standard library.
       </Paragraph>
 
       <H2>Licensing and responsible use</H2>
@@ -1888,7 +1963,8 @@ python api.py`}</CodeBlock>
 function PageBody({ pageId }: { pageId: DocsPageId }) {
   switch (pageId) {
     case "welcome":
-    case "quick-start":
+      return <DocsHome />;
+    case "quickstart":
       return <QuickstartPage />;
     case "why-openvals":
       return (
@@ -1947,16 +2023,18 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
           <PillGrid items={[...whyItems, "Validates numeric and semantic factuality", "Measures hallucination risks", "Assures dataset integrity and health"]} />
         </>
       );
+    // case "playground":
+      // return <PlaygroundPage />;
     case "installation":
       return (
         <>
-          <PythonEnvironmentSteps />
+          <InstallSteps />
           <H2>Requirements</H2>
           <BulletList
             items={[
               "Python 3.10 or newer (the PyPI release v0.5.5 also runs on 3.8 and 3.9; v0.6.0 needs 3.10+).",
-              "pip or uv, inside an activated virtual environment.",
-              "Your evaluation datasets, model adapters, and provider credentials available in that environment.",
+              "pip or uv.",
+              "Your evaluation datasets, model adapters, and provider credentials.",
               "For local models: a running provider such as Ollama. Run openvals doctor to check.",
             ]}
           />
@@ -2515,7 +2593,7 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
             rows={[
               [
                 <strong key="l1" style={{ color: "var(--docs-heading)" }}>L1: Baseline</strong>,
-                "Organization metadata, currency, and financial parameters are stored",
+                "Organization metadata and financial parameters are stored",
                 <code key="v1">Organisation Profile</code>,
                 "None. Start here."
               ],
@@ -2556,9 +2634,9 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
             <strong>Recommended workflow:</strong> Start with Organisation Profile, then complete the Assessment. Once the assessment is saved, Pillar Summary, Roadmap, Investment Simulator, Service Mapping, and Executive Dashboard unlock automatically.
           </Paragraph>
 
-          <H2>Step 1: Organisation Profile & Currency Configuration</H2>
+          <H2>Step 1: Organisation Profile</H2>
           <Paragraph>
-            <strong>Route:</strong> <code>/aixlence/organization-profile</code>. The profile anchors your assessment with company metadata, currency settings, and financial parameters.
+            <strong>Route:</strong> <code>/aixlence/organization-profile</code>. The profile anchors your assessment with company metadata and financial parameters.
           </Paragraph>
           <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "16px 0 8px" }}>Enterprise metadata:</div>
           <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
@@ -2573,14 +2651,6 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
             <li><strong>Assessment Owner & Date</strong> — Accountable lead and date of assessment.</li>
           </ul>
 
-          <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>Multi-currency normalization:</div>
-          <Paragraph>All calculations run in USD, with localized display.</Paragraph>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
-            <li><strong>Base Currency</strong> — Fixed to USD for consistent cross-region comparison.</li>
-            <li><strong>Display Currency</strong> — INR, EUR, GBP, AED, SGD, CAD, JPY, CHF, or AUD.</li>
-            <li><strong>Exchange Rate (FX per USD)</strong> — Current rate, for example 83.00 for USD/INR or 0.92 for USD/EUR.</li>
-          </ul>
-
           <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>AI financial parameters:</div>
           <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
             <li><strong>Planned AI Investment</strong> — Total capital and operating budget for AI over the next 12–24 months.</li>
@@ -2588,7 +2658,7 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
             <li><strong>Annual AI Operating Cost</strong> — Recurring compute, hosting, licensing, and maintenance cost.</li>
           </ul>
           <Paragraph>
-            Click <strong>Save Profile</strong>. USD and local-currency conversions are computed and synchronized across the platform.
+            Click <strong>Save Profile</strong>. The profile is synchronized across the platform.
           </Paragraph>
 
           <H2>Step 2: The 36-Question Diagnostic Assessment</H2>
@@ -2740,7 +2810,6 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
             <li><strong>Risk-Adjusted ROI</strong> — (Risk-Adjusted Net Value ÷ Planned AI Investment) × 100.</li>
             <li><strong>Incremental Value Lift</strong> — Net gain from maturing capabilities from the current score to the target.</li>
             <li><strong>Improvement Value Multiple</strong> — Return generated relative to estimated transformation cost.</li>
-            <li><strong>Currency switcher</strong> — Toggle between USD and your display currency using live FX conversion.</li>
           </ul>
 
           <H2>Step 6: Service Mapping & Interventions</H2>
@@ -3356,6 +3425,10 @@ READY FOR PRODUCTION`}</CodeBlock>
 
 export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
   const meta = docsPageMeta[pageId];
+  const isHome = pageId === "welcome";
+  const hasToc = !isHome && meta.onThisPage.length > 0;
+  const showToc = useTocOpen() && hasToc;
+  const lead = docsPageLead[pageId];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const contentRef = useRef<HTMLElement>(null);
   const articleRef = useRef<HTMLElement>(null);
@@ -3412,77 +3485,6 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
       <style
         dangerouslySetInnerHTML={{
           __html: `
-            :root {
-              --docs-bg: #ffffff;
-              --docs-panel: #ffffff;
-              --docs-header: rgba(255, 255, 255, 0.94);
-              --docs-card: #ffffff;
-              --docs-code-bg: #f8fafc;
-              --docs-heading: #111827;
-              --docs-text: #1f2937;
-              --docs-muted: #6b7280;
-              --docs-border: #e5e7eb;
-              --docs-border-soft: #f1f5f9;
-              --docs-zebra: #f8fafc;
-              --docs-accent: #2563eb;
-              --docs-accent-subtle: rgba(37, 99, 235, 0.08);
-              --docs-pill-bg: #f1f5f9;
-              --docs-pill-border: #cbd5e1;
-              --docs-pill-border-hover: #94a3b8;
-              --docs-dropdown-bg: #ffffff;
-              --docs-dropdown-border: #e2e8f0;
-              --docs-dropdown-shadow: 0 14px 34px -4px rgba(0, 0, 0, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.06);
-              --accent: #2563eb;
-            }
-
-            @media (prefers-color-scheme: dark) {
-              :root {
-                --docs-bg: #07090e;
-                --docs-panel: #07090e;
-                --docs-header: rgba(7, 9, 14, 0.94);
-                --docs-card: #0e111a;
-                --docs-code-bg: #131722;
-                --docs-heading: #f8fafc;
-                --docs-text: #cbd5e1;
-                --docs-muted: #94a3b8;
-                --docs-border: #1e2433;
-                --docs-border-soft: #141824;
-                --docs-zebra: #0d1018;
-                --docs-accent: #3b82f6;
-                --docs-accent-subtle: rgba(59, 130, 246, 0.14);
-                --docs-pill-bg: #12151f;
-                --docs-pill-border: #232a3b;
-                --docs-pill-border-hover: #3b82f6;
-                --docs-dropdown-bg: #0e111a;
-                --docs-dropdown-border: #232a3b;
-                --docs-dropdown-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.3);
-                --accent: #3b82f6;
-              }
-            }
-
-            html.dark :root {
-              --docs-bg: #07090e;
-              --docs-panel: #07090e;
-              --docs-header: rgba(7, 9, 14, 0.94);
-              --docs-card: #0e111a;
-              --docs-code-bg: #131722;
-              --docs-heading: #f8fafc;
-              --docs-text: #cbd5e1;
-              --docs-muted: #94a3b8;
-              --docs-border: #1e2433;
-              --docs-border-soft: #141824;
-              --docs-zebra: #0d1018;
-              --docs-accent: #3b82f6;
-              --docs-accent-subtle: rgba(59, 130, 246, 0.14);
-              --docs-pill-bg: #12151f;
-              --docs-pill-border: #232a3b;
-              --docs-pill-border-hover: #3b82f6;
-              --docs-dropdown-bg: #0e111a;
-              --docs-dropdown-border: #232a3b;
-              --docs-dropdown-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.3);
-              --accent: #3b82f6;
-            }
-
             html,
             body {
               background: var(--docs-bg) !important;
@@ -3693,12 +3695,6 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
                 border-color: var(--docs-border-strong);
               }
 
-              .docsMobileNavItem.isActive {
-                border-color: var(--docs-accent, #2563eb);
-                color: var(--docs-accent, #2563eb);
-                background: var(--docs-accent-subtle, rgba(37, 99, 235, 0.12));
-                font-weight: 500;
-              }
 
               .docsPageWrap {
                 width: 100% !important;
@@ -3712,15 +3708,9 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
                 overflow-wrap: break-word;
               }
 
-              .docsEyebrow {
-                font-size: var(--font-size-body-medium) !important;
-                margin-bottom: 12px !important;
-              }
-
               .docsTitle {
                 font-size: var(--font-size-heading-xlarge) !important;
                 line-height: 1.08 !important;
-                margin-bottom: 28px !important;
               }
 
               .docsH2 {
@@ -3769,7 +3759,6 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
         }}
       />
     <div className="docsShell" style={{ height: "100vh", maxHeight: "100dvh", width: "100%", background: "var(--docs-bg)", color: "var(--docs-text)", fontFamily: "var(--font-sans)", display: "flex", flexDirection: "column", overflow: "hidden", colorScheme: "light dark" }}>
-      {/* Unified 2-tier docs header matching Arize screenshot */}
       <DocsGlobalHeader
         currentSuite="openvals"
         tabs={openvalsTabs}
@@ -3852,16 +3841,16 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
             )}
           </nav>
 
-          <div className="docsPageWrap" style={{ maxWidth: "1180px", margin: "0 auto", padding: "40px 48px 96px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 240px", gap: "56px", alignItems: "start" }}>
-            <div style={{ minWidth: 0, width: "100%", maxWidth: "760px", justifySelf: "center" }}>
+          <div className={`docsPageWrap${showToc ? " hasToc" : ""}`} style={{ maxWidth: "1180px", margin: "0 auto", padding: "40px 48px 96px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 240px", gap: "56px", alignItems: "start" }}>
+            <div className="docsMain">
               <article ref={articleRef} className="docsArticle" style={{ minWidth: 0 }}>
-                <div className="docsEyebrow">{sectionLabel(meta.group)}</div>
                 <div className="docsTitleRow">
-                  <h1 className="docsTitle" style={{ fontFamily: "var(--font-sans)", fontSize: "var(--font-size-heading-xxlarge)", lineHeight: 1.15, letterSpacing: "-0.02em", margin: 0, color: "var(--docs-heading)", fontWeight: 600 }}>
+                  <h1 className="docsTitle" style={{ fontFamily: "var(--font-sans)", fontSize: "var(--font-size-heading-xxlarge)", lineHeight: 1.15, letterSpacing: "-0.02em", margin: 0, color: "var(--docs-heading)", fontWeight: 500 }}>
                     {meta.title}
                   </h1>
-                  <CopyPageButton articleRef={articleRef} />
+                  {!isHome && <DocsPageActions articleRef={articleRef} hasToc={hasToc} />}
                 </div>
+                {lead && <p className="docsLead">{lead}</p>}
                 <PageBody pageId={pageId} />
               </article>
 
@@ -3871,7 +3860,12 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
               />
             </div>
 
-            <DocsToc items={meta.onThisPage.map((item) => ({ id: anchor(item), label: item }))} activeId={activeHeading} />
+            {showToc && (
+              <DocsToc
+                items={meta.onThisPage.map((item) => ({ id: anchor(item), label: item }))}
+                activeId={activeHeading}
+              />
+            )}
           </div>
         </section>
       </div>

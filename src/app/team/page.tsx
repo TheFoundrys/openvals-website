@@ -238,7 +238,7 @@ export default function TeamPage() {
               target="_blank"
               rel="noopener noreferrer"
               className={styles.button}
-              style={{ background: "var(--accent)", color: "#fff" }}
+              style={{ background: "var(--accent-fill)", color: "#fff" }}
             >
               Work With Us
             </Link>

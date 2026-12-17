@@ -10,6 +10,9 @@ import {
   ArrowRight,
   Check,
 } from "lucide-react";
+import { GITHUB_REPO_URL } from "@/lib/githubRepo";
+import AccountMenu, { MobileAccount } from "./AccountMenu";
+import GithubStats, { githubLabel, useGithubStats } from "./GithubStats";
 import Logo from "./Logo";
 import styles from "./ui.module.css";
 
@@ -67,6 +70,7 @@ export default function Header() {
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const pathname = usePathname();
+  const githubStats = useGithubStats();
 
   useEffect(() => {
     setOpenDropdown(null);
@@ -309,7 +313,8 @@ export default function Header() {
               onMouseLeave={() => setOpenDropdown(null)}
             >
               <Link
-                href="/openvals-docs"
+                href="/docs"
+                onClick={() => setOpenDropdown(null)}
                 className={`${styles.navIconLink} ${pathname?.includes("docs") ? styles.navIconLinkActive : ""}`}
               >
                 <span>Docs</span>
@@ -328,14 +333,14 @@ export default function Header() {
                     className={styles.dropdownItem}
                     onClick={() => setOpenDropdown(null)}
                     style={{
-                      background: pathname?.startsWith("/openvals-docs") ? "rgba(59, 130, 246, 0.1)" : undefined,
+                      background: pathname?.startsWith("/openvals-docs") ? "rgba(37, 99, 235, 0.1)" : undefined,
                     }}
                   >
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", width: "100%" }}>
-                      <div style={{ fontWeight: 500, color: pathname?.startsWith("/openvals-docs") ? "#3b82f6" : "var(--text-main)" }}>
+                      <div style={{ fontWeight: 500, color: pathname?.startsWith("/openvals-docs") ? "#2563eb" : "var(--text-main)" }}>
                         OpenVals Docs
                       </div>
-                      {pathname?.startsWith("/openvals-docs") && <Check size={14} style={{ color: "#3b82f6", flexShrink: 0, strokeWidth: 2.4 }} />}
+                      {pathname?.startsWith("/openvals-docs") && <Check size={14} style={{ color: "#2563eb", flexShrink: 0, strokeWidth: 2.4 }} />}
                     </div>
                     <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--text-muted)", marginTop: "2px", whiteSpace: "normal" }}>
                       AI evaluation, DRS & benchmarking
@@ -347,14 +352,14 @@ export default function Header() {
                     className={styles.dropdownItem}
                     onClick={() => setOpenDropdown(null)}
                     style={{
-                      background: pathname?.startsWith("/aixlence-docs") ? "rgba(59, 130, 246, 0.1)" : undefined,
+                      background: pathname?.startsWith("/aixlence-docs") ? "rgba(37, 99, 235, 0.1)" : undefined,
                     }}
                   >
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", width: "100%" }}>
-                      <div style={{ fontWeight: 500, color: pathname?.startsWith("/aixlence-docs") ? "#3b82f6" : "var(--text-main)" }}>
+                      <div style={{ fontWeight: 500, color: pathname?.startsWith("/aixlence-docs") ? "#2563eb" : "var(--text-main)" }}>
                         AIxLence Docs
                       </div>
-                      {pathname?.startsWith("/aixlence-docs") && <Check size={14} style={{ color: "#3b82f6", flexShrink: 0, strokeWidth: 2.4 }} />}
+                      {pathname?.startsWith("/aixlence-docs") && <Check size={14} style={{ color: "#2563eb", flexShrink: 0, strokeWidth: 2.4 }} />}
                     </div>
                     <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--text-muted)", marginTop: "2px", whiteSpace: "normal" }}>
                       Readiness diagnostics & roadmap
@@ -386,38 +391,22 @@ export default function Header() {
           {/* Vertical Divider */}
           <div className={styles.headerVerticalDivider} aria-hidden="true" />
 
-          {/* GitHub Icon (visible on tablet/desktop) */}
+          {/* GitHub with live stars and forks (visible on tablet/desktop) */}
           <Link
-            href="https://github.com/vishwanathakuthota/openvals"
+            href={GITHUB_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.headerGithubBtn}
-            aria-label="OpenVals on GitHub"
-            title="OpenVals on GitHub"
+            aria-label={githubLabel(githubStats)}
+            title={githubLabel(githubStats)}
             onClick={() => setIsMenuOpen(false)}
           >
             <GithubIcon size={18} />
+            <GithubStats stats={githubStats} />
           </Link>
 
-          {/* Log In */}
-          <Link
-            href="https://prod.openvalidations.com/auth/login"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.headerLoginTextBtn}
-          >
-            Log In
-          </Link>
-
-          {/* Sign Up */}
-          <Link
-            href="https://prod.openvalidations.com/auth/signup"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.headerSignUpPillBtn}
-          >
-            Sign Up
-          </Link>
+          {/* Log In and Sign Up, or the person's profile */}
+          <AccountMenu />
 
           {/* Mobile Menu Toggle Button */}
           <button
@@ -462,35 +451,18 @@ export default function Header() {
 
           {/* Mobile CTA Buttons */}
           <div className={styles.mobileCtaWrapper}>
+            <MobileAccount onNavigate={() => setIsMenuOpen(false)} />
             <Link
-              href="https://prod.openvalidations.com/auth/signup"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.mobileCtaButton}
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Sign Up
-            </Link>
-            <Link
-              href="https://prod.openvalidations.com/auth/login"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.mobileLoginBtn}
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Log In
-            </Link>
-            <Link
-              href="https://github.com/vishwanathakuthota/openvals"
+              href={GITHUB_REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.mobileGithubBtn}
-              aria-label="OpenVals on GitHub"
-              title="OpenVals on GitHub"
+              aria-label={githubLabel(githubStats)}
+              title={githubLabel(githubStats)}
               onClick={() => setIsMenuOpen(false)}
             >
               <GithubIcon size={18} />
-              <span>GitHub</span>
+              {githubStats ? <GithubStats stats={githubStats} /> : <span>GitHub</span>}
             </Link>
           </div>
 
@@ -545,21 +517,25 @@ export default function Header() {
             </Link> */}
 
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-              <div style={{ display: "flex", alignItems: "center", fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}>
+              <Link
+                href="/docs"
+                onClick={() => setIsMenuOpen(false)}
+                style={{ display: "flex", alignItems: "center", fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}
+              >
                 <span>Docs</span>
-              </div>
+              </Link>
               <div style={{ paddingLeft: "28px", display: "flex", flexDirection: "column", gap: "10px", marginTop: "4px" }}>
                 <Link
                   href="/openvals-docs"
                   onClick={() => setIsMenuOpen(false)}
-                  style={{ fontSize: "var(--font-size-body-medium)", color: pathname?.startsWith("/openvals-docs") ? "#3b82f6" : "var(--text-muted)" }}
+                  style={{ fontSize: "var(--font-size-body-medium)", color: pathname?.startsWith("/openvals-docs") ? "#2563eb" : "var(--text-muted)" }}
                 >
                   OpenVals Docs
                 </Link>
                 <Link
                   href="/aixlence-docs"
                   onClick={() => setIsMenuOpen(false)}
-                  style={{ fontSize: "var(--font-size-body-medium)", color: pathname?.startsWith("/aixlence-docs") ? "#3b82f6" : "var(--text-muted)" }}
+                  style={{ fontSize: "var(--font-size-body-medium)", color: pathname?.startsWith("/aixlence-docs") ? "#2563eb" : "var(--text-muted)" }}
                 >
                   AIxLence Docs
                 </Link>

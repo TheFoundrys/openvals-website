@@ -31,7 +31,7 @@
   transform: translateX(-50%);
   width: 950px;
   height: 620px;
-  background: radial-gradient(circle, rgba(239, 68, 68, 0.12) 0%, rgba(220, 38, 38, 0.08) 40%, transparent 70%);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, rgba(37, 99, 235, 0.08) 40%, transparent 70%);
   filter: blur(65px);
   pointer-events: none;
   z-index: 0;
@@ -43,7 +43,7 @@
   }
 
   .badgePill {
-    box-shadow: 0 4px 16px rgba(239, 68, 68, 0.15);
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.15);
   }
 }
 
@@ -52,7 +52,7 @@
 }
 
 :global(html.dark) .badgePill {
-  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.15);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.15);
 }
 
 :global(html.light) .heroGlow {
@@ -75,9 +75,9 @@
   gap: 8px;
   padding: 8px 18px;
   border-radius: 9999px;
-  background: rgba(239, 68, 68, 0.08);
-  border: 1px solid rgba(239, 68, 68, 0.25);
-  color: #dc2626;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  color: var(--accent-light);
   font-size: var(--font-size-body-medium);
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -94,7 +94,7 @@
 }
 
 .heroGradientText {
-  background: linear-gradient(135deg, #dc2626 0%, #ef4444 50%, #f87171 100%);
+  background: var(--accent-light);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -140,8 +140,8 @@
 }
 
 .secondaryBtn:hover {
-  border-color: #dc2626;
-  color: #dc2626 !important;
+  border-color: #2563eb;
+  color: var(--accent-light) !important;
   transform: translateY(-2px);
   background: var(--secondary-bg);
 }
@@ -167,7 +167,7 @@
 }
 
 .statCard:hover {
-  border-color: rgba(239, 68, 68, 0.4);
+  border-color: rgba(37, 99, 235, 0.4);
   transform: translateY(-3px);
 }
 
@@ -178,13 +178,13 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #dc2626, transparent);
+  background: linear-gradient(90deg, transparent, #2563eb, transparent);
 }
 
 .statValue {
   font-size: var(--font-size-heading-xxlarge);
   font-weight: 500;
-  color: #dc2626;
+  color: var(--accent-light);
   line-height: 1.2;
   margin-bottom: 6px;
   letter-spacing: -0.02em;
@@ -221,12 +221,12 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  color: #dc2626;
+  color: var(--accent-light);
   margin-bottom: 16px;
-  background: rgba(239, 68, 68, 0.08);
+  background: rgba(37, 99, 235, 0.08);
   padding: 6px 14px;
   border-radius: 100px;
-  border: 1px solid rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(37, 99, 235, 0.2);
 }
 
 .sectionTitle {
@@ -275,7 +275,7 @@
 
 .pillarCard:hover {
   transform: translateY(-5px);
-  border-color: rgba(239, 68, 68, 0.4);
+  border-color: rgba(37, 99, 235, 0.4);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
 }
 
@@ -283,8 +283,8 @@
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: rgba(239, 68, 68, 0.1);
-  color: #dc2626;
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--accent-light);
   display: flex;
   align-items: center;
   justify-content: center;
