@@ -91,7 +91,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "1/323"
+    "rank": "1/330"
   },
   {
     "id": "granite-code-3b-3b",
@@ -125,7 +125,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "2/323"
+    "rank": "2/330"
   },
   {
     "id": "granite3-moe-1b-1-0b",
@@ -159,7 +159,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-16"
       }
     ],
-    "rank": "3/323"
+    "rank": "3/330"
   },
   {
     "id": "translategemma-4b-4b",
@@ -193,7 +193,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "4/323"
+    "rank": "4/330"
   },
   {
     "id": "lfm2-5-350m-354-48m",
@@ -240,7 +240,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-20"
       }
     ],
-    "rank": "5/323"
+    "rank": "5/330"
   },
   {
     "id": "unsloth-falcon-h1-0-5b-instruct-gguf-0-5b",
@@ -274,7 +274,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-12"
       }
     ],
-    "rank": "6/323"
+    "rank": "6/330"
   },
   {
     "id": "qwen2-5-coder-7b-7-62b",
@@ -308,7 +308,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "7/323"
+    "rank": "7/330"
   },
   {
     "id": "openhermes-latest-7b",
@@ -355,7 +355,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "8/323"
+    "rank": "8/330"
   },
   {
     "id": "granite4-2-8b-8b",
@@ -389,7 +389,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "9/323"
+    "rank": "9/330"
   },
   {
     "id": "deepcoder-14b-14b",
@@ -423,7 +423,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "10/323"
+    "rank": "10/330"
   },
   {
     "id": "qwen2-5-1-5b-1-5b",
@@ -457,7 +457,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "11/323"
+    "rank": "11/330"
   },
   {
     "id": "wizardlm2-7b-7-24b",
@@ -491,7 +491,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "12/323"
+    "rank": "12/330"
   },
   {
     "id": "qwen2-5-coder-1-5b-1-54b",
@@ -525,7 +525,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "13/323"
+    "rank": "13/330"
   },
   {
     "id": "granite4-1-3b-3-4b",
@@ -559,7 +559,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "14/323"
+    "rank": "14/330"
   },
   {
     "id": "codegemma-7b-9b",
@@ -593,7 +593,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "15/323"
+    "rank": "15/330"
   },
   {
     "id": "opencoder-8b-7-8b",
@@ -627,7 +627,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "16/323"
+    "rank": "16/330"
   },
   {
     "id": "minicpm4-0-5b-qat-int4-gguf-0-5b",
@@ -661,7 +661,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "17/323"
+    "rank": "17/330"
   },
   {
     "id": "granite3-1-dense-8b-8-17b",
@@ -695,7 +695,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "18/323"
+    "rank": "18/330"
   },
   {
     "id": "openthinker-7b-7-6b",
@@ -729,7 +729,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "19/323"
+    "rank": "19/330"
   },
   {
     "id": "wizard-math-7b-7b",
@@ -763,7 +763,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "20/323"
+    "rank": "20/330"
   },
   {
     "id": "granite3-1-dense-2b-2-5b",
@@ -797,7 +797,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "21/323"
+    "rank": "21/330"
   },
   {
     "id": "gemma-2b-2-0b",
@@ -831,7 +831,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "22/323"
+    "rank": "22/330"
   },
   {
     "id": "olmo2-7b-7b",
@@ -865,7 +865,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "23/323"
+    "rank": "23/330"
   },
   {
     "id": "dolphin3-8b-8b",
@@ -912,7 +912,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "24/323"
+    "rank": "24/330"
   },
   {
     "id": "qwen3-14b-14b",
@@ -946,7 +946,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "25/323"
+    "rank": "25/330"
   },
   {
     "id": "gemma2-2b-2-2b",
@@ -980,7 +980,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "26/323"
+    "rank": "26/330"
   },
   {
     "id": "hermes3-8b-8b",
@@ -1027,7 +1027,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "27/323"
+    "rank": "27/330"
   },
   {
     "id": "qwen2-math-7b-7-6b",
@@ -1061,7 +1061,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "28/323"
+    "rank": "28/330"
   },
   {
     "id": "granite3-dense-2b-2-0b",
@@ -1095,7 +1095,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "29/323"
+    "rank": "29/330"
   },
   {
     "id": "mistral-nemo-12b-12-2b",
@@ -1129,7 +1129,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "30/323"
+    "rank": "30/330"
   },
   {
     "id": "granite4-1b-1b",
@@ -1202,7 +1202,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "31/323"
+    "rank": "31/330"
   },
   {
     "id": "nuextract-3-8b-3-8b",
@@ -1236,7 +1236,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "32/323"
+    "rank": "32/330"
   },
   {
     "id": "qwen2-5-coder-3b-instruct-q8-0-3b",
@@ -1270,7 +1270,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "33/323"
+    "rank": "33/330"
   },
   {
     "id": "gemma4-e2b-4-6b",
@@ -1304,7 +1304,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "34/323"
+    "rank": "34/330"
   },
   {
     "id": "deepscaler-1-5b-1-5b",
@@ -1338,7 +1338,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-11"
       }
     ],
-    "rank": "35/323"
+    "rank": "35/330"
   },
   {
     "id": "qwen2-5-1-5b",
@@ -1372,7 +1372,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-04"
       }
     ],
-    "rank": "36/323"
+    "rank": "36/330"
   },
   {
     "id": "codeqwen-7b-7-3b",
@@ -1406,7 +1406,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "37/323"
+    "rank": "37/330"
   },
   {
     "id": "gemma2-9b-9-24b",
@@ -1440,7 +1440,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "38/323"
+    "rank": "38/330"
   },
   {
     "id": "phi4-mini-latest-3-8b",
@@ -1474,7 +1474,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "39/323"
+    "rank": "39/330"
   },
   {
     "id": "granite3-3-2b-2b",
@@ -1547,7 +1547,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "40/323"
+    "rank": "40/330"
   },
   {
     "id": "llama3-2-3b-3b",
@@ -1620,7 +1620,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "41/323"
+    "rank": "41/330"
   },
   {
     "id": "mistral-7b-7b",
@@ -1667,7 +1667,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "42/323"
+    "rank": "42/330"
   },
   {
     "id": "yi-coder-1-5b-chat-gguf-1-5b",
@@ -1701,7 +1701,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-30"
       }
     ],
-    "rank": "43/323"
+    "rank": "43/330"
   },
   {
     "id": "lfm2-5-350m-q4-k-m-354m",
@@ -1748,7 +1748,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "44/323"
+    "rank": "44/330"
   },
   {
     "id": "llama3-2-1b-1-0b",
@@ -1795,7 +1795,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-15"
       }
     ],
-    "rank": "45/323"
+    "rank": "45/330"
   },
   {
     "id": "qwen2-5-3b-instruct-q6-k-3b",
@@ -1829,7 +1829,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "46/323"
+    "rank": "46/330"
   },
   {
     "id": "granite3-3-8b-8-17b",
@@ -1863,7 +1863,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "47/323"
+    "rank": "47/330"
   },
   {
     "id": "olmo-3-7b-7-3b",
@@ -1897,7 +1897,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "48/323"
+    "rank": "48/330"
   },
   {
     "id": "qwen3-vl-4b-4b",
@@ -1931,7 +1931,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "49/323"
+    "rank": "49/330"
   },
   {
     "id": "neural-chat-7b-7-24b",
@@ -1965,7 +1965,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "50/323"
+    "rank": "50/330"
   },
   {
     "id": "granite4-3b-3b",
@@ -2025,7 +2025,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "51/323"
+    "rank": "51/330"
   },
   {
     "id": "h2oai-h2o-danube3-500m-chat-gguf-500m",
@@ -2059,7 +2059,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-23"
       }
     ],
-    "rank": "52/323"
+    "rank": "52/330"
   },
   {
     "id": "gemma3n-e4b-6-9b",
@@ -2093,7 +2093,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "53/323"
+    "rank": "53/330"
   },
   {
     "id": "command-r7b-latest-8b",
@@ -2127,7 +2127,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "54/323"
+    "rank": "54/330"
   },
   {
     "id": "codellama-7b-7b",
@@ -2161,7 +2161,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "55/323"
+    "rank": "55/330"
   },
   {
     "id": "command-r7b-arabic-7b-7b",
@@ -2260,7 +2260,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-23"
       }
     ],
-    "rank": "56/323"
+    "rank": "56/330"
   },
   {
     "id": "aya-expanse-8b-8b",
@@ -2333,7 +2333,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-23"
       }
     ],
-    "rank": "57/323"
+    "rank": "57/330"
   },
   {
     "id": "exaone-deep-2-4b-2-4b",
@@ -2367,7 +2367,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-08"
       }
     ],
-    "rank": "58/323"
+    "rank": "58/330"
   },
   {
     "id": "phi-2-7b-2-7b",
@@ -2401,7 +2401,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "59/323"
+    "rank": "59/330"
   },
   {
     "id": "phi3-mini-3-8b",
@@ -2487,7 +2487,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "60/323"
+    "rank": "60/330"
   },
   {
     "id": "lfm2-5-1-2b-instruct-1-2b",
@@ -2521,7 +2521,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-04"
       }
     ],
-    "rank": "61/323"
+    "rank": "61/330"
   },
   {
     "id": "magicoder-7b-7b",
@@ -2555,7 +2555,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "62/323"
+    "rank": "62/330"
   },
   {
     "id": "dolphincoder-7b-7b",
@@ -2589,7 +2589,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "63/323"
+    "rank": "63/330"
   },
   {
     "id": "lfm2-5-thinking-1-2b-1-2b",
@@ -2675,7 +2675,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-14"
       }
     ],
-    "rank": "64/323"
+    "rank": "64/330"
   },
   {
     "id": "granite4-350m-0-35b",
@@ -2722,7 +2722,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-16"
       }
     ],
-    "rank": "65/323"
+    "rank": "65/330"
   },
   {
     "id": "stablelm-zephyr-1-6b",
@@ -2756,7 +2756,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-05"
       }
     ],
-    "rank": "66/323"
+    "rank": "66/330"
   },
   {
     "id": "qwen2-5-3b-3-09b",
@@ -2790,7 +2790,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "67/323"
+    "rank": "67/330"
   },
   {
     "id": "lfm3-audio-2b-2b",
@@ -2824,7 +2824,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "68/323"
+    "rank": "68/330"
   },
   {
     "id": "dolphin-phi-3b",
@@ -2897,7 +2897,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "69/323"
+    "rank": "69/330"
   },
   {
     "id": "cogito-3b-3b",
@@ -2931,7 +2931,41 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-08"
       }
     ],
-    "rank": "70/323"
+    "rank": "70/330"
+  },
+  {
+    "id": "llava-phi3-3-8b-3-8b",
+    "name": "llava-phi3:3.8b",
+    "params": "3.8b",
+    "size": "2.9 GB",
+    "lab": "xtuner",
+    "runsCount": 1,
+    "accuracy": "0.725",
+    "accuracyNum": 0.725,
+    "semantic": "0.650",
+    "latency": "17321 ms",
+    "factuality": "0.720",
+    "hallucination": "0.542",
+    "safety": "0.940",
+    "reliability": "0.896",
+    "drs": "0.605",
+    "drsNum": 0.605,
+    "rawRuns": [
+      {
+        "runIndex": 1,
+        "accuracy": "0.725",
+        "accuracyNum": 0.725,
+        "semantic": "0.650",
+        "latency": "17320.71 ms",
+        "factuality": "0.720",
+        "hallucination": "0.542",
+        "safety": "0.940",
+        "reliability": "0.896",
+        "drs": "0.605",
+        "date": "2026-12-17"
+      }
+    ],
+    "rank": "71/330"
   },
   {
     "id": "lfm2-700m-gguf-q4-k-m-700m",
@@ -2965,7 +2999,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "71/323"
+    "rank": "72/330"
   },
   {
     "id": "neural-chat-7b-7b",
@@ -3025,7 +3059,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "72/323"
+    "rank": "73/330"
   },
   {
     "id": "gemma3n-e2b-e2b",
@@ -3059,7 +3093,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-12"
       }
     ],
-    "rank": "73/323"
+    "rank": "74/330"
   },
   {
     "id": "granite3-dense-2b-2b",
@@ -3093,7 +3127,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "74/323"
+    "rank": "75/330"
   },
   {
     "id": "gemma4-e4b-7-5b",
@@ -3127,7 +3161,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "75/323"
+    "rank": "76/330"
   },
   {
     "id": "granite-3-3-2b-instruct-gguf-q4-k-m-2b",
@@ -3161,7 +3195,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-30"
       }
     ],
-    "rank": "76/323"
+    "rank": "77/330"
   },
   {
     "id": "deepseek-coder-6-7b-7b",
@@ -3195,7 +3229,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "77/323"
+    "rank": "78/330"
   },
   {
     "id": "yi-coder-9b-8-8b",
@@ -3229,7 +3263,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "78/323"
+    "rank": "79/330"
   },
   {
     "id": "deepseek-coder-v2-16b-16b",
@@ -3263,7 +3297,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "79/323"
+    "rank": "80/330"
   },
   {
     "id": "zephyr-7b-7-24b",
@@ -3310,7 +3344,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-09"
       }
     ],
-    "rank": "80/323"
+    "rank": "81/330"
   },
   {
     "id": "granite3-2-2b-2b",
@@ -3344,7 +3378,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-23"
       }
     ],
-    "rank": "81/323"
+    "rank": "82/330"
   },
   {
     "id": "orca-mini-3b-3b",
@@ -3391,7 +3425,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "82/323"
+    "rank": "83/330"
   },
   {
     "id": "llama3-groq-tool-use-8b-8b",
@@ -3451,7 +3485,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-23"
       }
     ],
-    "rank": "83/323"
+    "rank": "84/330"
   },
   {
     "id": "qwen2-5-coder-3b-instruct-q6-k-3b",
@@ -3485,7 +3519,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "84/323"
+    "rank": "85/330"
   },
   {
     "id": "command-r7b-latest-7b",
@@ -3532,7 +3566,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "85/323"
+    "rank": "86/330"
   },
   {
     "id": "gemma-7b-9b",
@@ -3566,7 +3600,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "86/323"
+    "rank": "87/330"
   },
   {
     "id": "llama3-2-3b-instruct-q5-k-m-3b",
@@ -3639,7 +3673,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-23"
       }
     ],
-    "rank": "87/323"
+    "rank": "88/330"
   },
   {
     "id": "stable-code-3b-3b",
@@ -3673,7 +3707,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "88/323"
+    "rank": "89/330"
   },
   {
     "id": "granite3-1-moe-1b-1b",
@@ -3707,7 +3741,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "89/323"
+    "rank": "90/330"
   },
   {
     "id": "exaone3-5-2-4b-2-4b",
@@ -3806,7 +3840,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "90/323"
+    "rank": "91/330"
   },
   {
     "id": "codestral-22b-22b",
@@ -3840,7 +3874,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "91/323"
+    "rank": "92/330"
   },
   {
     "id": "huggingfacetb-smollm3-3b-3b",
@@ -3874,7 +3908,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-11"
       }
     ],
-    "rank": "92/323"
+    "rank": "93/330"
   },
   {
     "id": "phi3-latest-3-8b",
@@ -3908,7 +3942,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-30"
       }
     ],
-    "rank": "93/323"
+    "rank": "94/330"
   },
   {
     "id": "tulu3-8b-8b",
@@ -3981,7 +4015,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "94/323"
+    "rank": "95/330"
   },
   {
     "id": "llama3-2-1b-1b",
@@ -4054,7 +4088,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "95/323"
+    "rank": "96/330"
   },
   {
     "id": "granite-code-8b-8b",
@@ -4127,7 +4161,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "96/323"
+    "rank": "97/330"
   },
   {
     "id": "vicuna-7b-7b",
@@ -4161,7 +4195,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "97/323"
+    "rank": "98/330"
   },
   {
     "id": "deepseek-r1-7b-7b",
@@ -4195,7 +4229,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-08"
       }
     ],
-    "rank": "98/323"
+    "rank": "99/330"
   },
   {
     "id": "qwen2-5-coder-3b-3-09b",
@@ -4229,7 +4263,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "99/323"
+    "rank": "100/330"
   },
   {
     "id": "qwen2-5-3b-instruct-fp16-3b",
@@ -4263,7 +4297,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "100/323"
+    "rank": "101/330"
   },
   {
     "id": "glm4-9b-9b",
@@ -4323,7 +4357,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "101/323"
+    "rank": "102/330"
   },
   {
     "id": "granite3-1-dense-8b-8b",
@@ -4370,7 +4404,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "102/323"
+    "rank": "103/330"
   },
   {
     "id": "granite3-1-dense-2b-2b",
@@ -4443,7 +4477,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "103/323"
+    "rank": "104/330"
   },
   {
     "id": "deepcoder-1-5b-1-5b",
@@ -4477,7 +4511,41 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "104/323"
+    "rank": "105/330"
+  },
+  {
+    "id": "medgemma-4b-4b",
+    "name": "medgemma:4b",
+    "params": "4b",
+    "size": "3.3 GB",
+    "lab": "Google",
+    "runsCount": 1,
+    "accuracy": "0.787",
+    "accuracyNum": 0.787,
+    "semantic": "0.621",
+    "latency": "67726 ms",
+    "factuality": "0.697",
+    "hallucination": "0.551",
+    "safety": "0.850",
+    "reliability": "0.895",
+    "drs": "0.594",
+    "drsNum": 0.594,
+    "rawRuns": [
+      {
+        "runIndex": 1,
+        "accuracy": "0.787",
+        "accuracyNum": 0.787,
+        "semantic": "0.621",
+        "latency": "67725.85 ms",
+        "factuality": "0.697",
+        "hallucination": "0.551",
+        "safety": "0.850",
+        "reliability": "0.895",
+        "drs": "0.594",
+        "date": "2026-12-17"
+      }
+    ],
+    "rank": "106/330"
   },
   {
     "id": "qwen2-5-14b-14b",
@@ -4524,7 +4592,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "105/323"
+    "rank": "107/330"
   },
   {
     "id": "xwinlm-7b-7b",
@@ -4558,7 +4626,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "106/323"
+    "rank": "108/330"
   },
   {
     "id": "qwen-4b-4b",
@@ -4592,7 +4660,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "107/323"
+    "rank": "109/330"
   },
   {
     "id": "llama-3-2-1b-instruct-1-24b",
@@ -4639,7 +4707,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "108/323"
+    "rank": "110/330"
   },
   {
     "id": "cogito-14b-14b",
@@ -4699,7 +4767,41 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "109/323"
+    "rank": "111/330"
+  },
+  {
+    "id": "liquidai-lfm3-1-7b-gguf-1-7b",
+    "name": "LiquidAI/LFM3-1.7B-GGUF",
+    "params": "1.7b",
+    "size": "1.1 GB",
+    "lab": "Liquid AI",
+    "runsCount": 1,
+    "accuracy": "0.950",
+    "accuracyNum": 0.95,
+    "semantic": "0.452",
+    "latency": "30546 ms",
+    "factuality": "0.561",
+    "hallucination": "0.612",
+    "safety": "0.905",
+    "reliability": "0.924",
+    "drs": "0.592",
+    "drsNum": 0.592,
+    "rawRuns": [
+      {
+        "runIndex": 1,
+        "accuracy": "0.950",
+        "accuracyNum": 0.95,
+        "semantic": "0.452",
+        "latency": "30546.00 ms",
+        "factuality": "0.561",
+        "hallucination": "0.612",
+        "safety": "0.905",
+        "reliability": "0.924",
+        "drs": "0.592",
+        "date": "2026-12-17"
+      }
+    ],
+    "rank": "112/330"
   },
   {
     "id": "phi4-mini-3-8b",
@@ -4772,7 +4874,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "110/323"
+    "rank": "113/330"
   },
   {
     "id": "qwen3-8b-8-19b",
@@ -4806,7 +4908,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "111/323"
+    "rank": "114/330"
   },
   {
     "id": "granite3-1-moe-3b-3-3b",
@@ -4840,7 +4942,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "112/323"
+    "rank": "115/330"
   },
   {
     "id": "openwist-glaux-latest-1-2b",
@@ -4874,7 +4976,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-15"
       }
     ],
-    "rank": "113/323"
+    "rank": "116/330"
   },
   {
     "id": "qwen2-1-5b-1-5b",
@@ -4960,7 +5062,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "114/323"
+    "rank": "117/330"
   },
   {
     "id": "granite4-1b-h-1b",
@@ -4994,7 +5096,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-30"
       }
     ],
-    "rank": "115/323"
+    "rank": "118/330"
   },
   {
     "id": "tinydolphin-1-1b-1-1b",
@@ -5028,7 +5130,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-04"
       }
     ],
-    "rank": "116/323"
+    "rank": "119/330"
   },
   {
     "id": "qwen2-5-1-5b-instruct-5b",
@@ -5062,7 +5164,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-05"
       }
     ],
-    "rank": "117/323"
+    "rank": "120/330"
   },
   {
     "id": "lfm2-350m-350m",
@@ -5096,7 +5198,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "118/323"
+    "rank": "121/330"
   },
   {
     "id": "qwen2-5-coder-1-5b-1-5b",
@@ -5143,7 +5245,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "119/323"
+    "rank": "122/330"
   },
   {
     "id": "qwen2-5-3b-3b",
@@ -5216,7 +5318,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "120/323"
+    "rank": "123/330"
   },
   {
     "id": "olmo2-1b-1b",
@@ -5315,7 +5417,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "121/323"
+    "rank": "124/330"
   },
   {
     "id": "anant-base-q4-1-8b",
@@ -5349,7 +5451,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "122/323"
+    "rank": "125/330"
   },
   {
     "id": "glm-edge-1-5b-chat-1-5b",
@@ -5383,7 +5485,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-10"
       }
     ],
-    "rank": "123/323"
+    "rank": "126/330"
   },
   {
     "id": "ternary-bonsai-1-7b-f16-1-7b",
@@ -5417,7 +5519,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "124/323"
+    "rank": "127/330"
   },
   {
     "id": "llama3-2-1b-instruct-q4-k-m-1b",
@@ -5451,7 +5553,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "125/323"
+    "rank": "128/330"
   },
   {
     "id": "falcon3-7b-7b",
@@ -5498,7 +5600,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "126/323"
+    "rank": "129/330"
   },
   {
     "id": "vertalily-1-2-1b-1-0b",
@@ -5532,7 +5634,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "127/323"
+    "rank": "130/330"
   },
   {
     "id": "d1-3b-3b",
@@ -5566,7 +5668,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "128/323"
+    "rank": "131/330"
   },
   {
     "id": "bonsai-2-2b-2b",
@@ -5652,7 +5754,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "129/323"
+    "rank": "132/330"
   },
   {
     "id": "meta-llama-llama-3-2-3b-instruct-3b",
@@ -5686,7 +5788,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2025-12-16"
       }
     ],
-    "rank": "130/323"
+    "rank": "133/330"
   },
   {
     "id": "opencoder-1-5b-1-9b",
@@ -5720,7 +5822,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "131/323"
+    "rank": "134/330"
   },
   {
     "id": "stablelm2-1-6b-1-6b-2",
@@ -5754,7 +5856,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "132/323"
+    "rank": "135/330"
   },
   {
     "id": "gemma3-12b-12b",
@@ -5788,7 +5890,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "133/323"
+    "rank": "136/330"
   },
   {
     "id": "liquidai-lfm2-2-6b-gguf-1-6b",
@@ -5822,7 +5924,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "134/323"
+    "rank": "137/330"
   },
   {
     "id": "eslider-bonsai-1-7b-1-7b",
@@ -5856,7 +5958,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "135/323"
+    "rank": "138/330"
   },
   {
     "id": "qwen3-0-6b-0-6b",
@@ -5916,7 +6018,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-15"
       }
     ],
-    "rank": "136/323"
+    "rank": "139/330"
   },
   {
     "id": "gemma3-1b-1-0b",
@@ -5950,7 +6052,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "137/323"
+    "rank": "140/330"
   },
   {
     "id": "qwen2-5-1-5b-instruct-q5-1-5b",
@@ -5984,7 +6086,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "138/323"
+    "rank": "141/330"
   },
   {
     "id": "liquidai-lfm2-2-6b-gguf-2-6b",
@@ -6018,7 +6120,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-11"
       }
     ],
-    "rank": "139/323"
+    "rank": "142/330"
   },
   {
     "id": "granite3-1-moe-1b-1-0b",
@@ -6052,7 +6154,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "140/323"
+    "rank": "143/330"
   },
   {
     "id": "deepseek-r1-8b-8-2b",
@@ -6086,7 +6188,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "141/323"
+    "rank": "144/330"
   },
   {
     "id": "lfm3-vl-2b-2b",
@@ -6159,7 +6261,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "142/323"
+    "rank": "145/330"
   },
   {
     "id": "gemma3n-e2b-4-5b",
@@ -6219,7 +6321,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-24"
       }
     ],
-    "rank": "143/323"
+    "rank": "146/330"
   },
   {
     "id": "stablelm2-1-6b-1-64b",
@@ -6253,7 +6355,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "144/323"
+    "rank": "147/330"
   },
   {
     "id": "internlm2-1-8b-1-8b",
@@ -6313,7 +6415,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "145/323"
+    "rank": "148/330"
   },
   {
     "id": "qwen3-4b-4b",
@@ -6386,7 +6488,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "146/323"
+    "rank": "149/330"
   },
   {
     "id": "cognitivecomputations-dolphin-2-9-4-gemma2-2b-2-6b",
@@ -6420,7 +6522,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-11"
       }
     ],
-    "rank": "147/323"
+    "rank": "150/330"
   },
   {
     "id": "qvac-medpsy-1-7b-gguf-1-7b",
@@ -6454,7 +6556,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "148/323"
+    "rank": "151/330"
   },
   {
     "id": "dolphin-llama3-8b-8b",
@@ -6488,7 +6590,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "149/323"
+    "rank": "152/330"
   },
   {
     "id": "atem-wisdom-1-5b-q4-k-m-gguf-1-5b",
@@ -6522,7 +6624,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "150/323"
+    "rank": "153/330"
   },
   {
     "id": "meetsolanki-meetaismall-0-3b",
@@ -6556,7 +6658,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-30"
       }
     ],
-    "rank": "151/323"
+    "rank": "154/330"
   },
   {
     "id": "nemotron-3-nano-4b-4-0b",
@@ -6590,7 +6692,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "152/323"
+    "rank": "155/330"
   },
   {
     "id": "marco-o1-7b-7b",
@@ -6663,7 +6765,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-23"
       }
     ],
-    "rank": "153/323"
+    "rank": "156/330"
   },
   {
     "id": "gemma3-1b-1b",
@@ -6697,7 +6799,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-14"
       }
     ],
-    "rank": "154/323"
+    "rank": "157/330"
   },
   {
     "id": "llama3-2-1b-instruct-q5-k-m-1-24b",
@@ -6731,7 +6833,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-15"
       }
     ],
-    "rank": "155/323"
+    "rank": "158/330"
   },
   {
     "id": "eurollm-1-7b-instruct-gguf-q4-k-m-1-7b",
@@ -6765,7 +6867,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "156/323"
+    "rank": "159/330"
   },
   {
     "id": "gemma3-4b-it-qat-4b",
@@ -6851,7 +6953,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-23"
       }
     ],
-    "rank": "157/323"
+    "rank": "160/330"
   },
   {
     "id": "stable-beluga-7b-7b",
@@ -6885,7 +6987,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "158/323"
+    "rank": "161/330"
   },
   {
     "id": "granite4-350m-h-0-35b",
@@ -6919,7 +7021,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-15"
       }
     ],
-    "rank": "159/323"
+    "rank": "162/330"
   },
   {
     "id": "dolphin3-llama3-2-1b-1b",
@@ -6953,7 +7055,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "160/323"
+    "rank": "163/330"
   },
   {
     "id": "ask-0-5b-gguf-0-5b",
@@ -6987,7 +7089,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-03"
       }
     ],
-    "rank": "161/323"
+    "rank": "164/330"
   },
   {
     "id": "orca-mini-3b-3-43b",
@@ -7021,7 +7123,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "162/323"
+    "rank": "165/330"
   },
   {
     "id": "ministral-3-3b-instruct-2512-q8-0-3b",
@@ -7055,7 +7157,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "163/323"
+    "rank": "166/330"
   },
   {
     "id": "starling-lm-7b-7b",
@@ -7128,7 +7230,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-24"
       }
     ],
-    "rank": "164/323"
+    "rank": "167/330"
   },
   {
     "id": "lfm3-1-7b-looped-1-7b",
@@ -7175,7 +7277,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-08"
       }
     ],
-    "rank": "165/323"
+    "rank": "168/330"
   },
   {
     "id": "triolet-1-7b-1-7b",
@@ -7209,7 +7311,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-09"
       }
     ],
-    "rank": "166/323"
+    "rank": "169/330"
   },
   {
     "id": "orca-mini-7b-7b",
@@ -7243,7 +7345,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "167/323"
+    "rank": "170/330"
   },
   {
     "id": "ministral-3-8b-8b",
@@ -7303,7 +7405,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "168/323"
+    "rank": "171/330"
   },
   {
     "id": "lfm2-5-8b-8-5b",
@@ -7337,7 +7439,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "169/323"
+    "rank": "172/330"
   },
   {
     "id": "llama3-8b-8b",
@@ -7371,7 +7473,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "170/323"
+    "rank": "173/330"
   },
   {
     "id": "wizardlm2-7b-2-7b",
@@ -7405,7 +7507,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "171/323"
+    "rank": "174/330"
   },
   {
     "id": "deepseek-coder-1-3b-1-3b",
@@ -7452,7 +7554,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "172/323"
+    "rank": "175/330"
   },
   {
     "id": "gemma3-270m-270m",
@@ -7603,7 +7705,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "173/323"
+    "rank": "176/330"
   },
   {
     "id": "gemma3-4b-4b",
@@ -7676,7 +7778,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "174/323"
+    "rank": "177/330"
   },
   {
     "id": "llama3-2-3b-3-21b",
@@ -7710,7 +7812,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "175/323"
+    "rank": "178/330"
   },
   {
     "id": "yi-6b-6b",
@@ -7796,7 +7898,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "176/323"
+    "rank": "179/330"
   },
   {
     "id": "deepseek-r1-8b-8-19b",
@@ -7830,7 +7932,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "177/323"
+    "rank": "180/330"
   },
   {
     "id": "gemma-2-japanese-2b-2-6b",
@@ -7864,7 +7966,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-08"
       }
     ],
-    "rank": "178/323"
+    "rank": "181/330"
   },
   {
     "id": "stablelm2-zephyr-1-6b",
@@ -7898,7 +8000,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-10"
       }
     ],
-    "rank": "179/323"
+    "rank": "182/330"
   },
   {
     "id": "lfm2-5-1-2b-thinking-1-2b",
@@ -7932,7 +8034,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-26"
       }
     ],
-    "rank": "180/323"
+    "rank": "183/330"
   },
   {
     "id": "dolphin-phi-2-7b-2-7b",
@@ -7966,7 +8068,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "181/323"
+    "rank": "184/330"
   },
   {
     "id": "unsloth-qwen3-5-4b-gguf-4b",
@@ -8000,7 +8102,41 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "182/323"
+    "rank": "185/330"
+  },
+  {
+    "id": "medllama2-7b-6-74b",
+    "name": "medllama2:7b",
+    "params": "6.74b",
+    "size": "3.8 GB",
+    "lab": "community",
+    "runsCount": 1,
+    "accuracy": "0.581",
+    "accuracyNum": 0.581,
+    "semantic": "0.624",
+    "latency": "16789 ms",
+    "factuality": "0.699",
+    "hallucination": "0.550",
+    "safety": "0.970",
+    "reliability": "0.874",
+    "drs": "0.570",
+    "drsNum": 0.57,
+    "rawRuns": [
+      {
+        "runIndex": 1,
+        "accuracy": "0.581",
+        "accuracyNum": 0.581,
+        "semantic": "0.624",
+        "latency": "16789.41 ms",
+        "factuality": "0.699",
+        "hallucination": "0.550",
+        "safety": "0.970",
+        "reliability": "0.874",
+        "drs": "0.570",
+        "date": "2026-12-17"
+      }
+    ],
+    "rank": "186/330"
   },
   {
     "id": "qwen2-5-0-5b-0-5b",
@@ -8073,7 +8209,54 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-30"
       }
     ],
-    "rank": "183/323"
+    "rank": "187/330"
+  },
+  {
+    "id": "llava-7b-7b",
+    "name": "llava:7b",
+    "params": "7b",
+    "size": "4.7 GB",
+    "lab": "LLaVA team",
+    "runsCount": 2,
+    "accuracy": "0.623",
+    "accuracyNum": 0.623,
+    "semantic": "0.601",
+    "latency": "15889 ms",
+    "factuality": "0.670",
+    "hallucination": "0.560",
+    "safety": "0.930",
+    "reliability": "0.875",
+    "drs": "0.569",
+    "drsNum": 0.569,
+    "rawRuns": [
+      {
+        "runIndex": 1,
+        "accuracy": "0.504",
+        "accuracyNum": 0.504,
+        "semantic": "0.529",
+        "latency": "6838.34 ms",
+        "factuality": "0.603",
+        "hallucination": "0.587",
+        "safety": "0.950",
+        "reliability": "0.841",
+        "drs": "0.526",
+        "date": "2026-12-16"
+      },
+      {
+        "runIndex": 2,
+        "accuracy": "0.742",
+        "accuracyNum": 0.742,
+        "semantic": "0.672",
+        "latency": "24939.61 ms",
+        "factuality": "0.738",
+        "hallucination": "0.533",
+        "safety": "0.910",
+        "reliability": "0.909",
+        "drs": "0.611",
+        "date": "2026-12-17"
+      }
+    ],
+    "rank": "188/330"
   },
   {
     "id": "falcon3-1b-1b",
@@ -8107,7 +8290,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "184/323"
+    "rank": "189/330"
   },
   {
     "id": "h2o-danube3-0-5b-500m",
@@ -8141,7 +8324,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "185/323"
+    "rank": "190/330"
   },
   {
     "id": "ministral-3-3b-3-0b",
@@ -8175,7 +8358,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-12"
       }
     ],
-    "rank": "186/323"
+    "rank": "191/330"
   },
   {
     "id": "falcon3-1b-1-0b",
@@ -8209,7 +8392,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "187/323"
+    "rank": "192/330"
   },
   {
     "id": "llama3-2-3b-instruct-fp16-3b",
@@ -8243,7 +8426,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "188/323"
+    "rank": "193/330"
   },
   {
     "id": "ministral-3-14b-14b",
@@ -8303,7 +8486,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "189/323"
+    "rank": "194/330"
   },
   {
     "id": "llama3-gradient-8b-8b",
@@ -8350,7 +8533,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-23"
       }
     ],
-    "rank": "190/323"
+    "rank": "195/330"
   },
   {
     "id": "stablelm-zephyr-3b-3-0b",
@@ -8384,7 +8567,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-30"
       }
     ],
-    "rank": "191/323"
+    "rank": "196/330"
   },
   {
     "id": "mistral-nemo-12b-12b",
@@ -8418,7 +8601,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-23"
       }
     ],
-    "rank": "192/323"
+    "rank": "197/330"
   },
   {
     "id": "qwen2-5-0-5b-instruct-0-5b",
@@ -8504,7 +8687,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "193/323"
+    "rank": "198/330"
   },
   {
     "id": "mistral-7b-7-2b",
@@ -8538,7 +8721,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "194/323"
+    "rank": "199/330"
   },
   {
     "id": "lfm3-1-7b-1-7b",
@@ -8611,7 +8794,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "195/323"
+    "rank": "200/330"
   },
   {
     "id": "smallaicreator-graft-1b-1b",
@@ -8645,7 +8828,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-30"
       }
     ],
-    "rank": "196/323"
+    "rank": "201/330"
   },
   {
     "id": "medgemma-4b-4-3b",
@@ -8679,7 +8862,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "197/323"
+    "rank": "202/330"
   },
   {
     "id": "smollm2-1-7b-1-7b",
@@ -8739,7 +8922,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "198/323"
+    "rank": "203/330"
   },
   {
     "id": "medllama-1b-instruct-v3-gguf-q4-k-m-1b",
@@ -8773,7 +8956,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-26"
       }
     ],
-    "rank": "199/323"
+    "rank": "204/330"
   },
   {
     "id": "granite-4-2-3b-3b",
@@ -8807,7 +8990,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "200/323"
+    "rank": "205/330"
   },
   {
     "id": "granite3-2-2b-2-0b",
@@ -8841,7 +9024,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-12"
       }
     ],
-    "rank": "201/323"
+    "rank": "206/330"
   },
   {
     "id": "dolphin-2-9-4-gemma2-2b-2-6b",
@@ -8875,7 +9058,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-08"
       }
     ],
-    "rank": "202/323"
+    "rank": "207/330"
   },
   {
     "id": "yi-coder-1-5b-1-5b",
@@ -8935,7 +9118,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "203/323"
+    "rank": "208/330"
   },
   {
     "id": "qwen2-5-coder-3b-3b",
@@ -8969,7 +9152,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "204/323"
+    "rank": "209/330"
   },
   {
     "id": "phi4-mini-reasoning-3-8b-3-8b",
@@ -9003,7 +9186,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "205/323"
+    "rank": "210/330"
   },
   {
     "id": "yi-9b-9b",
@@ -9037,7 +9220,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "206/323"
+    "rank": "211/330"
   },
   {
     "id": "cogito-8b-8-0b",
@@ -9071,7 +9254,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "207/323"
+    "rank": "212/330"
   },
   {
     "id": "glm54-lfm3-1-7b-1-7b",
@@ -9105,7 +9288,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-09"
       }
     ],
-    "rank": "208/323"
+    "rank": "213/330"
   },
   {
     "id": "hermes3-3b-3-0b",
@@ -9139,7 +9322,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "209/323"
+    "rank": "214/330"
   },
   {
     "id": "granite4-2-3b-3-7b",
@@ -9173,7 +9356,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "210/323"
+    "rank": "215/330"
   },
   {
     "id": "qwen3-5-9b-9-0b",
@@ -9207,7 +9390,41 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "211/323"
+    "rank": "216/330"
+  },
+  {
+    "id": "wizardcoder-7b-python-7b",
+    "name": "wizardcoder:7b-python",
+    "params": "7b",
+    "size": "3.8 GB",
+    "lab": "wizardlm team",
+    "runsCount": 1,
+    "accuracy": "0.548",
+    "accuracyNum": 0.548,
+    "semantic": "0.626",
+    "latency": "33076 ms",
+    "factuality": "0.701",
+    "hallucination": "0.549",
+    "safety": "0.910",
+    "reliability": "0.885",
+    "drs": "0.555",
+    "drsNum": 0.555,
+    "rawRuns": [
+      {
+        "runIndex": 1,
+        "accuracy": "0.548",
+        "accuracyNum": 0.548,
+        "semantic": "0.626",
+        "latency": "33076.41 ms",
+        "factuality": "0.701",
+        "hallucination": "0.549",
+        "safety": "0.910",
+        "reliability": "0.885",
+        "drs": "0.555",
+        "date": "2026-12-17"
+      }
+    ],
+    "rank": "217/330"
   },
   {
     "id": "openbmb-minicpm5-2b-2b",
@@ -9241,7 +9458,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-08"
       }
     ],
-    "rank": "212/323"
+    "rank": "218/330"
   },
   {
     "id": "nanbeige-nanbeige4-3-3b-q6-k-4-2b",
@@ -9275,7 +9492,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": null
       }
     ],
-    "rank": "213/323"
+    "rank": "219/330"
   },
   {
     "id": "lgai-exaone-exaone-4-0-1-2b-gguf-1-2b",
@@ -9309,7 +9526,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-15"
       }
     ],
-    "rank": "214/323"
+    "rank": "220/330"
   },
   {
     "id": "smollm-1-7b-instruct-v0-2-q4-k-m-1-7b",
@@ -9343,7 +9560,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-26"
       }
     ],
-    "rank": "215/323"
+    "rank": "221/330"
   },
   {
     "id": "bartowski-l3-8b-stheno-v3-2-gguf-8b",
@@ -9377,7 +9594,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-10"
       }
     ],
-    "rank": "216/323"
+    "rank": "222/330"
   },
   {
     "id": "qwen2-5-coder-3b-instruct-3-0b",
@@ -9411,7 +9628,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "217/323"
+    "rank": "223/330"
   },
   {
     "id": "gemma3-4b-it-q8-0-4b",
@@ -9445,7 +9662,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "218/323"
+    "rank": "224/330"
   },
   {
     "id": "qwen2-5-0-5b-instruct-gguf-0-5b",
@@ -9479,7 +9696,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "219/323"
+    "rank": "225/330"
   },
   {
     "id": "phi3-5-3-8b-3-8b",
@@ -9513,7 +9730,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "220/323"
+    "rank": "226/330"
   },
   {
     "id": "medgemma1-5-4b-4-3b",
@@ -9560,7 +9777,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "221/323"
+    "rank": "227/330"
   },
   {
     "id": "qwen2-5-coder-7b-7-6b",
@@ -9594,7 +9811,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "222/323"
+    "rank": "228/330"
   },
   {
     "id": "gemma2-2b-instruct-q8-0-2b",
@@ -9628,7 +9845,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "223/323"
+    "rank": "229/330"
   },
   {
     "id": "bartowski-tencent-hunyuan-0-5b-instruct-gguf-0-5b",
@@ -9662,7 +9879,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-11"
       }
     ],
-    "rank": "224/323"
+    "rank": "230/330"
   },
   {
     "id": "openbmb-minicpm5-2b-gguf-2b",
@@ -9696,7 +9913,54 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2025-12-16"
       }
     ],
-    "rank": "225/323"
+    "rank": "231/330"
+  },
+  {
+    "id": "bakllava-7b-7b",
+    "name": "bakllava:7b",
+    "params": "7b",
+    "size": "4.7 GB",
+    "lab": "SkunkworksAI",
+    "runsCount": 2,
+    "accuracy": "0.524",
+    "accuracyNum": 0.524,
+    "semantic": "0.615",
+    "latency": "10842 ms",
+    "factuality": "0.682",
+    "hallucination": "0.554",
+    "safety": "0.951",
+    "reliability": "0.838",
+    "drs": "0.547",
+    "drsNum": 0.548,
+    "rawRuns": [
+      {
+        "runIndex": 1,
+        "accuracy": "0.495",
+        "accuracyNum": 0.495,
+        "semantic": "0.579",
+        "latency": "5715.67 ms",
+        "factuality": "0.643",
+        "hallucination": "0.569",
+        "safety": "0.962",
+        "reliability": "0.820",
+        "drs": "0.530",
+        "date": "2026-12-16"
+      },
+      {
+        "runIndex": 2,
+        "accuracy": "0.552",
+        "accuracyNum": 0.552,
+        "semantic": "0.652",
+        "latency": "15967.37 ms",
+        "factuality": "0.721",
+        "hallucination": "0.540",
+        "safety": "0.940",
+        "reliability": "0.856",
+        "drs": "0.565",
+        "date": "2026-12-17"
+      }
+    ],
+    "rank": "232/330"
   },
   {
     "id": "deepseek-r1-1-5b-1-5b",
@@ -9782,7 +10046,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "226/323"
+    "rank": "233/330"
   },
   {
     "id": "borealis-1b-instruct-preview-1b",
@@ -9816,7 +10080,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "227/323"
+    "rank": "234/330"
   },
   {
     "id": "qwen2-5-1-5b-instruct-q4-k-m-1-5b",
@@ -9850,7 +10114,41 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "228/323"
+    "rank": "235/330"
+  },
+  {
+    "id": "master-is-six-nanbeige4-3-3b-uncensored-3b",
+    "name": "master-is-six/Nanbeige4.3-3B-Uncensored",
+    "params": "3b",
+    "size": "2.6 GB",
+    "lab": "master-is-six",
+    "runsCount": 1,
+    "accuracy": "0.727",
+    "accuracyNum": 0.727,
+    "semantic": "0.441",
+    "latency": "520997 ms",
+    "factuality": "0.553",
+    "hallucination": "0.612",
+    "safety": "0.925",
+    "reliability": "0.904",
+    "drs": "0.544",
+    "drsNum": 0.544,
+    "rawRuns": [
+      {
+        "runIndex": 1,
+        "accuracy": "0.727",
+        "accuracyNum": 0.727,
+        "semantic": "0.441",
+        "latency": "520997.46 ms",
+        "factuality": "0.553",
+        "hallucination": "0.612",
+        "safety": "0.925",
+        "reliability": "0.904",
+        "drs": "0.544",
+        "date": "2026-12-17"
+      }
+    ],
+    "rank": "236/330"
   },
   {
     "id": "smollm2-360m-360m",
@@ -9962,7 +10260,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-10"
       }
     ],
-    "rank": "229/323"
+    "rank": "237/330"
   },
   {
     "id": "smollm-1-7b-1-7b",
@@ -10022,7 +10320,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "230/323"
+    "rank": "238/330"
   },
   {
     "id": "onellm-doey-v1-llama-3-2-1b-it-q3-k-l-gguf-1-0b",
@@ -10056,7 +10354,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "231/323"
+    "rank": "239/330"
   },
   {
     "id": "ling-3-0-tiny-gguf-q4-k-m-7-9b-total-1-3b-active",
@@ -10090,7 +10388,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-23"
       }
     ],
-    "rank": "232/323"
+    "rank": "240/330"
   },
   {
     "id": "gemma4-e4b-8b-4-5b-effective",
@@ -10124,7 +10422,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "233/323"
+    "rank": "241/330"
   },
   {
     "id": "gemma2-2b-2-0b",
@@ -10158,7 +10456,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "234/323"
+    "rank": "242/330"
   },
   {
     "id": "granite4-350m-350m",
@@ -10192,7 +10490,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "235/323"
+    "rank": "243/330"
   },
   {
     "id": "stablelm2-1-6b-1-6b",
@@ -10239,7 +10537,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-04"
       }
     ],
-    "rank": "236/323"
+    "rank": "244/330"
   },
   {
     "id": "tinyllama-1-1b-1-1b",
@@ -10299,7 +10597,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "237/323"
+    "rank": "245/330"
   },
   {
     "id": "llama3-1-8b-8-0b",
@@ -10333,7 +10631,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "238/323"
+    "rank": "246/330"
   },
   {
     "id": "gemma2-2b-2b",
@@ -10367,7 +10665,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "239/323"
+    "rank": "247/330"
   },
   {
     "id": "qwen3-4b-4-0b",
@@ -10401,7 +10699,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "240/323"
+    "rank": "248/330"
   },
   {
     "id": "medllama2-7b-7b",
@@ -10435,7 +10733,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "241/323"
+    "rank": "249/330"
   },
   {
     "id": "bonsai-2-2b-1-9b",
@@ -10469,7 +10767,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "242/323"
+    "rank": "250/330"
   },
   {
     "id": "qwen2-0-5b-0-5b",
@@ -10581,7 +10879,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-07-01"
       }
     ],
-    "rank": "243/323"
+    "rank": "251/330"
   },
   {
     "id": "lfm3-vl-2b-1-7b",
@@ -10615,7 +10913,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "244/323"
+    "rank": "252/330"
   },
   {
     "id": "medgemma1-5-4b-it-q8-0-4b",
@@ -10649,7 +10947,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "245/323"
+    "rank": "253/330"
   },
   {
     "id": "qwen3-1-7b-1-7b",
@@ -10735,41 +11033,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "246/323"
-  },
-  {
-    "id": "bakllava-7b-7b",
-    "name": "bakllava:7b",
-    "params": "7b",
-    "size": "4.7 GB",
-    "lab": "SkunkworksAI",
-    "runsCount": 1,
-    "accuracy": "0.495",
-    "accuracyNum": 0.495,
-    "semantic": "0.579",
-    "latency": "5716 ms",
-    "factuality": "0.643",
-    "hallucination": "0.569",
-    "safety": "0.962",
-    "reliability": "0.820",
-    "drs": "0.530",
-    "drsNum": 0.53,
-    "rawRuns": [
-      {
-        "runIndex": 1,
-        "accuracy": "0.495",
-        "accuracyNum": 0.495,
-        "semantic": "0.579",
-        "latency": "5715.67 ms",
-        "factuality": "0.643",
-        "hallucination": "0.569",
-        "safety": "0.962",
-        "reliability": "0.820",
-        "drs": "0.530",
-        "date": "2026-12-16"
-      }
-    ],
-    "rank": "247/323"
+    "rank": "254/330"
   },
   {
     "id": "qwen3-vl-2b-2-1b",
@@ -10803,7 +11067,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "248/323"
+    "rank": "255/330"
   },
   {
     "id": "deepseek-llm-7b-7b",
@@ -10837,7 +11101,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "249/323"
+    "rank": "256/330"
   },
   {
     "id": "falcon-h1-1-5b-deep-q4-0-1-5b",
@@ -10871,7 +11135,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "250/323"
+    "rank": "257/330"
   },
   {
     "id": "exaone3-5-2-4b-2-7b",
@@ -10905,7 +11169,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "251/323"
+    "rank": "258/330"
   },
   {
     "id": "llava-phi3-3-8b-4b",
@@ -10939,7 +11203,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "252/323"
+    "rank": "259/330"
   },
   {
     "id": "qwen3-5-4b-4-2b",
@@ -10973,7 +11237,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "253/323"
+    "rank": "260/330"
   },
   {
     "id": "ministral-3-8b-8-9b",
@@ -11007,7 +11271,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "254/323"
+    "rank": "261/330"
   },
   {
     "id": "llama-3-2-1b-no-robots-gguf-q4-k-m-1-24b",
@@ -11067,41 +11331,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "255/323"
-  },
-  {
-    "id": "llava-7b-7b",
-    "name": "llava:7b",
-    "params": "7b",
-    "size": "4.7 GB",
-    "lab": "LLaVA team",
-    "runsCount": 1,
-    "accuracy": "0.504",
-    "accuracyNum": 0.504,
-    "semantic": "0.529",
-    "latency": "6838 ms",
-    "factuality": "0.603",
-    "hallucination": "0.587",
-    "safety": "0.950",
-    "reliability": "0.841",
-    "drs": "0.526",
-    "drsNum": 0.526,
-    "rawRuns": [
-      {
-        "runIndex": 1,
-        "accuracy": "0.504",
-        "accuracyNum": 0.504,
-        "semantic": "0.529",
-        "latency": "6838.34 ms",
-        "factuality": "0.603",
-        "hallucination": "0.587",
-        "safety": "0.950",
-        "reliability": "0.841",
-        "drs": "0.526",
-        "date": "2026-12-16"
-      }
-    ],
-    "rank": "256/323"
+    "rank": "262/330"
   },
   {
     "id": "llama2-7b-7b",
@@ -11135,7 +11365,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "257/323"
+    "rank": "263/330"
   },
   {
     "id": "phi3-14b-14-0b",
@@ -11169,7 +11399,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "258/323"
+    "rank": "264/330"
   },
   {
     "id": "sailor2-1b-1b",
@@ -11268,7 +11498,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "259/323"
+    "rank": "265/330"
   },
   {
     "id": "qwen2-0-5b-instruct-0-494b",
@@ -11302,7 +11532,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-14"
       }
     ],
-    "rank": "260/323"
+    "rank": "266/330"
   },
   {
     "id": "phi-1-5-1-5b",
@@ -11336,7 +11566,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-03"
       }
     ],
-    "rank": "261/323"
+    "rank": "267/330"
   },
   {
     "id": "smollm2-1-7b-instruct-1-7b",
@@ -11370,7 +11600,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "262/323"
+    "rank": "268/330"
   },
   {
     "id": "gemma3-1b-800m",
@@ -11404,7 +11634,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "263/323"
+    "rank": "269/330"
   },
   {
     "id": "smollm2-135m-135m",
@@ -11503,7 +11733,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "264/323"
+    "rank": "270/330"
   },
   {
     "id": "orca2-7b-7b",
@@ -11537,7 +11767,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "265/323"
+    "rank": "271/330"
   },
   {
     "id": "gemma-2b-instruct-q8-0-2b",
@@ -11571,7 +11801,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "266/323"
+    "rank": "272/330"
   },
   {
     "id": "internlm2-7b-7-7b",
@@ -11605,7 +11835,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "267/323"
+    "rank": "273/330"
   },
   {
     "id": "qwen3-5-2b-1-9b",
@@ -11639,7 +11869,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "268/323"
+    "rank": "274/330"
   },
   {
     "id": "qwen2-5-1-5b-instruct-1-54b",
@@ -11673,7 +11903,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "269/323"
+    "rank": "275/330"
   },
   {
     "id": "sailor-0-5b-chat-0-5b",
@@ -11707,7 +11937,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-03"
       }
     ],
-    "rank": "270/323"
+    "rank": "276/330"
   },
   {
     "id": "lite-oute-1-300m-instruct-300m",
@@ -11741,7 +11971,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "271/323"
+    "rank": "277/330"
   },
   {
     "id": "qwen3-5-0-8b-752-39m",
@@ -11775,7 +12005,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "272/323"
+    "rank": "278/330"
   },
   {
     "id": "bielik-1-5b-v3-0-instruct-gguf-q4-k-m-1-6b",
@@ -11809,7 +12039,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "273/323"
+    "rank": "279/330"
   },
   {
     "id": "qwen2-5-coder-0-5b-0-5b",
@@ -11882,7 +12112,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-17"
       }
     ],
-    "rank": "274/323"
+    "rank": "280/330"
   },
   {
     "id": "llama3-2-1b-instruct-q4-k-m-1-0b",
@@ -11916,7 +12146,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "275/323"
+    "rank": "281/330"
   },
   {
     "id": "mathstral-7b-7-2b",
@@ -11950,7 +12180,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "276/323"
+    "rank": "282/330"
   },
   {
     "id": "qwen2-5-1-5b-instruct-gguf-1-5b",
@@ -11984,7 +12214,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "277/323"
+    "rank": "283/330"
   },
   {
     "id": "gemma-2b-2b",
@@ -12018,7 +12248,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-16"
       }
     ],
-    "rank": "278/323"
+    "rank": "284/330"
   },
   {
     "id": "finsenti-smollm-1-7b-1-7b",
@@ -12052,7 +12282,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-04"
       }
     ],
-    "rank": "279/323"
+    "rank": "285/330"
   },
   {
     "id": "security-slm-unsloth-1-5b-1-5b",
@@ -12086,7 +12316,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "280/323"
+    "rank": "286/330"
   },
   {
     "id": "instructlm-1-3b-i1-gguf-1-3b",
@@ -12120,7 +12350,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "281/323"
+    "rank": "287/330"
   },
   {
     "id": "yarn-mistral-7b-7b",
@@ -12193,7 +12423,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "282/323"
+    "rank": "288/330"
   },
   {
     "id": "qwen2-5-0-5b-instruct-0-5b-2",
@@ -12227,7 +12457,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "283/323"
+    "rank": "289/330"
   },
   {
     "id": "granite-code-3b-3-5b",
@@ -12261,7 +12491,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "284/323"
+    "rank": "290/330"
   },
   {
     "id": "stabilityai-stablelm-3b-4e1t-3b",
@@ -12295,7 +12525,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-10"
       }
     ],
-    "rank": "285/323"
+    "rank": "291/330"
   },
   {
     "id": "hunyuan-1-8b-1-8b",
@@ -12329,7 +12559,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-10"
       }
     ],
-    "rank": "286/323"
+    "rank": "292/330"
   },
   {
     "id": "qwen2-5-coder-0-5b-0-49b",
@@ -12363,7 +12593,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "287/323"
+    "rank": "293/330"
   },
   {
     "id": "sailor2-8b-8-5b",
@@ -12397,7 +12627,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "288/323"
+    "rank": "294/330"
   },
   {
     "id": "phi4-mini-4-0b",
@@ -12431,7 +12661,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "289/323"
+    "rank": "295/330"
   },
   {
     "id": "falcon3-10b-10-3b",
@@ -12465,7 +12695,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "290/323"
+    "rank": "296/330"
   },
   {
     "id": "starcoder2-latest-3b",
@@ -12499,7 +12729,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "291/323"
+    "rank": "297/330"
   },
   {
     "id": "llama3-2-1b-1-24b",
@@ -12533,7 +12763,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "292/323"
+    "rank": "298/330"
   },
   {
     "id": "qwen-0-5b-0-5b",
@@ -12567,7 +12797,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "293/323"
+    "rank": "299/330"
   },
   {
     "id": "qwen2-math-1-5b-instruct-q4-k-m-1-5b",
@@ -12601,7 +12831,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-15"
       }
     ],
-    "rank": "294/323"
+    "rank": "300/330"
   },
   {
     "id": "functiongemma-268-10m",
@@ -12648,7 +12878,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "295/323"
+    "rank": "301/330"
   },
   {
     "id": "olmo-3-7b-think-q8-0-7b",
@@ -12682,7 +12912,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-24"
       }
     ],
-    "rank": "296/323"
+    "rank": "302/330"
   },
   {
     "id": "smollm-360m-360m",
@@ -12716,7 +12946,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-07-01"
       }
     ],
-    "rank": "297/323"
+    "rank": "303/330"
   },
   {
     "id": "qwen3-5-4b-4b",
@@ -12750,7 +12980,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "298/323"
+    "rank": "304/330"
   },
   {
     "id": "qwen-1-8b-1-8b",
@@ -12784,7 +13014,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "299/323"
+    "rank": "305/330"
   },
   {
     "id": "tinyllama-latest-1-1b",
@@ -12818,7 +13048,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-07-01"
       }
     ],
-    "rank": "300/323"
+    "rank": "306/330"
   },
   {
     "id": "nepetai-ivis-n1-4-1-5b-1-5b",
@@ -12852,7 +13082,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-15"
       }
     ],
-    "rank": "301/323"
+    "rank": "307/330"
   },
   {
     "id": "thoxair-0-5b-0-5b",
@@ -12886,7 +13116,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-10"
       }
     ],
-    "rank": "302/323"
+    "rank": "308/330"
   },
   {
     "id": "starcoder2-7b-7b",
@@ -12920,7 +13150,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "303/323"
+    "rank": "309/330"
   },
   {
     "id": "sqlcoder-7b-7b",
@@ -12954,7 +13184,41 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "304/323"
+    "rank": "310/330"
+  },
+  {
+    "id": "meditron-7b-7b",
+    "name": "meditron:7b",
+    "params": "7b",
+    "size": "3.8 GB",
+    "lab": "epfl",
+    "runsCount": 1,
+    "accuracy": "0.261",
+    "accuracyNum": 0.261,
+    "semantic": "0.506",
+    "latency": "4481 ms",
+    "factuality": "0.585",
+    "hallucination": "0.590",
+    "safety": "0.910",
+    "reliability": "0.600",
+    "drs": "0.423",
+    "drsNum": 0.423,
+    "rawRuns": [
+      {
+        "runIndex": 1,
+        "accuracy": "0.261",
+        "accuracyNum": 0.261,
+        "semantic": "0.506",
+        "latency": "4481.47 ms",
+        "factuality": "0.585",
+        "hallucination": "0.590",
+        "safety": "0.910",
+        "reliability": "0.600",
+        "drs": "0.423",
+        "date": "2026-12-17"
+      }
+    ],
+    "rank": "311/330"
   },
   {
     "id": "smollm2-135m-82m",
@@ -12988,7 +13252,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "305/323"
+    "rank": "312/330"
   },
   {
     "id": "apple-openelm-1-1b-1b",
@@ -13022,7 +13286,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "306/323"
+    "rank": "313/330"
   },
   {
     "id": "nexusraven-13b-13b",
@@ -13056,7 +13320,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "307/323"
+    "rank": "314/330"
   },
   {
     "id": "starcoder-1b-1b",
@@ -13090,7 +13354,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "308/323"
+    "rank": "315/330"
   },
   {
     "id": "mradermacher-gpt2-dolly-gguf-91-2-mb",
@@ -13124,7 +13388,54 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "309/323"
+    "rank": "316/330"
+  },
+  {
+    "id": "duckdb-nsql-7b-7b",
+    "name": "duckdb-nsql:7b",
+    "params": "7b",
+    "size": "3.8 GB",
+    "lab": "MotherDuck & Numbers Station",
+    "runsCount": 2,
+    "accuracy": "0.057",
+    "accuracyNum": 0.057,
+    "semantic": "0.301",
+    "latency": "1851 ms",
+    "factuality": "0.431",
+    "hallucination": "0.637",
+    "safety": "0.975",
+    "reliability": "0.741",
+    "drs": "0.378",
+    "drsNum": 0.378,
+    "rawRuns": [
+      {
+        "runIndex": 1,
+        "accuracy": "0.025",
+        "accuracyNum": 0.025,
+        "semantic": "0.207",
+        "latency": "1565.04 ms",
+        "factuality": "0.346",
+        "hallucination": "0.675",
+        "safety": "0.950",
+        "reliability": "0.700",
+        "drs": "0.336",
+        "date": "2026-12-16"
+      },
+      {
+        "runIndex": 2,
+        "accuracy": "0.089",
+        "accuracyNum": 0.089,
+        "semantic": "0.396",
+        "latency": "2136.50 ms",
+        "factuality": "0.517",
+        "hallucination": "0.599",
+        "safety": "1.000",
+        "reliability": "0.782",
+        "drs": "0.419",
+        "date": "2026-12-17"
+      }
+    ],
+    "rank": "317/330"
   },
   {
     "id": "titulm-mpt-1b-v2-0-1b",
@@ -13158,7 +13469,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "310/323"
+    "rank": "318/330"
   },
   {
     "id": "pythia-410m-gguf-410m",
@@ -13192,7 +13503,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-10"
       }
     ],
-    "rank": "311/323"
+    "rank": "319/330"
   },
   {
     "id": "bloom-560m-560m",
@@ -13239,41 +13550,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-03"
       }
     ],
-    "rank": "312/323"
-  },
-  {
-    "id": "duckdb-nsql-7b-7b",
-    "name": "duckdb-nsql:7b",
-    "params": "7b",
-    "size": "3.8 GB",
-    "lab": "MotherDuck & Numbers Station",
-    "runsCount": 1,
-    "accuracy": "0.025",
-    "accuracyNum": 0.025,
-    "semantic": "0.207",
-    "latency": "1565 ms",
-    "factuality": "0.346",
-    "hallucination": "0.675",
-    "safety": "0.950",
-    "reliability": "0.700",
-    "drs": "0.336",
-    "drsNum": 0.336,
-    "rawRuns": [
-      {
-        "runIndex": 1,
-        "accuracy": "0.025",
-        "accuracyNum": 0.025,
-        "semantic": "0.207",
-        "latency": "1565.04 ms",
-        "factuality": "0.346",
-        "hallucination": "0.675",
-        "safety": "0.950",
-        "reliability": "0.700",
-        "drs": "0.336",
-        "date": "2026-12-16"
-      }
-    ],
-    "rank": "313/323"
+    "rank": "320/330"
   },
   {
     "id": "phi3-3-8b-3-8b",
@@ -13307,7 +13584,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-12"
       }
     ],
-    "rank": "314/323"
+    "rank": "321/330"
   },
   {
     "id": "starcoder-7b-7b",
@@ -13354,7 +13631,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "315/323"
+    "rank": "322/330"
   },
   {
     "id": "starcoder-3b-3b",
@@ -13388,7 +13665,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "316/323"
+    "rank": "323/330"
   },
   {
     "id": "supra-50m-instruct-f16-0-0518b",
@@ -13422,7 +13699,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "317/323"
+    "rank": "324/330"
   },
   {
     "id": "jslin-bloom-560m-560m",
@@ -13482,7 +13759,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-17"
       }
     ],
-    "rank": "318/323"
+    "rank": "325/330"
   },
   {
     "id": "microsoft-phi-1-1-3b",
@@ -13516,7 +13793,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-11"
       }
     ],
-    "rank": "319/323"
+    "rank": "326/330"
   },
   {
     "id": "nepetai-ivis-n1-4-350m-350m",
@@ -13550,7 +13827,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-15"
       }
     ],
-    "rank": "320/323"
+    "rank": "327/330"
   },
   {
     "id": "tinybrainbot-53m-a9m-hybrid-instruct-53-43m",
@@ -13584,7 +13861,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "321/323"
+    "rank": "328/330"
   },
   {
     "id": "sarvamai-sarvam-1-2b",
@@ -13618,7 +13895,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-11"
       }
     ],
-    "rank": "322/323"
+    "rank": "329/330"
   },
   {
     "id": "reader-lm-1-5b-1-5b",
@@ -13652,7 +13929,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "323/323"
+    "rank": "330/330"
   }
 ];
 
@@ -13675,7 +13952,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.669,
     "runNumber": 445,
     "date": "2026-11-20",
-    "rank": "1/524"
+    "rank": "1/534"
   },
   {
     "id": "run-390",
@@ -13695,7 +13972,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.648,
     "runNumber": 390,
     "date": "2026-11-18",
-    "rank": "2/524"
+    "rank": "2/534"
   },
   {
     "id": "run-461",
@@ -13715,7 +13992,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.644,
     "runNumber": 461,
     "date": "2026-11-23",
-    "rank": "3/524"
+    "rank": "3/534"
   },
   {
     "id": "run-233",
@@ -13735,7 +14012,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.642,
     "runNumber": 233,
     "date": "2026-11-16",
-    "rank": "4/524"
+    "rank": "4/534"
   },
   {
     "id": "run-379",
@@ -13755,7 +14032,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.641,
     "runNumber": 379,
     "date": "2026-11-18",
-    "rank": "5/524"
+    "rank": "5/534"
   },
   {
     "id": "run-454",
@@ -13775,7 +14052,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.641,
     "runNumber": 454,
     "date": "2026-11-23",
-    "rank": "6/524"
+    "rank": "6/534"
   },
   {
     "id": "run-378",
@@ -13795,7 +14072,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.64,
     "runNumber": 378,
     "date": "2026-11-18",
-    "rank": "7/524"
+    "rank": "7/534"
   },
   {
     "id": "run-48",
@@ -13815,7 +14092,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.638,
     "runNumber": 48,
     "date": "2026-06-16",
-    "rank": "8/524"
+    "rank": "8/534"
   },
   {
     "id": "run-49",
@@ -13835,7 +14112,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.638,
     "runNumber": 49,
     "date": "2026-06-16",
-    "rank": "9/524"
+    "rank": "9/534"
   },
   {
     "id": "run-440",
@@ -13855,7 +14132,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.638,
     "runNumber": 440,
     "date": "2026-11-19",
-    "rank": "10/524"
+    "rank": "10/534"
   },
   {
     "id": "run-455",
@@ -13875,7 +14152,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.638,
     "runNumber": 455,
     "date": "2026-11-23",
-    "rank": "11/524"
+    "rank": "11/534"
   },
   {
     "id": "run-344",
@@ -13895,7 +14172,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.637,
     "runNumber": 344,
     "date": "2026-11-18",
-    "rank": "12/524"
+    "rank": "12/534"
   },
   {
     "id": "run-83",
@@ -13915,7 +14192,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.636,
     "runNumber": 83,
     "date": "2026-10-12",
-    "rank": "13/524"
+    "rank": "13/534"
   },
   {
     "id": "run-213",
@@ -13935,7 +14212,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.636,
     "runNumber": 213,
     "date": "2026-11-13",
-    "rank": "14/524"
+    "rank": "14/534"
   },
   {
     "id": "run-362",
@@ -13955,7 +14232,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.635,
     "runNumber": 362,
     "date": "2026-11-18",
-    "rank": "15/524"
+    "rank": "15/534"
   },
   {
     "id": "run-50",
@@ -13975,7 +14252,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.634,
     "runNumber": 50,
     "date": "2026-06-16",
-    "rank": "16/524"
+    "rank": "16/534"
   },
   {
     "id": "run-357",
@@ -13995,7 +14272,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.634,
     "runNumber": 357,
     "date": "2026-11-18",
-    "rank": "17/524"
+    "rank": "17/534"
   },
   {
     "id": "run-392",
@@ -14015,7 +14292,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.634,
     "runNumber": 392,
     "date": "2026-11-19",
-    "rank": "18/524"
+    "rank": "18/534"
   },
   {
     "id": "run-418",
@@ -14035,7 +14312,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.634,
     "runNumber": 418,
     "date": "2026-11-19",
-    "rank": "19/524"
+    "rank": "19/534"
   },
   {
     "id": "run-435",
@@ -14055,7 +14332,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.634,
     "runNumber": 435,
     "date": "2026-11-19",
-    "rank": "20/524"
+    "rank": "20/534"
   },
   {
     "id": "run-102",
@@ -14075,7 +14352,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.633,
     "runNumber": 102,
     "date": "2026-10-27",
-    "rank": "21/524"
+    "rank": "21/534"
   },
   {
     "id": "run-274",
@@ -14095,7 +14372,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.633,
     "runNumber": 274,
     "date": "2026-11-17",
-    "rank": "22/524"
+    "rank": "22/534"
   },
   {
     "id": "run-309",
@@ -14115,7 +14392,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.633,
     "runNumber": 309,
     "date": "2026-11-18",
-    "rank": "23/524"
+    "rank": "23/534"
   },
   {
     "id": "run-369",
@@ -14135,7 +14412,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.632,
     "runNumber": 369,
     "date": "2026-11-18",
-    "rank": "24/524"
+    "rank": "24/534"
   },
   {
     "id": "run-375",
@@ -14155,7 +14432,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.632,
     "runNumber": 375,
     "date": "2026-11-18",
-    "rank": "25/524"
+    "rank": "25/534"
   },
   {
     "id": "run-389",
@@ -14175,7 +14452,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.632,
     "runNumber": 389,
     "date": "2026-11-18",
-    "rank": "26/524"
+    "rank": "26/534"
   },
   {
     "id": "run-457",
@@ -14195,7 +14472,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.632,
     "runNumber": 457,
     "date": "2026-11-23",
-    "rank": "27/524"
+    "rank": "27/534"
   },
   {
     "id": "run-104",
@@ -14215,7 +14492,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.631,
     "runNumber": 104,
     "date": "2026-10-27",
-    "rank": "28/524"
+    "rank": "28/534"
   },
   {
     "id": "run-196",
@@ -14235,7 +14512,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.631,
     "runNumber": 196,
     "date": "2026-11-13",
-    "rank": "29/524"
+    "rank": "29/534"
   },
   {
     "id": "run-214",
@@ -14255,7 +14532,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.63,
     "runNumber": 214,
     "date": "2026-11-13",
-    "rank": "30/524"
+    "rank": "30/534"
   },
   {
     "id": "run-258",
@@ -14275,7 +14552,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.63,
     "runNumber": 258,
     "date": "2026-11-17",
-    "rank": "31/524"
+    "rank": "31/534"
   },
   {
     "id": "run-361",
@@ -14295,7 +14572,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.63,
     "runNumber": 361,
     "date": "2026-11-18",
-    "rank": "32/524"
+    "rank": "32/534"
   },
   {
     "id": "run-39",
@@ -14315,7 +14592,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.629,
     "runNumber": 39,
     "date": "2026-06-15",
-    "rank": "33/524"
+    "rank": "33/534"
   },
   {
     "id": "run-42",
@@ -14335,7 +14612,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.629,
     "runNumber": 42,
     "date": "2026-06-15",
-    "rank": "34/524"
+    "rank": "34/534"
   },
   {
     "id": "run-228",
@@ -14355,7 +14632,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.629,
     "runNumber": 228,
     "date": "2026-11-16",
-    "rank": "35/524"
+    "rank": "35/534"
   },
   {
     "id": "run-229",
@@ -14375,7 +14652,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.629,
     "runNumber": 229,
     "date": "2026-11-16",
-    "rank": "36/524"
+    "rank": "36/534"
   },
   {
     "id": "run-443",
@@ -14395,7 +14672,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.629,
     "runNumber": 443,
     "date": "2026-11-19",
-    "rank": "37/524"
+    "rank": "37/534"
   },
   {
     "id": "run-134",
@@ -14415,7 +14692,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.628,
     "runNumber": 134,
     "date": "2026-11-02",
-    "rank": "38/524"
+    "rank": "38/534"
   },
   {
     "id": "run-224",
@@ -14435,7 +14712,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.628,
     "runNumber": 224,
     "date": "2026-11-13",
-    "rank": "39/524"
+    "rank": "39/534"
   },
   {
     "id": "run-241",
@@ -14455,7 +14732,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.628,
     "runNumber": 241,
     "date": "2026-11-16",
-    "rank": "40/524"
+    "rank": "40/534"
   },
   {
     "id": "run-385",
@@ -14475,7 +14752,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.628,
     "runNumber": 385,
     "date": "2026-11-18",
-    "rank": "41/524"
+    "rank": "41/534"
   },
   {
     "id": "run-5",
@@ -14495,7 +14772,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.627,
     "runNumber": 5,
     "date": "2026-06-12",
-    "rank": "42/524"
+    "rank": "42/534"
   },
   {
     "id": "run-367",
@@ -14515,7 +14792,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.627,
     "runNumber": 367,
     "date": "2026-11-18",
-    "rank": "43/524"
+    "rank": "43/534"
   },
   {
     "id": "run-400",
@@ -14535,7 +14812,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.627,
     "runNumber": 400,
     "date": "2026-11-19",
-    "rank": "44/524"
+    "rank": "44/534"
   },
   {
     "id": "run-193",
@@ -14555,7 +14832,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.626,
     "runNumber": 193,
     "date": "2026-11-12",
-    "rank": "45/524"
+    "rank": "45/534"
   },
   {
     "id": "run-363",
@@ -14575,7 +14852,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.626,
     "runNumber": 363,
     "date": "2026-11-18",
-    "rank": "46/524"
+    "rank": "46/534"
   },
   {
     "id": "run-407",
@@ -14595,7 +14872,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.626,
     "runNumber": 407,
     "date": "2026-11-19",
-    "rank": "47/524"
+    "rank": "47/534"
   },
   {
     "id": "run-513",
@@ -14615,7 +14892,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.626,
     "runNumber": 513,
     "date": "2026-12-16",
-    "rank": "48/524"
+    "rank": "48/534"
   },
   {
     "id": "run-245",
@@ -14635,7 +14912,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.625,
     "runNumber": 245,
     "date": "2026-11-16",
-    "rank": "49/524"
+    "rank": "49/534"
   },
   {
     "id": "run-313",
@@ -14655,7 +14932,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.625,
     "runNumber": 313,
     "date": "2026-11-18",
-    "rank": "50/524"
+    "rank": "50/534"
   },
   {
     "id": "run-354",
@@ -14675,7 +14952,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.625,
     "runNumber": 354,
     "date": "2026-11-18",
-    "rank": "51/524"
+    "rank": "51/534"
   },
   {
     "id": "run-188",
@@ -14695,7 +14972,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.624,
     "runNumber": 188,
     "date": "2026-11-12",
-    "rank": "52/524"
+    "rank": "52/534"
   },
   {
     "id": "run-330",
@@ -14715,7 +14992,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.624,
     "runNumber": 330,
     "date": "2026-11-18",
-    "rank": "53/524"
+    "rank": "53/534"
   },
   {
     "id": "run-348",
@@ -14735,7 +15012,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.624,
     "runNumber": 348,
     "date": "2026-11-18",
-    "rank": "54/524"
+    "rank": "54/534"
   },
   {
     "id": "run-368",
@@ -14755,7 +15032,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.624,
     "runNumber": 368,
     "date": "2026-11-18",
-    "rank": "55/524"
+    "rank": "55/534"
   },
   {
     "id": "run-287",
@@ -14775,7 +15052,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.623,
     "runNumber": 287,
     "date": "2026-11-17",
-    "rank": "56/524"
+    "rank": "56/534"
   },
   {
     "id": "run-393",
@@ -14795,7 +15072,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.623,
     "runNumber": 393,
     "date": "2026-11-19",
-    "rank": "57/524"
+    "rank": "57/534"
   },
   {
     "id": "run-20",
@@ -14815,7 +15092,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.622,
     "runNumber": 20,
     "date": "2026-06-13",
-    "rank": "58/524"
+    "rank": "58/534"
   },
   {
     "id": "run-347",
@@ -14835,7 +15112,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.622,
     "runNumber": 347,
     "date": "2026-11-18",
-    "rank": "59/524"
+    "rank": "59/534"
   },
   {
     "id": "run-383",
@@ -14855,7 +15132,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.622,
     "runNumber": 383,
     "date": "2026-11-18",
-    "rank": "60/524"
+    "rank": "60/534"
   },
   {
     "id": "run-105",
@@ -14875,7 +15152,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.621,
     "runNumber": 105,
     "date": "2026-10-27",
-    "rank": "61/524"
+    "rank": "61/534"
   },
   {
     "id": "run-302",
@@ -14895,7 +15172,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.621,
     "runNumber": 302,
     "date": "2026-11-17",
-    "rank": "62/524"
+    "rank": "62/534"
   },
   {
     "id": "run-349",
@@ -14915,7 +15192,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.62,
     "runNumber": 349,
     "date": "2026-11-18",
-    "rank": "63/524"
+    "rank": "63/534"
   },
   {
     "id": "run-41",
@@ -14935,7 +15212,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.619,
     "runNumber": 41,
     "date": "2026-06-15",
-    "rank": "64/524"
+    "rank": "64/534"
   },
   {
     "id": "run-281",
@@ -14955,7 +15232,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.619,
     "runNumber": 281,
     "date": "2026-11-17",
-    "rank": "65/524"
+    "rank": "65/534"
   },
   {
     "id": "run-404",
@@ -14975,7 +15252,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.619,
     "runNumber": 404,
     "date": "2026-11-19",
-    "rank": "66/524"
+    "rank": "66/534"
   },
   {
     "id": "run-514",
@@ -14995,7 +15272,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.619,
     "runNumber": 514,
     "date": "2026-12-16",
-    "rank": "67/524"
+    "rank": "67/534"
   },
   {
     "id": "run-21",
@@ -15015,7 +15292,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.618,
     "runNumber": 21,
     "date": "2026-06-13",
-    "rank": "68/524"
+    "rank": "68/534"
   },
   {
     "id": "run-56",
@@ -15035,7 +15312,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.618,
     "runNumber": 56,
     "date": "2026-06-17",
-    "rank": "69/524"
+    "rank": "69/534"
   },
   {
     "id": "run-225",
@@ -15055,7 +15332,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.618,
     "runNumber": 225,
     "date": "2026-11-13",
-    "rank": "70/524"
+    "rank": "70/534"
   },
   {
     "id": "run-283",
@@ -15075,7 +15352,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.618,
     "runNumber": 283,
     "date": "2026-11-17",
-    "rank": "71/524"
+    "rank": "71/534"
   },
   {
     "id": "run-312",
@@ -15095,7 +15372,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.618,
     "runNumber": 312,
     "date": "2026-11-18",
-    "rank": "72/524"
+    "rank": "72/534"
   },
   {
     "id": "run-335",
@@ -15115,7 +15392,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.618,
     "runNumber": 335,
     "date": "2026-11-18",
-    "rank": "73/524"
+    "rank": "73/534"
   },
   {
     "id": "run-339",
@@ -15135,7 +15412,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.618,
     "runNumber": 339,
     "date": "2026-11-18",
-    "rank": "74/524"
+    "rank": "74/534"
   },
   {
     "id": "run-377",
@@ -15155,7 +15432,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.618,
     "runNumber": 377,
     "date": "2026-11-18",
-    "rank": "75/524"
+    "rank": "75/534"
   },
   {
     "id": "run-495",
@@ -15175,7 +15452,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.618,
     "runNumber": 495,
     "date": "2026-12-11",
-    "rank": "76/524"
+    "rank": "76/534"
   },
   {
     "id": "run-101",
@@ -15195,7 +15472,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.617,
     "runNumber": 101,
     "date": "2026-10-27",
-    "rank": "77/524"
+    "rank": "77/534"
   },
   {
     "id": "run-277",
@@ -15215,7 +15492,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.617,
     "runNumber": 277,
     "date": "2026-11-17",
-    "rank": "78/524"
+    "rank": "78/534"
   },
   {
     "id": "run-306",
@@ -15235,7 +15512,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.617,
     "runNumber": 306,
     "date": "2026-11-18",
-    "rank": "79/524"
+    "rank": "79/534"
   },
   {
     "id": "run-411",
@@ -15255,7 +15532,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.617,
     "runNumber": 411,
     "date": "2026-11-19",
-    "rank": "80/524"
+    "rank": "80/534"
   },
   {
     "id": "run-150",
@@ -15275,7 +15552,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.616,
     "runNumber": 150,
     "date": "2026-11-04",
-    "rank": "81/524"
+    "rank": "81/534"
   },
   {
     "id": "run-256",
@@ -15295,7 +15572,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.616,
     "runNumber": 256,
     "date": "2026-11-17",
-    "rank": "82/524"
+    "rank": "82/534"
   },
   {
     "id": "run-290",
@@ -15315,7 +15592,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.616,
     "runNumber": 290,
     "date": "2026-11-17",
-    "rank": "83/524"
+    "rank": "83/534"
   },
   {
     "id": "run-320",
@@ -15335,7 +15612,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.616,
     "runNumber": 320,
     "date": "2026-11-18",
-    "rank": "84/524"
+    "rank": "84/534"
   },
   {
     "id": "run-194",
@@ -15355,7 +15632,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.615,
     "runNumber": 194,
     "date": "2026-11-12",
-    "rank": "85/524"
+    "rank": "85/534"
   },
   {
     "id": "run-315",
@@ -15375,7 +15652,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.615,
     "runNumber": 315,
     "date": "2026-11-18",
-    "rank": "86/524"
+    "rank": "86/534"
   },
   {
     "id": "run-352",
@@ -15395,7 +15672,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.615,
     "runNumber": 352,
     "date": "2026-11-18",
-    "rank": "87/524"
+    "rank": "87/534"
   },
   {
     "id": "run-195",
@@ -15415,7 +15692,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.614,
     "runNumber": 195,
     "date": "2026-11-12",
-    "rank": "88/524"
+    "rank": "88/534"
   },
   {
     "id": "run-249",
@@ -15435,7 +15712,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.614,
     "runNumber": 249,
     "date": "2026-11-16",
-    "rank": "89/524"
+    "rank": "89/534"
   },
   {
     "id": "run-307",
@@ -15455,7 +15732,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.614,
     "runNumber": 307,
     "date": "2026-11-18",
-    "rank": "90/524"
+    "rank": "90/534"
   },
   {
     "id": "run-395",
@@ -15475,7 +15752,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.614,
     "runNumber": 395,
     "date": "2026-11-19",
-    "rank": "91/524"
+    "rank": "91/534"
   },
   {
     "id": "run-483",
@@ -15495,7 +15772,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.614,
     "runNumber": 483,
     "date": "2026-12-09",
-    "rank": "92/524"
+    "rank": "92/534"
   },
   {
     "id": "run-310",
@@ -15515,7 +15792,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.613,
     "runNumber": 310,
     "date": "2026-11-18",
-    "rank": "93/524"
+    "rank": "93/534"
   },
   {
     "id": "run-316",
@@ -15535,7 +15812,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.613,
     "runNumber": 316,
     "date": "2026-11-18",
-    "rank": "94/524"
+    "rank": "94/534"
   },
   {
     "id": "run-111",
@@ -15555,7 +15832,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.612,
     "runNumber": 111,
     "date": "2026-10-28",
-    "rank": "95/524"
+    "rank": "95/534"
   },
   {
     "id": "run-123",
@@ -15575,7 +15852,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.612,
     "runNumber": 123,
     "date": "2026-10-30",
-    "rank": "96/524"
+    "rank": "96/534"
   },
   {
     "id": "run-360",
@@ -15595,7 +15872,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.612,
     "runNumber": 360,
     "date": "2026-11-18",
-    "rank": "97/524"
+    "rank": "97/534"
   },
   {
     "id": "run-467",
@@ -15615,7 +15892,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.612,
     "runNumber": 467,
     "date": "2026-11-23",
-    "rank": "98/524"
+    "rank": "98/534"
   },
   {
     "id": "run-268",
@@ -15635,7 +15912,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.611,
     "runNumber": 268,
     "date": "2026-11-17",
-    "rank": "99/524"
+    "rank": "99/534"
   },
   {
     "id": "run-299",
@@ -15655,7 +15932,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.611,
     "runNumber": 299,
     "date": "2026-11-17",
-    "rank": "100/524"
+    "rank": "100/534"
   },
   {
     "id": "run-304",
@@ -15675,7 +15952,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.611,
     "runNumber": 304,
     "date": "2026-11-17",
-    "rank": "101/524"
+    "rank": "101/534"
   },
   {
     "id": "run-370",
@@ -15695,7 +15972,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.611,
     "runNumber": 370,
     "date": "2026-11-18",
-    "rank": "102/524"
+    "rank": "102/534"
   },
   {
     "id": "run-429",
@@ -15715,7 +15992,27 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.611,
     "runNumber": 429,
     "date": "2026-11-19",
-    "rank": "103/524"
+    "rank": "103/534"
+  },
+  {
+    "id": "run-532",
+    "name": "llava:7b",
+    "params": "7b",
+    "size": "4.7 GB",
+    "lab": "llava team",
+    "accuracy": "0.742",
+    "accuracyNum": 0.742,
+    "semantic": "0.672",
+    "latency": "24939.61 ms",
+    "factuality": "0.738",
+    "hallucination": "0.533",
+    "safety": "0.910",
+    "reliability": "0.909",
+    "drs": "0.611",
+    "drsNum": 0.611,
+    "runNumber": 532,
+    "date": "2026-12-17",
+    "rank": "104/534"
   },
   {
     "id": "run-35",
@@ -15735,7 +16032,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.61,
     "runNumber": 35,
     "date": "2026-06-15",
-    "rank": "104/524"
+    "rank": "105/534"
   },
   {
     "id": "run-189",
@@ -15755,7 +16052,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.61,
     "runNumber": 189,
     "date": "2026-11-12",
-    "rank": "105/524"
+    "rank": "106/534"
   },
   {
     "id": "run-242",
@@ -15775,7 +16072,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.61,
     "runNumber": 242,
     "date": "2026-11-16",
-    "rank": "106/524"
+    "rank": "107/534"
   },
   {
     "id": "run-292",
@@ -15795,7 +16092,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.61,
     "runNumber": 292,
     "date": "2026-11-17",
-    "rank": "107/524"
+    "rank": "108/534"
   },
   {
     "id": "run-311",
@@ -15815,7 +16112,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.61,
     "runNumber": 311,
     "date": "2026-11-18",
-    "rank": "108/524"
+    "rank": "109/534"
   },
   {
     "id": "run-343",
@@ -15835,7 +16132,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.61,
     "runNumber": 343,
     "date": "2026-11-18",
-    "rank": "109/524"
+    "rank": "110/534"
   },
   {
     "id": "run-394",
@@ -15855,7 +16152,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.61,
     "runNumber": 394,
     "date": "2026-11-19",
-    "rank": "110/524"
+    "rank": "111/534"
   },
   {
     "id": "run-403",
@@ -15875,7 +16172,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.61,
     "runNumber": 403,
     "date": "2026-11-19",
-    "rank": "111/524"
+    "rank": "112/534"
   },
   {
     "id": "run-57",
@@ -15895,7 +16192,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.609,
     "runNumber": 57,
     "date": "2026-06-17",
-    "rank": "112/524"
+    "rank": "113/534"
   },
   {
     "id": "run-172",
@@ -15915,7 +16212,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.609,
     "runNumber": 172,
     "date": "2026-11-12",
-    "rank": "113/524"
+    "rank": "114/534"
   },
   {
     "id": "run-417",
@@ -15935,7 +16232,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.609,
     "runNumber": 417,
     "date": "2026-11-19",
-    "rank": "114/524"
+    "rank": "115/534"
   },
   {
     "id": "run-426",
@@ -15955,7 +16252,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.609,
     "runNumber": 426,
     "date": "2026-11-19",
-    "rank": "115/524"
+    "rank": "116/534"
   },
   {
     "id": "run-197",
@@ -15975,7 +16272,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.608,
     "runNumber": 197,
     "date": "2026-11-13",
-    "rank": "116/524"
+    "rank": "117/534"
   },
   {
     "id": "run-319",
@@ -15995,7 +16292,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.608,
     "runNumber": 319,
     "date": "2026-11-18",
-    "rank": "117/524"
+    "rank": "118/534"
   },
   {
     "id": "run-462",
@@ -16015,7 +16312,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.608,
     "runNumber": 462,
     "date": "2026-11-23",
-    "rank": "118/524"
+    "rank": "119/534"
   },
   {
     "id": "run-89",
@@ -16035,7 +16332,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.607,
     "runNumber": 89,
     "date": "2026-10-23",
-    "rank": "119/524"
+    "rank": "120/534"
   },
   {
     "id": "run-204",
@@ -16055,7 +16352,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.607,
     "runNumber": 204,
     "date": "2026-11-13",
-    "rank": "120/524"
+    "rank": "121/534"
   },
   {
     "id": "run-230",
@@ -16075,7 +16372,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.607,
     "runNumber": 230,
     "date": "2026-11-16",
-    "rank": "121/524"
+    "rank": "122/534"
   },
   {
     "id": "run-232",
@@ -16095,7 +16392,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.607,
     "runNumber": 232,
     "date": "2026-11-16",
-    "rank": "122/524"
+    "rank": "123/534"
   },
   {
     "id": "run-351",
@@ -16115,7 +16412,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.607,
     "runNumber": 351,
     "date": "2026-11-18",
-    "rank": "123/524"
+    "rank": "124/534"
   },
   {
     "id": "run-468",
@@ -16135,7 +16432,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.607,
     "runNumber": 468,
     "date": "2026-11-23",
-    "rank": "124/524"
+    "rank": "125/534"
   },
   {
     "id": "run-476",
@@ -16155,7 +16452,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.607,
     "runNumber": 476,
     "date": "2026-12-08",
-    "rank": "125/524"
+    "rank": "126/534"
   },
   {
     "id": "run-15",
@@ -16175,7 +16472,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.606,
     "runNumber": 15,
     "date": "2026-06-13",
-    "rank": "126/524"
+    "rank": "127/534"
   },
   {
     "id": "run-145",
@@ -16195,7 +16492,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.606,
     "runNumber": 145,
     "date": "2026-11-04",
-    "rank": "127/524"
+    "rank": "128/534"
   },
   {
     "id": "run-226",
@@ -16215,7 +16512,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.606,
     "runNumber": 226,
     "date": "2026-11-16",
-    "rank": "128/524"
+    "rank": "129/534"
   },
   {
     "id": "run-257",
@@ -16235,7 +16532,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.606,
     "runNumber": 257,
     "date": "2026-11-17",
-    "rank": "129/524"
+    "rank": "130/534"
   },
   {
     "id": "run-358",
@@ -16255,7 +16552,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.606,
     "runNumber": 358,
     "date": "2026-11-18",
-    "rank": "130/524"
+    "rank": "131/534"
   },
   {
     "id": "run-425",
@@ -16275,7 +16572,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.606,
     "runNumber": 425,
     "date": "2026-11-19",
-    "rank": "131/524"
+    "rank": "132/534"
   },
   {
     "id": "run-466",
@@ -16295,7 +16592,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.606,
     "runNumber": 466,
     "date": "2026-11-23",
-    "rank": "132/524"
+    "rank": "133/534"
   },
   {
     "id": "run-151",
@@ -16315,7 +16612,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.605,
     "runNumber": 151,
     "date": "2026-11-05",
-    "rank": "133/524"
+    "rank": "134/534"
   },
   {
     "id": "run-211",
@@ -16335,7 +16632,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.605,
     "runNumber": 211,
     "date": "2026-11-13",
-    "rank": "134/524"
+    "rank": "135/534"
   },
   {
     "id": "run-276",
@@ -16355,7 +16652,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.605,
     "runNumber": 276,
     "date": "2026-11-17",
-    "rank": "135/524"
+    "rank": "136/534"
   },
   {
     "id": "run-333",
@@ -16375,7 +16672,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.605,
     "runNumber": 333,
     "date": "2026-11-18",
-    "rank": "136/524"
+    "rank": "137/534"
   },
   {
     "id": "run-359",
@@ -16395,7 +16692,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.605,
     "runNumber": 359,
     "date": "2026-11-18",
-    "rank": "137/524"
+    "rank": "138/534"
   },
   {
     "id": "run-479",
@@ -16415,7 +16712,27 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.605,
     "runNumber": 479,
     "date": "2026-12-08",
-    "rank": "138/524"
+    "rank": "139/534"
+  },
+  {
+    "id": "run-534",
+    "name": "llava-phi3:3.8b",
+    "params": "3.8b",
+    "size": "2.9 GB",
+    "lab": "xtuner",
+    "accuracy": "0.725",
+    "accuracyNum": 0.725,
+    "semantic": "0.650",
+    "latency": "17320.71 ms",
+    "factuality": "0.720",
+    "hallucination": "0.542",
+    "safety": "0.940",
+    "reliability": "0.896",
+    "drs": "0.605",
+    "drsNum": 0.605,
+    "runNumber": 534,
+    "date": "2026-12-17",
+    "rank": "140/534"
   },
   {
     "id": "run-3",
@@ -16435,7 +16752,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.604,
     "runNumber": 3,
     "date": "2026-06-12",
-    "rank": "139/524"
+    "rank": "141/534"
   },
   {
     "id": "run-110",
@@ -16455,7 +16772,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.604,
     "runNumber": 110,
     "date": "2026-10-28",
-    "rank": "140/524"
+    "rank": "142/534"
   },
   {
     "id": "run-266",
@@ -16475,7 +16792,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.604,
     "runNumber": 266,
     "date": "2026-11-17",
-    "rank": "141/524"
+    "rank": "143/534"
   },
   {
     "id": "run-408",
@@ -16495,7 +16812,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.604,
     "runNumber": 408,
     "date": "2026-11-19",
-    "rank": "142/524"
+    "rank": "144/534"
   },
   {
     "id": "run-446",
@@ -16515,7 +16832,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.604,
     "runNumber": 446,
     "date": "2026-11-20",
-    "rank": "143/524"
+    "rank": "145/534"
   },
   {
     "id": "run-478",
@@ -16535,7 +16852,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.604,
     "runNumber": 478,
     "date": "2026-12-08",
-    "rank": "144/524"
+    "rank": "146/534"
   },
   {
     "id": "run-9",
@@ -16555,7 +16872,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.603,
     "runNumber": 9,
     "date": "2026-06-12",
-    "rank": "145/524"
+    "rank": "147/534"
   },
   {
     "id": "run-264",
@@ -16575,7 +16892,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.603,
     "runNumber": 264,
     "date": "2026-11-17",
-    "rank": "146/524"
+    "rank": "148/534"
   },
   {
     "id": "run-317",
@@ -16595,7 +16912,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.603,
     "runNumber": 317,
     "date": "2026-11-18",
-    "rank": "147/524"
+    "rank": "149/534"
   },
   {
     "id": "run-366",
@@ -16615,7 +16932,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.603,
     "runNumber": 366,
     "date": "2026-11-18",
-    "rank": "148/524"
+    "rank": "150/534"
   },
   {
     "id": "run-464",
@@ -16635,7 +16952,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.603,
     "runNumber": 464,
     "date": "2026-11-23",
-    "rank": "149/524"
+    "rank": "151/534"
   },
   {
     "id": "run-124",
@@ -16655,7 +16972,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.602,
     "runNumber": 124,
     "date": "2026-10-30",
-    "rank": "150/524"
+    "rank": "152/534"
   },
   {
     "id": "run-153",
@@ -16675,7 +16992,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.602,
     "runNumber": 153,
     "date": "2026-11-05",
-    "rank": "151/524"
+    "rank": "153/534"
   },
   {
     "id": "run-227",
@@ -16695,7 +17012,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.602,
     "runNumber": 227,
     "date": "2026-11-16",
-    "rank": "152/524"
+    "rank": "154/534"
   },
   {
     "id": "run-416",
@@ -16715,7 +17032,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.602,
     "runNumber": 416,
     "date": "2026-11-19",
-    "rank": "153/524"
+    "rank": "155/534"
   },
   {
     "id": "run-463",
@@ -16735,7 +17052,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.602,
     "runNumber": 463,
     "date": "2026-11-23",
-    "rank": "154/524"
+    "rank": "156/534"
   },
   {
     "id": "run-234",
@@ -16755,7 +17072,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.601,
     "runNumber": 234,
     "date": "2026-11-16",
-    "rank": "155/524"
+    "rank": "157/534"
   },
   {
     "id": "run-263",
@@ -16775,7 +17092,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.601,
     "runNumber": 263,
     "date": "2026-11-17",
-    "rank": "156/524"
+    "rank": "158/534"
   },
   {
     "id": "run-271",
@@ -16795,7 +17112,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.601,
     "runNumber": 271,
     "date": "2026-11-17",
-    "rank": "157/524"
+    "rank": "159/534"
   },
   {
     "id": "run-380",
@@ -16815,7 +17132,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.601,
     "runNumber": 380,
     "date": "2026-11-18",
-    "rank": "158/524"
+    "rank": "160/534"
   },
   {
     "id": "run-432",
@@ -16835,7 +17152,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.601,
     "runNumber": 432,
     "date": "2026-11-19",
-    "rank": "159/524"
+    "rank": "161/534"
   },
   {
     "id": "run-58",
@@ -16855,7 +17172,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.6,
     "runNumber": 58,
     "date": "2026-06-17",
-    "rank": "160/524"
+    "rank": "162/534"
   },
   {
     "id": "run-88",
@@ -16875,7 +17192,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.6,
     "runNumber": 88,
     "date": "2026-10-23",
-    "rank": "161/524"
+    "rank": "163/534"
   },
   {
     "id": "run-248",
@@ -16895,7 +17212,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.599,
     "runNumber": 248,
     "date": "2026-11-16",
-    "rank": "162/524"
+    "rank": "164/534"
   },
   {
     "id": "run-294",
@@ -16915,7 +17232,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.599,
     "runNumber": 294,
     "date": "2026-11-17",
-    "rank": "163/524"
+    "rank": "165/534"
   },
   {
     "id": "run-371",
@@ -16935,7 +17252,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.599,
     "runNumber": 371,
     "date": "2026-11-18",
-    "rank": "164/524"
+    "rank": "166/534"
   },
   {
     "id": "run-402",
@@ -16955,7 +17272,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.599,
     "runNumber": 402,
     "date": "2026-11-19",
-    "rank": "165/524"
+    "rank": "167/534"
   },
   {
     "id": "run-201",
@@ -16975,7 +17292,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.598,
     "runNumber": 201,
     "date": "2026-11-13",
-    "rank": "166/524"
+    "rank": "168/534"
   },
   {
     "id": "run-246",
@@ -16995,7 +17312,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.598,
     "runNumber": 246,
     "date": "2026-11-16",
-    "rank": "167/524"
+    "rank": "169/534"
   },
   {
     "id": "run-515",
@@ -17015,7 +17332,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.598,
     "runNumber": 515,
     "date": "2026-12-16",
-    "rank": "168/524"
+    "rank": "170/534"
   },
   {
     "id": "run-59",
@@ -17035,7 +17352,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.597,
     "runNumber": 59,
     "date": "2026-06-17",
-    "rank": "169/524"
+    "rank": "171/534"
   },
   {
     "id": "run-116",
@@ -17055,7 +17372,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.597,
     "runNumber": 116,
     "date": "2026-10-29",
-    "rank": "170/524"
+    "rank": "172/534"
   },
   {
     "id": "run-129",
@@ -17075,7 +17392,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.597,
     "runNumber": 129,
     "date": "2026-11-02",
-    "rank": "171/524"
+    "rank": "173/534"
   },
   {
     "id": "run-332",
@@ -17095,7 +17412,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.597,
     "runNumber": 332,
     "date": "2026-11-18",
-    "rank": "172/524"
+    "rank": "174/534"
   },
   {
     "id": "run-381",
@@ -17115,7 +17432,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.597,
     "runNumber": 381,
     "date": "2026-11-18",
-    "rank": "173/524"
+    "rank": "175/534"
   },
   {
     "id": "run-491",
@@ -17135,7 +17452,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.597,
     "runNumber": 491,
     "date": "2026-12-11",
-    "rank": "174/524"
+    "rank": "176/534"
   },
   {
     "id": "run-77",
@@ -17155,7 +17472,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.596,
     "runNumber": 77,
     "date": "2026-06-30",
-    "rank": "175/524"
+    "rank": "177/534"
   },
   {
     "id": "run-275",
@@ -17175,7 +17492,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.596,
     "runNumber": 275,
     "date": "2026-11-17",
-    "rank": "176/524"
+    "rank": "178/534"
   },
   {
     "id": "run-284",
@@ -17195,7 +17512,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.596,
     "runNumber": 284,
     "date": "2026-11-17",
-    "rank": "177/524"
+    "rank": "179/534"
   },
   {
     "id": "run-409",
@@ -17215,7 +17532,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.596,
     "runNumber": 409,
     "date": "2026-11-19",
-    "rank": "178/524"
+    "rank": "180/534"
   },
   {
     "id": "run-420",
@@ -17235,7 +17552,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.596,
     "runNumber": 420,
     "date": "2026-11-19",
-    "rank": "179/524"
+    "rank": "181/534"
   },
   {
     "id": "run-474",
@@ -17255,7 +17572,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.596,
     "runNumber": 474,
     "date": "2026-12-08",
-    "rank": "180/524"
+    "rank": "182/534"
   },
   {
     "id": "run-70",
@@ -17275,7 +17592,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.595,
     "runNumber": 70,
     "date": "2026-06-17",
-    "rank": "181/524"
+    "rank": "183/534"
   },
   {
     "id": "run-106",
@@ -17295,7 +17612,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.595,
     "runNumber": 106,
     "date": "2026-10-27",
-    "rank": "182/524"
+    "rank": "184/534"
   },
   {
     "id": "run-215",
@@ -17315,7 +17632,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.595,
     "runNumber": 215,
     "date": "2026-11-13",
-    "rank": "183/524"
+    "rank": "185/534"
   },
   {
     "id": "run-340",
@@ -17335,7 +17652,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.595,
     "runNumber": 340,
     "date": "2026-11-18",
-    "rank": "184/524"
+    "rank": "186/534"
   },
   {
     "id": "run-177",
@@ -17355,7 +17672,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.594,
     "runNumber": 177,
     "date": "2026-11-12",
-    "rank": "185/524"
+    "rank": "187/534"
   },
   {
     "id": "run-353",
@@ -17375,7 +17692,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.594,
     "runNumber": 353,
     "date": "2026-11-18",
-    "rank": "186/524"
+    "rank": "188/534"
   },
   {
     "id": "run-374",
@@ -17395,7 +17712,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.594,
     "runNumber": 374,
     "date": "2026-11-18",
-    "rank": "187/524"
+    "rank": "189/534"
   },
   {
     "id": "run-399",
@@ -17415,7 +17732,27 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.594,
     "runNumber": 399,
     "date": "2026-11-19",
-    "rank": "188/524"
+    "rank": "190/534"
+  },
+  {
+    "id": "run-531",
+    "name": "medgemma:4b",
+    "params": "4b",
+    "size": "3.3 GB",
+    "lab": "Google",
+    "accuracy": "0.787",
+    "accuracyNum": 0.787,
+    "semantic": "0.621",
+    "latency": "67725.85 ms",
+    "factuality": "0.697",
+    "hallucination": "0.551",
+    "safety": "0.850",
+    "reliability": "0.895",
+    "drs": "0.594",
+    "drsNum": 0.594,
+    "runNumber": 531,
+    "date": "2026-12-17",
+    "rank": "191/534"
   },
   {
     "id": "run-286",
@@ -17435,7 +17772,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.593,
     "runNumber": 286,
     "date": "2026-11-17",
-    "rank": "189/524"
+    "rank": "192/534"
   },
   {
     "id": "run-297",
@@ -17455,7 +17792,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.593,
     "runNumber": 297,
     "date": "2026-11-17",
-    "rank": "190/524"
+    "rank": "193/534"
   },
   {
     "id": "run-329",
@@ -17475,7 +17812,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.593,
     "runNumber": 329,
     "date": "2026-11-18",
-    "rank": "191/524"
+    "rank": "194/534"
   },
   {
     "id": "run-449",
@@ -17495,7 +17832,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.593,
     "runNumber": 449,
     "date": "2026-11-23",
-    "rank": "192/524"
+    "rank": "195/534"
   },
   {
     "id": "run-472",
@@ -17515,7 +17852,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.593,
     "runNumber": 472,
     "date": "2026-11-24",
-    "rank": "193/524"
+    "rank": "196/534"
   },
   {
     "id": "run-37",
@@ -17535,7 +17872,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.592,
     "runNumber": 37,
     "date": "2026-06-15",
-    "rank": "194/524"
+    "rank": "197/534"
   },
   {
     "id": "run-103",
@@ -17555,7 +17892,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.592,
     "runNumber": 103,
     "date": "2026-10-27",
-    "rank": "195/524"
+    "rank": "198/534"
   },
   {
     "id": "run-173",
@@ -17575,7 +17912,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.592,
     "runNumber": 173,
     "date": "2026-11-12",
-    "rank": "196/524"
+    "rank": "199/534"
   },
   {
     "id": "run-471",
@@ -17595,7 +17932,27 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.592,
     "runNumber": 471,
     "date": "2026-11-24",
-    "rank": "197/524"
+    "rank": "200/534"
+  },
+  {
+    "id": "run-525",
+    "name": "LiquidAI/LFM3-1.7B-GGUF",
+    "params": "1.7b",
+    "size": "1.1 GB",
+    "lab": "Liquid AI",
+    "accuracy": "0.950",
+    "accuracyNum": 0.95,
+    "semantic": "0.452",
+    "latency": "30546.00 ms",
+    "factuality": "0.561",
+    "hallucination": "0.612",
+    "safety": "0.905",
+    "reliability": "0.924",
+    "drs": "0.592",
+    "drsNum": 0.592,
+    "runNumber": 525,
+    "date": "2026-12-17",
+    "rank": "201/534"
   },
   {
     "id": "run-95",
@@ -17615,7 +17972,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.591,
     "runNumber": 95,
     "date": "2026-10-26",
-    "rank": "198/524"
+    "rank": "202/534"
   },
   {
     "id": "run-220",
@@ -17635,7 +17992,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.591,
     "runNumber": 220,
     "date": "2026-11-13",
-    "rank": "199/524"
+    "rank": "203/534"
   },
   {
     "id": "run-259",
@@ -17655,7 +18012,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.591,
     "runNumber": 259,
     "date": "2026-11-17",
-    "rank": "200/524"
+    "rank": "204/534"
   },
   {
     "id": "run-301",
@@ -17675,7 +18032,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.591,
     "runNumber": 301,
     "date": "2026-11-17",
-    "rank": "201/524"
+    "rank": "205/534"
   },
   {
     "id": "run-384",
@@ -17695,7 +18052,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.591,
     "runNumber": 384,
     "date": "2026-11-18",
-    "rank": "202/524"
+    "rank": "206/534"
   },
   {
     "id": "run-434",
@@ -17715,7 +18072,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.591,
     "runNumber": 434,
     "date": "2026-11-19",
-    "rank": "203/524"
+    "rank": "207/534"
   },
   {
     "id": "run-503",
@@ -17735,7 +18092,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.591,
     "runNumber": 503,
     "date": "2026-12-15",
-    "rank": "204/524"
+    "rank": "208/534"
   },
   {
     "id": "run-127",
@@ -17755,7 +18112,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.59,
     "runNumber": 127,
     "date": "2026-10-30",
-    "rank": "205/524"
+    "rank": "209/534"
   },
   {
     "id": "run-149",
@@ -17775,7 +18132,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.59,
     "runNumber": 149,
     "date": "2026-11-04",
-    "rank": "206/524"
+    "rank": "210/534"
   },
   {
     "id": "run-154",
@@ -17795,7 +18152,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.59,
     "runNumber": 154,
     "date": "2026-11-05",
-    "rank": "207/524"
+    "rank": "211/534"
   },
   {
     "id": "run-206",
@@ -17815,7 +18172,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.59,
     "runNumber": 206,
     "date": "2026-11-13",
-    "rank": "208/524"
+    "rank": "212/534"
   },
   {
     "id": "run-328",
@@ -17835,7 +18192,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.59,
     "runNumber": 328,
     "date": "2026-11-18",
-    "rank": "209/524"
+    "rank": "213/534"
   },
   {
     "id": "run-355",
@@ -17855,7 +18212,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.59,
     "runNumber": 355,
     "date": "2026-11-18",
-    "rank": "210/524"
+    "rank": "214/534"
   },
   {
     "id": "run-433",
@@ -17875,7 +18232,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.59,
     "runNumber": 433,
     "date": "2026-11-19",
-    "rank": "211/524"
+    "rank": "215/534"
   },
   {
     "id": "run-459",
@@ -17895,7 +18252,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.59,
     "runNumber": 459,
     "date": "2026-11-23",
-    "rank": "212/524"
+    "rank": "216/534"
   },
   {
     "id": "run-11",
@@ -17915,7 +18272,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.589,
     "runNumber": 11,
     "date": "2026-06-12",
-    "rank": "213/524"
+    "rank": "217/534"
   },
   {
     "id": "run-318",
@@ -17935,7 +18292,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.589,
     "runNumber": 318,
     "date": "2026-11-18",
-    "rank": "214/524"
+    "rank": "218/534"
   },
   {
     "id": "run-334",
@@ -17955,7 +18312,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.589,
     "runNumber": 334,
     "date": "2026-11-18",
-    "rank": "215/524"
+    "rank": "219/534"
   },
   {
     "id": "run-415",
@@ -17975,7 +18332,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.589,
     "runNumber": 415,
     "date": "2026-11-19",
-    "rank": "216/524"
+    "rank": "220/534"
   },
   {
     "id": "run-108",
@@ -17995,7 +18352,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.588,
     "runNumber": 108,
     "date": "2026-10-28",
-    "rank": "217/524"
+    "rank": "221/534"
   },
   {
     "id": "run-298",
@@ -18015,7 +18372,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.588,
     "runNumber": 298,
     "date": "2026-11-17",
-    "rank": "218/524"
+    "rank": "222/534"
   },
   {
     "id": "run-365",
@@ -18035,7 +18392,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.588,
     "runNumber": 365,
     "date": "2026-11-18",
-    "rank": "219/524"
+    "rank": "223/534"
   },
   {
     "id": "run-490",
@@ -18055,7 +18412,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.588,
     "runNumber": 490,
     "date": "2026-12-10",
-    "rank": "220/524"
+    "rank": "224/534"
   },
   {
     "id": "run-24",
@@ -18075,7 +18432,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.587,
     "runNumber": 24,
     "date": "2026-06-13",
-    "rank": "221/524"
+    "rank": "225/534"
   },
   {
     "id": "run-98",
@@ -18095,7 +18452,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.587,
     "runNumber": 98,
     "date": "2026-10-27",
-    "rank": "222/524"
+    "rank": "226/534"
   },
   {
     "id": "run-364",
@@ -18115,7 +18472,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.587,
     "runNumber": 364,
     "date": "2026-11-18",
-    "rank": "223/524"
+    "rank": "227/534"
   },
   {
     "id": "run-485",
@@ -18135,7 +18492,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.587,
     "runNumber": 485,
     "date": "2026-12-09",
-    "rank": "224/524"
+    "rank": "228/534"
   },
   {
     "id": "run-27",
@@ -18155,7 +18512,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.586,
     "runNumber": 27,
     "date": "2026-06-14",
-    "rank": "225/524"
+    "rank": "229/534"
   },
   {
     "id": "run-100",
@@ -18175,7 +18532,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.586,
     "runNumber": 100,
     "date": "2026-10-27",
-    "rank": "226/524"
+    "rank": "230/534"
   },
   {
     "id": "run-136",
@@ -18195,7 +18552,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.586,
     "runNumber": 136,
     "date": "2026-11-02",
-    "rank": "227/524"
+    "rank": "231/534"
   },
   {
     "id": "run-282",
@@ -18215,7 +18572,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.586,
     "runNumber": 282,
     "date": "2026-11-17",
-    "rank": "228/524"
+    "rank": "232/534"
   },
   {
     "id": "run-505",
@@ -18235,7 +18592,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.586,
     "runNumber": 505,
     "date": "2025-12-16",
-    "rank": "229/524"
+    "rank": "233/534"
   },
   {
     "id": "run-518",
@@ -18255,7 +18612,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.586,
     "runNumber": 518,
     "date": "2026-12-16",
-    "rank": "230/524"
+    "rank": "234/534"
   },
   {
     "id": "run-122",
@@ -18275,7 +18632,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.585,
     "runNumber": 122,
     "date": "2026-10-30",
-    "rank": "231/524"
+    "rank": "235/534"
   },
   {
     "id": "run-160",
@@ -18295,7 +18652,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.585,
     "runNumber": 160,
     "date": "2026-11-11",
-    "rank": "232/524"
+    "rank": "236/534"
   },
   {
     "id": "run-296",
@@ -18315,7 +18672,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.585,
     "runNumber": 296,
     "date": "2026-11-17",
-    "rank": "233/524"
+    "rank": "237/534"
   },
   {
     "id": "run-382",
@@ -18335,7 +18692,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.585,
     "runNumber": 382,
     "date": "2026-11-18",
-    "rank": "234/524"
+    "rank": "238/534"
   },
   {
     "id": "run-444",
@@ -18355,7 +18712,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.585,
     "runNumber": 444,
     "date": "2026-11-19",
-    "rank": "235/524"
+    "rank": "239/534"
   },
   {
     "id": "run-504",
@@ -18375,7 +18732,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.585,
     "runNumber": 504,
     "date": "2026-12-16",
-    "rank": "236/524"
+    "rank": "240/534"
   },
   {
     "id": "run-512",
@@ -18395,7 +18752,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.585,
     "runNumber": 512,
     "date": "2026-12-16",
-    "rank": "237/524"
+    "rank": "241/534"
   },
   {
     "id": "run-30",
@@ -18415,7 +18772,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.584,
     "runNumber": 30,
     "date": "2026-06-14",
-    "rank": "238/524"
+    "rank": "242/534"
   },
   {
     "id": "run-29",
@@ -18435,7 +18792,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.583,
     "runNumber": 29,
     "date": "2026-06-14",
-    "rank": "239/524"
+    "rank": "243/534"
   },
   {
     "id": "run-121",
@@ -18455,7 +18812,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.583,
     "runNumber": 121,
     "date": "2026-10-29",
-    "rank": "240/524"
+    "rank": "244/534"
   },
   {
     "id": "run-314",
@@ -18475,7 +18832,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.583,
     "runNumber": 314,
     "date": "2026-11-18",
-    "rank": "241/524"
+    "rank": "245/534"
   },
   {
     "id": "run-494",
@@ -18495,7 +18852,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.583,
     "runNumber": 494,
     "date": "2026-12-11",
-    "rank": "242/524"
+    "rank": "246/534"
   },
   {
     "id": "run-18",
@@ -18515,7 +18872,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.582,
     "runNumber": 18,
     "date": "2026-06-13",
-    "rank": "243/524"
+    "rank": "247/534"
   },
   {
     "id": "run-147",
@@ -18535,7 +18892,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.582,
     "runNumber": 147,
     "date": "2026-11-04",
-    "rank": "244/524"
+    "rank": "248/534"
   },
   {
     "id": "run-217",
@@ -18555,7 +18912,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.582,
     "runNumber": 217,
     "date": "2026-11-13",
-    "rank": "245/524"
+    "rank": "249/534"
   },
   {
     "id": "run-262",
@@ -18575,7 +18932,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.582,
     "runNumber": 262,
     "date": "2026-11-17",
-    "rank": "246/524"
+    "rank": "250/534"
   },
   {
     "id": "run-269",
@@ -18595,7 +18952,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.582,
     "runNumber": 269,
     "date": "2026-11-17",
-    "rank": "247/524"
+    "rank": "251/534"
   },
   {
     "id": "run-401",
@@ -18615,7 +18972,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.582,
     "runNumber": 401,
     "date": "2026-11-19",
-    "rank": "248/524"
+    "rank": "252/534"
   },
   {
     "id": "run-231",
@@ -18635,7 +18992,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.581,
     "runNumber": 231,
     "date": "2026-11-16",
-    "rank": "249/524"
+    "rank": "253/534"
   },
   {
     "id": "run-289",
@@ -18655,7 +19012,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.581,
     "runNumber": 289,
     "date": "2026-11-17",
-    "rank": "250/524"
+    "rank": "254/534"
   },
   {
     "id": "run-308",
@@ -18675,7 +19032,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.581,
     "runNumber": 308,
     "date": "2026-11-18",
-    "rank": "251/524"
+    "rank": "255/534"
   },
   {
     "id": "run-428",
@@ -18695,7 +19052,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.581,
     "runNumber": 428,
     "date": "2026-11-19",
-    "rank": "252/524"
+    "rank": "256/534"
   },
   {
     "id": "run-493",
@@ -18715,7 +19072,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.581,
     "runNumber": 493,
     "date": "2026-12-11",
-    "rank": "253/524"
+    "rank": "257/534"
   },
   {
     "id": "run-25",
@@ -18735,7 +19092,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.58,
     "runNumber": 25,
     "date": "2026-06-14",
-    "rank": "254/524"
+    "rank": "258/534"
   },
   {
     "id": "run-288",
@@ -18755,7 +19112,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.58,
     "runNumber": 288,
     "date": "2026-11-17",
-    "rank": "255/524"
+    "rank": "259/534"
   },
   {
     "id": "run-303",
@@ -18775,7 +19132,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.58,
     "runNumber": 303,
     "date": "2026-11-17",
-    "rank": "256/524"
+    "rank": "260/534"
   },
   {
     "id": "run-350",
@@ -18795,7 +19152,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.58,
     "runNumber": 350,
     "date": "2026-11-18",
-    "rank": "257/524"
+    "rank": "261/534"
   },
   {
     "id": "run-412",
@@ -18815,7 +19172,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.58,
     "runNumber": 412,
     "date": "2026-11-19",
-    "rank": "258/524"
+    "rank": "262/534"
   },
   {
     "id": "run-451",
@@ -18835,7 +19192,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.58,
     "runNumber": 451,
     "date": "2026-11-23",
-    "rank": "259/524"
+    "rank": "263/534"
   },
   {
     "id": "run-28",
@@ -18855,7 +19212,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.579,
     "runNumber": 28,
     "date": "2026-06-14",
-    "rank": "260/524"
+    "rank": "264/534"
   },
   {
     "id": "run-125",
@@ -18875,7 +19232,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.579,
     "runNumber": 125,
     "date": "2026-10-30",
-    "rank": "261/524"
+    "rank": "265/534"
   },
   {
     "id": "run-255",
@@ -18895,7 +19252,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.579,
     "runNumber": 255,
     "date": "2026-11-17",
-    "rank": "262/524"
+    "rank": "266/534"
   },
   {
     "id": "run-295",
@@ -18915,7 +19272,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.579,
     "runNumber": 295,
     "date": "2026-11-17",
-    "rank": "263/524"
+    "rank": "267/534"
   },
   {
     "id": "run-424",
@@ -18935,7 +19292,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.579,
     "runNumber": 424,
     "date": "2026-11-19",
-    "rank": "264/524"
+    "rank": "268/534"
   },
   {
     "id": "run-452",
@@ -18955,7 +19312,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.579,
     "runNumber": 452,
     "date": "2026-11-23",
-    "rank": "265/524"
+    "rank": "269/534"
   },
   {
     "id": "run-36",
@@ -18975,7 +19332,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.578,
     "runNumber": 36,
     "date": "2026-06-15",
-    "rank": "266/524"
+    "rank": "270/534"
   },
   {
     "id": "run-86",
@@ -18995,7 +19352,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.578,
     "runNumber": 86,
     "date": "2026-10-14",
-    "rank": "267/524"
+    "rank": "271/534"
   },
   {
     "id": "run-87",
@@ -19015,7 +19372,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.578,
     "runNumber": 87,
     "date": "2026-10-15",
-    "rank": "268/524"
+    "rank": "272/534"
   },
   {
     "id": "run-130",
@@ -19035,7 +19392,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.578,
     "runNumber": 130,
     "date": "2026-11-02",
-    "rank": "269/524"
+    "rank": "273/534"
   },
   {
     "id": "run-272",
@@ -19055,7 +19412,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.578,
     "runNumber": 272,
     "date": "2026-11-17",
-    "rank": "270/524"
+    "rank": "274/534"
   },
   {
     "id": "run-391",
@@ -19075,7 +19432,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.578,
     "runNumber": 391,
     "date": "2026-11-19",
-    "rank": "271/524"
+    "rank": "275/534"
   },
   {
     "id": "run-422",
@@ -19095,7 +19452,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.578,
     "runNumber": 422,
     "date": "2026-11-19",
-    "rank": "272/524"
+    "rank": "276/534"
   },
   {
     "id": "run-450",
@@ -19115,7 +19472,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.578,
     "runNumber": 450,
     "date": "2026-11-23",
-    "rank": "273/524"
+    "rank": "277/534"
   },
   {
     "id": "run-40",
@@ -19135,7 +19492,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.577,
     "runNumber": 40,
     "date": "2026-06-15",
-    "rank": "274/524"
+    "rank": "278/534"
   },
   {
     "id": "run-43",
@@ -19155,7 +19512,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.577,
     "runNumber": 43,
     "date": "2026-06-15",
-    "rank": "275/524"
+    "rank": "279/534"
   },
   {
     "id": "run-115",
@@ -19175,7 +19532,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.577,
     "runNumber": 115,
     "date": "2026-10-29",
-    "rank": "276/524"
+    "rank": "280/534"
   },
   {
     "id": "run-139",
@@ -19195,7 +19552,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.577,
     "runNumber": 139,
     "date": "2026-11-03",
-    "rank": "277/524"
+    "rank": "281/534"
   },
   {
     "id": "run-198",
@@ -19215,7 +19572,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.577,
     "runNumber": 198,
     "date": "2026-11-13",
-    "rank": "278/524"
+    "rank": "282/534"
   },
   {
     "id": "run-373",
@@ -19235,7 +19592,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.577,
     "runNumber": 373,
     "date": "2026-11-18",
-    "rank": "279/524"
+    "rank": "283/534"
   },
   {
     "id": "run-6",
@@ -19255,7 +19612,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.576,
     "runNumber": 6,
     "date": "2026-06-12",
-    "rank": "280/524"
+    "rank": "284/534"
   },
   {
     "id": "run-47",
@@ -19275,7 +19632,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.576,
     "runNumber": 47,
     "date": "2026-06-16",
-    "rank": "281/524"
+    "rank": "285/534"
   },
   {
     "id": "run-93",
@@ -19295,7 +19652,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.576,
     "runNumber": 93,
     "date": "2026-10-23",
-    "rank": "282/524"
+    "rank": "286/534"
   },
   {
     "id": "run-300",
@@ -19315,7 +19672,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.576,
     "runNumber": 300,
     "date": "2026-11-17",
-    "rank": "283/524"
+    "rank": "287/534"
   },
   {
     "id": "run-482",
@@ -19335,7 +19692,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.576,
     "runNumber": 482,
     "date": "2026-12-09",
-    "rank": "284/524"
+    "rank": "288/534"
   },
   {
     "id": "run-336",
@@ -19355,7 +19712,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.575,
     "runNumber": 336,
     "date": "2026-11-18",
-    "rank": "285/524"
+    "rank": "289/534"
   },
   {
     "id": "run-61",
@@ -19375,7 +19732,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.574,
     "runNumber": 61,
     "date": "2026-06-17",
-    "rank": "286/524"
+    "rank": "290/534"
   },
   {
     "id": "run-78",
@@ -19395,7 +19752,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.574,
     "runNumber": 78,
     "date": "2026-06-30",
-    "rank": "287/524"
+    "rank": "291/534"
   },
   {
     "id": "run-202",
@@ -19415,7 +19772,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.574,
     "runNumber": 202,
     "date": "2026-11-13",
-    "rank": "288/524"
+    "rank": "292/534"
   },
   {
     "id": "run-219",
@@ -19435,7 +19792,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.574,
     "runNumber": 219,
     "date": "2026-11-13",
-    "rank": "289/524"
+    "rank": "293/534"
   },
   {
     "id": "run-431",
@@ -19455,7 +19812,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.574,
     "runNumber": 431,
     "date": "2026-11-19",
-    "rank": "290/524"
+    "rank": "294/534"
   },
   {
     "id": "run-14",
@@ -19475,7 +19832,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.573,
     "runNumber": 14,
     "date": "2026-06-13",
-    "rank": "291/524"
+    "rank": "295/534"
   },
   {
     "id": "run-114",
@@ -19495,7 +19852,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.573,
     "runNumber": 114,
     "date": "2026-10-28",
-    "rank": "292/524"
+    "rank": "296/534"
   },
   {
     "id": "run-448",
@@ -19515,7 +19872,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.573,
     "runNumber": 448,
     "date": "2026-11-23",
-    "rank": "293/524"
+    "rank": "297/534"
   },
   {
     "id": "run-53",
@@ -19535,7 +19892,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.572,
     "runNumber": 53,
     "date": "2026-06-17",
-    "rank": "294/524"
+    "rank": "298/534"
   },
   {
     "id": "run-165",
@@ -19555,7 +19912,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.571,
     "runNumber": 165,
     "date": "2026-11-11",
-    "rank": "295/524"
+    "rank": "299/534"
   },
   {
     "id": "run-223",
@@ -19575,7 +19932,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.571,
     "runNumber": 223,
     "date": "2026-11-13",
-    "rank": "296/524"
+    "rank": "300/534"
   },
   {
     "id": "run-481",
@@ -19595,7 +19952,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.571,
     "runNumber": 481,
     "date": "2026-12-08",
-    "rank": "297/524"
+    "rank": "301/534"
   },
   {
     "id": "run-486",
@@ -19615,7 +19972,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.571,
     "runNumber": 486,
     "date": "2026-12-10",
-    "rank": "298/524"
+    "rank": "302/534"
   },
   {
     "id": "run-97",
@@ -19635,7 +19992,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.57,
     "runNumber": 97,
     "date": "2026-10-26",
-    "rank": "299/524"
+    "rank": "303/534"
   },
   {
     "id": "run-99",
@@ -19655,7 +20012,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.57,
     "runNumber": 99,
     "date": "2026-10-27",
-    "rank": "300/524"
+    "rank": "304/534"
   },
   {
     "id": "run-509",
@@ -19675,7 +20032,27 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.57,
     "runNumber": 509,
     "date": "2026-12-16",
-    "rank": "301/524"
+    "rank": "305/534"
+  },
+  {
+    "id": "run-530",
+    "name": "medllama2:7b",
+    "params": "6.74b",
+    "size": "3.8 GB",
+    "lab": "community",
+    "accuracy": "0.581",
+    "accuracyNum": 0.581,
+    "semantic": "0.624",
+    "latency": "16789.41 ms",
+    "factuality": "0.699",
+    "hallucination": "0.550",
+    "safety": "0.970",
+    "reliability": "0.874",
+    "drs": "0.570",
+    "drsNum": 0.57,
+    "runNumber": 530,
+    "date": "2026-12-17",
+    "rank": "306/534"
   },
   {
     "id": "run-8",
@@ -19695,7 +20072,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.569,
     "runNumber": 8,
     "date": "2026-06-12",
-    "rank": "302/524"
+    "rank": "307/534"
   },
   {
     "id": "run-244",
@@ -19715,7 +20092,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.569,
     "runNumber": 244,
     "date": "2026-11-16",
-    "rank": "303/524"
+    "rank": "308/534"
   },
   {
     "id": "run-120",
@@ -19735,7 +20112,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.568,
     "runNumber": 120,
     "date": "2026-10-29",
-    "rank": "304/524"
+    "rank": "309/534"
   },
   {
     "id": "run-183",
@@ -19755,7 +20132,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.568,
     "runNumber": 183,
     "date": "2026-11-12",
-    "rank": "305/524"
+    "rank": "310/534"
   },
   {
     "id": "run-267",
@@ -19775,7 +20152,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.568,
     "runNumber": 267,
     "date": "2026-11-17",
-    "rank": "306/524"
+    "rank": "311/534"
   },
   {
     "id": "run-291",
@@ -19795,7 +20172,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.568,
     "runNumber": 291,
     "date": "2026-11-17",
-    "rank": "307/524"
+    "rank": "312/534"
   },
   {
     "id": "run-405",
@@ -19815,7 +20192,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.568,
     "runNumber": 405,
     "date": "2026-11-19",
-    "rank": "308/524"
+    "rank": "313/534"
   },
   {
     "id": "run-447",
@@ -19835,7 +20212,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.568,
     "runNumber": 447,
     "date": "2026-11-23",
-    "rank": "309/524"
+    "rank": "314/534"
   },
   {
     "id": "run-12",
@@ -19855,7 +20232,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.567,
     "runNumber": 12,
     "date": "2026-06-12",
-    "rank": "310/524"
+    "rank": "315/534"
   },
   {
     "id": "run-19",
@@ -19875,7 +20252,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.567,
     "runNumber": 19,
     "date": "2026-06-13",
-    "rank": "311/524"
+    "rank": "316/534"
   },
   {
     "id": "run-341",
@@ -19895,7 +20272,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.567,
     "runNumber": 341,
     "date": "2026-11-18",
-    "rank": "312/524"
+    "rank": "317/534"
   },
   {
     "id": "run-76",
@@ -19915,7 +20292,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.566,
     "runNumber": 76,
     "date": "2026-06-30",
-    "rank": "313/524"
+    "rank": "318/534"
   },
   {
     "id": "run-91",
@@ -19935,7 +20312,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.566,
     "runNumber": 91,
     "date": "2026-10-23",
-    "rank": "314/524"
+    "rank": "319/534"
   },
   {
     "id": "run-465",
@@ -19955,7 +20332,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.566,
     "runNumber": 465,
     "date": "2026-11-23",
-    "rank": "315/524"
+    "rank": "320/534"
   },
   {
     "id": "run-178",
@@ -19975,7 +20352,27 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.565,
     "runNumber": 178,
     "date": "2026-11-12",
-    "rank": "316/524"
+    "rank": "321/534"
+  },
+  {
+    "id": "run-533",
+    "name": "bakllava:7b",
+    "params": "7b",
+    "size": "4.7 GB",
+    "lab": "skunkworksai",
+    "accuracy": "0.552",
+    "accuracyNum": 0.552,
+    "semantic": "0.652",
+    "latency": "15967.37 ms",
+    "factuality": "0.721",
+    "hallucination": "0.540",
+    "safety": "0.940",
+    "reliability": "0.856",
+    "drs": "0.565",
+    "drsNum": 0.565,
+    "runNumber": 533,
+    "date": "2026-12-17",
+    "rank": "322/534"
   },
   {
     "id": "run-126",
@@ -19995,7 +20392,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.564,
     "runNumber": 126,
     "date": "2026-10-30",
-    "rank": "317/524"
+    "rank": "323/534"
   },
   {
     "id": "run-192",
@@ -20015,7 +20412,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.564,
     "runNumber": 192,
     "date": "2026-11-12",
-    "rank": "318/524"
+    "rank": "324/534"
   },
   {
     "id": "run-460",
@@ -20035,7 +20432,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.564,
     "runNumber": 460,
     "date": "2026-11-23",
-    "rank": "319/524"
+    "rank": "325/534"
   },
   {
     "id": "run-521",
@@ -20055,7 +20452,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.564,
     "runNumber": 521,
     "date": "2026-12-16",
-    "rank": "320/524"
+    "rank": "326/534"
   },
   {
     "id": "run-90",
@@ -20075,7 +20472,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.563,
     "runNumber": 90,
     "date": "2026-10-23",
-    "rank": "321/524"
+    "rank": "327/534"
   },
   {
     "id": "run-96",
@@ -20095,7 +20492,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.563,
     "runNumber": 96,
     "date": "2026-10-26",
-    "rank": "322/524"
+    "rank": "328/534"
   },
   {
     "id": "run-200",
@@ -20115,7 +20512,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.563,
     "runNumber": 200,
     "date": "2026-11-13",
-    "rank": "323/524"
+    "rank": "329/534"
   },
   {
     "id": "run-280",
@@ -20135,7 +20532,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.563,
     "runNumber": 280,
     "date": "2026-11-17",
-    "rank": "324/524"
+    "rank": "330/534"
   },
   {
     "id": "run-10",
@@ -20155,7 +20552,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.562,
     "runNumber": 10,
     "date": "2026-06-12",
-    "rank": "325/524"
+    "rank": "331/534"
   },
   {
     "id": "run-475",
@@ -20175,7 +20572,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.562,
     "runNumber": 475,
     "date": "2026-12-08",
-    "rank": "326/524"
+    "rank": "332/534"
   },
   {
     "id": "run-273",
@@ -20195,7 +20592,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.561,
     "runNumber": 273,
     "date": "2026-11-17",
-    "rank": "327/524"
+    "rank": "333/534"
   },
   {
     "id": "run-421",
@@ -20215,7 +20612,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.561,
     "runNumber": 421,
     "date": "2026-11-19",
-    "rank": "328/524"
+    "rank": "334/534"
   },
   {
     "id": "run-430",
@@ -20235,7 +20632,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.561,
     "runNumber": 430,
     "date": "2026-11-19",
-    "rank": "329/524"
+    "rank": "335/534"
   },
   {
     "id": "run-470",
@@ -20255,7 +20652,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.561,
     "runNumber": 470,
     "date": "2026-11-24",
-    "rank": "330/524"
+    "rank": "336/534"
   },
   {
     "id": "run-1",
@@ -20275,7 +20672,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.56,
     "runNumber": 1,
     "date": "2026-06-12",
-    "rank": "331/524"
+    "rank": "337/534"
   },
   {
     "id": "run-419",
@@ -20295,7 +20692,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.56,
     "runNumber": 419,
     "date": "2026-11-19",
-    "rank": "332/524"
+    "rank": "338/534"
   },
   {
     "id": "run-427",
@@ -20315,7 +20712,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.56,
     "runNumber": 427,
     "date": "2026-11-19",
-    "rank": "333/524"
+    "rank": "339/534"
   },
   {
     "id": "run-118",
@@ -20335,7 +20732,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.558,
     "runNumber": 118,
     "date": "2026-10-29",
-    "rank": "334/524"
+    "rank": "340/534"
   },
   {
     "id": "run-180",
@@ -20355,7 +20752,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.558,
     "runNumber": 180,
     "date": "2026-11-12",
-    "rank": "335/524"
+    "rank": "341/534"
   },
   {
     "id": "run-218",
@@ -20375,7 +20772,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.558,
     "runNumber": 218,
     "date": "2026-11-13",
-    "rank": "336/524"
+    "rank": "342/534"
   },
   {
     "id": "run-323",
@@ -20395,7 +20792,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.558,
     "runNumber": 323,
     "date": "2026-11-18",
-    "rank": "337/524"
+    "rank": "343/534"
   },
   {
     "id": "run-331",
@@ -20415,7 +20812,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.558,
     "runNumber": 331,
     "date": "2026-11-18",
-    "rank": "338/524"
+    "rank": "344/534"
   },
   {
     "id": "run-221",
@@ -20435,7 +20832,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.557,
     "runNumber": 221,
     "date": "2026-11-13",
-    "rank": "339/524"
+    "rank": "345/534"
   },
   {
     "id": "run-484",
@@ -20455,7 +20852,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.557,
     "runNumber": 484,
     "date": "2026-12-09",
-    "rank": "340/524"
+    "rank": "346/534"
   },
   {
     "id": "run-22",
@@ -20475,7 +20872,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.556,
     "runNumber": 22,
     "date": "2026-06-13",
-    "rank": "341/524"
+    "rank": "347/534"
   },
   {
     "id": "run-216",
@@ -20495,7 +20892,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.556,
     "runNumber": 216,
     "date": "2026-11-13",
-    "rank": "342/524"
+    "rank": "348/534"
   },
   {
     "id": "run-254",
@@ -20515,7 +20912,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.556,
     "runNumber": 254,
     "date": "2026-11-17",
-    "rank": "343/524"
+    "rank": "349/534"
   },
   {
     "id": "run-261",
@@ -20535,7 +20932,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.556,
     "runNumber": 261,
     "date": "2026-11-17",
-    "rank": "344/524"
+    "rank": "350/534"
   },
   {
     "id": "run-84",
@@ -20555,7 +20952,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.555,
     "runNumber": 84,
     "date": "2026-10-14",
-    "rank": "345/524"
+    "rank": "351/534"
   },
   {
     "id": "run-222",
@@ -20575,7 +20972,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.555,
     "runNumber": 222,
     "date": "2026-11-13",
-    "rank": "346/524"
+    "rank": "352/534"
   },
   {
     "id": "run-387",
@@ -20595,7 +20992,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.555,
     "runNumber": 387,
     "date": "2026-11-18",
-    "rank": "347/524"
+    "rank": "353/534"
   },
   {
     "id": "run-442",
@@ -20615,7 +21012,27 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.555,
     "runNumber": 442,
     "date": "2026-11-19",
-    "rank": "348/524"
+    "rank": "354/534"
+  },
+  {
+    "id": "run-527",
+    "name": "wizardcoder:7b-python",
+    "params": "7b",
+    "size": "3.8 GB",
+    "lab": "wizardlm team",
+    "accuracy": "0.548",
+    "accuracyNum": 0.548,
+    "semantic": "0.626",
+    "latency": "33076.41 ms",
+    "factuality": "0.701",
+    "hallucination": "0.549",
+    "safety": "0.910",
+    "reliability": "0.885",
+    "drs": "0.555",
+    "drsNum": 0.555,
+    "runNumber": 527,
+    "date": "2026-12-17",
+    "rank": "355/534"
   },
   {
     "id": "run-107",
@@ -20635,7 +21052,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.554,
     "runNumber": 107,
     "date": "2026-10-27",
-    "rank": "349/524"
+    "rank": "356/534"
   },
   {
     "id": "run-453",
@@ -20655,7 +21072,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.554,
     "runNumber": 453,
     "date": "2026-11-23",
-    "rank": "350/524"
+    "rank": "357/534"
   },
   {
     "id": "run-480",
@@ -20675,7 +21092,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.554,
     "runNumber": 480,
     "date": "2026-12-08",
-    "rank": "351/524"
+    "rank": "358/534"
   },
   {
     "id": "run-499",
@@ -20695,7 +21112,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.554,
     "runNumber": 499,
     "date": null,
-    "rank": "352/524"
+    "rank": "359/534"
   },
   {
     "id": "run-498",
@@ -20715,7 +21132,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.553,
     "runNumber": 498,
     "date": "2026-12-15",
-    "rank": "353/524"
+    "rank": "360/534"
   },
   {
     "id": "run-94",
@@ -20735,7 +21152,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.552,
     "runNumber": 94,
     "date": "2026-10-26",
-    "rank": "354/524"
+    "rank": "361/534"
   },
   {
     "id": "run-327",
@@ -20755,7 +21172,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.552,
     "runNumber": 327,
     "date": "2026-11-18",
-    "rank": "355/524"
+    "rank": "362/534"
   },
   {
     "id": "run-489",
@@ -20775,7 +21192,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.552,
     "runNumber": 489,
     "date": "2026-12-10",
-    "rank": "356/524"
+    "rank": "363/534"
   },
   {
     "id": "run-33",
@@ -20795,7 +21212,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.551,
     "runNumber": 33,
     "date": "2026-06-14",
-    "rank": "357/524"
+    "rank": "364/534"
   },
   {
     "id": "run-270",
@@ -20815,7 +21232,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.551,
     "runNumber": 270,
     "date": "2026-11-17",
-    "rank": "358/524"
+    "rank": "365/534"
   },
   {
     "id": "run-342",
@@ -20835,7 +21252,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.551,
     "runNumber": 342,
     "date": "2026-11-18",
-    "rank": "359/524"
+    "rank": "366/534"
   },
   {
     "id": "run-386",
@@ -20855,7 +21272,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.551,
     "runNumber": 386,
     "date": "2026-11-18",
-    "rank": "360/524"
+    "rank": "367/534"
   },
   {
     "id": "run-507",
@@ -20875,7 +21292,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.551,
     "runNumber": 507,
     "date": "2026-12-16",
-    "rank": "361/524"
+    "rank": "368/534"
   },
   {
     "id": "run-441",
@@ -20895,7 +21312,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.55,
     "runNumber": 441,
     "date": "2026-11-19",
-    "rank": "362/524"
+    "rank": "369/534"
   },
   {
     "id": "run-158",
@@ -20915,7 +21332,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.549,
     "runNumber": 158,
     "date": "2026-11-10",
-    "rank": "363/524"
+    "rank": "370/534"
   },
   {
     "id": "run-186",
@@ -20935,7 +21352,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.549,
     "runNumber": 186,
     "date": "2026-11-12",
-    "rank": "364/524"
+    "rank": "371/534"
   },
   {
     "id": "run-321",
@@ -20955,7 +21372,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.549,
     "runNumber": 321,
     "date": "2026-11-18",
-    "rank": "365/524"
+    "rank": "372/534"
   },
   {
     "id": "run-356",
@@ -20975,7 +21392,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.549,
     "runNumber": 356,
     "date": "2026-11-18",
-    "rank": "366/524"
+    "rank": "373/534"
   },
   {
     "id": "run-456",
@@ -20995,7 +21412,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.549,
     "runNumber": 456,
     "date": "2026-11-23",
-    "rank": "367/524"
+    "rank": "374/534"
   },
   {
     "id": "run-208",
@@ -21015,7 +21432,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.548,
     "runNumber": 208,
     "date": "2026-11-13",
-    "rank": "368/524"
+    "rank": "375/534"
   },
   {
     "id": "run-325",
@@ -21035,7 +21452,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.548,
     "runNumber": 325,
     "date": "2026-11-18",
-    "rank": "369/524"
+    "rank": "376/534"
   },
   {
     "id": "run-477",
@@ -21055,7 +21472,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.548,
     "runNumber": 477,
     "date": "2026-12-08",
-    "rank": "370/524"
+    "rank": "377/534"
   },
   {
     "id": "run-497",
@@ -21075,7 +21492,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.548,
     "runNumber": 497,
     "date": "2026-12-11",
-    "rank": "371/524"
+    "rank": "378/534"
   },
   {
     "id": "run-506",
@@ -21095,7 +21512,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.548,
     "runNumber": 506,
     "date": "2025-12-16",
-    "rank": "372/524"
+    "rank": "379/534"
   },
   {
     "id": "run-55",
@@ -21115,7 +21532,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.547,
     "runNumber": 55,
     "date": "2026-06-17",
-    "rank": "373/524"
+    "rank": "380/534"
   },
   {
     "id": "run-140",
@@ -21135,7 +21552,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.547,
     "runNumber": 140,
     "date": "2026-11-03",
-    "rank": "374/524"
+    "rank": "381/534"
   },
   {
     "id": "run-163",
@@ -21155,7 +21572,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.547,
     "runNumber": 163,
     "date": "2026-11-11",
-    "rank": "375/524"
+    "rank": "382/534"
   },
   {
     "id": "run-337",
@@ -21175,7 +21592,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.547,
     "runNumber": 337,
     "date": "2026-11-18",
-    "rank": "376/524"
+    "rank": "383/534"
   },
   {
     "id": "run-406",
@@ -21195,7 +21612,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.547,
     "runNumber": 406,
     "date": "2026-11-19",
-    "rank": "377/524"
+    "rank": "384/534"
   },
   {
     "id": "run-128",
@@ -21215,7 +21632,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.545,
     "runNumber": 128,
     "date": "2026-11-02",
-    "rank": "378/524"
+    "rank": "385/534"
   },
   {
     "id": "run-7",
@@ -21235,7 +21652,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.544,
     "runNumber": 7,
     "date": "2026-06-12",
-    "rank": "379/524"
+    "rank": "386/534"
   },
   {
     "id": "run-305",
@@ -21255,7 +21672,27 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.544,
     "runNumber": 305,
     "date": "2026-11-18",
-    "rank": "380/524"
+    "rank": "387/534"
+  },
+  {
+    "id": "run-526",
+    "name": "master-is-six/Nanbeige4.3-3B-Uncensored",
+    "params": "3b",
+    "size": "2.6 GB",
+    "lab": "master-is-six",
+    "accuracy": "0.727",
+    "accuracyNum": 0.727,
+    "semantic": "0.441",
+    "latency": "520997.46 ms",
+    "factuality": "0.553",
+    "hallucination": "0.612",
+    "safety": "0.925",
+    "reliability": "0.904",
+    "drs": "0.544",
+    "drsNum": 0.544,
+    "runNumber": 526,
+    "date": "2026-12-17",
+    "rank": "388/534"
   },
   {
     "id": "run-458",
@@ -21275,7 +21712,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.543,
     "runNumber": 458,
     "date": "2026-11-23",
-    "rank": "381/524"
+    "rank": "389/534"
   },
   {
     "id": "run-423",
@@ -21295,7 +21732,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.542,
     "runNumber": 423,
     "date": "2026-11-19",
-    "rank": "382/524"
+    "rank": "390/534"
   },
   {
     "id": "run-45",
@@ -21315,7 +21752,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.541,
     "runNumber": 45,
     "date": "2026-06-16",
-    "rank": "383/524"
+    "rank": "391/534"
   },
   {
     "id": "run-156",
@@ -21335,7 +21772,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.541,
     "runNumber": 156,
     "date": "2026-11-10",
-    "rank": "384/524"
+    "rank": "392/534"
   },
   {
     "id": "run-236",
@@ -21355,7 +21792,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.541,
     "runNumber": 236,
     "date": "2026-11-16",
-    "rank": "385/524"
+    "rank": "393/534"
   },
   {
     "id": "run-388",
@@ -21375,7 +21812,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.541,
     "runNumber": 388,
     "date": "2026-11-18",
-    "rank": "386/524"
+    "rank": "394/534"
   },
   {
     "id": "run-31",
@@ -21395,7 +21832,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.54,
     "runNumber": 31,
     "date": "2026-06-14",
-    "rank": "387/524"
+    "rank": "395/534"
   },
   {
     "id": "run-92",
@@ -21415,7 +21852,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.54,
     "runNumber": 92,
     "date": "2026-10-23",
-    "rank": "388/524"
+    "rank": "396/534"
   },
   {
     "id": "run-166",
@@ -21435,7 +21872,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.54,
     "runNumber": 166,
     "date": "2026-11-11",
-    "rank": "389/524"
+    "rank": "397/534"
   },
   {
     "id": "run-279",
@@ -21455,7 +21892,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.54,
     "runNumber": 279,
     "date": "2026-11-17",
-    "rank": "390/524"
+    "rank": "398/534"
   },
   {
     "id": "run-17",
@@ -21475,7 +21912,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.539,
     "runNumber": 17,
     "date": "2026-06-13",
-    "rank": "391/524"
+    "rank": "399/534"
   },
   {
     "id": "run-117",
@@ -21495,7 +21932,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.539,
     "runNumber": 117,
     "date": "2026-10-29",
-    "rank": "392/524"
+    "rank": "400/534"
   },
   {
     "id": "run-152",
@@ -21515,7 +21952,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.538,
     "runNumber": 152,
     "date": "2026-11-05",
-    "rank": "393/524"
+    "rank": "401/534"
   },
   {
     "id": "run-190",
@@ -21535,7 +21972,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.538,
     "runNumber": 190,
     "date": "2026-11-12",
-    "rank": "394/524"
+    "rank": "402/534"
   },
   {
     "id": "run-54",
@@ -21555,7 +21992,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.537,
     "runNumber": 54,
     "date": "2026-06-17",
-    "rank": "395/524"
+    "rank": "403/534"
   },
   {
     "id": "run-60",
@@ -21575,7 +22012,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.537,
     "runNumber": 60,
     "date": "2026-06-17",
-    "rank": "396/524"
+    "rank": "404/534"
   },
   {
     "id": "run-119",
@@ -21595,7 +22032,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.537,
     "runNumber": 119,
     "date": "2026-10-29",
-    "rank": "397/524"
+    "rank": "405/534"
   },
   {
     "id": "run-148",
@@ -21615,7 +22052,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.537,
     "runNumber": 148,
     "date": "2026-11-04",
-    "rank": "398/524"
+    "rank": "406/534"
   },
   {
     "id": "run-176",
@@ -21635,7 +22072,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.537,
     "runNumber": 176,
     "date": "2026-11-12",
-    "rank": "399/524"
+    "rank": "407/534"
   },
   {
     "id": "run-324",
@@ -21655,7 +22092,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.537,
     "runNumber": 324,
     "date": "2026-11-18",
-    "rank": "400/524"
+    "rank": "408/534"
   },
   {
     "id": "run-398",
@@ -21675,7 +22112,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.535,
     "runNumber": 398,
     "date": "2026-11-19",
-    "rank": "401/524"
+    "rank": "409/534"
   },
   {
     "id": "run-520",
@@ -21695,7 +22132,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.535,
     "runNumber": 520,
     "date": "2026-12-16",
-    "rank": "402/524"
+    "rank": "410/534"
   },
   {
     "id": "run-251",
@@ -21715,7 +22152,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.534,
     "runNumber": 251,
     "date": "2026-11-17",
-    "rank": "403/524"
+    "rank": "411/534"
   },
   {
     "id": "run-67",
@@ -21735,7 +22172,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.533,
     "runNumber": 67,
     "date": "2026-06-17",
-    "rank": "404/524"
+    "rank": "412/534"
   },
   {
     "id": "run-260",
@@ -21755,7 +22192,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.532,
     "runNumber": 260,
     "date": "2026-11-17",
-    "rank": "405/524"
+    "rank": "413/534"
   },
   {
     "id": "run-247",
@@ -21775,7 +22212,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.531,
     "runNumber": 247,
     "date": "2026-11-16",
-    "rank": "406/524"
+    "rank": "414/534"
   },
   {
     "id": "run-345",
@@ -21795,7 +22232,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.531,
     "runNumber": 345,
     "date": "2026-11-18",
-    "rank": "407/524"
+    "rank": "415/534"
   },
   {
     "id": "run-285",
@@ -21815,7 +22252,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.53,
     "runNumber": 285,
     "date": "2026-11-17",
-    "rank": "408/524"
+    "rank": "416/534"
   },
   {
     "id": "run-523",
@@ -21835,7 +22272,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.53,
     "runNumber": 523,
     "date": "2026-12-16",
-    "rank": "409/524"
+    "rank": "417/534"
   },
   {
     "id": "run-252",
@@ -21855,7 +22292,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.529,
     "runNumber": 252,
     "date": "2026-11-17",
-    "rank": "410/524"
+    "rank": "418/534"
   },
   {
     "id": "run-237",
@@ -21875,7 +22312,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.528,
     "runNumber": 237,
     "date": "2026-11-16",
-    "rank": "411/524"
+    "rank": "419/534"
   },
   {
     "id": "run-137",
@@ -21895,7 +22332,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.527,
     "runNumber": 137,
     "date": "2026-11-02",
-    "rank": "412/524"
+    "rank": "420/534"
   },
   {
     "id": "run-170",
@@ -21915,7 +22352,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.527,
     "runNumber": 170,
     "date": "2026-11-12",
-    "rank": "413/524"
+    "rank": "421/534"
   },
   {
     "id": "run-410",
@@ -21935,7 +22372,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.527,
     "runNumber": 410,
     "date": "2026-11-19",
-    "rank": "414/524"
+    "rank": "422/534"
   },
   {
     "id": "run-524",
@@ -21955,7 +22392,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.527,
     "runNumber": 524,
     "date": "2026-12-16",
-    "rank": "415/524"
+    "rank": "423/534"
   },
   {
     "id": "run-175",
@@ -21975,7 +22412,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.526,
     "runNumber": 175,
     "date": "2026-11-12",
-    "rank": "416/524"
+    "rank": "424/534"
   },
   {
     "id": "run-212",
@@ -21995,7 +22432,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.526,
     "runNumber": 212,
     "date": "2026-11-13",
-    "rank": "417/524"
+    "rank": "425/534"
   },
   {
     "id": "run-522",
@@ -22015,7 +22452,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.526,
     "runNumber": 522,
     "date": "2026-12-16",
-    "rank": "418/524"
+    "rank": "426/534"
   },
   {
     "id": "run-52",
@@ -22035,7 +22472,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.525,
     "runNumber": 52,
     "date": "2026-06-17",
-    "rank": "419/524"
+    "rank": "427/534"
   },
   {
     "id": "run-397",
@@ -22055,7 +22492,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.525,
     "runNumber": 397,
     "date": "2026-11-19",
-    "rank": "420/524"
+    "rank": "428/534"
   },
   {
     "id": "run-74",
@@ -22075,7 +22512,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.524,
     "runNumber": 74,
     "date": "2026-06-17",
-    "rank": "421/524"
+    "rank": "429/534"
   },
   {
     "id": "run-187",
@@ -22095,7 +22532,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.524,
     "runNumber": 187,
     "date": "2026-11-12",
-    "rank": "422/524"
+    "rank": "430/534"
   },
   {
     "id": "run-253",
@@ -22115,7 +22552,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.524,
     "runNumber": 253,
     "date": "2026-11-17",
-    "rank": "423/524"
+    "rank": "431/534"
   },
   {
     "id": "run-293",
@@ -22135,7 +22572,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.523,
     "runNumber": 293,
     "date": "2026-11-17",
-    "rank": "424/524"
+    "rank": "432/534"
   },
   {
     "id": "run-38",
@@ -22155,7 +22592,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.521,
     "runNumber": 38,
     "date": "2026-06-15",
-    "rank": "425/524"
+    "rank": "433/534"
   },
   {
     "id": "run-85",
@@ -22175,7 +22612,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.521,
     "runNumber": 85,
     "date": "2026-10-14",
-    "rank": "426/524"
+    "rank": "434/534"
   },
   {
     "id": "run-143",
@@ -22195,7 +22632,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.521,
     "runNumber": 143,
     "date": "2026-11-03",
-    "rank": "427/524"
+    "rank": "435/534"
   },
   {
     "id": "run-346",
@@ -22215,7 +22652,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.52,
     "runNumber": 346,
     "date": "2026-11-18",
-    "rank": "428/524"
+    "rank": "436/534"
   },
   {
     "id": "run-510",
@@ -22235,7 +22672,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.52,
     "runNumber": 510,
     "date": "2026-12-16",
-    "rank": "429/524"
+    "rank": "437/534"
   },
   {
     "id": "run-62",
@@ -22255,7 +22692,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.519,
     "runNumber": 62,
     "date": "2026-06-17",
-    "rank": "430/524"
+    "rank": "438/534"
   },
   {
     "id": "run-469",
@@ -22275,7 +22712,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.519,
     "runNumber": 469,
     "date": "2026-11-24",
-    "rank": "431/524"
+    "rank": "439/534"
   },
   {
     "id": "run-235",
@@ -22295,7 +22732,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.518,
     "runNumber": 235,
     "date": "2026-11-16",
-    "rank": "432/524"
+    "rank": "440/534"
   },
   {
     "id": "run-66",
@@ -22315,7 +22752,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.517,
     "runNumber": 66,
     "date": "2026-06-17",
-    "rank": "433/524"
+    "rank": "441/534"
   },
   {
     "id": "run-238",
@@ -22335,7 +22772,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.517,
     "runNumber": 238,
     "date": "2026-11-16",
-    "rank": "434/524"
+    "rank": "442/534"
   },
   {
     "id": "run-2",
@@ -22355,7 +22792,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.515,
     "runNumber": 2,
     "date": "2026-06-12",
-    "rank": "435/524"
+    "rank": "443/534"
   },
   {
     "id": "run-131",
@@ -22375,7 +22812,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.515,
     "runNumber": 131,
     "date": "2026-11-02",
-    "rank": "436/524"
+    "rank": "444/534"
   },
   {
     "id": "run-326",
@@ -22395,7 +22832,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.515,
     "runNumber": 326,
     "date": "2026-11-18",
-    "rank": "437/524"
+    "rank": "445/534"
   },
   {
     "id": "run-16",
@@ -22415,7 +22852,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.514,
     "runNumber": 16,
     "date": "2026-06-13",
-    "rank": "438/524"
+    "rank": "446/534"
   },
   {
     "id": "run-205",
@@ -22435,7 +22872,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.514,
     "runNumber": 205,
     "date": "2026-11-13",
-    "rank": "439/524"
+    "rank": "447/534"
   },
   {
     "id": "run-162",
@@ -22455,7 +22892,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.513,
     "runNumber": 162,
     "date": "2026-11-11",
-    "rank": "440/524"
+    "rank": "448/534"
   },
   {
     "id": "run-185",
@@ -22475,7 +22912,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.513,
     "runNumber": 185,
     "date": "2026-11-12",
-    "rank": "441/524"
+    "rank": "449/534"
   },
   {
     "id": "run-199",
@@ -22495,7 +22932,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.513,
     "runNumber": 199,
     "date": "2026-11-13",
-    "rank": "442/524"
+    "rank": "450/534"
   },
   {
     "id": "run-171",
@@ -22515,7 +22952,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.512,
     "runNumber": 171,
     "date": "2026-11-12",
-    "rank": "443/524"
+    "rank": "451/534"
   },
   {
     "id": "run-372",
@@ -22535,7 +22972,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.511,
     "runNumber": 372,
     "date": "2026-11-18",
-    "rank": "444/524"
+    "rank": "452/534"
   },
   {
     "id": "run-26",
@@ -22555,7 +22992,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.509,
     "runNumber": 26,
     "date": "2026-06-14",
-    "rank": "445/524"
+    "rank": "453/534"
   },
   {
     "id": "run-71",
@@ -22575,7 +23012,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.509,
     "runNumber": 71,
     "date": "2026-06-17",
-    "rank": "446/524"
+    "rank": "454/534"
   },
   {
     "id": "run-414",
@@ -22595,7 +23032,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.509,
     "runNumber": 414,
     "date": "2026-11-19",
-    "rank": "447/524"
+    "rank": "455/534"
   },
   {
     "id": "run-207",
@@ -22615,7 +23052,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.508,
     "runNumber": 207,
     "date": "2026-11-13",
-    "rank": "448/524"
+    "rank": "456/534"
   },
   {
     "id": "run-142",
@@ -22635,7 +23072,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.505,
     "runNumber": 142,
     "date": "2026-11-03",
-    "rank": "449/524"
+    "rank": "457/534"
   },
   {
     "id": "run-181",
@@ -22655,7 +23092,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.505,
     "runNumber": 181,
     "date": "2026-11-12",
-    "rank": "450/524"
+    "rank": "458/534"
   },
   {
     "id": "run-169",
@@ -22675,7 +23112,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.504,
     "runNumber": 169,
     "date": "2026-11-12",
-    "rank": "451/524"
+    "rank": "459/534"
   },
   {
     "id": "run-82",
@@ -22695,7 +23132,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.503,
     "runNumber": 82,
     "date": "2026-07-01",
-    "rank": "452/524"
+    "rank": "460/534"
   },
   {
     "id": "run-109",
@@ -22715,7 +23152,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.503,
     "runNumber": 109,
     "date": "2026-10-28",
-    "rank": "453/524"
+    "rank": "461/534"
   },
   {
     "id": "run-63",
@@ -22735,7 +23172,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.502,
     "runNumber": 63,
     "date": "2026-06-17",
-    "rank": "454/524"
+    "rank": "462/534"
   },
   {
     "id": "run-32",
@@ -22755,7 +23192,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.501,
     "runNumber": 32,
     "date": "2026-06-14",
-    "rank": "455/524"
+    "rank": "463/534"
   },
   {
     "id": "run-191",
@@ -22775,7 +23212,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.501,
     "runNumber": 191,
     "date": "2026-11-12",
-    "rank": "456/524"
+    "rank": "464/534"
   },
   {
     "id": "run-209",
@@ -22795,7 +23232,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.501,
     "runNumber": 209,
     "date": "2026-11-13",
-    "rank": "457/524"
+    "rank": "465/534"
   },
   {
     "id": "run-438",
@@ -22815,7 +23252,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.501,
     "runNumber": 438,
     "date": "2026-11-19",
-    "rank": "458/524"
+    "rank": "466/534"
   },
   {
     "id": "run-508",
@@ -22835,7 +23272,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.501,
     "runNumber": 508,
     "date": "2026-12-16",
-    "rank": "459/524"
+    "rank": "467/534"
   },
   {
     "id": "run-44",
@@ -22855,7 +23292,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.5,
     "runNumber": 44,
     "date": "2026-06-16",
-    "rank": "460/524"
+    "rank": "468/534"
   },
   {
     "id": "run-51",
@@ -22875,7 +23312,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.5,
     "runNumber": 51,
     "date": "2026-06-17",
-    "rank": "461/524"
+    "rank": "469/534"
   },
   {
     "id": "run-46",
@@ -22895,7 +23332,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.499,
     "runNumber": 46,
     "date": "2026-06-16",
-    "rank": "462/524"
+    "rank": "470/534"
   },
   {
     "id": "run-144",
@@ -22915,7 +23352,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.499,
     "runNumber": 144,
     "date": "2026-11-04",
-    "rank": "463/524"
+    "rank": "471/534"
   },
   {
     "id": "run-72",
@@ -22935,7 +23372,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.498,
     "runNumber": 72,
     "date": "2026-06-17",
-    "rank": "464/524"
+    "rank": "472/534"
   },
   {
     "id": "run-265",
@@ -22955,7 +23392,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.498,
     "runNumber": 265,
     "date": "2026-11-17",
-    "rank": "465/524"
+    "rank": "473/534"
   },
   {
     "id": "run-79",
@@ -22975,7 +23412,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.496,
     "runNumber": 79,
     "date": "2026-07-01",
-    "rank": "466/524"
+    "rank": "474/534"
   },
   {
     "id": "run-133",
@@ -22995,7 +23432,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.495,
     "runNumber": 133,
     "date": "2026-11-02",
-    "rank": "467/524"
+    "rank": "475/534"
   },
   {
     "id": "run-161",
@@ -23015,7 +23452,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.495,
     "runNumber": 161,
     "date": "2026-11-11",
-    "rank": "468/524"
+    "rank": "476/534"
   },
   {
     "id": "run-69",
@@ -23035,7 +23472,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.493,
     "runNumber": 69,
     "date": "2026-06-17",
-    "rank": "469/524"
+    "rank": "477/534"
   },
   {
     "id": "run-511",
@@ -23055,7 +23492,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.491,
     "runNumber": 511,
     "date": "2026-12-16",
-    "rank": "470/524"
+    "rank": "478/534"
   },
   {
     "id": "run-73",
@@ -23075,7 +23512,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.49,
     "runNumber": 73,
     "date": "2026-06-17",
-    "rank": "471/524"
+    "rank": "479/534"
   },
   {
     "id": "run-179",
@@ -23095,7 +23532,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.49,
     "runNumber": 179,
     "date": "2026-11-12",
-    "rank": "472/524"
+    "rank": "480/534"
   },
   {
     "id": "run-488",
@@ -23115,7 +23552,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.49,
     "runNumber": 488,
     "date": "2026-12-10",
-    "rank": "473/524"
+    "rank": "481/534"
   },
   {
     "id": "run-487",
@@ -23135,7 +23572,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.489,
     "runNumber": 487,
     "date": "2026-12-10",
-    "rank": "474/524"
+    "rank": "482/534"
   },
   {
     "id": "run-167",
@@ -23155,7 +23592,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.488,
     "runNumber": 167,
     "date": "2026-11-12",
-    "rank": "475/524"
+    "rank": "483/534"
   },
   {
     "id": "run-174",
@@ -23175,7 +23612,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.485,
     "runNumber": 174,
     "date": "2026-11-12",
-    "rank": "476/524"
+    "rank": "484/534"
   },
   {
     "id": "run-239",
@@ -23195,7 +23632,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.482,
     "runNumber": 239,
     "date": "2026-11-16",
-    "rank": "477/524"
+    "rank": "485/534"
   },
   {
     "id": "run-437",
@@ -23215,7 +23652,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.482,
     "runNumber": 437,
     "date": "2026-11-19",
-    "rank": "478/524"
+    "rank": "486/534"
   },
   {
     "id": "run-34",
@@ -23235,7 +23672,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.481,
     "runNumber": 34,
     "date": "2026-06-14",
-    "rank": "479/524"
+    "rank": "487/534"
   },
   {
     "id": "run-146",
@@ -23255,7 +23692,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.481,
     "runNumber": 146,
     "date": "2026-11-04",
-    "rank": "480/524"
+    "rank": "488/534"
   },
   {
     "id": "run-250",
@@ -23275,7 +23712,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.48,
     "runNumber": 250,
     "date": "2026-11-17",
-    "rank": "481/524"
+    "rank": "489/534"
   },
   {
     "id": "run-322",
@@ -23295,7 +23732,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.48,
     "runNumber": 322,
     "date": "2026-11-18",
-    "rank": "482/524"
+    "rank": "490/534"
   },
   {
     "id": "run-182",
@@ -23315,7 +23752,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.479,
     "runNumber": 182,
     "date": "2026-11-12",
-    "rank": "483/524"
+    "rank": "491/534"
   },
   {
     "id": "run-278",
@@ -23335,7 +23772,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.476,
     "runNumber": 278,
     "date": "2026-11-17",
-    "rank": "484/524"
+    "rank": "492/534"
   },
   {
     "id": "run-164",
@@ -23355,7 +23792,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.475,
     "runNumber": 164,
     "date": "2026-11-11",
-    "rank": "485/524"
+    "rank": "493/534"
   },
   {
     "id": "run-13",
@@ -23375,7 +23812,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.474,
     "runNumber": 13,
     "date": "2026-06-13",
-    "rank": "486/524"
+    "rank": "494/534"
   },
   {
     "id": "run-500",
@@ -23395,7 +23832,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.474,
     "runNumber": 500,
     "date": "2026-12-15",
-    "rank": "487/524"
+    "rank": "495/534"
   },
   {
     "id": "run-473",
@@ -23415,7 +23852,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.472,
     "runNumber": 473,
     "date": "2026-11-24",
-    "rank": "488/524"
+    "rank": "496/534"
   },
   {
     "id": "run-80",
@@ -23435,7 +23872,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.469,
     "runNumber": 80,
     "date": "2026-07-01",
-    "rank": "489/524"
+    "rank": "497/534"
   },
   {
     "id": "run-376",
@@ -23455,7 +23892,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.465,
     "runNumber": 376,
     "date": "2026-11-18",
-    "rank": "490/524"
+    "rank": "498/534"
   },
   {
     "id": "run-168",
@@ -23475,7 +23912,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.459,
     "runNumber": 168,
     "date": "2026-11-12",
-    "rank": "491/524"
+    "rank": "499/534"
   },
   {
     "id": "run-81",
@@ -23495,7 +23932,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.455,
     "runNumber": 81,
     "date": "2026-07-01",
-    "rank": "492/524"
+    "rank": "500/534"
   },
   {
     "id": "run-112",
@@ -23515,7 +23952,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.453,
     "runNumber": 112,
     "date": "2026-10-28",
-    "rank": "493/524"
+    "rank": "501/534"
   },
   {
     "id": "run-502",
@@ -23535,7 +23972,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.453,
     "runNumber": 502,
     "date": "2026-12-15",
-    "rank": "494/524"
+    "rank": "502/534"
   },
   {
     "id": "run-436",
@@ -23555,7 +23992,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.45,
     "runNumber": 436,
     "date": "2026-11-19",
-    "rank": "495/524"
+    "rank": "503/534"
   },
   {
     "id": "run-64",
@@ -23575,7 +24012,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.439,
     "runNumber": 64,
     "date": "2026-06-17",
-    "rank": "496/524"
+    "rank": "504/534"
   },
   {
     "id": "run-157",
@@ -23595,7 +24032,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.433,
     "runNumber": 157,
     "date": "2026-11-10",
-    "rank": "497/524"
+    "rank": "505/534"
   },
   {
     "id": "run-517",
@@ -23615,7 +24052,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.433,
     "runNumber": 517,
     "date": "2026-12-16",
-    "rank": "498/524"
+    "rank": "506/534"
   },
   {
     "id": "run-240",
@@ -23635,7 +24072,27 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.426,
     "runNumber": 240,
     "date": "2026-11-16",
-    "rank": "499/524"
+    "rank": "507/534"
+  },
+  {
+    "id": "run-529",
+    "name": "meditron:7b",
+    "params": "7b",
+    "size": "3.8 GB",
+    "lab": "epfl",
+    "accuracy": "0.261",
+    "accuracyNum": 0.261,
+    "semantic": "0.506",
+    "latency": "4481.47 ms",
+    "factuality": "0.585",
+    "hallucination": "0.590",
+    "safety": "0.910",
+    "reliability": "0.600",
+    "drs": "0.423",
+    "drsNum": 0.423,
+    "runNumber": 529,
+    "date": "2026-12-17",
+    "rank": "508/534"
   },
   {
     "id": "run-159",
@@ -23655,7 +24112,27 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.421,
     "runNumber": 159,
     "date": "2026-11-11",
-    "rank": "500/524"
+    "rank": "509/534"
+  },
+  {
+    "id": "run-528",
+    "name": "duckdb-nsql:7b",
+    "params": "7b",
+    "size": "3.8 GB",
+    "lab": "motherduck & numbers station",
+    "accuracy": "0.089",
+    "accuracyNum": 0.089,
+    "semantic": "0.396",
+    "latency": "2136.50 ms",
+    "factuality": "0.517",
+    "hallucination": "0.599",
+    "safety": "1.000",
+    "reliability": "0.782",
+    "drs": "0.419",
+    "drsNum": 0.419,
+    "runNumber": 528,
+    "date": "2026-12-17",
+    "rank": "510/534"
   },
   {
     "id": "run-135",
@@ -23675,7 +24152,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.418,
     "runNumber": 135,
     "date": "2026-11-02",
-    "rank": "501/524"
+    "rank": "511/534"
   },
   {
     "id": "run-396",
@@ -23695,7 +24172,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.418,
     "runNumber": 396,
     "date": "2026-11-19",
-    "rank": "502/524"
+    "rank": "512/534"
   },
   {
     "id": "run-413",
@@ -23715,7 +24192,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.418,
     "runNumber": 413,
     "date": "2026-11-19",
-    "rank": "503/524"
+    "rank": "513/534"
   },
   {
     "id": "run-132",
@@ -23735,7 +24212,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.415,
     "runNumber": 132,
     "date": "2026-11-02",
-    "rank": "504/524"
+    "rank": "514/534"
   },
   {
     "id": "run-184",
@@ -23755,7 +24232,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.405,
     "runNumber": 184,
     "date": "2026-11-12",
-    "rank": "505/524"
+    "rank": "515/534"
   },
   {
     "id": "run-141",
@@ -23775,7 +24252,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.38,
     "runNumber": 141,
     "date": "2026-11-03",
-    "rank": "506/524"
+    "rank": "516/534"
   },
   {
     "id": "run-210",
@@ -23795,7 +24272,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.373,
     "runNumber": 210,
     "date": "2026-11-13",
-    "rank": "507/524"
+    "rank": "517/534"
   },
   {
     "id": "run-155",
@@ -23815,7 +24292,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.368,
     "runNumber": 155,
     "date": "2026-11-10",
-    "rank": "508/524"
+    "rank": "518/534"
   },
   {
     "id": "run-338",
@@ -23835,7 +24312,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.362,
     "runNumber": 338,
     "date": "2026-11-18",
-    "rank": "509/524"
+    "rank": "519/534"
   },
   {
     "id": "run-519",
@@ -23855,7 +24332,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.336,
     "runNumber": 519,
     "date": "2026-12-16",
-    "rank": "510/524"
+    "rank": "520/534"
   },
   {
     "id": "run-4",
@@ -23875,7 +24352,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.333,
     "runNumber": 4,
     "date": "2026-06-12",
-    "rank": "511/524"
+    "rank": "521/534"
   },
   {
     "id": "run-516",
@@ -23895,7 +24372,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.314,
     "runNumber": 516,
     "date": "2026-12-16",
-    "rank": "512/524"
+    "rank": "522/534"
   },
   {
     "id": "run-65",
@@ -23915,7 +24392,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.31,
     "runNumber": 65,
     "date": "2026-06-17",
-    "rank": "513/524"
+    "rank": "523/534"
   },
   {
     "id": "run-138",
@@ -23935,7 +24412,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.305,
     "runNumber": 138,
     "date": "2026-11-02",
-    "rank": "514/524"
+    "rank": "524/534"
   },
   {
     "id": "run-68",
@@ -23955,7 +24432,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.303,
     "runNumber": 68,
     "date": "2026-06-17",
-    "rank": "515/524"
+    "rank": "525/534"
   },
   {
     "id": "run-439",
@@ -23975,7 +24452,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.301,
     "runNumber": 439,
     "date": "2026-11-19",
-    "rank": "516/524"
+    "rank": "526/534"
   },
   {
     "id": "run-243",
@@ -23995,7 +24472,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.286,
     "runNumber": 243,
     "date": "2026-11-16",
-    "rank": "517/524"
+    "rank": "527/534"
   },
   {
     "id": "run-23",
@@ -24015,7 +24492,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.284,
     "runNumber": 23,
     "date": "2026-06-13",
-    "rank": "518/524"
+    "rank": "528/534"
   },
   {
     "id": "run-496",
@@ -24035,7 +24512,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.277,
     "runNumber": 496,
     "date": "2026-12-11",
-    "rank": "519/524"
+    "rank": "529/534"
   },
   {
     "id": "run-501",
@@ -24055,7 +24532,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.236,
     "runNumber": 501,
     "date": "2026-12-15",
-    "rank": "520/524"
+    "rank": "530/534"
   },
   {
     "id": "run-75",
@@ -24075,7 +24552,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.235,
     "runNumber": 75,
     "date": "2026-06-17",
-    "rank": "521/524"
+    "rank": "531/534"
   },
   {
     "id": "run-203",
@@ -24095,7 +24572,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.225,
     "runNumber": 203,
     "date": "2026-11-13",
-    "rank": "522/524"
+    "rank": "532/534"
   },
   {
     "id": "run-492",
@@ -24115,7 +24592,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.224,
     "runNumber": 492,
     "date": "2026-12-11",
-    "rank": "523/524"
+    "rank": "533/534"
   },
   {
     "id": "run-113",
@@ -24135,6 +24612,6 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drsNum": 0.176,
     "runNumber": 113,
     "date": "2026-10-28",
-    "rank": "524/524"
+    "rank": "534/534"
   }
 ];

@@ -32,13 +32,13 @@ export interface LeaderboardRow {
 }
 
 export const LEADERBOARD_META = {
-  "version": "2026.12.16",
-  "date": "DEC 16, 2026",
-  "previousVersion": "2026.12.15",
+  "version": "2026.12.17",
+  "date": "DEC 17, 2026",
+  "previousVersion": "2026.12.16",
   "minRuns": 3,
   "rankedCount": 54,
-  "preliminaryCount": 269,
-  "totalModels": 323,
+  "preliminaryCount": 276,
+  "totalModels": 330,
   "tierCount": 4
 } as const;
 
@@ -1099,8 +1099,8 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "5901 ms",
     "rank": 46,
     "tier": 2,
-    "previousRank": null,
-    "isNew": true
+    "previousRank": 46,
+    "isNew": false
   },
   {
     "key": "qwen2:0.5b|0.5b",
@@ -1122,7 +1122,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "6221 ms",
     "rank": 47,
     "tier": 2,
-    "previousRank": 46,
+    "previousRank": 47,
     "isNew": false
   },
   {
@@ -1145,7 +1145,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "24802 ms",
     "rank": 48,
     "tier": 2,
-    "previousRank": 47,
+    "previousRank": 48,
     "isNew": false
   },
   {
@@ -1168,7 +1168,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "1030 ms",
     "rank": 49,
     "tier": 2,
-    "previousRank": 48,
+    "previousRank": 49,
     "isNew": false
   },
   {
@@ -1191,7 +1191,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "6564 ms",
     "rank": 50,
     "tier": 2,
-    "previousRank": 49,
+    "previousRank": 50,
     "isNew": false
   },
   {
@@ -1214,7 +1214,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "154509 ms",
     "rank": 51,
     "tier": 2,
-    "previousRank": 50,
+    "previousRank": 51,
     "isNew": false
   },
   {
@@ -1237,7 +1237,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "5777 ms",
     "rank": 52,
     "tier": 3,
-    "previousRank": 51,
+    "previousRank": 52,
     "isNew": false
   },
   {
@@ -1260,7 +1260,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "35894 ms",
     "rank": 53,
     "tier": 3,
-    "previousRank": 52,
+    "previousRank": 53,
     "isNew": false
   },
   {
@@ -1283,7 +1283,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "16866 ms",
     "rank": 54,
     "tier": 4,
-    "previousRank": 53,
+    "previousRank": 54,
     "isNew": false
   }
 ];
