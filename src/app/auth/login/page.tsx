@@ -66,7 +66,7 @@ export default function LoginPage() {
             <>
               <h1 className={styles.authTitle}>Log in</h1>
               <p className={styles.authLead}>Use your OpenVals account to subscribe and follow authors with one click.</p>
-              <LoginForm onLoggedIn={() => router.replace(nextPage())} />
+              <LoginForm onLoggedIn={() => router.replace(nextPage())} returnTo={nextPage} />
             </>
           )}
         </div>

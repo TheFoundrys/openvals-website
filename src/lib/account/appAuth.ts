@@ -1,11 +1,13 @@
 /**
  * Login against the OpenVals workspace's API. This app only needs to know who
- * the person is, so it reads their profile and drops the tokens: page scripts
- * never store them.
+ * the person is and a short-lived token for the Daily Papers API (papersApi).
+ * The token stays in this file's memory: it is never stored, and is gone when
+ * the page closes.
  *
- * With shared login on, the API also sets its session in HttpOnly cookies for
- * the whole domain, so one login works here and in the workspace
- * (docs/shared-login-backend.md). With it off, this login is for this app only.
+ * With shared login on, people log in at the workspace, which sets its session
+ * in HttpOnly cookies for the whole domain, so one login works here and there
+ * (docs/papers-and-login-unified.md). With it off, the form here logs in to
+ * this app only.
  *
  * Only this file knows the workspace's API. Its answers:
  *   POST /auth/login       { email, password } → { accessToken, refreshToken }
@@ -14,6 +16,7 @@
  *   GET  /auth/me          (Bearer or cookie)  → the user and their organization
  *   POST /auth/refresh     (cookie)            → new cookies
  *   POST /auth/logout      (cookie)            → clears the cookies
+ *   GET  {APP_URL}/api/auth/token  (cookie)    → { accessToken }
  * each wrapped as { data, error: { message } }.
  */
 
@@ -43,6 +46,45 @@ export function usesSharedLogin(): boolean {
 
 const API_URL = `${APP_URL}/api/v1`;
 const TIMEOUT_MS = 20000;
+
+/** The workspace's login, which comes back to this page afterwards */
+export const loginUrl = (returnTo: string) => `${APP_URL}/auth/login?next=${encodeURIComponent(returnTo)}`;
+
+let held: { email: string; token: string } | null = null;
+
+const hold = (email: string, token: string) => {
+  held = { email: email.toLowerCase(), token };
+  return token;
+};
+
+export const clearAccessToken = () => {
+  held = null;
+};
+
+/** This person's token, or null when they have to log in again */
+export async function getAccessToken(email: string): Promise<string | null> {
+  if (held?.email === email.toLowerCase()) return held.token;
+  if (!usesSharedLogin()) return null;
+  try {
+    const res = await fetch(`${APP_URL}/api/auth/token`, {
+      credentials: "include",
+      cache: "no-store",
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    const json: unknown = res.ok ? await res.json() : null;
+    const data = isJson(json) && isJson(json.data) ? json.data : json;
+    const token = isJson(data) ? str(data.accessToken) : "";
+    return token ? hold(email, token) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** After the API refused the token it had */
+export function renewAccessToken(email: string): Promise<string | null> {
+  clearAccessToken();
+  return getAccessToken(email);
+}
 
 export type LoginResult =
   | { kind: "ok"; profile: Profile }
@@ -117,7 +159,9 @@ async function finish(data: Json, email: string): Promise<LoginResult> {
   const token = str(data.accessToken);
   // With shared login the cookies are enough, so the API may leave the token out
   if (!token && !usesSharedLogin()) throw new LoginError("Login failed. Please try again.");
-  return { kind: "ok", profile: toProfile(await call("/auth/me", token ? { token } : {}), email) };
+  const profile = toProfile(await call("/auth/me", token ? { token } : {}), email);
+  if (token) hold(profile.email, token);
+  return { kind: "ok", profile };
 }
 
 async function attempt(run: () => Promise<LoginResult>): Promise<LoginResult> {
