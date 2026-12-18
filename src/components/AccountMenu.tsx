@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ExternalLink, LogOut, Newspaper } from "lucide-react";
+import { ExternalLink, LogOut } from "lucide-react";
 import { authorHref } from "@/app/papers/papersLinks";
 import { type Account } from "@/lib/account/accountStore";
 import { SIGNUP_URL, WORKSPACE_URL } from "@/lib/account/appAuth";
 import { logOut } from "@/lib/account/sharedLogin";
 import { useAccount } from "@/lib/account/useAccount";
 import { initials } from "@/lib/initials";
+import { useDropdown } from "./useDropdown";
 import ui from "./ui.module.css";
 import styles from "./AccountMenu.module.css";
 
@@ -68,29 +69,9 @@ export function MobileAccount({ onNavigate }: { onNavigate: () => void }) {
 function ProfileButton({ account }: { account: Account }) {
   const { name, email } = account.profile;
   const following = account.subscriptions.filter((s) => s.startsWith(AUTHOR)).map((s) => s.slice(AUTHOR.length));
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, rootRef, buttonRef } = useDropdown();
   const [leaving, setLeaving] = useState<"no" | "busy" | "failed">("no");
-  const rootRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
-
-  useEffect(() => {
-    if (!open) return;
-    const onPointer = (e: PointerEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setOpen(false);
-      buttonRef.current?.focus();
-    };
-    document.addEventListener("pointerdown", onPointer);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onPointer);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
 
   return (
     <div ref={rootRef} className={styles.root}>
@@ -111,10 +92,6 @@ function ProfileButton({ account }: { account: Account }) {
             {name && <span className={styles.name}>{name}</span>}
             <span className={styles.email}>{email}</span>
           </div>
-
-          <Link href="/papers" className={styles.item} onClick={close}>
-            <Newspaper size={16} aria-hidden="true" /> Daily Papers
-          </Link>
 
           {following.length > 0 && (
             <div className={styles.group}>

@@ -12,29 +12,11 @@ import {
 } from "lucide-react";
 import { GITHUB_REPO_URL } from "@/lib/githubRepo";
 import AccountMenu, { MobileAccount } from "./AccountMenu";
+import { GithubIcon } from "./BrandIcons";
 import GithubStats, { githubLabel, useGithubStats } from "./GithubStats";
 import Logo from "./Logo";
+import MoreMenu, { COMMUNITY_LINKS } from "./MoreMenu";
 import styles from "./ui.module.css";
-
-function GithubIcon({ size = 18, className = "" }: { size?: number; className?: string }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-      />
-    </svg>
-  );
-}
-
 
 const QUICK_SEARCH_LINKS = [
   { name: "Models", category: "Explore", href: "/models", desc: "117+ validated models & benchmarks" },
@@ -165,7 +147,7 @@ export default function Header() {
               <input
                 ref={searchInputRef}
                 type="text"
-                placeholder="Search models, datasets, docs..."
+                placeholder="Search"
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
@@ -175,7 +157,7 @@ export default function Header() {
                 className={styles.headerSearchInput}
                 aria-label="Search OpenVals"
               />
-              {searchQuery ? (
+              {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
@@ -184,8 +166,6 @@ export default function Header() {
                 >
                   <X size={13} />
                 </button>
-              ) : (
-                <kbd className={styles.headerSearchKbd}>⌘K</kbd>
               )}
             </form>
 
@@ -198,9 +178,11 @@ export default function Header() {
                   transition={{ duration: 0.12 }}
                   className={styles.headerSearchDropdown}
                 >
-                  <div className={styles.headerSearchDropdownSection}>
-                    {trimmedQuery ? "Pages & Solutions" : "Quick Access"}
-                  </div>
+                  {matchedPages.length > 0 && (
+                    <div className={styles.headerSearchDropdownSection}>
+                      {trimmedQuery ? "Pages & Solutions" : "Quick Access"}
+                    </div>
+                  )}
                   {matchedPages.map((item) => (
                     <button
                       key={item.href}
@@ -282,22 +264,6 @@ export default function Header() {
               <span>Datasets</span>
             </Link>
 
-            {/* 2b. Daily Papers */}
-            <Link
-              href="/papers"
-              className={`${styles.navIconLink} ${pathname?.startsWith("/papers") ? styles.navIconLinkActive : ""}`}
-            >
-              <span>Daily Papers</span>
-            </Link>
-
-            {/* 2c. Blog — short label so the full nav fits; the mobile menu says "Research & Blog" */}
-            <Link
-              href="/blog"
-              className={`${styles.navIconLink} ${pathname?.startsWith("/blog") ? styles.navIconLinkActive : ""}`}
-            >
-              <span>Blog</span>
-            </Link>
-
             {/* 3. Spaces */}
             {/* <Link
               href="/spaces"
@@ -377,15 +343,8 @@ export default function Header() {
               <span>Pricing</span>
             </Link>
 
-            {/* 8. Community — /community redirects to the Slack channel */}
-            <a
-              href="/community"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.navIconLink}
-            >
-              <span>Community</span>
-            </a>
+            {/* 8. Daily Papers, blog, Slack, LinkedIn and GitHub */}
+            <MoreMenu />
           </nav>
 
           {/* Vertical Divider */}
@@ -441,7 +400,7 @@ export default function Header() {
             <Search size={16} className={styles.headerSearchIcon} />
             <input
               type="text"
-              placeholder="Search models, datasets, docs..."
+              placeholder="Search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className={styles.mobileSearchInputField}
@@ -550,15 +509,23 @@ export default function Header() {
               <span>Pricing</span>
             </Link>
 
-            <a
-              href="/community"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsMenuOpen(false)}
-              style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}
-            >
-              <span>Community</span>
-            </a>
+            <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+              <span style={{ fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}>Community</span>
+              <div style={{ paddingLeft: "28px", display: "flex", flexDirection: "column", gap: "10px", marginTop: "4px" }}>
+                {COMMUNITY_LINKS.map(({ name, href, Icon }) => (
+                  <a
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsMenuOpen(false)}
+                    style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "var(--font-size-body-medium)", color: "var(--text-muted)" }}
+                  >
+                    <Icon size={16} /> {name}
+                  </a>
+                ))}
+              </div>
+            </div>
             
 
             {/* <Link
