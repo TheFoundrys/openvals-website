@@ -1,4 +1,4 @@
-import PapersView, { type SearchParams } from "./PapersView";
+import PapersView, { type SearchParams } from "../PapersView";
 
 export const revalidate = 60;
 /** The first visit to a day, week or month waits for arXiv's API (one request every 3 s) */

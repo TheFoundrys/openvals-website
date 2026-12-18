@@ -1,10 +1,11 @@
+import { Suspense, type ReactNode } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLdScript from "@/components/JsonLd";
 import { absoluteUrl } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structuredData";
 import SubscribeButton from "@/components/SubscribeDialog";
-import PapersBrowser from "./PapersBrowser";
+import PapersBrowser, { PapersHeader, PapersLoading, PapersSkeleton } from "./PapersBrowser";
 import { loadListingPeriod, LISTING_PAGE_SIZE, type ListingFilters } from "./papersListing";
 import { OPENVALS_TOPICS, type OpenValsTopic } from "./papersTopics";
 import { isFieldCode } from "./papersFields";
@@ -52,46 +53,122 @@ function withQuery(path: string, filters: ListingFilters, page = 1): string {
   return str ? `${path}?${str}` : path;
 }
 
+/** Everything around the papers: site header and footer, and the newsletter strip */
+function Shell({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <Header />
+      <main className={styles.pageWrapper}>
+        {/* Newsletter strip under the nav, as on huggingface.co/papers */}
+        <div className={styles.subscribeBar}>
+          <span className={styles.subscribeBadge}>NEW</span>
+          <span className={styles.subscribeText}>
+            <span className={styles.subscribeTextLong}>Get new papers in your email inbox</span>
+            <span className={styles.subscribeTextShort}>New papers by email</span>
+          </span>
+          <SubscribeButton className={styles.subscribeBtn} list="papers" />
+        </div>
+        <div className={styles.container}>{children}</div>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+/** Shown the moment Daily Papers is clicked, before the server has answered */
+export function PapersViewLoading() {
+  return (
+    <Shell>
+      <PapersLoading />
+    </Shell>
+  );
+}
+
+type ViewProps = {
+  period: Period;
+  periodKeyValue: string | null;
+  searchParams?: SearchParams;
+};
+
 /**
  * Daily Papers for one day, ISO week or month: every arXiv paper, in every
  * field, under the day it was submitted (see papersListing.ts).
  * `periodKeyValue` is the period key (see papersDates.ts); null means arXiv's
  * newest listing. Field, subject, topic, search and page
  * come from the query string and are applied to the whole period.
+ *
+ * The title, tabs and date are sent at once; the papers follow when they are
+ * ready, which takes up to a minute for a day nobody has opened before
+ * (/api/papers/warm prepares the recent ones).
  */
-export default async function PapersView({
-  period,
-  periodKeyValue,
-  searchParams = {},
-}: {
-  period: Period;
-  periodKeyValue: string | null;
-  searchParams?: SearchParams;
-}) {
+export default function PapersView({ period, periodKeyValue, searchParams = {} }: ViewProps) {
   const { filters, page } = readParams(searchParams);
   const latest = latestPapersDay();
   const today = periodKey(latest, period);
   const currentKey = periodKeyValue ?? today;
-  const result = await loadListingPeriod(period, currentKey, latest, filters, page);
-  const { status, papers, total } = result;
 
   /* Previous / Next step one day, week or month; Next stops at the newest day
      with papers. Filters carry over. */
-  const olderKey = shiftKey(currentKey, period, -1);
+  const olderHref = withQuery(periodHref(shiftKey(currentKey, period, -1), period), filters);
   const nextKey = shiftKey(currentKey, period, 1);
-  const newerKey = nextKey <= today ? nextKey : undefined;
-  const notReleased = currentKey > today;
 
   /* Switching tabs keeps you on the same stretch of time */
   const anchorDay = period === "day" ? currentKey : keyStartDay(currentKey, period);
-  const tabHrefs: Record<Period, string> = {
-    day: withQuery(periodHref(periodKey(anchorDay, "day"), "day"), filters),
-    week: withQuery(periodHref(periodKey(anchorDay, "week"), "week"), filters),
-    month: withQuery(periodHref(periodKey(anchorDay, "month"), "month"), filters),
-  };
-
+  const tabHref = (p: Period) => withQuery(periodHref(periodKey(anchorDay, p), p), filters);
   const base = periodHref(currentKey, period);
-  const path = periodKeyValue ? base : "/papers";
+
+  return (
+    <Shell>
+      <PapersHeader
+        filters={filters}
+        searchAction={base}
+        clearSearchHref={withQuery(base, { ...filters, q: "" })}
+        period={period}
+        currentKey={currentKey}
+        olderHref={olderHref}
+        newerHref={nextKey <= today ? withQuery(periodHref(nextKey, period), filters) : null}
+        tabHrefs={{ day: tabHref("day"), week: tabHref("week"), month: tabHref("month") }}
+      />
+      {/* A new key shows the grey cards for another day; filtering the same day keeps its papers until the new ones are in */}
+      <Suspense key={`${period}:${currentKey}`} fallback={<PapersSkeleton />}>
+        <Papers
+          period={period}
+          currentKey={currentKey}
+          latest={latest}
+          filters={filters}
+          page={page}
+          path={periodKeyValue ? base : "/papers"}
+          olderHref={olderHref}
+          notReleased={currentKey > today}
+        />
+      </Suspense>
+    </Shell>
+  );
+}
+
+/** Waits for the period's papers */
+async function Papers({
+  period,
+  currentKey,
+  latest,
+  filters,
+  page,
+  path,
+  olderHref,
+  notReleased,
+}: {
+  period: Period;
+  currentKey: string;
+  latest: string;
+  filters: ListingFilters;
+  page: number;
+  path: string;
+  olderHref: string;
+  notReleased: boolean;
+}) {
+  const result = await loadListingPeriod(period, currentKey, latest, filters, page);
+  const { status, papers, total } = result;
+  const base = periodHref(currentKey, period);
   const href = (f: Partial<ListingFilters>, n = 1) => withQuery(base, { ...filters, ...f }, n);
 
   /* Pages of LISTING_PAGE_SIZE (?page=2, …) */
@@ -111,7 +188,6 @@ export default async function PapersView({
     filters,
     listed: result.listed,
     total,
-    searchAction: base,
     // Picking a field drops a subject from another field
     fields: result.fields.map((f) => ({ ...f, href: href({ field: filters.field === f.code ? null : f.code, subject: null }) })),
     allFieldsHref: href({ field: null, subject: null }),
@@ -119,7 +195,6 @@ export default async function PapersView({
     allSubjectsHref: href({ subject: null }),
     topics: result.topics.map((t) => ({ ...t, href: href({ topic: filters.topic === t.label ? null : t.label }) })),
     allTopicsHref: href({ topic: null }),
-    clearSearchHref: href({ q: "" }),
     clearAllHref: base,
     undated: result.undated,
     missingDays: result.missingDays,
@@ -151,33 +226,16 @@ export default async function PapersView({
   return (
     <>
       <JsonLdScript data={jsonLd} />
-      <Header />
-      <main className={styles.pageWrapper}>
-        {/* Newsletter strip under the nav, as on huggingface.co/papers */}
-        <div className={styles.subscribeBar}>
-          <span className={styles.subscribeBadge}>NEW</span>
-          <span className={styles.subscribeText}>
-            <span className={styles.subscribeTextLong}>Get new papers in your email inbox</span>
-            <span className={styles.subscribeTextShort}>New papers by email</span>
-          </span>
-          <SubscribeButton className={styles.subscribeBtn} list="papers" />
-        </div>
-        <div className={styles.container}>
-          <PapersBrowser
-            papers={papers}
-            status={status}
-            period={period}
-            currentKey={currentKey}
-            olderHref={withQuery(periodHref(olderKey, period), filters)}
-            newerHref={newerKey ? withQuery(periodHref(newerKey, period), filters) : null}
-            tabHrefs={tabHrefs}
-            pager={pager}
-            notReleased={notReleased}
-            filterBar={filterBar}
-          />
-        </div>
-      </main>
-      <Footer />
+      <PapersBrowser
+        papers={papers}
+        status={status}
+        period={period}
+        currentKey={currentKey}
+        olderHref={olderHref}
+        pager={pager}
+        notReleased={notReleased}
+        filterBar={filterBar}
+      />
     </>
   );
 }

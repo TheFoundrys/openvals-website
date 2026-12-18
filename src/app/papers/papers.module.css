@@ -434,6 +434,84 @@ a.dateNavBtn:hover {
   }
 }
 
+/* Grey cards while the papers load */
+.skeleton {
+  animation: skeletonPulse 1.6s ease-in-out infinite;
+}
+
+.skeletonPage,
+.skeletonText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeletonPage {
+  align-items: center;
+  padding: 26px;
+}
+
+.skeletonPage span,
+.skeletonText span {
+  width: 100%;
+  height: 10px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--text-muted) 16%, var(--card-bg));
+}
+
+.skeletonPage span:first-child {
+  width: 70%;
+  height: 14px;
+  margin-bottom: 8px;
+}
+
+.skeletonText {
+  padding-top: 8px;
+}
+
+.skeletonText span {
+  height: 14px;
+}
+
+.skeletonText span:last-child {
+  width: 60%;
+}
+
+@keyframes skeletonPulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Keeps its line from the start, so the cards don't move when it appears */
+.loadingNote {
+  min-height: 20px;
+  margin: 0 0 16px;
+  font-size: var(--font-size-body-medium);
+  line-height: 20px;
+  color: var(--text-muted);
+}
+
+.loadingLate {
+  animation: loadingLate 0.3s ease 4s both;
+}
+
+@keyframes loadingLate {
+  from {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .thumb {
   position: relative;
   display: block;
@@ -741,6 +819,10 @@ a.dateNavBtn:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+
   .tab,
   .dateNavBtn,
   .searchInput {
