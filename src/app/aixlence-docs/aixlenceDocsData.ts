@@ -1,145 +1,154 @@
-export type AIxlenceDocsPageId =
-  | "overview"
-  | "capability-levels"
-  | "navigation"
-  | "organization-profile"
-  | "assessment"
-  | "pillar-summary"
-  | "roadmap"
-  | "investment-simulator"
-  | "service-mapping"
-  | "executive-dashboard"
-  | "reporting"
-  | "rules-thresholds";
+import { aixlencePages, type Block } from "./aixlenceDocsPages";
 
-export const aixlenceNavSections: Array<{
-  title: string;
-  items: Array<{ id: AIxlenceDocsPageId; label: string }>;
-}> = [
-  {
-    title: "Module Overview",
-    items: [
-      { id: "overview", label: "Overview & 6 Pillars" },
-      { id: "capability-levels", label: "Capability Levels (L1–L3)" },
-      { id: "navigation", label: "Navigating the Suite" },
-    ],
-  },
-  {
-    title: "User Guide (Steps 1–8)",
-    items: [
-      { id: "organization-profile", label: "Step 1: Org Profile" },
-      { id: "assessment", label: "Step 2: 36-Question Diagnostic" },
-      { id: "pillar-summary", label: "Step 3: Radar & Pillar Summary" },
-      { id: "roadmap", label: "Step 4: Transformation Roadmap" },
-      { id: "investment-simulator", label: "Step 5: Investment Simulator" },
-      { id: "service-mapping", label: "Step 6: Service Mapping" },
-      { id: "executive-dashboard", label: "Step 7: Executive Dashboard" },
-      { id: "reporting", label: "Step 8: Board-Ready Reports" },
-    ],
-  },
-  {
-    title: "Reference & Formulas",
-    items: [{ id: "rules-thresholds", label: "Rules & Thresholds Summary" }],
-  },
+export type AIxlenceDocsPageId = keyof typeof aixlencePages;
+
+export type AIxlenceDocsPage = { label: string; title: string; lead: string; blocks: Block[] };
+
+/** `tab` is a shorter name for the tab bar, so all of them fit */
+export const aixlenceNavSections: Array<{ title: string; tab?: string; items: AIxlenceDocsPageId[] }> = [
+  { title: "Getting Started", items: ["overview", "about", "quickstart", "organization-profile", "feature-status"] },
+  { title: "Core Concepts", items: ["six-pillars", "maturity-levels", "scores-and-gaps"] },
+  { title: "Assessment", items: ["assessment", "evidence", "pillar-summary"] },
+  { title: "Financial Intelligence", items: ["financial-inputs", "investment-simulator", "reading-returns"] },
+  { title: "Transformation Roadmap", tab: "Roadmap", items: ["roadmap", "service-mapping", "executive-dashboard"] },
+  { title: "OpenVals Integration", tab: "OpenVals", items: ["openvals-integration", "openvals-evidence"] },
+  { title: "Resources", items: ["use-cases", "standards", "glossary", "faq"] },
 ];
 
-export const aixlencePageIds = aixlenceNavSections.flatMap((section) =>
-  section.items.map((item) => item.id),
-);
+/** Every page, in sidebar order */
+export const aixlencePageIds = aixlenceNavSections.flatMap((section) => section.items);
 
-export const aixlencePageMeta: Record<
-  AIxlenceDocsPageId,
-  { group: string; title: string; subtitle: string; prev?: AIxlenceDocsPageId; next?: AIxlenceDocsPageId }
-> = {
-  overview: {
-    group: "Module Overview",
-    title: "AIxLence Diagnostic Overview & Foundation Pillars",
-    subtitle:
-      "Evidence-backed enterprise AI readiness assessment, risk-adjusted value quantification, and sequenced roadmap.",
-    next: "capability-levels",
-  },
-  "capability-levels": {
-    group: "Module Overview",
-    title: "Three-Tier Capability Levels",
-    subtitle: "The progressive disclosure model: Baseline (L1), Diagnose (L2), and Analyze & Act (L3).",
-    prev: "overview",
-    next: "navigation",
-  },
-  navigation: {
-    group: "Module Overview",
-    title: "Navigating the Suite",
-    subtitle: "Seven dedicated views, sidebar structure, and the recommended 3-stage linear workflow.",
-    prev: "capability-levels",
-    next: "organization-profile",
-  },
-  "organization-profile": {
-    group: "User Guide",
-    title: "Step 1: Organisation Profile",
-    subtitle: "Anchoring assessments with enterprise metadata and financial parameters.",
-    prev: "navigation",
-    next: "assessment",
-  },
-  assessment: {
-    group: "User Guide",
-    title: "Step 2: The 36-Question Diagnostic Assessment",
-    subtitle: "Evaluating six capabilities per pillar across a 5-point evidence-based maturity scale.",
-    prev: "organization-profile",
-    next: "pillar-summary",
-  },
-  "pillar-summary": {
-    group: "User Guide",
-    title: "Step 3: Pillar Summary & Radar Diagnostics",
-    subtitle: "6-axis radar charts, normalized pillar score formula, dynamic target slider, and execution risk bands.",
-    prev: "assessment",
-    next: "roadmap",
-  },
-  roadmap: {
-    group: "User Guide",
-    title: "Step 4: Transformation Roadmap",
-    subtitle: "Time-phased transformation across four horizons (0–30d to 6–12m) and five solution accelerators.",
-    prev: "pillar-summary",
-    next: "investment-simulator",
-  },
-  "investment-simulator": {
-    group: "User Guide",
-    title: "Step 5: Investment Simulator & Value Realization",
-    subtitle: "Modeling risk-adjusted ROI, net value creation, and DrPinnacle Value Realization Curve probabilities.",
-    prev: "roadmap",
-    next: "service-mapping",
-  },
-  "service-mapping": {
-    group: "User Guide",
-    title: "Step 6: Service Mapping & Interventions",
-    subtitle: "Diagnosis First, Service Second: automated intervention triggers for Advisory, Transformation Pods, and Labs.",
-    prev: "investment-simulator",
-    next: "executive-dashboard",
-  },
-  "executive-dashboard": {
-    group: "User Guide",
-    title: "Step 7: Executive Dashboard",
-    subtitle: "CXO and board review dashboard with headline metrics, capability benchmark grid, and Top 3 Next Best Actions.",
-    prev: "service-mapping",
-    next: "reporting",
-  },
-  reporting: {
-    group: "User Guide",
-    title: "Step 8: Exporting Board-Ready Reports",
-    subtitle: "Generating standalone HTML executive audit registers and high-resolution print/PDF outputs.",
-    prev: "executive-dashboard",
-    next: "rules-thresholds",
-  },
-  "rules-thresholds": {
-    group: "Reference & Formulas",
-    title: "Rules & Thresholds at a Glance",
-    subtitle: "Complete mathematical formula catalog, score bands, risk triggers, and 90-day assessment cadence.",
-    prev: "reporting",
-  },
-};
+export function aixlencePage(id: AIxlenceDocsPageId): AIxlenceDocsPage {
+  return aixlencePages[id];
+}
+
+export function aixlenceSection(id: AIxlenceDocsPageId) {
+  return aixlenceNavSections.find((section) => section.items.includes(id))?.title ?? "";
+}
 
 export function isAIxlenceDocsPageId(value: string): value is AIxlenceDocsPageId {
-  return aixlencePageIds.includes(value as AIxlenceDocsPageId);
+  return (aixlencePageIds as string[]).includes(value);
 }
 
 export function aixlencePagePath(id: AIxlenceDocsPageId) {
   return id === "overview" ? "/aixlence-docs" : `/aixlence-docs/${id}`;
+}
+
+export function anchor(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/** Text without **bold** and [link](/path) marks */
+export function plainText(text: string) {
+  return text.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+}
+
+function blockText(block: Block): string {
+  switch (block.type) {
+    case "h2":
+    case "p":
+      return block.text;
+    case "list":
+    case "steps":
+      return block.items.join(" ");
+    case "table":
+      return [block.headers, ...block.rows].flat().join(" ");
+    case "note":
+      return `${block.title}. ${block.text}`;
+    case "pillars":
+      return block.items.map((item) => `${item.name} ${item.text} ${item.sign}`).join(" ");
+    case "levels":
+      return block.items.map((item) => `${item.name} ${item.text} ${item.evidence}`).join(" ");
+    case "timeline":
+      return block.items.map((item) => `${item.name} ${item.when} ${item.text}`).join(" ");
+    case "faq":
+      return block.items.map((item) => `${item.q} ${item.a}`).join(" ");
+    case "image":
+      return "";
+  }
+}
+
+export type DocsSearchResult = { id: AIxlenceDocsPageId; href: string; label: string; context: string };
+
+const SEARCH_INDEX = aixlencePageIds.map((id) => {
+  const page = aixlencePage(id);
+  // One entry per heading, so a result can open the right part of the page
+  const parts: Array<{ heading: string; text: string }> = [{ heading: "", text: page.lead }];
+  for (const block of page.blocks) {
+    if (block.type === "h2") parts.push({ heading: block.text, text: "" });
+    else if (block.type === "faq") parts.push(...block.items.map(({ q, a }) => ({ heading: q, text: a })));
+    else parts[parts.length - 1].text += ` ${plainText(blockText(block))}`;
+  }
+  return {
+    id,
+    label: page.label,
+    title: `${page.label} ${page.title}`.toLowerCase(),
+    parts: parts.map((part) => ({ ...part, lower: `${part.heading} ${part.text}`.toLowerCase() })),
+  };
+});
+
+/** Pages containing every word typed, best match first: page name, then heading, then text */
+export function searchAIxlenceDocs(query: string): DocsSearchResult[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [];
+  const all = (text: string) => words.every((word) => text.includes(word));
+
+  return SEARCH_INDEX.flatMap((page) => {
+    const path = aixlencePagePath(page.id);
+    const section = aixlenceSection(page.id);
+    if (all(page.title)) return [{ rank: 0, id: page.id, href: path, label: page.label, context: section }];
+    const part = page.parts.find((x) => all(x.heading.toLowerCase())) ?? page.parts.find((x) => all(x.lower));
+    if (part) {
+      return [
+        {
+          rank: all(part.heading.toLowerCase()) ? 1 : 2,
+          id: page.id,
+          href: part.heading ? `${path}#${anchor(part.heading)}` : path,
+          label: page.label,
+          context: part.heading || section,
+        },
+      ];
+    }
+    const whole = `${page.title} ${page.parts.map((x) => x.lower).join(" ")}`;
+    return all(whole) ? [{ rank: 3, id: page.id, href: path, label: page.label, context: section }] : [];
+  })
+    .sort((a, b) => a.rank - b.rank)
+    .map(({ id, href, label, context }) => ({ id, href, label, context }));
+}
+
+/** A page as Markdown, for AI tools */
+export function aixlencePageMarkdown(id: AIxlenceDocsPageId, absoluteUrl: (path: string) => string): string {
+  const page = aixlencePage(id);
+  const links = (text: string) => text.replace(/\]\((\/[^)]*)\)/g, (_, path: string) => `](${absoluteUrl(path)})`);
+  const row = (cells: string[]) => `| ${cells.map(links).join(" | ")} |`;
+  const body = page.blocks.map((block) => {
+    switch (block.type) {
+      case "h2":
+        return `## ${block.text}`;
+      case "p":
+        return links(block.text);
+      case "list":
+        return block.items.map((item) => `- ${links(item)}`).join("\n");
+      case "steps":
+        return block.items.map((item, i) => `${i + 1}. ${links(item)}`).join("\n");
+      case "table":
+        return [row(block.headers), row(block.headers.map(() => "---")), ...block.rows.map(row)].join("\n");
+      case "note":
+        return `> **${block.title}:** ${links(block.text)}`;
+      case "pillars":
+        return block.items.map((item) => `- **${item.name}:** ${item.text} A sign it needs work: ${item.sign}`).join("\n");
+      case "levels":
+        return block.items.map((item, i) => `${i + 1}. **${item.name}:** ${item.text} Evidence you would expect: ${item.evidence}`).join("\n");
+      case "timeline":
+        return block.items.map((item) => `- **${item.name} (${item.when}):** ${item.text}`).join("\n");
+      case "faq":
+        return block.items.map((item) => `## ${item.q}\n\n${item.a}`).join("\n\n");
+      case "image":
+        return `![${block.alt}](${absoluteUrl(block.src)})`;
+    }
+  });
+  return [`# ${page.title}`, `Source: ${absoluteUrl(aixlencePagePath(id))}`, page.lead, ...body].join("\n\n");
 }

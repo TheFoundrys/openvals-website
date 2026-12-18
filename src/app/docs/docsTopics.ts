@@ -1,11 +1,15 @@
 /** What the docs hub lists: every guide, by topic */
 
+import { type AIxlenceDocsPageId, aixlencePage, aixlencePageIds, aixlencePagePath, aixlenceSection } from "../aixlence-docs/aixlenceDocsData";
+
 export type Guide = {
   id: string;
   title: string;
   /** Not shown on the hub, but searched */
   description: string;
   href: string;
+  /** Found by search, but left out of the topic's list to keep it short */
+  searchOnly?: boolean;
 };
 
 export type Topic = {
@@ -20,6 +24,17 @@ const guide = (id: string, title: string, description: string, href?: string): G
   description,
   href: href ?? (id === "welcome" ? "/openvals-docs" : `/openvals-docs/${id}`),
 });
+
+const AIXLENCE_MAIN: AIxlenceDocsPageId[] = [
+  "overview",
+  "quickstart",
+  "feature-status",
+  "six-pillars",
+  "assessment",
+  "investment-simulator",
+  "roadmap",
+  "openvals-integration",
+];
 
 export const TOPICS: Topic[] = [
   {
@@ -70,7 +85,7 @@ export const TOPICS: Topic[] = [
     guides: [
       guide("integrations", "Inference & Model Integrations", "Connect Ollama, Hugging Face, OpenAI, Anthropic, Gemini, AWS Bedrock, and custom API endpoints"),
       guide("roadmap", "Platform Roadmap", "Milestones for v0.5.5, Trust Advisor v0.6.0, agentic evaluations, and cloud sandbox"),
-      guide("vision", "Philosophy & Vision", "Our mission to provide transparent, open, and reproducible trust evaluation for enterprise AI"),
+      guide("vision", "Mission and vision", "Our mission to provide transparent, open, and reproducible trust evaluation for enterprise AI"),
     ],
   },
   {
@@ -87,11 +102,12 @@ export const TOPICS: Topic[] = [
   {
     id: "aixlence",
     name: "AIxLence",
-    guides: [
-      guide("aixlence-overview", "AIxLence Suite & 6 Pillars", "Evidence-backed enterprise AI readiness diagnostic, 6 foundation pillars, and gap analysis", "/aixlence-docs"),
-      guide("aixlence-levels", "Capability Levels (L1–L3)", "Progressive unlocking from baseline metadata (L1) to 36-question diagnosis (L2) and value analytics (L3)", "/aixlence-docs/capability-levels"),
-      guide("aixlence-simulator", "Investment Simulator & ROI", "DrPinnacle Value Realization Curve modeling captured returns, risk-adjusted ROI, and net value creation", "/aixlence-docs/investment-simulator"),
-      guide("aixlence-roadmap", "Transformation Roadmap", "Sequenced 4-horizon execution blueprint (0–30d to 6–12m) and integrated solution accelerators", "/aixlence-docs/roadmap"),
-    ],
+    guides: aixlencePageIds.map((id) => {
+      const { title, lead } = aixlencePage(id);
+      return {
+        ...guide(`aixlence-${id}`, title, `${aixlenceSection(id)}. ${lead}`, aixlencePagePath(id)),
+        searchOnly: !AIXLENCE_MAIN.includes(id),
+      };
+    }),
   },
 ];

@@ -68,9 +68,28 @@ html.dark .docsShell {
 }
 
 .docsSideLink.isActive {
-  background: var(--docs-active);
-  color: var(--docs-heading);
+  background: color-mix(in srgb, var(--accent-light) 10%, transparent);
+  color: var(--accent-light);
   font-weight: 500;
+}
+
+.docsCrumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font: var(--font-body);
+  color: var(--docs-muted);
+}
+
+.docsCrumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.docsCrumbs a:hover,
+.docsCrumbs span {
+  color: var(--accent-light);
 }
 
 .docsTitleRow {
@@ -169,15 +188,15 @@ html.dark .docsShell {
 }
 
 .docsTocLink.isActive {
-  border-left-color: var(--docs-heading);
-  color: var(--docs-heading);
+  border-left-color: var(--accent-light);
+  color: var(--accent-light);
   font-weight: 500;
 }
 
 .docsShell .docsMobileNavItem.isActive {
-  border-color: var(--docs-heading);
-  background: var(--docs-heading);
-  color: var(--docs-bg);
+  border-color: var(--accent-fill);
+  background: var(--accent-fill);
+  color: #ffffff;
 }
 
 .docsPager {
@@ -201,7 +220,7 @@ html.dark .docsShell {
 }
 
 .docsPagerLink:hover {
-  background: var(--docs-hover);
+  border-color: var(--accent-light);
 }
 
 .docsPagerLink.isNext {
@@ -259,11 +278,14 @@ html.dark .docsShell {
 .docsShell .docsArticle :not(pre) > code { padding: 2px 6px; border-radius: 6px; background: var(--docs-hover); color: var(--docs-heading); }
 .docsShell .docsArticle strong { font-weight: 600 !important; }
 
-/* Tables: lines only, no box */
-.docsShell .docsArticle .docsTableWrap { border: 0 !important; border-radius: 0 !important; }
+/* Tables: one rounded box with a quiet header row */
+.docsShell .docsArticle .docsTableWrap { border: 1px solid var(--docs-border) !important; border-radius: 10px !important; }
 .docsShell .docsArticle .docsTableWrap tr { background: none !important; }
+.docsShell .docsArticle .docsTableWrap thead tr { background: var(--docs-bar) !important; }
 .docsShell .docsArticle .docsTableWrap th,
-.docsShell .docsArticle .docsTableWrap td { padding: 12px 16px 12px 0 !important; }
+.docsShell .docsArticle .docsTableWrap td { padding: 14px 20px !important; }
+.docsShell .docsArticle .docsTableWrap tbody tr:last-child td { border-bottom: 0 !important; }
+.docsShell .docsArticle .docsTableWrap td:first-child { color: var(--docs-heading) !important; }
 
 @media (max-width: 640px) {
   .docsShell .docsArticle .docsTitle { font: var(--font-heading-xlarge) !important; }
@@ -332,7 +354,7 @@ html.dark .docsShell {
 @media (min-width: 1101px) {
   .docsGlobalHeaderRow2 {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(0, 1fr);
   }
 }
 
@@ -390,9 +412,17 @@ export function useActiveHeading(contentRef: RefObject<HTMLElement | null>, ids:
   return active;
 }
 
-/** Keeps the current page's sidebar link in view (e.g. pages near the bottom). */
+/** Keeps the current page's links in view: in the sidebar, the section tabs and the phone page list. */
 export function useSidebarActiveInView(pageKey: string) {
   useEffect(() => {
+    for (const bar of document.querySelectorAll<HTMLElement>(".docsTabsWrap, .docsMobileNav")) {
+      const current = bar.querySelector<HTMLElement>("[aria-current]");
+      if (!current) continue;
+      const box = current.getBoundingClientRect();
+      const barBox = bar.getBoundingClientRect();
+      if (box.left < barBox.left || box.right > barBox.right) bar.scrollLeft += box.left - barBox.left - 20;
+    }
+
     const link = document.querySelector<HTMLElement>(".docsSidebar .docsSideLink.isActive");
     const sidebar = link?.closest<HTMLElement>(".docsSidebar");
     if (!link || !sidebar) return;
