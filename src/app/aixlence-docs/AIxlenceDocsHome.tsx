@@ -131,8 +131,8 @@ export default function AIxlenceDocsHome() {
       <section className={home.banner}>
         <ShieldCheck size={20} strokeWidth={1.75} aria-hidden="true" />
         <div>
-          <span className={home.cardTitle}>Feature status</span>
-          <span className={home.cardText}>What you can use today, and what is still to come.</span>
+          <span className={home.cardTitle}>Features</span>
+          <span className={home.cardText}>What you can do in AIxLence.</span>
         </div>
         <Link href={aixlencePagePath("feature-status")} className={home.secondary}>
           See the list <ArrowRight size={14} aria-hidden="true" />

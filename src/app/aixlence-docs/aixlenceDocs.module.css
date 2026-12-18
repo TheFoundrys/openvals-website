@@ -115,21 +115,6 @@
   color: var(--docs-heading);
 }
 
-.status {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--docs-active);
-  color: var(--docs-text);
-  font: var(--font-body-small);
-  white-space: nowrap;
-}
-
-.available {
-  background: color-mix(in srgb, var(--accent-light) 12%, transparent);
-  color: var(--accent-light);
-}
-
 /* Numbered steps joined by a line */
 .steps {
   max-width: 900px;

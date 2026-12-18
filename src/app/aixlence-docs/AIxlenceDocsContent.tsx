@@ -25,9 +25,6 @@ import styles from "./aixlenceDocs.module.css";
 
 /** Turns **bold** and [links](/path) into elements */
 function rich(text: string): ReactNode {
-  if (text === "Available" || text === "Upcoming") {
-    return <span className={`${styles.status} ${text === "Available" ? styles.available : ""}`}>{text}</span>;
-  }
   return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).map((part, i) => {
     if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
