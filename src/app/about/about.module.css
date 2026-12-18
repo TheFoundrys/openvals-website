@@ -1,0 +1,329 @@
+/* About: one opening, then blocks with 10px corners tinted with the app's blue,
+   like Pricing and AIxLence */
+
+.page {
+  --brand: #2563eb;
+  --block: color-mix(in srgb, var(--brand) 6%, var(--primary-bg));
+  --gap: clamp(72px, 9vw, 128px);
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: clamp(48px, 7vw, 104px) var(--container-padding) 96px;
+  box-sizing: border-box;
+  color: var(--text-main);
+}
+
+:global(html.dark) .page {
+  --block: color-mix(in srgb, var(--brand) 14%, var(--primary-bg));
+}
+
+/* globals.css gives headings and paragraphs their own margins and sizes */
+.page h1,
+.page h2,
+.page h3,
+.page p,
+.page blockquote {
+  margin: 0;
+}
+
+.section {
+  margin-top: var(--gap);
+}
+
+/* ── Opening ── */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 24px clamp(32px, 6vw, 96px);
+}
+
+.title {
+  font: var(--font-display-large);
+  letter-spacing: -0.035em;
+}
+
+.title span {
+  color: var(--accent-light);
+}
+
+.page .lead {
+  padding-bottom: 8px;
+  font: var(--font-heading-medium);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ── Mission and vision ── */
+.statements {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 16px;
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+.statement {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(48px, 7vw, 104px);
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 10px;
+  background: var(--block);
+}
+
+.statement h2 {
+  font: var(--font-heading-small);
+  color: var(--accent-light);
+}
+
+.page .statement p {
+  font: var(--font-heading-large);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: inherit;
+  text-wrap: pretty;
+}
+
+/* The short one is the page's single solid block */
+.vision {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.vision h2 {
+  color: #ffffff;
+}
+
+.page .vision p {
+  font: var(--font-display-medium);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* ── Why ── */
+.why {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+  gap: 40px clamp(32px, 6vw, 96px);
+}
+
+.problems {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.problems li {
+  padding: clamp(20px, 2.4vw, 32px) 0;
+  border-top: 1px solid var(--border);
+  font: var(--font-heading-xlarge);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.problems li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+/* Stays beside the list while it scrolls past */
+.answer {
+  position: sticky;
+  top: 110px;
+}
+
+.heading {
+  font: var(--font-display-medium);
+  letter-spacing: -0.03em;
+}
+
+.page .text {
+  font: var(--font-body-large);
+  color: var(--text-muted);
+}
+
+.page .answer .text,
+.page .founderText .text {
+  margin-top: 20px;
+}
+
+/* ── Pillars ── */
+.sectionHead {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 12px clamp(32px, 6vw, 96px);
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(28px, 3vw, 48px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.pillar {
+  padding: clamp(24px, 3vw, 40px);
+}
+
+.pillar:not(:first-child) {
+  border-left: 1px solid var(--border);
+}
+
+.pillar svg {
+  box-sizing: content-box;
+  display: block;
+  padding: 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent-light) 10%, transparent);
+  color: var(--accent-light);
+}
+
+.pillar h3 {
+  margin-top: clamp(40px, 5vw, 72px);
+  font: var(--font-heading-xlarge);
+  letter-spacing: -0.02em;
+}
+
+.page .pillar p {
+  margin-top: 10px;
+  font: var(--font-body-large);
+  color: var(--text-muted);
+}
+
+/* ── Founder ── */
+.founder {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--block);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.founderText {
+  padding: clamp(24px, 4vw, 56px);
+}
+
+.page .role {
+  margin-top: 8px;
+  font: var(--font-heading-small);
+  color: var(--accent-light);
+}
+
+.page .quote {
+  margin: 32px 0;
+  padding: 0;
+  border: 0;
+  font: var(--font-heading-large);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+/* ── Last block ── */
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 48px;
+  padding: clamp(32px, 5vw, 72px);
+  border-radius: 10px;
+  background: var(--block);
+}
+
+.button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 10px;
+  background: var(--brand);
+  font: var(--font-body);
+  font-weight: 500;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.button:hover {
+  background: #1d4ed8;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
+}
+
+/* ── Smaller screens ── */
+@media (max-width: 899px) {
+  .hero,
+  .statements,
+  .why,
+  .sectionHead,
+  .founder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .answer {
+    position: static;
+  }
+
+  .pillars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pillar:not(:first-child) {
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+
+  .pillar h3 {
+    margin-top: 24px;
+  }
+
+  .photo {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1;
+  }
+
+  .cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 479px) {
+  .cta br {
+    display: none;
+  }
+
+  .problems li {
+    font: var(--font-heading-large);
+  }
+
+  .page .quote,
+  .page .statement:not(.vision) p {
+    font: var(--font-heading-medium);
+    line-height: 1.4;
+  }
+
+  .cta .button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
