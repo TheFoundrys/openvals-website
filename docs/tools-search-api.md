@@ -2,7 +2,7 @@
 
 `/tools` is a free page anyone can open: 50 websites in eight groups, one search
 box, and live results from the sites that offer an open API. `/api/v1/search` is
-the paid version for developers.
+the paid version for developers, described for them at `/tools/api`.
 
 ## The API
 
@@ -21,8 +21,8 @@ curl -H "Authorization: Bearer <key>" \
 {
   "data": {
     "query": "merge pdf",
-    "tools": [{ "id": "ilovepdf", "name": "iLovePDF", "url": "https://ilovepdf.com", "category": "files",
-                "category_name": "Files and PDFs", "description": "Merge and split PDFs", "note": null }],
+    "tools": [{ "id": "openvals-pdf", "name": "Merge and split PDFs", "url": "https://openvalidations.com/tools/pdf-pages", "category": "files",
+                "category_name": "Files and PDFs", "description": "Join PDFs or keep only the pages you need", "note": null }],
     "sources": [{ "id": "doaj", "name": "DOAJ", "status": "ok", "results": [{ "title": "…", "url": "…", "detail": "…" }] }],
     "links": [{ "id": "semantic-scholar", "name": "Semantic Scholar", "url": "https://www.semanticscholar.org/search?q=merge%20pdf" }],
     "remaining": 99
@@ -74,6 +74,7 @@ a key. Any other answer, or none within 5 seconds, refuses the search.
 | `TOOLS_BILLING_URL`, `TOOLS_BILLING_SECRET` | The endpoint above |
 | `TOOLS_TEST_KEY_HASHES` | Before billing exists: SHA-256 hashes of test keys, separated by commas. Ignored once `TOOLS_BILLING_URL` is set. |
 | `TOOLS_CONTACT_EMAIL` | The company address sent to Unpaywall and Open Library, which ask who runs the app. Never a visitor's. Unpaywall doesn't work without it. |
+| `WOLFRAM_APP_ID` | Optional. Short answers on the free page. The free plan is non-commercial only, 2,000 calls a month: agree terms with Wolfram before setting it in Production. Answers may not be cached, and our Terms of Use must carry the text in section "Disclaimer" of their API terms. |
 | `OPENALEX_API_KEY` | Optional. About 100 OpenAlex searches a day without a key, 1,000 with a free one. |
 
 With none of them set, the page works (except DOI lookups) and the API answers 503.
@@ -88,8 +89,11 @@ With none of them set, the page works (except DOI lookups) and the API answers 5
 | Open Library | yes | no | Asks not to be the backend of high-traffic commercial services |
 | Internet Archive | yes | no | Access is offered for research. Confirm before selling. |
 | Semantic Scholar, Connected Papers, SciSpace, Consensus, Project Gutenberg, Open Culture, WolframAlpha, AlternativeTo, JustWatch, Radio Garden, VirusTotal, SimilarSites, archive.today, explainshell | opens with the search | same | `src/lib/tools/searchLinks.ts` |
+| TinEye | opens with the search, when it is an image address | same | `src/lib/tools/searchLinks.ts` |
+| Have I Been Pwned passwords | runs at `/tools/password-check` | no | Called from the visitor's browser. Only 5 characters of the password's hash are sent. |
+| OpenVals' own JSON formatter, regex tester, image compressor and PDF tool | run at `/tools/…` | yes, as links | Made by us, because JSON Formatter, regex101 and Squoosh have no way to connect, and iLovePDF needs an account and the visitor's files. Everything stays in the browser. |
 | Photopea | runs at `/tools/photopea` | link | Photopea allows other apps to show its editor |
-| Semantic Scholar, WolframAlpha, VirusTotal, Raindrop.io, TinEye, iLovePDF, Elicit, Consensus, JustWatch, Clipdrop (Cleanup.pictures) | link | link | Have an official API that needs our own account, and often a paid plan |
+| Semantic Scholar, WolframAlpha, VirusTotal, Raindrop.io, iLovePDF, Elicit, Consensus, JustWatch, Clipdrop (Cleanup.pictures) | link | link | Have an official API that needs our own account, and often a paid plan |
 | Project Gutenberg | link | link | Blocks automated access |
 | The rest | link | link | No official API found |
 

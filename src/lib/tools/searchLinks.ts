@@ -2,7 +2,7 @@ import { TOOLS, type CategoryId, type Tool } from "./catalog";
 import { readQuery, type QueryKind } from "./query";
 
 /* Tools that open with the search already filled in. Each address was opened and
-   checked on 21 December 2026. */
+   checked on 21 December 2026, except TinEye, which showed a bot check. */
 
 const LINKS: Record<string, { kind: QueryKind; url: (query: string) => string }> = {
   "semantic-scholar": { kind: "words", url: (q) => `https://www.semanticscholar.org/search?q=${q}` },
@@ -15,6 +15,7 @@ const LINKS: Record<string, { kind: QueryKind; url: (query: string) => string }>
   alternativeto: { kind: "words", url: (q) => `https://alternativeto.net/browse/search/?q=${q}` },
   justwatch: { kind: "words", url: (q) => `https://www.justwatch.com/us/search?q=${q}` },
   "radio-garden": { kind: "words", url: (q) => `https://radio.garden/search?q=${q}` },
+  tineye: { kind: "image", url: (q) => `https://tineye.com/search?url=${q}` },
   virustotal: { kind: "site", url: (q) => `https://www.virustotal.com/gui/search/${q}` },
   similarsites: { kind: "site", url: (q) => `https://www.similarsites.com/site/${q}` },
   "archive-today": { kind: "site", url: (q) => `https://archive.ph/newest/https://${q}` },

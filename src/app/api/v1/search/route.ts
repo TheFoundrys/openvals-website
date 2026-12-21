@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { absoluteUrl } from "@/lib/seo";
 import { CATEGORIES, categoryName, isCategoryId, searchTools } from "@/lib/tools/catalog";
 import { searchLinks } from "@/lib/tools/searchLinks";
 import { searchSources } from "@/lib/tools/sources";
@@ -41,10 +42,10 @@ export async function GET(request: NextRequest) {
         query,
         tools: searchTools(query, category)
           .slice(0, limit)
-          .map(({ id, name, domain, category: group, text, note }) => ({
+          .map(({ id, name, domain, page, own, category: group, text, note }) => ({
             id,
             name,
-            url: `https://${domain}`,
+            url: own && page ? absoluteUrl(page) : `https://${domain}`,
             category: group,
             category_name: categoryName(group),
             description: text,

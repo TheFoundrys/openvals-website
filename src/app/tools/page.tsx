@@ -4,7 +4,8 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Search, type LucideIcon } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { CATEGORIES, isCategoryId, searchTools, TOOLS, type CategoryId, type Tool } from "@/lib/tools/catalog";
+import { CATEGORIES, isCategoryId, OWN_TOOLS, searchTools, TOOLS, type CategoryId, type Tool } from "@/lib/tools/catalog";
+import { loadAnswer } from "@/lib/tools/answer";
 import { readQuery } from "@/lib/tools/query";
 import { searchLinks } from "@/lib/tools/searchLinks";
 import { searchSources, SOURCES } from "@/lib/tools/sources";
@@ -43,7 +44,7 @@ export default async function ToolsPage({ searchParams }: Props) {
       <main className={styles.page}>
         <h1 className={styles.title}>Tools</h1>
         <p className={styles.lead}>
-          {TOOLS.length} useful websites in one search, with live results for papers, books and data breaches.
+          {TOOLS.length} useful websites and our own tools in one search, with live results for papers, books and data breaches.
         </p>
 
         <Form action="/tools" className={styles.search} role="search">
@@ -75,6 +76,11 @@ export default async function ToolsPage({ searchParams }: Props) {
 
         {query ? (
           <>
+            {!category && (
+              <Suspense key={query}>
+                <QuickAnswer query={query} />
+              </Suspense>
+            )}
             {(tools.length > 0 || (!hasSources && links.length === 0)) && (
               <section className={styles.group}>
                 <h2>{tools.length > 0 ? "Tools that can help" : "No tools match this search"}</h2>
@@ -108,18 +114,37 @@ export default async function ToolsPage({ searchParams }: Props) {
           CATEGORIES.filter(({ id }) => !category || id === category).map(({ id, name }) => (
             <section key={id} className={styles.group}>
               <h2>{name}</h2>
-              <ToolGrid tools={TOOLS.filter((tool) => tool.category === id)} />
+              <ToolGrid tools={[...OWN_TOOLS, ...TOOLS].filter((tool) => tool.category === id)} />
             </section>
           ))
         )}
 
         <p className={styles.notice}>
-          These websites belong to other companies. Each has its own terms and privacy policy. OpenVals doesn&apos;t run or
+          Building something? <Link href="/tools/api">Use this search in your own app</Link>.
+        </p>
+        <p className={styles.terms}>
+          Apart from the tools marked OpenVals, these websites belong to other companies. Each has its own terms and privacy policy. OpenVals doesn&apos;t run or
           endorse them.
         </p>
       </main>
       <Footer />
     </>
+  );
+}
+
+async function QuickAnswer({ query }: { query: string }) {
+  const answer = await loadAnswer(query);
+  if (!answer) return null;
+  return (
+    <section className={styles.answer} aria-label="Answer">
+      <p className={styles.answerText}>{answer.text}</p>
+      <p className={styles.answerSource}>
+        <a href={answer.url} {...NEW_TAB}>
+          Computed by Wolfram|Alpha
+        </a>
+        . Don&apos;t rely on it for legal, financial, medical or safety decisions.
+      </p>
+    </section>
   );
 }
 
@@ -151,7 +176,7 @@ function ToolCard({ tool, Icon, status }: { tool: Tool; Icon: LucideIcon; status
       </span>
       <span className={styles.toolText}>{tool.text}</span>
       <span className={styles.toolSite}>
-        {tool.note ?? tool.domain}
+        {tool.own ? "OpenVals" : (tool.note ?? tool.domain)}
         {status && <span className={styles.status}>{status}</span>}
       </span>
     </>

@@ -27,6 +27,8 @@ export type Tool = {
   note?: string;
   /** Its page in OpenVals, when it can be used here */
   page?: string;
+  /** Made by OpenVals, not by another website */
+  own?: boolean;
 };
 
 export const TOOLS: Tool[] = [
@@ -72,7 +74,7 @@ export const TOOLS: Tool[] = [
   { id: "code-beautify", name: "Code Beautify", domain: "codebeautify.org", category: "code", text: "Format and convert code", keywords: "json xml html css minify validate" },
   { id: "json-formatter", name: "JSON Formatter", domain: "jsonformatter.org", category: "code", text: "Format and check JSON", keywords: "validate beautify parse" },
   { id: "explainshell", name: "explainshell", domain: "explainshell.com", category: "code", text: "See what a terminal command does", keywords: "bash linux command line" },
-  { id: "haveibeenpwned", name: "Have I Been Pwned", domain: "haveibeenpwned.com", category: "privacy", text: "Check whether your data was in a breach", keywords: "password leak email hacked security" },
+  { id: "haveibeenpwned", name: "Have I Been Pwned", domain: "haveibeenpwned.com", category: "privacy", text: "Check whether your data was in a breach", keywords: "password leak email hacked security", page: "/tools/password-check" },
   { id: "virustotal", name: "VirusTotal", domain: "virustotal.com", category: "privacy", text: "Scan files and links for malware", keywords: "virus security url" },
   { id: "privnote", name: "Privnote", domain: "privnote.com", category: "privacy", text: "Send notes that delete themselves", keywords: "secret message private" },
   { id: "temp-mail", name: "Temp Mail", domain: "temp-mail.org", category: "privacy", text: "A temporary email address", keywords: "disposable inbox spam" },
@@ -80,6 +82,14 @@ export const TOOLS: Tool[] = [
   { id: "file-io", name: "file.io", domain: "file.io", category: "files", text: "Share a file that deletes itself", keywords: "temporary upload transfer" },
   { id: "smallpdf", name: "Smallpdf", domain: "smallpdf.com", category: "files", text: "Convert, compress and edit PDFs", keywords: "word merge sign document" },
   { id: "ilovepdf", name: "iLovePDF", domain: "ilovepdf.com", category: "files", text: "Merge and split PDFs", keywords: "combine compress convert document" },
+];
+
+/** Simple tools of our own, for the sites that can't be connected. They run in the visitor's browser */
+export const OWN_TOOLS: Tool[] = [
+  { id: "openvals-json", name: "JSON formatter", domain: "openvalidations.com", category: "code", text: "Check JSON and make it easy to read", keywords: "validate beautify parse minify pretty format code", page: "/tools/json-formatter", own: true },
+  { id: "openvals-regex", name: "Regex tester", domain: "openvalidations.com", category: "code", text: "Try a regular expression on your own text", keywords: "regexp pattern match test debug", page: "/tools/regex-tester", own: true },
+  { id: "openvals-image", name: "Image compressor", domain: "openvalidations.com", category: "design", text: "Make photos smaller before you share them", keywords: "compress optimise resize webp jpeg png file size reduce shrink picture", page: "/tools/image-compressor", own: true },
+  { id: "openvals-pdf", name: "Merge and split PDFs", domain: "openvalidations.com", category: "files", text: "Join PDFs or keep only the pages you need", keywords: "combine extract remove delete reorder pages document", page: "/tools/pdf-pages", own: true },
 ];
 
 export function isCategoryId(value: unknown): value is CategoryId {
@@ -98,10 +108,10 @@ const stem = (word: string) => (word.length > 3 ? word.replace(/ing$/, "").repla
 
 const words = (text: string) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 
-const INDEX = TOOLS.map((tool) => ({
+const INDEX = [...OWN_TOOLS, ...TOOLS].map((tool) => ({
   tool,
   fields: [
-    { weight: 8, words: words(`${tool.name} ${tool.domain}`).map(stem) },
+    { weight: 8, words: words(tool.own ? tool.name : `${tool.name} ${tool.domain}`).map(stem) },
     { weight: 4, words: words(tool.text).map(stem) },
     { weight: 2, words: words(`${tool.keywords} ${categoryName(tool.category)}`).map(stem) },
   ],

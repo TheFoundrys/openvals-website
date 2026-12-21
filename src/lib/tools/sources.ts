@@ -173,7 +173,7 @@ export const SOURCES: Source[] = [
         if (!bibjson.title) return [];
         const full = bibjson.link?.find((link) => link.type === "fulltext")?.url;
         return {
-          title: bibjson.title.trim(),
+          title: withoutTags(bibjson.title),
           url: isWebUrl(full) ? full : `https://doaj.org/article/${id}`,
           detail: detail(people(bibjson.author?.flatMap((author) => author.name ?? [])), bibjson.year, bibjson.journal?.title),
         };

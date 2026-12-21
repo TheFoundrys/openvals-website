@@ -225,6 +225,41 @@ export const PAGE_SEO: Record<string, SeoEntry> = {
     priority: 0.7,
     changeFrequency: "weekly",
   },
+  "/tools/password-check": {
+    title: "Password check",
+    description: "Check whether a password has appeared in a known data breach. The password never leaves your device.",
+    keywords: ["password check", "leaked password", "data breach", "Have I Been Pwned", "OpenVals"],
+    priority: 0.5,
+  },
+  "/tools/api": {
+    title: "Search API",
+    description: "Add the OpenVals Tools search to your own app: 50 tools and live results for papers, books and data breaches in one request.",
+    priority: 0.5,
+  },
+  "/tools/json-formatter": {
+    title: "JSON formatter",
+    description: "Check, format and compact JSON in your browser. Nothing is uploaded.",
+    keywords: ["JSON formatter", "JSON validator", "format JSON", "OpenVals"],
+    priority: 0.5,
+  },
+  "/tools/regex-tester": {
+    title: "Regex tester",
+    description: "Test a JavaScript regular expression on your own text and see every match and group.",
+    keywords: ["regex tester", "regular expression", "test regex", "OpenVals"],
+    priority: 0.5,
+  },
+  "/tools/image-compressor": {
+    title: "Image compressor",
+    description: "Make photos smaller in your browser: choose the quality, size and file type. Nothing is uploaded.",
+    keywords: ["image compressor", "compress image", "resize photo", "WebP", "OpenVals"],
+    priority: 0.5,
+  },
+  "/tools/pdf-pages": {
+    title: "Merge and split PDFs",
+    description: "Join PDFs, change their order or keep only the pages you need, in your browser. Nothing is uploaded.",
+    keywords: ["merge PDF", "split PDF", "extract PDF pages", "OpenVals"],
+    priority: 0.5,
+  },
   "/tools/photopea": {
     title: "Photopea image editor",
     description: "Edit photos and PSD files in the browser with Photopea, inside OpenVals.",

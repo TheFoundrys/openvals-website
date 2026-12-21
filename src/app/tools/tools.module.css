@@ -55,7 +55,7 @@
   color: var(--text-muted);
 }
 
-.search input[type="search"] {
+.search input {
   flex: 1;
   min-width: 0;
   height: 44px;
@@ -85,6 +85,11 @@
 
 .search button:hover {
   background: #1d4ed8;
+}
+
+.search button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 /* ── Categories ── */
@@ -232,6 +237,37 @@
   color: var(--accent-light);
 }
 
+/* ── Answer ── */
+.answer {
+  max-width: 760px;
+  margin-top: 32px;
+  padding: 24px;
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--border));
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.page .answerText {
+  font: var(--font-heading-large);
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.page .answerSource {
+  margin-top: 10px;
+  font: var(--font-body);
+  color: var(--text-muted);
+}
+
+.answerSource a {
+  color: var(--accent-light);
+  text-decoration: none;
+}
+
+.answerSource a:hover {
+  text-decoration: underline;
+}
+
 /* ── Live results ── */
 .sources {
   display: grid;
@@ -289,8 +325,25 @@
   margin-top: 56px;
   padding-top: 20px;
   border-top: 1px solid var(--border);
+}
+
+.page .terms {
+  margin-top: 8px;
+}
+
+.page .notice,
+.page .terms {
   font: var(--font-body);
   color: var(--text-muted);
+}
+
+.notice a {
+  color: var(--accent-light);
+  text-decoration: none;
+}
+
+.notice a:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 767px) {
