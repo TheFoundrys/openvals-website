@@ -36,6 +36,10 @@ export const FAQS = [
     a: "AIxLence is the AI readiness assessment inside OpenVals. It scores an organisation on six pillars, shows the gaps, estimates the returns and puts the work in order.",
   },
   {
+    q: "What is Enterprise AI Decision Intelligence?",
+    a: "It means making AI decisions from evidence instead of assumptions. AIxLence supports it by bringing your readiness scores, gaps, risks and likely returns together in one place.",
+  },
+  {
     q: "How many questions are there?",
     a: "36 statements, six for each pillar. You rate each one from 1 to 5 and write the evidence behind the rating.",
   },
@@ -109,7 +113,7 @@ export const aixlencePages = {
   overview: {
     label: "Overview",
     title: "AIxLence Docs",
-    lead: "Guides for measuring how ready your organisation is for AI, and planning what to do next.",
+    lead: "Enterprise AI Decision Intelligence: measure how ready your organisation is for AI, and plan what to do next.",
     // The front page has its own layout (AIxlenceDocsHome.tsx). This is its text for search and AI tools.
     blocks: [
       p("AIxLence is the AI readiness assessment inside OpenVals. Your team rates 36 statements across six pillars and backs each rating with evidence. AIxLence then shows your score, your gaps, the likely returns and an ordered roadmap."),
@@ -123,6 +127,8 @@ export const aixlencePages = {
     lead: "What AIxLence is, why it exists and who it helps.",
     blocks: [
       p("Adopting AI doesn't mean an organisation is ready to run it, govern it or scale it. AIxLence starts with your organisation, not with the technology. It shows where you stand today, where you need to go and what to do to get there."),
+      h2("Enterprise AI Decision Intelligence"),
+      p("Enterprise AI Decision Intelligence means making AI decisions from evidence instead of assumptions. AIxLence brings your readiness scores, gaps, risks and likely returns together, so leaders can decide where to invest, what to fix first and when to scale."),
       h2("Questions it helps you answer"),
       list(
         "Are we ready to adopt and scale AI?",
@@ -645,6 +651,7 @@ export const aixlencePages = {
         ["AI readiness", "How prepared an organisation is to adopt and run AI."],
         ["Benchmarking", "Measuring performance against a fixed reference."],
         ["Centre of Excellence (CoE)", "A team that supports AI skills and standards across the organisation."],
+        ["Enterprise AI Decision Intelligence", "Making an organisation's AI decisions from evidence instead of assumptions. See [About AIxLence](/aixlence-docs/about)."],
         ["Evidence", "What backs up a rating, such as a policy, tool or report. See [Write good evidence](/aixlence-docs/evidence)."],
         ["Execution risk", "How likely weak spots are to get in the way of your AI plans."],
         ["Gap", "How far a pillar is from your target score."],

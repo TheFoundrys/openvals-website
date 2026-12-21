@@ -272,9 +272,10 @@ export const PAGE_SEO: Record<string, SeoEntry> = {
     priority: 0.9,
   },
   "/aixlence-docs": {
-    title: "AIxLence Docs",
+    title: "AIxLence Docs - Enterprise AI Decision Intelligence",
     description:
-      "How to measure your organisation's AI readiness with AIxLence: the six pillars, the assessment, financial returns, the roadmap and OpenVals integration.",
+      "Enterprise AI Decision Intelligence with AIxLence: measure your organisation's AI readiness, find the gaps, compare returns and follow a clear roadmap.",
+    keywords: ["Enterprise AI Decision Intelligence", "AIxLence", "AI readiness assessment", "enterprise AI readiness", "AI maturity", "AI roadmap"],
     priority: 0.85,
   },
   "/openvals": {
