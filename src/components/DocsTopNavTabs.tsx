@@ -34,6 +34,7 @@ export default function DocsTopNavTabs({
         <Link
           key={tab.id}
           href={tab.href}
+          aria-current={tab.active ? "true" : undefined}
           style={{
             position: "relative",
             display: "inline-flex",
@@ -70,7 +71,7 @@ export default function DocsTopNavTabs({
                 left: 0,
                 right: 0,
                 height: "2px",
-                background: "var(--docs-heading, #181818)",
+                background: "var(--accent-light)",
                 borderRadius: "2px 2px 0 0",
               }}
             />

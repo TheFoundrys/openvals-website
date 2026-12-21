@@ -50,6 +50,21 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/aixlence-docs/:old(navigation|capability-levels)",
+        destination: "/aixlence-docs/quickstart",
+        permanent: true,
+      },
+      {
+        source: "/aixlence-docs/rules-thresholds",
+        destination: "/aixlence-docs/scores-and-gaps",
+        permanent: true,
+      },
+      {
+        source: "/aixlence-docs/reporting",
+        destination: "/aixlence-docs/executive-dashboard",
+        permanent: true,
+      },
+      {
         // Community Slack channel. Temporary (307) so the target can change later.
         source: "/community",
         destination: "https://drpinnacle.slack.com/archives/C0CMYN3N7EU",

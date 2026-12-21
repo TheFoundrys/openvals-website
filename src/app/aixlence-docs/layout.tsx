@@ -1,5 +1,5 @@
-import { pageMetadata } from "@/lib/seo";
 import type { Metadata, Viewport } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/aixlence-docs");
 

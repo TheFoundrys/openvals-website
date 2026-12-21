@@ -4,9 +4,11 @@ import { useId, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, Check, Loader2, Mail, Newspaper, UserPlus, X } from "lucide-react";
 import { isComplete, type Profile } from "@/lib/account/accountStore";
 import { logOut } from "@/lib/account/sharedLogin";
-import { subscribeAs, subscriptionKey, type Target } from "@/lib/account/subscriptions";
+import { readPreferences } from "@/lib/account/papersApi";
+import { subscribeAs, subscriptionKey, unsubscribeAs, type Target } from "@/lib/account/subscriptions";
 import { useAccount } from "@/lib/account/useAccount";
 import LoginForm from "./LoginForm";
+import type { PaperPreferences } from "@/lib/blogSubscribe";
 import PaperPicks, { readPicks } from "./PaperPicks";
 import styles from "./SubscribeDialog.module.css";
 
@@ -50,6 +52,8 @@ export default function SubscribeButton({
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState("");
+  /** Picks saved earlier, once the account has been asked */
+  const [saved, setSaved] = useState<PaperPreferences | null>(null);
   const ids = useId();
 
   const show = (next: View) => {
@@ -57,6 +61,22 @@ export default function SubscribeButton({
     if (!dialogRef.current?.open) dialogRef.current?.showModal();
   };
   const close = () => dialogRef.current?.close();
+
+  /** The form, with the picks saved earlier already ticked when they can be read */
+  const showForm = async () => {
+    show("form");
+    if (personalized && account?.loggedIn) setSaved((await readPreferences(account.profile.email)) ?? null);
+  };
+
+  const unsubscribe = async () => {
+    if (!profile) return;
+    setSending(true);
+    setError(null);
+    const result = await unsubscribeAs(profile, { list, author });
+    setSending(false);
+    if (result?.ok) close();
+    else setError(result?.message ?? "Please log out and log in again to change this, or use the link in any email.");
+  };
 
   /** Subscribes; on failure the dialog opens on the form with the reason */
   const submit = async (as: Profile, options?: Parameters<typeof subscribeAs>[2]) => {
@@ -80,7 +100,7 @@ export default function SubscribeButton({
     else if (subscribed && !personalized) {
       setMessage(following ? `You’re following ${author}.` : "You’re subscribed to the OpenVals blog.");
       show("done");
-    } else if (subscribed || !ready) show("form");
+    } else if (subscribed || !ready) void showForm();
     else void submit(profile);
   };
 
@@ -187,8 +207,18 @@ export default function SubscribeButton({
               <button type="button" className={styles.submitBtn} onClick={close}>
                 Done
               </button>
+              {following && subscribed && account?.loggedIn && (
+                <button type="button" className={styles.secondaryBtn} onClick={unsubscribe} disabled={sending}>
+                  {sending ? "Saving…" : "Unfollow"}
+                </button>
+              )}
+              {error && (
+                <p className={styles.errorText} role="alert">
+                  {error}
+                </p>
+              )}
               {personalized && (
-                <button type="button" className={styles.secondaryBtn} onClick={() => setView("form")}>
+                <button type="button" className={styles.secondaryBtn} onClick={() => void showForm()}>
                   Choose subjects and topics
                 </button>
               )}
@@ -215,7 +245,8 @@ export default function SubscribeButton({
                       Your picks
                     </h3>
                     {subscribed && <p className={styles.lead}>Saving replaces your earlier picks.</p>}
-                    <PaperPicks />
+                    {/* A new key applies the saved picks once they arrive */}
+                    <PaperPicks key={JSON.stringify(saved)} saved={saved} />
                   </section>
                 )}
 
@@ -249,7 +280,13 @@ export default function SubscribeButton({
                     </>
                   )}
                 </button>
-                <p className={styles.note}>Unsubscribe any time from the link in each email.</p>
+                {personalized && subscribed && account?.loggedIn ? (
+                  <button type="button" className={styles.linkBtn} onClick={unsubscribe} disabled={sending}>
+                    Stop Daily Papers emails
+                  </button>
+                ) : (
+                  <p className={styles.note}>Unsubscribe any time from the link in each email.</p>
+                )}
               </div>
             </form>
           )}

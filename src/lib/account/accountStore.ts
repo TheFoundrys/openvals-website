@@ -3,9 +3,9 @@
  * from a login (or from the form, filled in once) kept in localStorage. No
  * password or token is ever stored.
  *
- * It only saves typing: the backend's subscriber list is the real record. If
- * someone unsubscribes from an email, the button here still says Subscribed
- * until they subscribe again.
+ * The backend's subscriber list is the real record. Logging in copies it here
+ * (syncSubscriptions); in between, someone who unsubscribes from an email still
+ * sees Subscribed.
  */
 
 export type Profile = { name: string; email: string; company: string; role: string };
@@ -85,6 +85,24 @@ export function addSubscription(key: SubscriptionKey) {
   if (account && !account.subscriptions.includes(key)) {
     write({ ...account, subscriptions: [...account.subscriptions, key] });
   }
+}
+
+export function removeSubscription(key: SubscriptionKey) {
+  const account = getAccount();
+  if (account) write({ ...account, subscriptions: account.subscriptions.filter((s) => s !== key) });
+}
+
+/** Replaces what is remembered with the backend's record; undefined parts stay as they are */
+export function setPapersRecord(email: string, { papers, authors }: { papers?: boolean; authors?: string[] }) {
+  const account = getAccount();
+  if (!account || account.profile.email.toLowerCase() !== email.toLowerCase()) return;
+  const kept = account.subscriptions.filter(
+    (s) => (s !== "papers" || papers === undefined) && (!s.startsWith("author:") || !authors),
+  );
+  write({
+    ...account,
+    subscriptions: [...kept, ...(papers ? (["papers"] as const) : []), ...(authors ?? []).map((a) => `author:${a}` as const)],
+  });
 }
 
 export const signOut = () => write(null);

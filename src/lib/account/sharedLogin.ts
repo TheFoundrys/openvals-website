@@ -3,8 +3,9 @@
  * log in or out in the workspace, and the header here follows.
  */
 
-import { endSharedSession, readSharedSession, usesSharedLogin } from "./appAuth";
+import { clearAccessToken, endSharedSession, readSharedSession, usesSharedLogin } from "./appAuth";
 import { getAccount, setProfile, signOut } from "./accountStore";
+import { syncSubscriptions } from "./subscriptions";
 
 export async function syncSharedLogin(): Promise<void> {
   if (!usesSharedLogin()) return;
@@ -15,6 +16,7 @@ export async function syncSharedLogin(): Promise<void> {
 
   if (session.kind === "out") {
     // A profile from the subscribe form was never a login, so it stays
+    clearAccessToken();
     if (before?.loggedIn) signOut();
   } else if (session.kind === "in") {
     const { profile } = session;
@@ -29,6 +31,7 @@ export async function syncSharedLogin(): Promise<void> {
     const unchanged =
       before?.loggedIn && saved && (Object.keys(merged) as (keyof typeof merged)[]).every((k) => merged[k] === saved[k]);
     if (!unchanged) setProfile(merged, { loggedIn: true });
+    await syncSubscriptions(profile.email);
   }
 }
 
@@ -38,6 +41,7 @@ export async function syncSharedLogin(): Promise<void> {
  */
 export async function logOut(): Promise<boolean> {
   if (getAccount()?.loggedIn && usesSharedLogin() && !(await endSharedSession())) return false;
+  clearAccessToken();
   signOut();
   return true;
 }

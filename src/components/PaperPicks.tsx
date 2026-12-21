@@ -3,8 +3,8 @@ import type { PaperPreferences } from "@/lib/blogSubscribe";
 import { ARXIV_SUBJECTS, OPENVALS_TOPICS } from "@/app/papers/papersTopics";
 import styles from "./SubscribeDialog.module.css";
 
-/** Daily Papers picks: subjects, topics and how often. Read them back with `readPicks` */
-export default function PaperPicks() {
+/** Daily Papers picks: subjects, topics and how often, starting from `saved`. Read them back with `readPicks` */
+export default function PaperPicks({ saved }: { saved?: PaperPreferences | null }) {
   return (
     <>
       <fieldset className={styles.choiceGroup}>
@@ -14,7 +14,7 @@ export default function PaperPicks() {
         <div className={styles.chips}>
           {ARXIV_SUBJECTS.map((s) => (
             <label key={s.code} className={styles.chip} title={s.name}>
-              <input type="checkbox" name="subjects" value={s.code} className={styles.chipInput} />
+              <input type="checkbox" name="subjects" value={s.code} defaultChecked={saved?.subjects.includes(s.code)} className={styles.chipInput} />
               <Check size={14} strokeWidth={2.5} className={styles.chipCheck} aria-hidden="true" />
               {s.name}
               <span className={styles.chipCode}>{s.code}</span>
@@ -30,7 +30,7 @@ export default function PaperPicks() {
         <div className={styles.chips}>
           {OPENVALS_TOPICS.map((t) => (
             <label key={t.label} className={styles.chip}>
-              <input type="checkbox" name="topics" value={t.label} className={styles.chipInput} />
+              <input type="checkbox" name="topics" value={t.label} defaultChecked={saved?.topics.includes(t.label)} className={styles.chipInput} />
               <Check size={14} strokeWidth={2.5} className={styles.chipCheck} aria-hidden="true" />
               {t.label}
             </label>
@@ -42,7 +42,7 @@ export default function PaperPicks() {
         <legend className={styles.fieldLabel}>How often</legend>
         <div className={styles.options}>
           <label className={styles.option}>
-            <input type="radio" name="frequency" value="daily" defaultChecked className={styles.chipInput} />
+            <input type="radio" name="frequency" value="daily" defaultChecked={saved?.frequency !== "weekly"} className={styles.chipInput} />
             <Zap size={18} className={styles.optionIcon} aria-hidden="true" />
             <span className={styles.optionText}>
               <span className={styles.optionTitle}>Daily</span>
@@ -50,7 +50,7 @@ export default function PaperPicks() {
             </span>
           </label>
           <label className={styles.option}>
-            <input type="radio" name="frequency" value="weekly" className={styles.chipInput} />
+            <input type="radio" name="frequency" value="weekly" defaultChecked={saved?.frequency === "weekly"} className={styles.chipInput} />
             <CalendarDays size={18} className={styles.optionIcon} aria-hidden="true" />
             <span className={styles.optionText}>
               <span className={styles.optionTitle}>Weekly</span>

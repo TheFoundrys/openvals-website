@@ -2,22 +2,31 @@
 
 import { useState, type FormEvent } from "react";
 import { Loader2 } from "lucide-react";
-import { APP_URL, logIn, verifyCode, type LoginResult } from "@/lib/account/appAuth";
+import { APP_URL, loginUrl, logIn, verifyCode, type LoginResult } from "@/lib/account/appAuth";
 import { setProfile, type Profile } from "@/lib/account/accountStore";
+import { syncSubscriptions } from "@/lib/account/subscriptions";
+import { useSharedLogin } from "@/lib/account/useSharedLogin";
 import styles from "./LoginForm.module.css";
 
 /**
  * Email and password (then a code, for accounts with two-step login) against
  * the OpenVals app. On success the profile is remembered in this browser and
  * handed to `onLoggedIn`.
+ *
+ * With shared login on there is no form: a button opens the workspace's login,
+ * which offers Google, GitHub and the rest, and comes back to `returnTo` (a
+ * path here; by default the page it is on).
  */
 export default function LoginForm({
   submitLabel = "Log in",
   onLoggedIn,
+  returnTo,
 }: {
   submitLabel?: string;
+  returnTo?: () => string;
   onLoggedIn?: (profile: Profile) => void;
 }) {
+  const atWorkspace = useSharedLogin();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [mfa, setMfa] = useState<{ token: string; email: string } | null>(null);
@@ -36,9 +45,25 @@ export default function LoginForm({
     else if (result.kind === "mfa") setMfa({ token: result.mfaToken, email });
     else {
       setProfile(result.profile, { loggedIn: true });
+      void syncSubscriptions(result.profile.email);
       onLoggedIn?.(result.profile);
     }
   };
+
+  if (atWorkspace) {
+    return (
+      <button
+        type="button"
+        className={styles.submit}
+        onClick={() => {
+          const here = window.location.pathname + window.location.search;
+          window.location.assign(loginUrl(new URL(returnTo?.() ?? here, window.location.origin).href));
+        }}
+      >
+        {submitLabel}
+      </button>
+    );
+  }
 
   return (
     // method="post": if JavaScript hasn't loaded, the password must not land in the URL

@@ -1,4 +1,4 @@
-/* The logged-in person's picture in the header, and its menu */
+/* The header's menus: the logged-in person's picture, and More */
 
 .root {
   position: relative;
@@ -48,6 +48,18 @@
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.16);
 }
 
+.menuSmall {
+  width: 208px;
+}
+
+.chevron {
+  transition: transform 0.15s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
 .who {
   display: flex;
   flex-direction: column;
@@ -80,6 +92,13 @@
   margin-top: 6px;
   padding-top: 6px;
   border-top: 1px solid var(--border);
+}
+
+/* Right under the name, which already has a line below it */
+.who + .group {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .groupLabel {

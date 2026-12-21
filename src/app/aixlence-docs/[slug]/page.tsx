@@ -1,52 +1,70 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { createPageMetadata } from "@/lib/seo";
+import JsonLdScript from "@/components/JsonLd";
+import { absoluteUrl, createPageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/structuredData";
 import { AIxlenceDocsContent } from "../AIxlenceDocsContent";
-import {
-  aixlencePageIds,
-  aixlencePageMeta,
-  isAIxlenceDocsPageId,
-} from "../aixlenceDocsData";
+import { FAQS } from "../aixlenceDocsPages";
+import { aixlencePage, aixlencePageIds, aixlencePagePath, aixlenceSection, isAIxlenceDocsPageId } from "../aixlenceDocsData";
 
-type AIxlenceDocsSlugPageProps = {
+type Props = {
   params: Promise<{ slug: string }>;
 };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return aixlencePageIds
-    .filter((id) => id !== "overview")
-    .map((slug) => ({ slug }));
+  return aixlencePageIds.filter((id) => id !== "overview").map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: AIxlenceDocsSlugPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  if (!isAIxlenceDocsPageId(slug)) {
-    return createPageMetadata({
-      title: "AIxLence Docs",
-      description: "AIxLence documentation.",
-      path: `/aixlence-docs/${slug}`,
-    });
-  }
-  const meta = aixlencePageMeta[slug];
+  if (!isAIxlenceDocsPageId(slug)) notFound();
+  const page = aixlencePage(slug);
   return createPageMetadata({
-    title: meta.title,
-    description: meta.subtitle,
-    path: `/aixlence-docs/${slug}`,
-    keywords: ["AIxLence", meta.group, meta.title, "AI Readiness"],
+    title: slug === "openvals-integration" ? page.title : `${page.title} - AIxLence Docs`,
+    description: page.lead,
+    path: aixlencePagePath(slug),
+    keywords: ["AIxLence", "Enterprise AI Decision Intelligence", "AI readiness assessment", aixlenceSection(slug), page.title],
   });
 }
 
-export default async function AIxlenceDocsSlugPage({
-  params,
-}: AIxlenceDocsSlugPageProps) {
+export default async function AIxlenceDocsSlugPage({ params }: Props) {
   const { slug } = await params;
+  if (!isAIxlenceDocsPageId(slug) || slug === "overview") notFound();
 
-  if (!isAIxlenceDocsPageId(slug) || slug === "overview") {
-    notFound();
-  }
+  const page = aixlencePage(slug);
+  const path = aixlencePagePath(slug);
 
-  return <AIxlenceDocsContent pageId={slug} />;
+  return (
+    <>
+      <JsonLdScript
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "AIxLence Docs", path: "/aixlence-docs" },
+            { name: page.title, path },
+          ]),
+          slug === "faq"
+            ? {
+                "@type": "FAQPage",
+                mainEntity: FAQS.map(({ q, a }) => ({
+                  "@type": "Question",
+                  name: q,
+                  acceptedAnswer: { "@type": "Answer", text: a },
+                })),
+              }
+            : {
+                "@type": "TechArticle",
+                headline: page.title,
+                description: page.lead,
+                articleSection: aixlenceSection(slug),
+                mainEntityOfPage: absoluteUrl(path),
+                publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+              },
+        ]}
+      />
+      <AIxlenceDocsContent pageId={slug} />
+    </>
+  );
 }
-

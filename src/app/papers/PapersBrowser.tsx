@@ -34,7 +34,6 @@ export type FilterBar = {
   listed: number;
   /** Papers matching the filters */
   total: number;
-  searchAction: string;
   /** arXiv fields with counts; picking the active one again clears it */
   fields: { code: string; name: string; count: number; href: string }[];
   allFieldsHref: string;
@@ -42,7 +41,6 @@ export type FilterBar = {
   allSubjectsHref: string;
   topics: { label: OpenValsTopic; count: number; href: string }[];
   allTopicsHref: string;
-  clearSearchHref: string;
   clearAllHref: string;
   /** arXiv's API failed: its announcement listing, without submission dates */
   undated: boolean;
@@ -50,29 +48,178 @@ export type FilterBar = {
   missingDays: string[];
 };
 
+type HeaderProps = {
+  filters: ListingFilters;
+  searchAction: string;
+  clearSearchHref: string;
+  period: Period;
+  currentKey: string;
+  olderHref: string;
+  newerHref: string | null;
+  tabHrefs: Record<Period, string>;
+};
+
 type Props = {
   /** This page of papers, already filtered */
   papers: ResearchPaper[];
   status: "ok" | "error";
   period: Period;
-  currentKey: string | null;
-  olderHref: string | null;
-  newerHref: string | null;
-  tabHrefs: Record<Period, string>;
+  currentKey: string;
+  olderHref: string;
   pager: { from: number; to: number; total: number; prevHref: string | null; nextHref: string | null } | null;
   /** arXiv hasn't released any paper submitted in this period yet */
   notReleased?: boolean;
   filterBar: FilterBar;
 };
 
+function TitleBlock() {
+  return (
+    <div className={styles.titleBlock}>
+      <h1 className={styles.pageTitle}>Daily Papers</h1>
+      <p className={styles.byline}>
+        Every new paper, in all eight fields of
+        <a href="https://arxiv.org/" target="_blank" rel="noopener noreferrer" className={styles.bylineName}>
+          arXiv’s daily listings
+        </a>
+      </p>
+    </div>
+  );
+}
+
+/** Title, search, tabs and date. Needs no papers, so it shows while they load */
+export function PapersHeader({
+  filters,
+  searchAction,
+  clearSearchHref,
+  period,
+  currentKey,
+  olderHref,
+  newerHref,
+  tabHrefs,
+}: HeaderProps) {
+  return (
+    <div className={styles.headerRow}>
+      <TitleBlock />
+
+      <div className={styles.searchCell}>
+        {/* Searches the whole day, week or month on the server (?q=…) */}
+        <form action={searchAction} method="get" className={styles.searchBox} role="search">
+          <Search size={16} className={styles.searchIcon} aria-hidden="true" />
+          <input
+            key={filters.q}
+            type="search"
+            name="q"
+            defaultValue={filters.q}
+            placeholder="Search any paper"
+            maxLength={250}
+            className={styles.searchInput}
+            aria-label="Search papers by title, author, abstract, subject or arXiv id"
+          />
+          {filters.field && <input type="hidden" name="field" value={filters.field} />}
+          {filters.subject && <input type="hidden" name="subject" value={filters.subject} />}
+          {filters.topic && <input type="hidden" name="topic" value={filters.topic} />}
+          {filters.q && (
+            <Link href={clearSearchHref} className={styles.searchClear} aria-label="Clear search">
+              <X size={14} aria-hidden="true" />
+            </Link>
+          )}
+        </form>
+      </div>
+
+      <div className={styles.navCell}>
+        <ul className={styles.tabs} aria-label="Group papers by">
+          {TABS.map((tab) => (
+            <li key={tab.value}>
+              <Link
+                href={tabHrefs[tab.value]}
+                className={`${styles.tab} ${period === tab.value ? styles.tabActive : ""}`}
+                aria-current={period === tab.value ? "page" : undefined}
+              >
+                {tab.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <div className={styles.dateNav}>
+          <Link href={olderHref} className={styles.dateNavBtn} aria-label="Previous">
+            <ChevronLeft size={14} strokeWidth={2.5} aria-hidden="true" />
+          </Link>
+          <div className={styles.dateLabel} title={periodTitle(currentKey, period)}>
+            {periodLabel(currentKey, period)}
+          </div>
+          {newerHref ? (
+            <Link href={newerHref} className={styles.dateNavBtn} aria-label="Next">
+              <ChevronRight size={14} strokeWidth={2.5} aria-hidden="true" />
+            </Link>
+          ) : (
+            <span className={`${styles.dateNavBtn} ${styles.dateNavBtnOff}`} aria-hidden="true">
+              <ChevronRight size={14} strokeWidth={2.5} />
+            </span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Grey cards in place of the papers; after a few seconds it says why it takes long */
+export function PapersSkeleton() {
+  return (
+    <div>
+      <p className={styles.loadingNote} role="status">
+        <span className={styles.srOnly}>Loading papers.</span>
+        <span className={styles.loadingLate}>
+          Getting these papers from arXiv for the first time. This can take a minute or two.
+        </span>
+      </p>
+      <div className={styles.grid} aria-hidden="true">
+        {Array.from({ length: 6 }, (_, i) => (
+          <div key={i} className={`${styles.card} ${styles.skeleton}`}>
+            <div className={styles.thumb}>
+              <div className={styles.skeletonPage}>
+                <span />
+                <span />
+                <span />
+                <span />
+                <span />
+              </div>
+            </div>
+            <div className={styles.cardBody}>
+              <div className={styles.cardInner}>
+                <span className={styles.dateTile} />
+                <div className={`${styles.cardText} ${styles.skeletonText}`}>
+                  <span />
+                  <span />
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** The whole page before the server has answered */
+export function PapersLoading() {
+  return (
+    <>
+      <div className={styles.headerRow}>
+        <TitleBlock />
+      </div>
+      <PapersSkeleton />
+    </>
+  );
+}
+
+/** The papers of one page, with their summary, field filter and pager */
 export default function PapersBrowser({
   papers,
   status,
   period,
   currentKey,
   olderHref,
-  newerHref,
-  tabHrefs,
   pager,
   notReleased = false,
   filterBar,
@@ -81,88 +228,10 @@ export default function PapersBrowser({
   const { filters } = filterBar;
   const filtered = Boolean(filters.field || filters.subject || filters.topic || filters.q);
   const fieldName = filterBar.fields.find((f) => f.code === filters.field)?.name;
-  const when = currentKey ? periodTitle(currentKey, period) : "";
+  const when = periodTitle(currentKey, period);
 
   return (
     <>
-      {/* ── HEADER ROW: title · search · tabs + date ── */}
-      <div className={styles.headerRow}>
-        <div className={styles.titleBlock}>
-          <h1 className={styles.pageTitle}>Daily Papers</h1>
-          <p className={styles.byline}>
-            Every new paper, in all eight fields of
-            <a href="https://arxiv.org/" target="_blank" rel="noopener noreferrer" className={styles.bylineName}>
-              arXiv’s daily listings
-            </a>
-          </p>
-        </div>
-
-        <div className={styles.searchCell}>
-          {/* Searches the whole day, week or month on the server (?q=…) */}
-          <form action={filterBar.searchAction} method="get" className={styles.searchBox} role="search">
-            <Search size={16} className={styles.searchIcon} aria-hidden="true" />
-            <input
-              key={filters.q}
-              type="search"
-              name="q"
-              defaultValue={filters.q}
-              placeholder="Search any paper"
-              maxLength={250}
-              className={styles.searchInput}
-              aria-label="Search papers by title, author, abstract, subject or arXiv id"
-            />
-            {filters.field && <input type="hidden" name="field" value={filters.field} />}
-            {filters.subject && <input type="hidden" name="subject" value={filters.subject} />}
-            {filters.topic && <input type="hidden" name="topic" value={filters.topic} />}
-            {filters.q && (
-              <Link href={filterBar.clearSearchHref} className={styles.searchClear} aria-label="Clear search">
-                <X size={14} aria-hidden="true" />
-              </Link>
-            )}
-          </form>
-        </div>
-
-        <div className={styles.navCell}>
-          <ul className={styles.tabs} aria-label="Group papers by">
-            {TABS.map((tab) => (
-              <li key={tab.value}>
-                <Link
-                  href={tabHrefs[tab.value]}
-                  className={`${styles.tab} ${period === tab.value ? styles.tabActive : ""}`}
-                  aria-current={period === tab.value ? "page" : undefined}
-                >
-                  {tab.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <div className={styles.dateNav}>
-            {olderHref ? (
-              <Link href={olderHref} className={styles.dateNavBtn} aria-label="Previous">
-                <ChevronLeft size={14} strokeWidth={2.5} aria-hidden="true" />
-              </Link>
-            ) : (
-              <span className={`${styles.dateNavBtn} ${styles.dateNavBtnOff}`} aria-hidden="true">
-                <ChevronLeft size={14} strokeWidth={2.5} />
-              </span>
-            )}
-            <div className={styles.dateLabel} title={currentKey ? periodTitle(currentKey, period) : undefined}>
-              {currentKey ? periodLabel(currentKey, period) : "—"}
-            </div>
-            {newerHref ? (
-              <Link href={newerHref} className={styles.dateNavBtn} aria-label="Next">
-                <ChevronRight size={14} strokeWidth={2.5} aria-hidden="true" />
-              </Link>
-            ) : (
-              <span className={`${styles.dateNavBtn} ${styles.dateNavBtnOff}`} aria-hidden="true">
-                <ChevronRight size={14} strokeWidth={2.5} />
-              </span>
-            )}
-          </div>
-        </div>
-      </div>
-
       {/* ── LISTING SUMMARY (+ subject and topic filters, commented out below) ── */}
       {filterBar.listed > 0 && (
         <div className={styles.filters}>
@@ -279,29 +348,23 @@ export default function PapersBrowser({
           <p className={styles.emptyText}>
             {status === "error"
               ? "Papers couldn’t be loaded from arXiv right now. Please try again later."
-              : notReleased && currentKey
+              : notReleased
                 ? `arXiv hasn’t released papers submitted on ${when} yet. It usually takes a day or two.`
                 : filtered
                   ? "No papers match these filters."
-                  : currentKey
-                    ? `No papers submitted to arXiv for ${when}.`
-                    : "No papers yet."}
+                  : `No papers submitted to arXiv for ${when}.`}
           </p>
-          {(filtered || olderHref) && (
-            <div className={styles.emptyActions}>
-              {filtered ? (
-                <Link href={filterBar.clearAllHref} className={styles.emptyBtn}>
-                  Clear filters
-                </Link>
-              ) : (
-                olderHref && (
-                  <Link href={olderHref} className={styles.emptyBtn}>
-                    Previous papers
-                  </Link>
-                )
-              )}
-            </div>
-          )}
+          <div className={styles.emptyActions}>
+            {filtered ? (
+              <Link href={filterBar.clearAllHref} className={styles.emptyBtn}>
+                Clear filters
+              </Link>
+            ) : (
+              <Link href={olderHref} className={styles.emptyBtn}>
+                Previous papers
+              </Link>
+            )}
+          </div>
         </div>
       ) : (
         <div className={styles.grid}>

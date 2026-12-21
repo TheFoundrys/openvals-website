@@ -1,10 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ExternalLink, ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight, ExternalLink } from "lucide-react";
 import { DOCS_LAYOUT_CSS, DocsPageActions, DocsPager, DocsToc, sectionLabel, useActiveHeading, useSidebarActiveInView, useTocOpen } from "@/components/DocsLayout";
 import Link from "next/link";
 import CopyableCodeBlock from "./CopyableCodeBlock";
+import { MISSION, VISION } from "@/lib/missionVision";
 import DocsHome from "./DocsHome";
 import {
   PlatformApiSpecPage,
@@ -2499,373 +2500,24 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
     case "aixlence":
       return (
         <>
-          <div style={{ fontSize: "var(--font-size-body-large)", color: "var(--docs-muted)", lineHeight: 1.7, marginBottom: "28px" }}>
-            Comprehensive analysis and user documentation for the AIxLence multi-pillar diagnostic suite, capability levels, investment simulator, and sequenced transformation roadmap.
-          </div>
-
-          <div style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            padding: "16px 20px",
-            border: "1px solid var(--accent)",
-            background: "rgba(37, 99, 235, 0.06)",
-            borderRadius: "12px",
-            marginBottom: "32px",
-            flexWrap: "wrap",
-            gap: "12px"
-          }}>
-            <div>
-              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)" }}>
-                Dedicated AIxLence Documentation Portal
-              </div>
-              <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", marginTop: "2px" }}>
-                Browse the interactive multi-page guide with step-by-step navigation and formula references.
-              </div>
-            </div>
-            <Link
-              href="/aixlence-docs"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-                padding: "8px 14px",
-                borderRadius: "8px",
-                background: "var(--accent)",
-                color: "#fff",
-                fontSize: "var(--font-size-body-medium)",
-                fontWeight: 500,
-                textDecoration: "none"
-              }}
-            >
-              Open AIxLence Docs <ArrowRight size={14} />
-            </Link>
-          </div>
-
-          <H2>1. Module Overview & Capability Levels</H2>
           <Paragraph>
-            Enterprise AI initiatives commonly stall because of fragmented data, security gaps, missing validation standards, and unpredictable ROI. <strong>AIxLence</strong> replaces guesswork with an evidence-backed, multi-pillar diagnostic. It measures real AI readiness, quantifies the risk-adjusted value of closing capability gaps, and produces a sequenced roadmap.
+            OpenVals tells you whether a model can be trusted. <strong>AIxLence</strong> tells you whether your organisation is ready to use it. It is part of the OpenVals app, and you open it from the main menu after you sign in.
           </Paragraph>
 
-          <H2>The six foundation pillars</H2>
-          <DocsTable
-            headers={["Pillar", "Weight", "Focus"]}
-            rows={[
-              [
-                <strong key="p1" style={{ color: "var(--docs-heading)" }}>1. AI Strategy & Readiness</strong>,
-                <strong key="w1" style={{ color: "var(--accent)" }}>20%</strong>,
-                "Business value alignment, executive sponsorship, portfolio visibility, 12–24 month roadmap"
-              ],
-              [
-                <strong key="p2" style={{ color: "var(--docs-heading)" }}>2. Private AI / LLM Transformation</strong>,
-                <strong key="w2" style={{ color: "var(--accent)" }}>15%</strong>,
-                "Sovereign LLM deployment, RAG architecture, model selection/routing, prompt and output security gates"
-              ],
-              [
-                <strong key="p3" style={{ color: "var(--docs-heading)" }}>3. Data Intelligence & Knowledge Systems</strong>,
-                <strong key="w3" style={{ color: "var(--accent)" }}>20%</strong>,
-                "Data ownership, observable pipelines, lineage, vector retrieval, dataset governance"
-              ],
-              [
-                <strong key="p4" style={{ color: "var(--docs-heading)" }}>4. AI Security & Cyber Transformation</strong>,
-                <strong key="w4" style={{ color: "var(--accent)" }}>20%</strong>,
-                "AI threat modeling, prompt-injection defenses, least-privilege access, red teaming, incident monitoring"
-              ],
-              [
-                <strong key="p5" style={{ color: "var(--docs-heading)" }}>5. AI Validation & Assurance</strong>,
-                <strong key="w5" style={{ color: "var(--accent)" }}>15%</strong>,
-                "Production acceptance gates, multi-dimensional benchmarking, drift monitoring, reproducible evidence"
-              ],
-              [
-                <strong key="p6" style={{ color: "var(--docs-heading)" }}>6. AI Operating Model & CoE</strong>,
-                <strong key="w6" style={{ color: "var(--accent)" }}>10%</strong>,
-                "Decision rights, governance gatekeeping, reusable templates, skills enablement, KPI cadences"
-              ]
+          <H2>What it does</H2>
+          <BulletList
+            items={[
+              "Scores your organisation on six pillars, from strategy and data to security and operations.",
+              "Shows the gaps between where you are and where you want to be.",
+              "Estimates returns, adjusted for how ready you are.",
+              "Puts the work in order, from the first 30 days to a year.",
             ]}
           />
 
-          <H2>Capability levels</H2>
+          <H2>Where to go next</H2>
           <Paragraph>
-            The suite unlocks in three levels. Each level depends on the one before it.
+            <TextLink href="/aixlence-docs/quickstart">Run your first assessment</TextLink>, or see <TextLink href="/aixlence-docs/openvals-evidence">how to use OpenVals results as evidence</TextLink>. Everything else is in the <TextLink href="/aixlence-docs">AIxLence Docs</TextLink>.
           </Paragraph>
-          <DocsTable
-            headers={["Level", "Meaning", "Views", "Requirement"]}
-            rows={[
-              [
-                <strong key="l1" style={{ color: "var(--docs-heading)" }}>L1: Baseline</strong>,
-                "Organization metadata and financial parameters are stored",
-                <code key="v1">Organisation Profile</code>,
-                "None. Start here."
-              ],
-              [
-                <strong key="l2" style={{ color: "var(--docs-heading)" }}>L2: Diagnose</strong>,
-                "36 capability statements scored 1–5, with evidence notes",
-                <code key="v2">Assessment</code>,
-                "Profile saved (recommended)"
-              ],
-              [
-                <strong key="l3" style={{ color: "var(--docs-heading)" }}>L3: Analyze & Act</strong>,
-                "Maturity analytics, roadmap, ROI simulation, intervention mapping, executive reporting",
-                "Pillar Summary, Roadmap, Investment Simulator, Service Mapping, Executive Dashboard",
-                <strong key="r3" style={{ color: "#ef4444" }}>All 36 questions scored and saved</strong>
-              ]
-            ]}
-          />
-
-          <H2>2. User Guide: Navigating the Suite</H2>
-          <Paragraph>
-            In the dark navigation sidebar, expand the AIxlence menu to reach seven views.
-          </Paragraph>
-          <DocsTable
-            headers={["View", "Route"]}
-            rows={[
-              ["Overview", <code key="r1">/aixlence</code>],
-              ["Organisation Profile", <code key="r2">/aixlence/organization-profile</code>],
-              ["Assessment", <code key="r3">/aixlence/assessment</code>],
-              ["Pillar Summary", <code key="r4">/aixlence/pillar-summary</code>],
-              ["Roadmap", <code key="r5">/aixlence/roadmap</code>],
-              ["Investment Simulator", <code key="r6">/aixlence/investment-simulator</code>],
-              ["Service Mapping", <code key="r7">/aixlence/service-mapping</code>],
-              ["Executive Dashboard", <code key="r8">/aixlence/executive-dashboard</code>]
-            ]}
-          />
-
-          <Paragraph>
-            <strong>Recommended workflow:</strong> Start with Organisation Profile, then complete the Assessment. Once the assessment is saved, Pillar Summary, Roadmap, Investment Simulator, Service Mapping, and Executive Dashboard unlock automatically.
-          </Paragraph>
-
-          <H2>Step 1: Organisation Profile</H2>
-          <Paragraph>
-            <strong>Route:</strong> <code>/aixlence/organization-profile</code>. The profile anchors your assessment with company metadata and financial parameters.
-          </Paragraph>
-          <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "16px 0 8px" }}>Enterprise metadata:</div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
-            <li><strong>Organization Name</strong> — Legal or operating entity being assessed.</li>
-            <li><strong>Organization Logo URL (optional)</strong> — Rendered in executive report headers.</li>
-            <li><strong>Industry Sector</strong> — For example Financial Services, Healthcare & Life Sciences, Retail & eCommerce, Manufacturing, Public Sector.</li>
-            <li><strong>Country / Region</strong> — Primary headquarters or target deployment jurisdiction.</li>
-            <li><strong>Organization Size (FTEs)</strong> — Startup (&lt;50), Mid-Market (50–500), Enterprise (500–5,000), Global Enterprise (5,000+).</li>
-            <li><strong>Primary User Persona</strong> — For example C-Suite Executive, Enterprise AI Architect, Security Officer, Data Science Lead.</li>
-            <li><strong>AI Adoption Stage</strong> — Exploring (initial experimentation), Piloting (proofs of concept in staging), Scaling (multiple production deployments), Mature (enterprise-wide orchestration with automated governance).</li>
-            <li><strong>Regulatory Exposure</strong> — Low, Moderate, High, or Critical (for example EU AI Act, HIPAA, SOC 2, FINRA, PCI-DSS).</li>
-            <li><strong>Assessment Owner & Date</strong> — Accountable lead and date of assessment.</li>
-          </ul>
-
-          <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>AI financial parameters:</div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
-            <li><strong>Planned AI Investment</strong> — Total capital and operating budget for AI over the next 12–24 months.</li>
-            <li><strong>Estimated Annual AI Benefit</strong> — Gross projected benefit (productivity savings, new revenue, efficiency).</li>
-            <li><strong>Annual AI Operating Cost</strong> — Recurring compute, hosting, licensing, and maintenance cost.</li>
-          </ul>
-          <Paragraph>
-            Click <strong>Save Profile</strong>. The profile is synchronized across the platform.
-          </Paragraph>
-
-          <H2>Step 2: The 36-Question Diagnostic Assessment</H2>
-          <Paragraph>
-            <strong>Route:</strong> <code>/aixlence/assessment</code>. The assessment contains 36 capability statements (six per pillar), each scored on a 5-point evidence scale.
-          </Paragraph>
-          <DocsTable
-            headers={["Score", "Label", "Definition", "Evidence expected"]}
-            rows={[
-              [
-                <strong key="s1" style={{ color: "#ef4444" }}>1</strong>,
-                "Absent",
-                "No repeatable capability exists",
-                "No documentation, tooling, or assigned responsibility"
-              ],
-              [
-                <strong key="s2" style={{ color: "#f97316" }}>2</strong>,
-                "Reactive",
-                "Ad hoc, informal, manual",
-                "Informal scripts, isolated spreadsheets, individual efforts"
-              ],
-              [
-                <strong key="s3" style={{ color: "#f59e0b" }}>3</strong>,
-                "Defined",
-                "Documented and repeatable in some teams",
-                "Documented procedures, defined roles, standard tooling in primary teams"
-              ],
-              [
-                <strong key="s4" style={{ color: "#3b82f6" }}>4</strong>,
-                "Managed",
-                "Measured, governed, operationalized",
-                "Automated monitoring, cross-functional enforcement, SLAs, regular reviews"
-              ],
-              [
-                <strong key="s5" style={{ color: "#10b981" }}>5</strong>,
-                "Optimized",
-                "Continuously improved and automated",
-                "Self-healing architectures, continuous adversarial testing, enterprise feedback loops"
-              ]
-            ]}
-          />
-
-          <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>Interface features:</div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
-            <li><strong>Pillar navigation</strong> — Switch pillars with the tab bar. Each tab shows an icon, the pillar weight, and answered-question count.</li>
-            <li><strong>Scoring buttons (1–5)</strong> — Select the score that matches current maturity.</li>
-            <li><strong>Priority signals</strong> — Scores 1–2: Critical. Score 3: High. Score 4: Moderate. Score 5: Low.</li>
-            <li><strong>Audit evidence & notes</strong> — Add links, architecture documents, policy IDs, or caveats under each statement. Notes appear in the executive export for governance audits.</li>
-            <li><strong>Completeness check</strong> — All 36 questions must be scored before submission.</li>
-            <li><strong>Progress tracker</strong> — The sticky header shows live progress, for example &ldquo;36 / 36 Answered&rdquo;.</li>
-          </ul>
-          <Paragraph>
-            Click <strong>Save Assessment Responses</strong> when finished.
-          </Paragraph>
-          <div style={{ padding: "14px 18px", borderLeft: "4px solid var(--accent)", background: "var(--docs-card)", borderRadius: "4px", margin: "16px 0" }}>
-            <em><strong>Tip:</strong> Score against evidence you can point to, not intent. If a capability exists only in one team, it is a 2 or 3, not a 4.</em>
-          </div>
-
-          <H2>Step 3: Pillar Summary & Radar Diagnostics</H2>
-          <Paragraph>
-            <strong>Route:</strong> <code>/aixlence/pillar-summary</code>. The radar chart overlays Current Maturity (0–100) against Target State (default 80) on six axes. Lopsided shapes reveal imbalances, such as strong LLM adoption alongside weak security. The Target Score slider (50–95) recalculates gaps in real time.
-          </Paragraph>
-          <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "16px 0 6px" }}>Key metrics:</div>
-          <Paragraph>
-            <strong>Normalized Pillar Score (0–100):</strong><br />
-            <code>Pillar Score = Σ(weight × score) ÷ Σ(weight × 5) × 100</code>
-          </Paragraph>
-          <Paragraph>
-            <strong>Target Gap:</strong> <code>Target Score − Current Score</code>.
-          </Paragraph>
-          <DocsTable
-            headers={["Execution risk", "Score range", "Meaning"]}
-            rows={[
-              [<strong key="er1" style={{ color: "#ef4444" }}>Critical</strong>, "below 40", "Immediate operational vulnerability"],
-              [<strong key="er2" style={{ color: "#f97316" }}>High</strong>, "40–59.9", "Structural capability bottleneck"],
-              [<strong key="er3" style={{ color: "#f59e0b" }}>Moderate</strong>, "60–74.9", "Operational friction"],
-              [<strong key="er4" style={{ color: "#10b981" }}>Low</strong>, "75 and above", "Stable foundation"]
-            ]}
-          />
-          <DocsTable
-            headers={["Roadmap priority", "Gap", "Timeframe"]}
-            rows={[
-              [<strong key="rp1" style={{ color: "#ef4444" }}>P1</strong>, "40 or more", "0–30 days"],
-              [<strong key="rp2" style={{ color: "#f97316" }}>P2</strong>, "25 or more", "31–90 days"],
-              [<strong key="rp3" style={{ color: "#f59e0b" }}>P3</strong>, "10 or more", "3–6 months"],
-              [<strong key="rp4" style={{ color: "#10b981" }}>Maintain</strong>, "below 10", "6–12 months"]
-            ]}
-          />
-
-          <H2>Step 4: Transformation Roadmap</H2>
-          <Paragraph>
-            <strong>Route:</strong> <code>/aixlence/roadmap</code>. The roadmap converts gaps into a time-phased plan across four horizons.
-          </Paragraph>
-          <DocsTable
-            headers={["Horizon", "Window", "Assigned to", "Typical focus"]}
-            rows={[
-              [
-                <strong key="h1">1: Immediate Stabilization</strong>,
-                "0–30 days",
-                <strong key="p1" style={{ color: "#ef4444" }}>P1 (gap ≥ 40)</strong>,
-                "Close critical cyber exposures, establish basic gatekeeping, stop unmanaged public API usage"
-              ],
-              [
-                <strong key="h2">2: Core Engineering & Architecture</strong>,
-                "31–90 days",
-                <strong key="p2" style={{ color: "#f97316" }}>P2 (gap 25–39.9)</strong>,
-                "Private RAG infrastructure, data pipeline observability, baseline validation suites"
-              ],
-              [
-                <strong key="h3">3: Enterprise Scale & Governance</strong>,
-                "3–6 months",
-                <strong key="p3" style={{ color: "#f59e0b" }}>P3 (gap 10–24.9)</strong>,
-                "Automated regression gates, federated CoE delivery pods, model lifecycle monitoring"
-              ],
-              [
-                <strong key="h4">4: Continuous Optimization</strong>,
-                "6–12 months",
-                <strong key="p4" style={{ color: "#10b981" }}>Maintain (gap &lt; 10)</strong>,
-                "Automated benchmarking, continuous cost optimization, advanced fine-tuning"
-              ]
-            ]}
-          />
-          <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>Solution accelerators:</div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
-            <li><strong>OpenLxM</strong> — Private enterprise LLM platform, sovereign model routing, local RAG.</li>
-            <li><strong>OpenVals</strong> — Automated validation suites, continuous drift monitoring, Trust Reports.</li>
-            <li><strong>RedShield</strong> — AI cyber defense, prompt-injection shields, adversarial red teaming.</li>
-            <li><strong>AI CoE</strong> — Operating model advisory, decision rights, capability building.</li>
-            <li><strong>AIxlence</strong> — Strategic governance advisory and portfolio roadmap alignment.</li>
-          </ul>
-
-          <H2>Step 5: Investment Simulator & Value Realization</H2>
-          <Paragraph>
-            <strong>Route:</strong> <code>/aixlence/investment-simulator</code>. The simulator models the return of closing capability gaps using the <strong>DrPinnacle Value Realization Curve</strong>. Planned benefits are not guaranteed: capability maturity determines how much projected value you actually capture.
-          </Paragraph>
-          <div style={{ background: "var(--docs-code-bg)", border: "1px solid var(--docs-border)", padding: "16px 20px", borderRadius: "10px", margin: "18px 0" }}>
-            <code style={{ fontSize: "var(--font-size-body-large)", fontWeight: 500, color: "var(--docs-heading)" }}>
-              P(Value) = min(90%, max(25%, 20% + Score × 0.7%))
-            </code>
-          </div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
-            <li>At a score of 20 (Exploring), realization probability is about 34%. Up to 66% of projected returns can be lost to failed deployments, rework, and security incidents.</li>
-            <li>At a score of 80 (Managed/Optimized), probability rises to about 76%.</li>
-          </ul>
-          <div style={{ fontWeight: 500, color: "var(--docs-heading)", margin: "20px 0 8px" }}>Outputs:</div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
-            <li><strong>Risk-Adjusted Annual Benefit</strong> — Gross Benefit × P(Value).</li>
-            <li><strong>Risk-Adjusted Net Value</strong> — Risk-Adjusted Benefit − Annual Operating Cost.</li>
-            <li><strong>Risk-Adjusted ROI</strong> — (Risk-Adjusted Net Value ÷ Planned AI Investment) × 100.</li>
-            <li><strong>Incremental Value Lift</strong> — Net gain from maturing capabilities from the current score to the target.</li>
-            <li><strong>Improvement Value Multiple</strong> — Return generated relative to estimated transformation cost.</li>
-          </ul>
-
-          <H2>Step 6: Service Mapping & Interventions</H2>
-          <Paragraph>
-            <strong>Route:</strong> <code>/aixlence/service-mapping</code>. AIxLence follows a &ldquo;Diagnosis First, Service Second&rdquo; principle. A capability is marked Active (Needs Intervention) when:
-          </Paragraph>
-          <div style={{ background: "var(--docs-code-bg)", border: "1px solid var(--docs-border)", padding: "14px 20px", borderRadius: "10px", margin: "16px 0" }}>
-            <code style={{ fontSize: "var(--font-size-body-large)", fontWeight: 500, color: "var(--docs-heading)" }}>
-              Target Gap ≥ 15 OR Current Score &lt; 70
-            </code>
-          </div>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
-            <li><strong>Advisory</strong> — Strategy alignment, AI ethics policies, decision-rights workshops, threat modeling.</li>
-            <li><strong>Transformation / Build Pod</strong> — Embedded engineering squads deploying private LLMs, vector knowledge systems, or data pipelines.</li>
-            <li><strong>Validation Lab / Managed Assurance</strong> — Independent continuous testing, red teaming, and release-gate verification.</li>
-          </ul>
-
-          <H2>Step 7: Executive Dashboard</H2>
-          <Paragraph>
-            <strong>Route:</strong> <code>/aixlence/executive-dashboard</code>. Built for CXO and board reviews.
-          </Paragraph>
-          <div style={{ display: "grid", gap: "12px", margin: "18px 0" }}>
-            <div style={{ border: "1px solid var(--docs-border)", borderRadius: "10px", padding: "16px", background: "var(--docs-card)" }}>
-              <strong>1. Executive headline metrics</strong> — Overall maturity score (0–100), maturity band, execution risk index, top priority bottleneck pillar, current vs target risk-adjusted ROI, and incremental net value creation.
-            </div>
-            <div style={{ border: "1px solid var(--docs-border)", borderRadius: "10px", padding: "16px", background: "var(--docs-card)" }}>
-              <strong>2. Capability benchmark grid</strong> — Current score, target score, and gap for all six pillars side by side.
-            </div>
-            <div style={{ border: "1px solid var(--docs-border)", borderRadius: "10px", padding: "16px", background: "var(--docs-card)" }}>
-              <strong>3. Top 3 Next Best Actions</strong> — Immediate interventions with timeframes, required investment, and target outcomes.
-            </div>
-          </div>
-
-          <H2>Step 8: Exporting Board-Ready Reports</H2>
-          <Paragraph>
-            From the top navigation bar or the Executive Dashboard, click <strong>Download Executive Report</strong> or <strong>Print / Export PDF</strong>.
-          </Paragraph>
-          <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-large)", lineHeight: 1.8, paddingLeft: "24px" }}>
-            <li><strong>Standalone HTML report</strong> — Self-contained document with enterprise metadata and logo, radar chart, executive KPI cards, pillar-by-pillar gap analysis, the full 36-question audit register with evidence notes, ROI and value realization tables, and the phased roadmap.</li>
-            <li><strong>Print / PDF</strong> — Browser print stylesheets optimized for clean page breaks in portrait or landscape.</li>
-          </ul>
-
-          <H2>Reference: Rules and Thresholds at a Glance</H2>
-          <DocsTable
-            headers={["Item", "Rule"]}
-            rows={[
-              ["Pillar score", <code key="rt1">Σ(weight × score) ÷ Σ(weight × 5) × 100</code>],
-              ["Target score", "Default 80; adjustable 50–95"],
-              ["Target gap", <code key="rt2">Target score − current score</code>],
-              ["Execution risk", "Critical below 40; High 40–59.9; Moderate 60–74.9; Low 75 and above"],
-              ["Roadmap priority", "P1 gap ≥ 40; P2 gap ≥ 25; P3 gap ≥ 10; Maintain gap < 10"],
-              ["Intervention trigger", "Gap ≥ 15 or current score < 70"],
-              ["Value realization", <code key="rt3">min(90%, max(25%, 20% + score × 0.7%))</code>],
-              ["Assessment cadence", <strong key="c" style={{ color: "#10b981" }}>Every 90 days</strong>]
-            ]}
-          />
         </>
       );
     case "factuality-engine":
@@ -3219,11 +2871,11 @@ READY FOR PRODUCTION`}</CodeBlock>
         <>
           <H2>Mission</H2>
           <Paragraph>
-            OpenVals is building the Trust Intelligence Layer for AI. The future of AI is not determined by which model is largest. The future belongs to AI systems that can be measured, validated, governed, and trusted.
+            {MISSION}
           </Paragraph>
           <H2>Vision</H2>
           <blockquote style={{ margin: "0 0 22px", padding: "18px 22px", borderLeft: "2px solid var(--docs-heading)", background: "var(--docs-card)", color: "var(--docs-heading)", fontSize: "var(--font-size-heading-medium)" }}>
-            If you cannot measure it, you cannot trust it.
+            {VISION}
           </blockquote>
           <H2>Evaluation vs Validation</H2>
           <Paragraph>Most platforms evaluate AI. OpenVals validates trust.</Paragraph>
@@ -3844,6 +3496,13 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
           <div className={`docsPageWrap${showToc ? " hasToc" : ""}`} style={{ maxWidth: "1180px", margin: "0 auto", padding: "40px 48px 96px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 240px", gap: "56px", alignItems: "start" }}>
             <div className="docsMain">
               <article ref={articleRef} className="docsArticle" style={{ minWidth: 0 }}>
+                {!isHome && (
+                  <nav className="docsCrumbs" aria-label="Breadcrumb">
+                    <Link href="/openvals-docs">OpenVals Docs</Link>
+                    <ChevronRight size={14} aria-hidden="true" />
+                    <span>{sectionLabel(meta.group)}</span>
+                  </nav>
+                )}
                 <div className="docsTitleRow">
                   <h1 className="docsTitle" style={{ fontFamily: "var(--font-sans)", fontSize: "var(--font-size-heading-xxlarge)", lineHeight: 1.15, letterSpacing: "-0.02em", margin: 0, color: "var(--docs-heading)", fontWeight: 500 }}>
                     {meta.title}

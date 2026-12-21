@@ -31,8 +31,8 @@ const HEADERS = { Accept: "text/html", "User-Agent": "openvals-website (daily pa
 const FETCH_TIMEOUT_MS = 90000;
 /** Abstracts on list cards are cut to this; the paper page has the full text */
 const LIST_ABSTRACT_MAX = 400;
-/** Papers per page */
-export const LISTING_PAGE_SIZE = 200;
+/** Papers per page; fills both the 2- and 3-column grid */
+export const LISTING_PAGE_SIZE = 48;
 /** Days fetched at once when building a week or month */
 const DAY_CONCURRENCY = 2;
 /** Archive listings fetched at once for one day (so at most 2 × 4 requests to arXiv at a time) */
@@ -305,6 +305,27 @@ async function loadDays(days: string[]): Promise<(Listing | null)[]> {
     });
   }
   return out;
+}
+
+/**
+ * Saves days before anyone opens them, newest first, until `deadline` (ms). A
+ * day already saved takes no time, so each run carries on where the last one
+ * stopped. Returns the days that are ready.
+ */
+export async function prepareDays(latest: string, count: number, deadline: number): Promise<string[]> {
+  const ready: string[] = [];
+  for (let i = 0; i < count && Date.now() < deadline; i++) {
+    const day = addDaysToDay(latest, -i);
+    try {
+      await loadSubmitted(day);
+      ready.push(day);
+    } catch (error) {
+      // arXiv is refusing: asking for more days now would only make it worse
+      console.error(`Failed to prepare arXiv's papers for ${day}`, error);
+      break;
+    }
+  }
+  return ready;
 }
 
 /* ── Filtering, search and paging ──────────────────────────────────────── */

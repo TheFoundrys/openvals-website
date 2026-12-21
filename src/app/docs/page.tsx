@@ -16,7 +16,7 @@ export default function DocsPage() {
   const q = query.trim().toLowerCase();
   const results = TOPICS.map((topic) => ({
     ...topic,
-    guides: topic.guides.filter((g) => `${g.title} ${g.description} ${topic.name}`.toLowerCase().includes(q)),
+    guides: topic.guides.filter((g) => (q || !g.searchOnly) && `${g.title} ${g.description} ${topic.name}`.toLowerCase().includes(q)),
   })).filter((topic) => topic.guides.length > 0);
   const found = results.flatMap((topic) => topic.guides);
   const total = found.length;

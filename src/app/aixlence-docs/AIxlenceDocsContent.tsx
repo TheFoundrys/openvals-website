@@ -1,951 +1,236 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, ChevronDown, ChevronRight, Database, Info, Layers, LockKeyhole, Network, Search, ShieldCheck, Users, X, type LucideIcon } from "lucide-react";
 import { DOCS_LAYOUT_CSS, DocsPageActions, DocsPager, DocsToc, useActiveHeading, useSidebarActiveInView, useTocOpen } from "@/components/DocsLayout";
 import DocsGlobalHeader from "@/components/DocsGlobalHeader";
 import { DocsTabItem } from "@/components/DocsTopNavTabs";
-
+import { DocsTable, H2, Paragraph } from "../openvals-docs/DocBlocks";
+import AIxlenceDocsHome from "./AIxlenceDocsHome";
+import type { Block } from "./aixlenceDocsPages";
 import {
   type AIxlenceDocsPageId,
   aixlenceNavSections,
-  aixlencePageMeta,
-  aixlencePagePath,
-} from "./aixlenceDocsData";
-
-export type { AIxlenceDocsPageId } from "./aixlenceDocsData";
-export {
-  aixlenceNavSections,
+  aixlencePage,
   aixlencePageIds,
-  aixlencePageMeta,
-  isAIxlenceDocsPageId,
+  aixlencePagePath,
+  aixlenceSection,
+  anchor,
+  searchAIxlenceDocs,
 } from "./aixlenceDocsData";
+import styles from "./aixlenceDocs.module.css";
 
-
-function anchor(label: string) {
-  return label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+/** Turns **bold** and [links](/path) into elements */
+function rich(text: string): ReactNode {
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+    if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (!link) return part;
+    return (
+      <Link key={i} href={link[2]} className={styles.link}>
+        {link[1]}
+      </Link>
+    );
+  });
 }
 
-function H2({ children }: { children: string }) {
-  return (
-    <h2
-      className="docsH2"
-      id={anchor(children)}
-      style={{
-        font: "var(--font-heading-large)",
-        margin: "40px 0 12px",
-        color: "var(--docs-heading)",
-        scrollMarginTop: "90px",
-      }}
-    >
-      {children}
-    </h2>
-  );
+/** Opens the question a link points to */
+function openLinkedQuestion() {
+  const target = document.getElementById(window.location.hash.slice(1));
+  if (target instanceof HTMLDetailsElement) target.open = true;
 }
 
-function Paragraph({ children }: { children: React.ReactNode }) {
-  return (
-    <p
-      className="docsParagraph"
-      style={{
-        color: "var(--docs-text)",
-        font: "var(--font-body-large)",
-        margin: "0 0 16px",
-      }}
-    >
-      {children}
-    </p>
-  );
-}
+/** In the order of the pillars on the six pillars page */
+const PILLAR_ICONS: LucideIcon[] = [Layers, Network, Database, LockKeyhole, ShieldCheck, Users];
 
-function DocsTable({
-  headers,
-  rows,
-}: {
-  headers: string[];
-  rows: React.ReactNode[][];
-}) {
-  return (
-    <div
-      className="docsTableWrap"
-      style={{
-        overflowX: "auto",
-        border: "1px solid var(--docs-border)",
-        borderRadius: "14px",
-        margin: "22px 0 26px",
-      }}
-    >
-      <table style={{ width: "100%", borderCollapse: "collapse", minWidth: "560px" }}>
-        <thead>
-          <tr style={{ background: "var(--docs-code-bg)", color: "var(--docs-heading)", textAlign: "left" }}>
-            {headers.map((head) => (
-              <th
-                key={head}
-                style={{
-                  padding: "14px 18px",
-                  fontSize: "var(--font-size-body-medium)",
-                  fontWeight: 500,
-                  borderBottom: "1px solid var(--docs-border)",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {head}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, rowIdx) => (
-            <tr
-              key={rowIdx}
-              style={{
-                background: rowIdx % 2 === 1 ? "var(--docs-zebra)" : "transparent",
-              }}
-            >
-              {row.map((cell, idx) => (
-                <td
-                  key={idx}
-                  style={{
-                    padding: "14px 18px",
-                    borderBottom: "1px solid var(--docs-border-soft)",
-                    color: "var(--docs-text)",
-                    fontSize: "var(--font-size-body-medium)",
-                    lineHeight: 1.6,
-                    verticalAlign: "top",
-                  }}
-                >
-                  {cell}
-                </td>
-              ))}
-            </tr>
+function DocBlock({ block }: { block: Block }) {
+  switch (block.type) {
+    case "h2":
+      return <H2>{block.text}</H2>;
+    case "p":
+      return <Paragraph>{rich(block.text)}</Paragraph>;
+    case "list":
+      return (
+        <ul className={`docsList ${styles.list}`}>
+          {block.items.map((item) => (
+            <li key={item}>{rich(item)}</li>
           ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-function Callout({
-  type = "info",
-  title,
-  children,
-}: {
-  type?: "info" | "warning" | "success" | "tip";
-  title?: string;
-  children: React.ReactNode;
-}) {
-  const stylesMap = {
-    info: { border: "rgba(37, 99, 235, 0.35)", bg: "rgba(37, 99, 235, 0.06)", badge: "#2563eb" },
-    warning: { border: "rgba(245, 158, 11, 0.35)", bg: "rgba(245, 158, 11, 0.06)", badge: "#f59e0b" },
-    success: { border: "rgba(16, 185, 129, 0.35)", bg: "rgba(16, 185, 129, 0.06)", badge: "#10b981" },
-    tip: { border: "rgba(37, 99, 235, 0.35)", bg: "rgba(37, 99, 235, 0.06)", badge: "#2563eb" },
-  };
-
-  const theme = stylesMap[type];
-
-  return (
-    <div
-      className="docsCallout"
-      style={{
-        border: `1px solid ${theme.border}`,
-        background: theme.bg,
-        borderRadius: "12px",
-        padding: "18px 22px",
-        margin: "24px 0",
-      }}
-    >
-      {title && (
-        <div
-          className="docsCalloutTitle"
-          style={{
-            font: "var(--font-heading-xsmall)",
-            color: "var(--docs-heading)",
-            marginBottom: "6px",
-            display: "flex",
-            alignItems: "center",
-            gap: "8px",
-          }}
-        >
-          <span
-            style={{
-              width: "8px",
-              height: "8px",
-              borderRadius: "50%",
-              background: theme.badge,
-            }}
-          />
-          {title}
+        </ul>
+      );
+    case "steps":
+      return (
+        <ol className={`docsList ${styles.steps}`}>
+          {block.items.map((item) => (
+            <li key={item}>{rich(item)}</li>
+          ))}
+        </ol>
+      );
+    case "table":
+      return (
+        <DocsTable
+          headers={block.headers}
+          rows={block.rows.map((row) => row.map((cell, i) => (i === 0 ? <strong key={i}>{rich(cell)}</strong> : rich(cell))))}
+        />
+      );
+    case "note":
+      return (
+        <div className={`docsCallout ${styles.note}`}>
+          <Info size={18} aria-hidden="true" />
+          <div>
+            <div className="docsCalloutTitle">{block.title}</div>
+            {rich(block.text)}
+          </div>
         </div>
-      )}
-      <div style={{ color: "var(--docs-text)", font: "var(--font-body)" }}>
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function FormulaBox({ formula, label }: { formula: string; label?: string }) {
-  return (
-    <div
-      style={{
-        background: "var(--docs-code-bg)",
-        border: "1px solid var(--docs-border)",
-        borderRadius: "12px",
-        padding: "18px 24px",
-        margin: "20px 0 24px",
-      }}
-    >
-      {label && (
-        <div
-          style={{
-            fontSize: "var(--font-size-body-small)",
-            textTransform: "uppercase",
-            fontWeight: 500,
-            letterSpacing: "0.08em",
-            color: "var(--docs-muted)",
-            marginBottom: "8px",
-          }}
-        >
-          {label}
+      );
+    case "pillars":
+      return (
+        <ul className={styles.pillars}>
+          {block.items.map((item, i) => {
+            const Icon = PILLAR_ICONS[i];
+            return (
+              <li key={item.name}>
+                <span className={styles.icon}>
+                  <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <h3>{item.name}</h3>
+                <p>{item.text}</p>
+                <p className={styles.sign}>
+                  <span>A sign it needs work</span>
+                  {item.sign}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      );
+    case "levels":
+      return (
+        <ol className={styles.levels}>
+          {block.items.map((item, i) => (
+            <li key={item.name}>
+              <span className={styles.bars} aria-hidden="true">
+                {block.items.map((_, bar) => (
+                  <span key={bar} data-on={bar <= i || undefined} />
+                ))}
+              </span>
+              <h3>
+                {i + 1}. {item.name}
+              </h3>
+              <p>{item.text}</p>
+              <p className={styles.evidence}>{item.evidence}</p>
+            </li>
+          ))}
+        </ol>
+      );
+    case "timeline":
+      return (
+        <ol className={styles.timeline}>
+          {block.items.map((item) => (
+            <li key={item.name}>
+              <span className={styles.when}>{item.when}</span>
+              <h3>{item.name}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ol>
+      );
+    case "faq":
+      return (
+        <div className={styles.faq}>
+          {block.items.map((item, i) => (
+            <details key={item.q} id={anchor(item.q)} open={i === 0}>
+              <summary>
+                <h2>{item.q}</h2>
+                <ChevronDown size={18} aria-hidden="true" />
+              </summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
         </div>
-      )}
-      <div
-        style={{
-          fontFamily: "var(--font-sans)",
-          fontSize: "var(--font-size-body-large)",
-          fontWeight: 500,
-          color: "var(--docs-heading)",
-          letterSpacing: "0.02em",
-        }}
-      >
-        {formula}
-      </div>
-    </div>
-  );
-}
-
-function PageBody({ pageId }: { pageId: AIxlenceDocsPageId }) {
-  switch (pageId) {
-    case "overview":
-      return (
-        <>
-          <Paragraph>
-            Enterprise AI initiatives commonly stall because of fragmented data, security gaps, missing validation standards, and unpredictable ROI.
-            <strong> AIxLence</strong> replaces guesswork with an evidence-backed, multi-pillar diagnostic. It measures real AI readiness, quantifies the risk-adjusted value of closing capability gaps, and produces a sequenced roadmap.
-          </Paragraph>
-
-          <H2>The Six Foundation Pillars</H2>
-          <Paragraph>
-            AIxLence evaluates enterprise maturity across six foundational pillars. Each pillar is assigned an empirical weight reflecting its relative contribution to enterprise-wide AI operational excellence.
-          </Paragraph>
-
-          <DocsTable
-            headers={["Pillar", "Weight", "Strategic Focus"]}
-            rows={[
-              [
-                <strong key="p1" style={{ color: "var(--docs-heading)" }}>1. AI Strategy & Readiness</strong>,
-                <span key="w1" style={{ fontWeight: 500, color: "#2563eb" }}>20%</span>,
-                "Business value alignment, executive sponsorship, portfolio visibility, and 12–24 month strategic roadmap.",
-              ],
-              [
-                <strong key="p2" style={{ color: "var(--docs-heading)" }}>2. Private AI / LLM Transformation</strong>,
-                <span key="w2" style={{ fontWeight: 500, color: "#2563eb" }}>15%</span>,
-                "Sovereign LLM deployment, private RAG architecture, model selection and routing, prompt and output security gates.",
-              ],
-              [
-                <strong key="p3" style={{ color: "var(--docs-heading)" }}>3. Data Intelligence & Knowledge Systems</strong>,
-                <span key="w3" style={{ fontWeight: 500, color: "#2563eb" }}>20%</span>,
-                "Data ownership, observable data pipelines, semantic lineage, high-recall vector retrieval, and dataset governance.",
-              ],
-              [
-                <strong key="p4" style={{ color: "var(--docs-heading)" }}>4. AI Security & Cyber Transformation</strong>,
-                <span key="w4" style={{ fontWeight: 500, color: "#2563eb" }}>20%</span>,
-                "AI threat modeling, prompt-injection defenses, least-privilege token access, automated red teaming, and incident monitoring.",
-              ],
-              [
-                <strong key="p5" style={{ color: "var(--docs-heading)" }}>5. AI Validation & Assurance</strong>,
-                <span key="w5" style={{ fontWeight: 500, color: "#2563eb" }}>15%</span>,
-                "Production acceptance gates, multi-dimensional benchmarking, DRS and hallucination drift monitoring, reproducible evidence packs.",
-              ],
-              [
-                <strong key="p6" style={{ color: "var(--docs-heading)" }}>6. AI Operating Model & CoE</strong>,
-                <span key="w6" style={{ fontWeight: 500, color: "#2563eb" }}>10%</span>,
-                "Decision rights, governance gatekeeping, reusable deployment templates, workforce skills enablement, and KPI cadences.",
-              ],
-            ]}
-          />
-
-          <Callout type="tip" title="Why Multi-Pillar Weighting Matters">
-            A high maturity score in model adoption cannot compensate for absent security controls or unobservable data pipelines. AIxLence balances all six dimensions to ensure production safety and reliable ROI.
-          </Callout>
-        </>
       );
-
-    case "capability-levels":
+    case "image":
       return (
-        <>
-          <Paragraph>
-            The AIxLence suite unlocks in three progressive levels. Each level depends on and enforces the prerequisite data of the level before it.
-          </Paragraph>
-
-          <H2>Capability Levels & Prerequisites</H2>
-          <DocsTable
-            headers={["Level", "Meaning", "Unlocked Views", "Prerequisite Requirement"]}
-            rows={[
-              [
-                <div key="l1">
-                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#2563eb", color: "#fff", marginRight: "8px" }}>L1</span>
-                  <strong style={{ color: "var(--docs-heading)" }}>Baseline</strong>
-                </div>,
-                "Organization metadata and financial parameters are configured and stored.",
-                <code key="v1">Organisation Profile</code>,
-                <span key="r1" style={{ color: "#2563eb", fontWeight: 500 }}>None. Start here.</span>,
-              ],
-              [
-                <div key="l2">
-                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#2563eb", color: "#fff", marginRight: "8px" }}>L2</span>
-                  <strong style={{ color: "var(--docs-heading)" }}>Diagnose</strong>
-                </div>,
-                "All 36 capability statements scored on the 1–5 evidence scale, with supporting audit notes and artifacts.",
-                <code key="v2">Assessment</code>,
-                "Organisation Profile saved (recommended).",
-              ],
-              [
-                <div key="l3">
-                  <span style={{ display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "var(--font-size-body-small)", fontWeight: 500, background: "#2563eb", color: "#fff", marginRight: "8px" }}>L3</span>
-                  <strong style={{ color: "var(--docs-heading)" }}>Analyze & Act</strong>
-                </div>,
-                "Maturity analytics, 6-axis radar charts, 4-horizon roadmap, risk-adjusted ROI simulation, intervention mapping, and executive reporting.",
-                "Pillar Summary, Roadmap, Investment Simulator, Service Mapping, Executive Dashboard",
-                <strong key="r3" style={{ color: "#2563eb" }}>All 36 questions scored and saved.</strong>,
-              ],
-            ]}
+        <div className={styles.frame}>
+          <Image
+            src={block.src}
+            alt={block.alt}
+            width={block.width}
+            height={block.height}
+            sizes="(min-width: 861px) 70vw, 100vw"
+            priority
           />
-
-          <Callout type="info" title="Progressive Unlocking">
-            Until all 36 questions are evaluated, L3 views (Pillar Summary, Roadmap, Simulator, Service Mapping, Dashboard) will alert the evaluator to complete the diagnostic assessment.
-          </Callout>
-        </>
-      );
-
-    case "navigation":
-      return (
-        <>
-          <Paragraph>
-            The AIxLence suite is organized into seven distinct views accessible from the primary navigation bar.
-          </Paragraph>
-
-          <H2>Suite Views & Routes</H2>
-          <DocsTable
-            headers={["View", "Route", "Primary Objective"]}
-            rows={[
-              [<strong key="v1">Overview</strong>, <code key="r1">/aixlence</code>, "Methodology introduction, strategic pillars, and suite overview."],
-              [<strong key="v2">Organisation Profile</strong>, <code key="r2">/aixlence/organization-profile</code>, "Legal entity metadata and AI financial constraints."],
-              [<strong key="v3">Assessment</strong>, <code key="r3">/aixlence/assessment</code>, "36 capability diagnostic statements across 6 tabs with evidence audit inputs."],
-              [<strong key="v4">Pillar Summary</strong>, <code key="r4">/aixlence/pillar-summary</code>, "6-axis radar chart, normalized maturity scores, target slider, and execution risk index."],
-              [<strong key="v5">Roadmap</strong>, <code key="r5">/aixlence/roadmap</code>, "4-horizon transformation sequencing and solution accelerators."],
-              [<strong key="v6">Investment Simulator</strong>, <code key="r6">/aixlence/investment-simulator</code>, "DrPinnacle Value Realization Curve and risk-adjusted ROI."],
-              [<strong key="v7">Service Mapping</strong>, <code key="r7">/aixlence/service-mapping</code>, "Diagnosis First, Service Second intervention triggers and delivery pod scoping."],
-              [<strong key="v8">Executive Dashboard</strong>, <code key="r8">/aixlence/executive-dashboard</code>, "CXO headline metrics, pillar benchmark grid, and Top 3 Next Best Actions."],
-            ]}
-          />
-
-          <H2>Recommended 3-Stage Linear Workflow</H2>
-          <div style={{ display: "grid", gap: "14px", margin: "24px 0" }}>
-            {[
-              {
-                step: "1",
-                title: "Anchor Enterprise Metadata & Budget",
-                desc: "Complete the Organisation Profile with headcount, regulatory exposures, and AI capital allocation.",
-              },
-              {
-                step: "2",
-                title: "Complete the 36-Question Evidence Diagnostic",
-                desc: "Score each capability 1–5 based on concrete documentation and deployed tooling, noting audit references.",
-              },
-              {
-                step: "3",
-                title: "Unlock Analytics, Roadmap, and Simulator",
-                desc: "Examine radar gaps, review the sequenced roadmap, simulate risk-adjusted value capture, and export board reports.",
-              },
-            ].map((st) => (
-              <div
-                key={st.step}
-                style={{
-                  display: "flex",
-                  gap: "16px",
-                  padding: "16px 20px",
-                  border: "1px solid var(--docs-border)",
-                  borderRadius: "12px",
-                  background: "var(--docs-card)",
-                }}
-              >
-                <div
-                  style={{
-                    width: "28px",
-                    height: "28px",
-                    borderRadius: "50%",
-                    background: "var(--docs-heading)",
-                    color: "var(--docs-bg)",
-                    display: "grid",
-                    placeItems: "center",
-                    fontWeight: 500,
-                    fontSize: "var(--font-size-body-medium)",
-                    flexShrink: 0,
-                  }}
-                >
-                  {st.step}
-                </div>
-                <div>
-                  <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "4px" }}>
-                    {st.title}
-                  </div>
-                  <div style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-medium)", lineHeight: 1.6 }}>
-                    {st.desc}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </>
-      );
-
-    case "organization-profile":
-      return (
-        <>
-          <Paragraph>
-            <strong>Route:</strong> <code>/aixlence/organization-profile</code>
-          </Paragraph>
-          <Paragraph>
-            The profile anchors your assessment with company metadata and financial parameters. All analytics across the entire platform depend on these foundational inputs.
-          </Paragraph>
-
-          <H2>Enterprise Metadata Parameters</H2>
-          <DocsTable
-            headers={["Field", "Type", "Description / Supported Options"]}
-            rows={[
-              [<strong key="f1">Organization Name</strong>, "Text", "Legal or operating entity being assessed."],
-              [<strong key="f2">Organization Logo URL</strong>, "URL (Optional)", "Rendered in executive report headers and audit exports."],
-              [<strong key="f3">Industry Sector</strong>, "Select", "Financial Services, Healthcare & Life Sciences, Retail & eCommerce, Manufacturing, Public Sector, Technology, etc."],
-              [<strong key="f4">Country / Region</strong>, "Text / Select", "Primary headquarters or target deployment jurisdiction."],
-              [<strong key="f5">Organization Size (FTEs)</strong>, "Select", "Startup (<50), Mid-Market (50–500), Enterprise (500–5,000), Global Enterprise (5,000+)."],
-              [<strong key="f6">Primary User Persona</strong>, "Select", "C-Suite Executive, Enterprise AI Architect, Security Officer, Data Science Lead, Compliance Director."],
-              [<strong key="f7">AI Adoption Stage</strong>, "Select", "Exploring (initial experimentation), Piloting (PoCs in staging), Scaling (multiple production deployments), Mature (orchestration with automated governance)."],
-              [<strong key="f8">Regulatory Exposure</strong>, "Select", "Low, Moderate, High, or Critical (EU AI Act, HIPAA, SOC 2, FINRA, PCI-DSS, ISO 42001)."],
-              [<strong key="f9">Assessment Owner & Date</strong>, "Identity / Date", "Accountable enterprise lead and date of the diagnostic review."],
-            ]}
-          />
-
-          <H2>AI Financial Parameters</H2>
-          <DocsTable
-            headers={["Parameter", "Description", "Role in Engine"]}
-            rows={[
-              [<strong key="p1">Planned AI Investment</strong>, "Total capital and operating budget for AI over the next 12–24 months.", "Denominator for Risk-Adjusted ROI calculations."],
-              [<strong key="p2">Estimated Annual AI Benefit</strong>, "Gross projected benefit (productivity savings, new top-line revenue, labor velocity lift).", "Multiplied by P(Value) to determine Risk-Adjusted Annual Benefit."],
-              [<strong key="p3">Annual AI Operating Cost</strong>, "Recurring compute, hosting, API token consumption, licensing, and maintenance cost.", "Subtracted from Risk-Adjusted Benefit to calculate Net Realized Value."],
-            ]}
-          />
-
-          <Callout type="success" title="Persistence & Sync">
-            Clicking <strong>Save Profile</strong> synchronizes the profile across the investment simulator, executive dashboard, and printable exports immediately.
-          </Callout>
-        </>
-      );
-
-    case "assessment":
-      return (
-        <>
-          <Paragraph>
-            <strong>Route:</strong> <code>/aixlence/assessment</code>
-          </Paragraph>
-          <Paragraph>
-            The assessment contains <strong>36 capability statements</strong> (six per pillar), each evaluated on an objective 5-point evidence scale.
-          </Paragraph>
-
-          <H2>The 5-Point Maturity Scoring Scale</H2>
-          <DocsTable
-            headers={["Score", "Label", "Operational Definition", "Evidence Expected for Audit"]}
-            rows={[
-              [
-                <span key="s1" style={{ fontWeight: 500, color: "#ef4444" }}>1</span>,
-                <strong key="l1" style={{ color: "#ef4444" }}>Absent</strong>,
-                "No repeatable capability exists.",
-                "No documentation, tooling, or assigned responsibility.",
-              ],
-              [
-                <span key="s2" style={{ fontWeight: 500, color: "#f97316" }}>2</span>,
-                <strong key="l2" style={{ color: "#f97316" }}>Reactive</strong>,
-                "Ad hoc, informal, manual efforts.",
-                "Informal scripts, isolated spreadsheets, individual heroics, unvetted shadow tools.",
-              ],
-              [
-                <span key="s3" style={{ fontWeight: 500, color: "#f59e0b" }}>3</span>,
-                <strong key="l3" style={{ color: "#f59e0b" }}>Defined</strong>,
-                "Documented and repeatable in primary teams.",
-                "Standard operating procedures, assigned roles, standard tooling in pilot squads.",
-              ],
-              [
-                <span key="s4" style={{ fontWeight: 500, color: "#3b82f6" }}>4</span>,
-                <strong key="l4" style={{ color: "#3b82f6" }}>Managed</strong>,
-                "Measured, governed, operationalized across the enterprise.",
-                "Automated monitoring, cross-functional policy enforcement, SLAs, regular review cadences.",
-              ],
-              [
-                <span key="s5" style={{ fontWeight: 500, color: "#10b981" }}>5</span>,
-                <strong key="l5" style={{ color: "#10b981" }}>Optimized</strong>,
-                "Continuously improved and self-healing.",
-                "Automated drift adaptation, continuous adversarial red teaming, enterprise feedback loops.",
-              ],
-            ]}
-          />
-
-          <H2>Interface Features & Priority Signals</H2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "16px", margin: "22px 0" }}>
-            {[
-              { title: "Pillar Navigation Tabs", desc: "Switch pillars with the sticky tab bar. Each tab displays an icon, pillar weight (10–20%), and answered question counter." },
-              { title: "Priority Signals", desc: "Scores 1–2 trigger Critical priority. Score 3 triggers High. Score 4 triggers Moderate. Score 5 triggers Low." },
-              { title: "Audit Evidence & Notes", desc: "Under each statement, attach policy links, Jira tickets, Git commit refs, or caveats. Notes persist into the audit register." },
-              { title: "Live Progress Tracker", desc: "Sticky header indicates real-time completion status (e.g. '36 / 36 Answered') and guards against incomplete submissions." },
-            ].map((f, i) => (
-              <div key={i} style={{ border: "1px solid var(--docs-border)", borderRadius: "10px", padding: "16px", background: "var(--docs-card)" }}>
-                <div style={{ fontWeight: 500, color: "var(--docs-heading)", marginBottom: "6px" }}>{f.title}</div>
-                <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", lineHeight: 1.6 }}>{f.desc}</div>
-              </div>
-            ))}
-          </div>
-
-          <Callout type="warning" title="Auditor Tip: Score Evidence, Not Intent">
-            If a capability exists only in a single innovation lab or team sandbox, it is a <strong>2 or 3</strong>, never a 4. Enterprise governance requires repeatable institutional mechanisms.
-          </Callout>
-        </>
-      );
-
-    case "pillar-summary":
-      return (
-        <>
-          <Paragraph>
-            <strong>Route:</strong> <code>/aixlence/pillar-summary</code>
-          </Paragraph>
-          <Paragraph>
-            The pillar summary view plots Current Maturity (0–100) against Target State (default 80) across all six axes on a radar chart. Lopsided shapes instantly reveal architectural vulnerabilities—such as aggressive LLM application deployment paired with absent security safeguards.
-          </Paragraph>
-
-          <H2>Normalized Pillar Score Formula</H2>
-          <Paragraph>
-            Scores are normalized to a 0–100 index according to statement weights:
-          </Paragraph>
-          <FormulaBox
-            label="Pillar Score (0–100)"
-            formula="Pillar Score = Σ(weight × score) ÷ Σ(weight × 5) × 100"
-          />
-
-          <Paragraph>
-            Target Gap is calculated relative to your target threshold:
-          </Paragraph>
-          <FormulaBox
-            label="Target Gap Formula"
-            formula="Target Gap = Target Score − Current Score"
-          />
-
-          <H2>Execution Risk Bands</H2>
-          <DocsTable
-            headers={["Score Range", "Execution Risk", "Operational Impact"]}
-            rows={[
-              [
-                "Below 40.0",
-                <span key="r1" style={{ padding: "4px 10px", borderRadius: "6px", background: "rgba(239, 68, 68, 0.15)", color: "#ef4444", fontWeight: 500 }}>Critical</span>,
-                "Immediate operational vulnerability; unmanaged public API leaks or severe compliance exposure.",
-              ],
-              [
-                "40.0 – 59.9",
-                <span key="r2" style={{ padding: "4px 10px", borderRadius: "6px", background: "rgba(249, 115, 22, 0.15)", color: "#f97316", fontWeight: 500 }}>High</span>,
-                "Structural capability bottleneck; high failure rate in staging-to-production transitions.",
-              ],
-              [
-                "60.0 – 74.9",
-                <span key="r3" style={{ padding: "4px 10px", borderRadius: "6px", background: "rgba(245, 158, 11, 0.15)", color: "#f59e0b", fontWeight: 500 }}>Moderate</span>,
-                "Operational friction; manual reviews slow down release velocity.",
-              ],
-              [
-                "75.0 and above",
-                <span key="r4" style={{ padding: "4px 10px", borderRadius: "6px", background: "rgba(16, 185, 129, 0.15)", color: "#10b981", fontWeight: 500 }}>Low</span>,
-                "Stable, governed foundation enabling rapid, safe innovation.",
-              ],
-            ]}
-          />
-
-          <H2>Roadmap Priority Thresholds</H2>
-          <DocsTable
-            headers={["Priority Tier", "Target Gap", "Remediation Timeframe"]}
-            rows={[
-              [<strong key="p1" style={{ color: "#ef4444" }}>P1</strong>, "40 or more", "0–30 days (Immediate Stabilization)"],
-              [<strong key="p2" style={{ color: "#f97316" }}>P2</strong>, "25 to 39.9", "31–90 days (Core Engineering)"],
-              [<strong key="p3" style={{ color: "#f59e0b" }}>P3</strong>, "10 to 24.9", "3–6 months (Enterprise Scale)"],
-              [<strong key="p4" style={{ color: "#10b981" }}>Maintain</strong>, "Below 10", "6–12 months (Continuous Optimization)"],
-            ]}
-          />
-        </>
-      );
-
-    case "roadmap":
-      return (
-        <>
-          <Paragraph>
-            <strong>Route:</strong> <code>/aixlence/roadmap</code>
-          </Paragraph>
-          <Paragraph>
-            The transformation roadmap converts identified gaps into a time-phased execution sequence across four horizons.
-          </Paragraph>
-
-          <H2>The Four Execution Horizons</H2>
-          <DocsTable
-            headers={["Horizon", "Window", "Assigned Priority", "Typical Remediation Focus"]}
-            rows={[
-              [
-                <strong key="h1" style={{ color: "#ef4444" }}>1: Immediate Stabilization</strong>,
-                "0–30 days",
-                <span key="p1" style={{ color: "#ef4444", fontWeight: 500 }}>P1 (Gap ≥ 40)</span>,
-                "Close critical cyber exposures, establish basic gatekeeping, terminate unmanaged shadow API keys, deploy prompt boundary filters.",
-              ],
-              [
-                <strong key="h2" style={{ color: "#f97316" }}>2: Core Engineering & Architecture</strong>,
-                "31–90 days",
-                <span key="p2" style={{ color: "#f97316", fontWeight: 500 }}>P2 (Gap 25–39.9)</span>,
-                "Deploy private sovereign RAG infrastructure, establish observable data pipelines, install baseline model validation suites.",
-              ],
-              [
-                <strong key="h3" style={{ color: "#f59e0b" }}>3: Enterprise Scale & Governance</strong>,
-                "3–6 months",
-                <span key="p3" style={{ color: "#f59e0b", fontWeight: 500 }}>P3 (Gap 10–24.9)</span>,
-                "Implement automated regression gates, instantiate federated CoE delivery pods, configure continuous model drift monitoring.",
-              ],
-              [
-                <strong key="h4" style={{ color: "#10b981" }}>4: Continuous Optimization</strong>,
-                "6–12 months",
-                <span key="p4" style={{ color: "#10b981", fontWeight: 500 }}>Maintain (Gap &lt; 10)</span>,
-                "Automated multi-model benchmarking, continuous inference cost reduction, fine-tuning feedback loops, autonomous red teaming.",
-              ],
-            ]}
-          />
-
-          <H2>Integrated Solution Accelerators</H2>
-          <div style={{ display: "grid", gap: "12px", margin: "20px 0" }}>
-            {[
-              { name: "OpenLxM", tag: "Private LLM Platform", desc: "Sovereign model routing, local RAG architectures, prompt and token security boundaries." },
-              { name: "OpenVals", tag: "Validation & Benchmarking", desc: "Automated test suites, continuous DRS and drift monitoring, Trust Reports and audit packages." },
-              { name: "RedShield", tag: "AI Cyber Defense", desc: "Adversarial red teaming, real-time prompt-injection shields, jailbreak defense proxies." },
-              { name: "AI CoE", tag: "Operating Model Advisory", desc: "Decision rights frameworks, capability enablement workshops, cross-team KPI tracking." },
-              { name: "AIxlence", tag: "Governance & Roadmap", desc: "Strategic governance advisory, portfolio visibility, and risk-adjusted capital allocation." },
-            ].map((acc) => (
-              <div
-                key={acc.name}
-                style={{
-                  display: "flex",
-                  alignItems: "flex-start",
-                  gap: "16px",
-                  padding: "16px 20px",
-                  border: "1px solid var(--docs-border)",
-                  borderRadius: "10px",
-                  background: "var(--docs-card)",
-                }}
-              >
-                <div style={{ minWidth: "120px" }}>
-                  <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)" }}>{acc.name}</div>
-                  <div style={{ fontSize: "var(--font-size-body-small)", color: "var(--accent)", fontWeight: 500 }}>{acc.tag}</div>
-                </div>
-                <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-muted)", lineHeight: 1.6 }}>{acc.desc}</div>
-              </div>
-            ))}
-          </div>
-        </>
-      );
-
-    case "investment-simulator":
-      return (
-        <>
-          <Paragraph>
-            <strong>Route:</strong> <code>/aixlence/investment-simulator</code>
-          </Paragraph>
-          <Paragraph>
-            The investment simulator quantifies the monetary return of closing capability gaps. Planned AI benefits are not guaranteed: <strong>capability maturity determines how much projected value your organization actually captures</strong>.
-          </Paragraph>
-
-          <H2>The DrPinnacle Value Realization Curve</H2>
-          <FormulaBox
-            label="Probability of Value Capture P(Value)"
-            formula="P(Value) = min(90%, max(25%, 20% + Score × 0.7%))"
-          />
-
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", margin: "20px 0" }}>
-            <div style={{ border: "1px solid rgba(239, 68, 68, 0.3)", background: "rgba(239, 68, 68, 0.05)", borderRadius: "10px", padding: "16px" }}>
-              <div style={{ fontWeight: 500, color: "#ef4444", fontSize: "var(--font-size-body-large)", marginBottom: "6px" }}>At Score 20 (Exploring)</div>
-              <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-text)", lineHeight: 1.6 }}>
-                Realization probability is only <strong>~34%</strong>. Up to <strong>66% of projected returns</strong> are lost to failed deployments, rework, compliance blocks, and security incidents.
-              </div>
-            </div>
-            <div style={{ border: "1px solid rgba(16, 185, 129, 0.3)", background: "rgba(16, 185, 129, 0.05)", borderRadius: "10px", padding: "16px" }}>
-              <div style={{ fontWeight: 500, color: "#10b981", fontSize: "var(--font-size-body-large)", marginBottom: "6px" }}>At Score 80 (Managed/Optimized)</div>
-              <div style={{ fontSize: "var(--font-size-body-medium)", color: "var(--docs-text)", lineHeight: 1.6 }}>
-                Realization probability rises to <strong>~76%</strong>, capturing maximum top-line efficiency with negligible rework.
-              </div>
-            </div>
-          </div>
-
-          <H2>Calculated Simulator Metrics</H2>
-          <DocsTable
-            headers={["Output Metric", "Calculation Formula", "Interpretation"]}
-            rows={[
-              [
-                <strong key="m1">Risk-Adjusted Annual Benefit</strong>,
-                <code key="f1">Gross Benefit × P(Value)</code>,
-                "Expected gross benefit actually captured given current organizational maturity.",
-              ],
-              [
-                <strong key="m2">Risk-Adjusted Net Value</strong>,
-                <code key="f2">Risk-Adjusted Benefit − Annual OpCost</code>,
-                "Bottom-line value realized after factoring in compute, licenses, and maintenance.",
-              ],
-              [
-                <strong key="m3">Risk-Adjusted ROI</strong>,
-                <code key="f3">(Net Value ÷ Planned Investment) × 100</code>,
-                "True capital return adjusted for deployment friction and failure probability.",
-              ],
-              [
-                <strong key="m4">Incremental Value Lift</strong>,
-                <code key="f4">Target Net Value − Current Net Value</code>,
-                "The monetary gain achieved specifically by maturing from current score to target score.",
-              ],
-              [
-                <strong key="m5">Improvement Value Multiple</strong>,
-                <code key="f5">Lift ÷ Estimated Transformation Cost</code>,
-                "Return multiple generated per dollar invested into capability uplift interventions.",
-              ],
-            ]}
-          />
-        </>
-      );
-
-    case "service-mapping":
-      return (
-        <>
-          <Paragraph>
-            <strong>Route:</strong> <code>/aixlence/service-mapping</code>
-          </Paragraph>
-          <Paragraph>
-            AIxLence adheres strictly to the <strong>&ldquo;Diagnosis First, Service Second&rdquo;</strong> principle. Interventions are never pitched arbitrarily; they are activated only when empirical evidence demonstrates structural risk.
-          </Paragraph>
-
-          <H2>Intervention Activation Trigger</H2>
-          <Paragraph>
-            A capability statement or pillar is flagged as <strong>Active (Needs Intervention)</strong> whenever:
-          </Paragraph>
-          <FormulaBox
-            label="Automated Intervention Trigger Rule"
-            formula="Target Gap ≥ 15  OR  Current Score < 70"
-          />
-
-          <H2>Three Intervention Delivery Modalities</H2>
-          <DocsTable
-            headers={["Modality", "Operational Scope", "Typical Deliverables"]}
-            rows={[
-              [
-                <strong key="mod1" style={{ color: "#2563eb" }}>1. Advisory</strong>,
-                "Executive alignment, policy formulation, ethical gatekeeping, and organizational design.",
-                "Portfolio priority maps, AI ethics frameworks, threat modeling matrices, decision-rights charters.",
-              ],
-              [
-                <strong key="mod2" style={{ color: "#2563eb" }}>2. Transformation / Build Pod</strong>,
-                "Embedded senior engineering squads deploying production-ready architectures alongside client staff.",
-                "Sovereign LLM gateways, private RAG pipelines, data lineage collectors, prompt firewall proxies.",
-              ],
-              [
-                <strong key="mod3" style={{ color: "#2563eb" }}>3. Validation Lab / Managed Assurance</strong>,
-                "Independent continuous testing, red teaming, and release-gate verification.",
-                "Automated DRS benchmark runners, prompt-injection penetration tests, Trust Reports for auditors.",
-              ],
-            ]}
-          />
-        </>
-      );
-
-    case "executive-dashboard":
-      return (
-        <>
-          <Paragraph>
-            <strong>Route:</strong> <code>/aixlence/executive-dashboard</code>
-          </Paragraph>
-          <Paragraph>
-            Designed specifically for CXO and board-level governance reviews, the Executive Dashboard synthesizes diagnostic data into strategic decision-support views.
-          </Paragraph>
-
-          <H2>Core Dashboard Sections</H2>
-          <div style={{ display: "grid", gap: "16px", margin: "20px 0" }}>
-            <div style={{ border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "18px", background: "var(--docs-card)" }}>
-              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "6px" }}>
-                1. Executive Headline Metrics
-              </div>
-              <ul style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-medium)", lineHeight: 1.7, margin: 0, paddingLeft: "20px" }}>
-                <li>Overall maturity score (0–100) and maturity tier label</li>
-                <li>Execution risk index (Critical, High, Moderate, Low)</li>
-                <li>Top priority bottleneck pillar requiring urgent intervention</li>
-                <li>Current vs. Target Risk-Adjusted ROI percentage</li>
-                <li>Total incremental net value unlocked by closing target gaps</li>
-              </ul>
-            </div>
-
-            <div style={{ border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "18px", background: "var(--docs-card)" }}>
-              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "6px" }}>
-                2. Capability Benchmark Grid
-              </div>
-              <p style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-medium)", lineHeight: 1.6, margin: 0 }}>
-                Side-by-side comparative table exhibiting Current Score, Target Score, and Net Gap across all six pillars simultaneously, with color-coded risk indicators.
-              </p>
-            </div>
-
-            <div style={{ border: "1px solid var(--docs-border)", borderRadius: "12px", padding: "18px", background: "var(--docs-card)" }}>
-              <div style={{ fontWeight: 500, color: "var(--docs-heading)", fontSize: "var(--font-size-body-large)", marginBottom: "6px" }}>
-                3. Top 3 Next Best Actions
-              </div>
-              <p style={{ color: "var(--docs-muted)", fontSize: "var(--font-size-body-medium)", lineHeight: 1.6, margin: 0 }}>
-                Algorithmically ranked highest-leverage interventions with concrete implementation timeframes, estimated budget requirements, and target value capture outcomes.
-              </p>
-            </div>
-          </div>
-        </>
-      );
-
-    case "reporting":
-      return (
-        <>
-          <Paragraph>
-            Export audit-ready executive reports directly from the top navigation bar or the Executive Dashboard using <strong>Download Executive Report</strong> or <strong>Print / Export PDF</strong>.
-          </Paragraph>
-
-          <H2>Report Deliverable Formats</H2>
-          <DocsTable
-            headers={["Format", "Specifications", "Audience / Use Case"]}
-            rows={[
-              [
-                <strong key="fmt1">Standalone HTML Report</strong>,
-                "Self-contained single-file document containing enterprise logo, radar chart, executive KPI cards, full 36-question audit register with evidence notes, ROI tables, and phased roadmap.",
-                "Internal enterprise archiving, compliance audits, and offline executive reviews.",
-              ],
-              [
-                <strong key="fmt2">Print / PDF Export</strong>,
-                "Targeted browser CSS print stylesheets with automated page-break controls, high-contrast monochrome tables, and vector chart rendering in portrait or landscape.",
-                "Board packages, audit committees, and regulatory filings (EU AI Act, SOC 2, HIPAA).",
-              ],
-            ]}
-          />
-
-          <Callout type="tip" title="Audit Trail Transparency">
-            Every score change and auditor note recorded in Step 2 is timestamped and included in the exported audit register to ensure complete chain-of-custody compliance.
-          </Callout>
-        </>
-      );
-
-    case "rules-thresholds":
-      return (
-        <>
-          <Paragraph>
-            Consolidated reference for all statistical thresholds, calculation formulas, and governance cadences enforced by the AIxLence evaluation engine.
-          </Paragraph>
-
-          <H2>Rules and Thresholds at a Glance</H2>
-          <DocsTable
-            headers={["Engine Parameter", "Threshold or Formula", "Operational Context"]}
-            rows={[
-              [
-                <strong key="f1">Pillar Score</strong>,
-                <code key="c1">Σ(weight × score) ÷ Σ(weight × 5) × 100</code>,
-                "Normalizes statement evaluations to a 0–100 index.",
-              ],
-              [
-                <strong key="f2">Target Score</strong>,
-                "Default 80 (adjustable 50–95)",
-                "Benchmark threshold against which capability gaps are derived.",
-              ],
-              [
-                <strong key="f3">Target Gap</strong>,
-                <code key="c2">Target Score − Current Score</code>,
-                "Drives horizon assignment and priority scheduling.",
-              ],
-              [
-                <strong key="f4">Execution Risk</strong>,
-                "Critical: <40 | High: 40–59.9 | Moderate: 60–74.9 | Low: ≥75",
-                "Color-coded risk indicators across dashboards.",
-              ],
-              [
-                <strong key="f5">Roadmap Priority</strong>,
-                "P1: Gap ≥ 40 | P2: Gap ≥ 25 | P3: Gap ≥ 10 | Maintain: Gap < 10",
-                "Assigns capabilities into Horizons 1 through 4.",
-              ],
-              [
-                <strong key="f6">Intervention Trigger</strong>,
-                <code key="c3">{"Target Gap ≥ 15  OR  Current Score < 70"}</code>,
-                "Activates Advisory, Build Pod, or Validation Lab services.",
-              ],
-              [
-                <strong key="f7">Value Realization P(Value)</strong>,
-                <code key="c4">min(90%, max(25%, 20% + score × 0.7%))</code>,
-                "DrPinnacle curve determining captured proportion of gross AI benefits.",
-              ],
-              [
-                <strong key="f8">Assessment Cadence</strong>,
-                <span key="c5" style={{ fontWeight: 500, color: "#2563eb" }}>Every 90 days</span>,
-                "Quarterly re-assessment recommended to capture capability progression.",
-              ],
-            ]}
-          />
-        </>
+        </div>
       );
   }
 }
 
+function DocsSearchBox({ query, onChange, onSubmit }: { query: string; onChange: (value: string) => void; onSubmit: () => void }) {
+  return (
+    <form
+      role="search"
+      className={styles.search}
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit();
+      }}
+    >
+      <Search size={16} aria-hidden="true" />
+      <input
+        type="text"
+        value={query}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => e.key === "Escape" && onChange("")}
+        placeholder="Search these docs"
+        aria-label="Search the AIxLence docs"
+      />
+      {query && (
+        <button type="button" onClick={() => onChange("")} aria-label="Clear search">
+          <X size={16} aria-hidden="true" />
+        </button>
+      )}
+    </form>
+  );
+}
+
 export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlenceDocsPageId }) {
+  const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const meta = aixlencePageMeta[pageId] || aixlencePageMeta.overview;
+  const [query, setQuery] = useState("");
+  const page = aixlencePage(pageId);
+  const isHome = pageId === "overview";
+  const section = aixlenceSection(pageId);
   const contentRef = useRef<HTMLElement>(null);
   const articleRef = useRef<HTMLElement>(null);
 
-  // "On this page" comes from the page's own section headings.
-  const [headings, setHeadings] = useState<{ id: string; label: string }[]>([]);
-  useEffect(() => {
-    const found = Array.from(articleRef.current?.querySelectorAll<HTMLHeadingElement>("h2[id]") ?? []).map((h) => ({
-      id: h.id,
-      label: h.textContent?.trim() ?? "",
-    }));
-    setHeadings(found);
-  }, [pageId]);
+  const headings = isHome ? [] : page.blocks.flatMap((b) => (b.type === "h2" ? [{ id: anchor(b.text), label: b.text }] : []));
   const activeHeading = useActiveHeading(contentRef, headings.map((h) => h.id), pageId);
   useSidebarActiveInView(pageId);
   const showToc = useTocOpen() && headings.length > 0;
 
-  const pagerLabel = (id?: AIxlenceDocsPageId) =>
-    id ? (aixlenceNavSections.flatMap((section) => section.items).find((item) => item.id === id)?.label ?? aixlencePageMeta[id]?.title ?? "") : "";
+  useEffect(openLinkedQuestion, [pageId]);
 
-  const currentSection = meta.group;
-  const aixlenceTabs: DocsTabItem[] = [
-    {
-      id: "overview-group",
-      label: "Module Overview",
-      href: "/aixlence-docs",
-      active: currentSection === "Module Overview",
-    },
-    {
-      id: "guide-group",
-      label: "User Guide",
-      href: "/aixlence-docs/organization-profile",
-      active: currentSection === "User Guide",
-    },
-    {
-      id: "reference-group",
-      label: "Reference & Formulas",
-      href: "/aixlence-docs/rules-thresholds",
-      active: currentSection === "Reference & Formulas",
-    },
-  ];
+  const searching = query.trim() !== "";
+  const results = searchAIxlenceDocs(query);
+  const closeMenu = () => {
+    setMobileMenuOpen(false);
+    setQuery("");
+    // A result on the page already open doesn't change pageId
+    window.setTimeout(openLinkedQuestion, 100);
+  };
+
+  // Previous / next page, in sidebar order
+  const index = aixlencePageIds.indexOf(pageId);
+  const pagerLink = (id?: AIxlenceDocsPageId) => (id ? { href: aixlencePagePath(id), label: aixlencePage(id).label } : null);
+
+  const tabs: DocsTabItem[] = aixlenceNavSections.map(({ title, tab, items }) => ({
+    id: anchor(title),
+    label: tab ?? title,
+    href: aixlencePagePath(items[0]),
+    active: title === section,
+  }));
 
   return (
     <>
@@ -1029,6 +314,13 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
 
             .docsMobileNav {
               display: none;
+            }
+
+            /* Seven tabs: closer together so they all fit */
+            @media (min-width: 861px) and (max-width: 1100px) {
+              .docsTabsWrap nav {
+                gap: 14px !important;
+              }
             }
 
             .docsMobileMenuBtn {
@@ -1162,10 +454,9 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
           colorScheme: "light dark",
         }}
       >
-        {/* Unified 2-tier docs header matching Arize screenshot */}
         <DocsGlobalHeader
           currentSuite="aixlence"
-          tabs={aixlenceTabs}
+          tabs={tabs}
           isMobileMenuOpen={mobileMenuOpen}
           onToggleMobileMenu={() => setMobileMenuOpen((open) => !open)}
         />
@@ -1200,30 +491,57 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
             }}
           >
 
-          {/* Navigation Sections */}
-          <nav style={{ display: "grid", gap: "24px" }}>
-            {aixlenceNavSections.map((section) => (
-              <div key={section.title}>
-                <div className="docsSideHeading">{section.title}</div>
-                <div style={{ display: "grid", gap: "2px" }}>
-                  {section.items.map((item) => {
-                    const active = item.id === pageId;
-                    return (
+          <div className={styles.searchBar}>
+            <DocsSearchBox
+              query={query}
+              onChange={setQuery}
+              onSubmit={() => {
+                if (results[0]) {
+                  router.push(results[0].href);
+                  closeMenu();
+                }
+              }}
+            />
+          </div>
+
+          {searching ? (
+            <div>
+              <p className={styles.count} role="status">
+                {results.length === 0 ? `Nothing found for “${query.trim()}”.` : `${results.length} ${results.length === 1 ? "page" : "pages"} found`}
+              </p>
+              <ul className={styles.results}>
+                {results.map((result) => (
+                  <li key={result.id}>
+                    <Link href={result.href} onClick={closeMenu} className={`docsSideLink ${styles.result}`}>
+                      {result.label}
+                      <span>{result.context}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <nav aria-label="AIxLence docs" style={{ display: "grid", gap: "24px" }}>
+              {aixlenceNavSections.map(({ title, items }) => (
+                <div key={title}>
+                  <div className="docsSideHeading">{title}</div>
+                  <div style={{ display: "grid", gap: "2px" }}>
+                    {items.map((id) => (
                       <Link
-                        key={item.id}
-                        href={aixlencePagePath(item.id)}
+                        key={id}
+                        href={aixlencePagePath(id)}
                         onClick={() => setMobileMenuOpen(false)}
-                        aria-current={active ? "page" : undefined}
-                        className={`docsSideLink${active ? " isActive" : ""}`}
+                        aria-current={id === pageId ? "page" : undefined}
+                        className={`docsSideLink${id === pageId ? " isActive" : ""}`}
                       >
-                        {item.label}
+                        {aixlencePage(id).label}
                       </Link>
-                    );
-                  })}
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
-          </nav>
+              ))}
+            </nav>
+          )}
 
           {/* Footer quick links */}
           <div
@@ -1246,7 +564,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
                 justifyContent: "space-between",
               }}
             >
-              OpenVals Platform Docs <ExternalLink size={14} />
+              OpenVals Docs <ArrowRight size={14} />
             </Link>
             <Link
               href="/aixlence"
@@ -1259,7 +577,7 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
                 justifyContent: "space-between",
               }}
             >
-              AIxLence Product Page <ExternalLink size={14} />
+              AIxLence product page <ArrowRight size={14} />
             </Link>
           </div>
         </aside>
@@ -1280,47 +598,40 @@ export function AIxlenceDocsContent({ pageId = "overview" }: { pageId?: AIxlence
         >
           {/* Mobile Tab Scroll Bar */}
           <nav className="docsMobileNav" aria-label="AIxLence Docs Navigation">
-            {aixlenceNavSections.flatMap((section) =>
-              section.items.map((item) => {
-                const active = item.id === pageId;
-                return (
-                  <Link
-                    key={`${section.title}-${item.id}`}
-                    href={aixlencePagePath(item.id)}
-                    className={`docsMobileNavItem${active ? " isActive" : ""}`}
-                    aria-current={active ? "page" : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })
-            )}
+            {aixlencePageIds.map((id) => (
+              <Link
+                key={id}
+                href={aixlencePagePath(id)}
+                className={`docsMobileNavItem${id === pageId ? " isActive" : ""}`}
+                aria-current={id === pageId ? "page" : undefined}
+              >
+                {aixlencePage(id).label}
+              </Link>
+            ))}
           </nav>
 
           {/* Page: article + "On this page" */}
           <div className={`docsPageWrap${showToc ? " hasToc" : ""}`} style={{ maxWidth: "1180px", margin: "0 auto", padding: "40px 48px 96px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 240px", gap: "56px", alignItems: "start" }}>
             <div className="docsMain">
               <article ref={articleRef} className="docsArticle" style={{ minWidth: 0 }}>
-                <div className="docsTitleRow" style={{ marginBottom: meta.subtitle ? "12px" : undefined }}>
-                  <h1 className="docsTitle" style={{ fontSize: "var(--font-size-heading-xxlarge)", lineHeight: 1.15, fontWeight: 500, margin: 0, color: "var(--docs-heading)", letterSpacing: "-0.02em" }}>
-                    {meta.title}
-                  </h1>
-                  <DocsPageActions articleRef={articleRef} hasToc={headings.length > 0} />
-                </div>
-
-                {meta.subtitle && (
-                  <p className="docsSubtitle" style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--docs-muted)", lineHeight: 1.6, margin: "0 0 36px" }}>
-                    {meta.subtitle}
-                  </p>
+                {!isHome && (
+                  <nav className="docsCrumbs" aria-label="Breadcrumb">
+                    <Link href="/aixlence-docs">AIxLence Docs</Link>
+                    <ChevronRight size={14} aria-hidden="true" />
+                    <span>{section}</span>
+                  </nav>
                 )}
-
-                <PageBody pageId={pageId} />
+                <div className="docsTitleRow">
+                  <h1 className="docsTitle" style={{ margin: 0, color: "var(--docs-heading)" }}>
+                    {page.title}
+                  </h1>
+                  {!isHome && <DocsPageActions articleRef={articleRef} hasToc={headings.length > 0} />}
+                </div>
+                <p className="docsLead">{page.lead}</p>
+                {isHome ? <AIxlenceDocsHome /> : page.blocks.map((block, i) => <DocBlock key={i} block={block} />)}
               </article>
 
-              <DocsPager
-                prev={meta.prev ? { href: aixlencePagePath(meta.prev), label: pagerLabel(meta.prev) } : null}
-                next={meta.next ? { href: aixlencePagePath(meta.next), label: pagerLabel(meta.next) } : null}
-              />
+              <DocsPager prev={pagerLink(aixlencePageIds[index - 1])} next={pagerLink(aixlencePageIds[index + 1])} />
             </div>
 
             {showToc && <DocsToc items={headings} activeId={activeHeading} />}

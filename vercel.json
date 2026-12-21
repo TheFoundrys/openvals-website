@@ -3,5 +3,27 @@
   "buildCommand": "next build",
   "outputDirectory": ".next",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "crons": [
+    {
+      "path": "/api/papers/warm",
+      "schedule": "10 0 * * *"
+    },
+    {
+      "path": "/api/papers/warm",
+      "schedule": "10 1 * * *"
+    },
+    {
+      "path": "/api/papers/warm",
+      "schedule": "10 3 * * *"
+    },
+    {
+      "path": "/api/papers/warm",
+      "schedule": "10 8 * * *"
+    },
+    {
+      "path": "/api/papers/warm",
+      "schedule": "10 14 * * *"
+    }
+  ]
 }

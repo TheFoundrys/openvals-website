@@ -248,8 +248,8 @@
   display: flex;
   align-items: center;
   gap: clamp(10px, 1.4vw, 20px);
+  flex: 1;
   min-width: 0;
-  flex-shrink: 1;
 }
 
 .headerRightCluster {
@@ -390,12 +390,13 @@
 }
 
 /* HEADER SEARCH BAR */
+/* Fills the room the logo, nav and account leave, up to max-width */
 .headerSearchContainer {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  width: auto;
+  flex: 1;
+  min-width: 0;
+  max-width: 480px;
+  margin-right: 12px;
 }
 
 .headerSearchWrap {
@@ -460,108 +461,10 @@
   outline: none;
   font-size: var(--font-size-body-medium);
   color: var(--text-main);
-  width: 140px;
-  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  flex: 1;
+  width: 100%;
+  min-width: 0;
   font-family: inherit;
-}
-
-@media (min-width: 768px) {
-  .headerSearchInput {
-    width: 170px;
-  }
-
-  .headerSearchWrap:focus-within .headerSearchInput {
-    width: 210px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .headerSearchInput {
-    width: clamp(130px, 11vw, 175px);
-  }
-
-  .headerSearchWrap:focus-within .headerSearchInput {
-    width: clamp(160px, 14vw, 220px);
-  }
-}
-
-@media (min-width: 1360px) {
-  .headerSearchInput {
-    width: 200px;
-  }
-
-  .headerSearchWrap:focus-within .headerSearchInput {
-    width: 250px;
-  }
-}
-
-@media (min-width: 1280px) {
-  .headerSearchInput {
-    width: 220px;
-  }
-
-  .headerSearchWrap:focus-within .headerSearchInput {
-    width: 270px;
-  }
-}
-
-@media (min-width: 1440px) {
-  .headerSearchInput {
-    width: 240px;
-  }
-
-  .headerSearchWrap:focus-within .headerSearchInput {
-    width: 290px;
-  }
-}
-
-/* With the full nav showing (≥1366px) the search box stays compact and gives
-   up width to the nav and the GitHub counts, so it never runs into them. */
-@media (min-width: 1366px) {
-  .headerLeftCluster > * {
-    flex-shrink: 0;
-  }
-
-  .headerLeftCluster > .headerSearchContainer {
-    flex-shrink: 1;
-    min-width: 0;
-  }
-
-  .headerSearchWrap,
-  .headerSearchInput {
-    min-width: 0;
-  }
-
-  /* Wider than the box: open to the right, not off the left edge */
-  .headerSearchContainer .headerSearchDropdown {
-    right: auto;
-    left: 0;
-  }
-
-  .headerSearchInput {
-    width: 160px;
-  }
-
-  .headerSearchWrap:focus-within .headerSearchInput {
-    width: 180px;
-  }
-}
-
-/* Not enough room for the shortcut hint at the narrowest nav widths */
-@media (min-width: 1366px) and (max-width: 1439px) {
-  .headerSearchWrap .headerSearchKbd {
-    display: none;
-  }
-}
-
-@media (min-width: 1440px) {
-  .headerSearchInput {
-    width: 200px;
-  }
-
-  .headerSearchWrap:focus-within .headerSearchInput {
-    width: 240px;
-  }
 }
 
 .headerSearchInput::placeholder {
@@ -587,23 +490,6 @@
   background: rgba(255, 255, 255, 0.1);
 }
 
-.headerSearchKbd {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  font-family: inherit;
-  font-size: var(--font-size-body-small);
-  font-weight: 500;
-  color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: 1px 5px;
-  line-height: 1.3;
-  pointer-events: none;
-  user-select: none;
-}
-
 @media (max-width: 768px) {
   .headerCTAContainer {
     flex: 1;
@@ -613,6 +499,7 @@
   }
 
   .headerSearchContainer,
+  .headerLoginTextBtn,
   .headerSignUpPillBtn {
     display: none !important;
   }
@@ -625,12 +512,7 @@
   }
 
   .headerSearchInput {
-    width: 100% !important;
     font-size: var(--font-size-body-medium);
-  }
-
-  .headerSearchKbd {
-    display: none;
   }
 }
 
@@ -673,8 +555,9 @@
 .headerSearchDropdown {
   position: absolute;
   top: calc(100% + 8px);
-  right: 0;
-  width: clamp(340px, 24vw, 420px);
+  left: 0;
+  width: 100%;
+  min-width: 340px;
   background: var(--primary-bg);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -2464,14 +2347,13 @@
   }
 }
 
-/* Below 1366px the full nav (incl. Daily Papers, Blog and Community) no
-   longer fits beside the header search, so the menu button takes over. */
-@media (max-width: 1365px) {
+/* Below 1200px the full nav no longer fits beside the header search, so the
+   menu button takes over. */
+@media (max-width: 1199px) {
 
   .nav,
   .navBarWithIcons,
-  .headerVerticalDivider,
-  .headerLoginTextBtn {
+  .headerVerticalDivider {
     display: none !important;
   }
 
@@ -2491,6 +2373,19 @@
     padding: 20px var(--container-padding) clamp(40px, 8vh, 64px);
     gap: 20px;
     box-sizing: border-box;
+  }
+}
+
+/* Wider than a phone, the bar above the menu already has search, GitHub and
+   the account */
+@media (min-width: 769px) {
+  .mobileMenu {
+    padding-top: 36px;
+  }
+
+  .mobileMenu .mobileSearchForm,
+  .mobileMenu .mobileCtaWrapper {
+    display: none;
   }
 }
 
