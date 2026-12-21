@@ -23,6 +23,7 @@ const QUICK_SEARCH_LINKS = [
   { name: "Datasets", category: "Explore", href: "/datasets", desc: "Domain-specific AI datasets" },
   { name: "Daily Papers", category: "Explore", href: "/papers", desc: "Research notes & briefs by date" },
   { name: "Spaces", category: "Explore", href: "/spaces", desc: "Interactive validation spaces" },
+  { name: "Tools", category: "Explore", href: "/tools", desc: "50 useful websites in one search" },
   { name: "AIxLence", category: "Solutions", href: "/aixlence", desc: "Evaluation & benchmarking engine" },
   { name: "OpenLxM", category: "Solutions", href: "/openlxm", desc: "Autonomous agent evaluation" },
   { name: "RedShield", category: "Solutions", href: "/redshield", desc: "AI red teaming & security defense" },
@@ -465,6 +466,14 @@ export default function Header() {
               style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}
             >
               <span>Research &amp; Blog</span>
+            </Link>
+
+            <Link
+              href="/tools"
+              onClick={() => setIsMenuOpen(false)}
+              style={{ display: "flex", alignItems: "center", fontSize: "var(--font-size-body-medium)", fontWeight: 500, color: "var(--text-main)" }}
+            >
+              <span>Tools</span>
             </Link>
 
             {/* <Link

@@ -217,6 +217,19 @@ export const PAGE_SEO: Record<string, SeoEntry> = {
     priority: 0.8,
     changeFrequency: "weekly",
   },
+  "/tools": {
+    title: "Tools",
+    description:
+      "Search 50 useful websites in one place: research papers, free books, image editing, developer tools, privacy checks and PDFs.",
+    keywords: ["free online tools", "research papers", "free books", "developer tools", "PDF tools", "OpenVals"],
+    priority: 0.7,
+    changeFrequency: "weekly",
+  },
+  "/tools/photopea": {
+    title: "Photopea image editor",
+    description: "Edit photos and PSD files in the browser with Photopea, inside OpenVals.",
+    priority: 0.4,
+  },
   "/spaces": {
     title: "Spaces",
     description: "Interactive OpenVals validation spaces for exploring model risk, compliance, and assurance workflows.",

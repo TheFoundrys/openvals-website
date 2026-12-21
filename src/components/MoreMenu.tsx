@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, ChevronDown, Newspaper } from "lucide-react";
+import { BookOpen, ChevronDown, Newspaper, Wrench } from "lucide-react";
 import { GITHUB_REPO_URL } from "@/lib/githubRepo";
 import { GithubIcon, LinkedinIcon, SlackIcon } from "./BrandIcons";
 import { useDropdown } from "./useDropdown";
@@ -12,6 +12,7 @@ import styles from "./AccountMenu.module.css";
 export const READ_LINKS = [
   { name: "Daily Papers", href: "/papers", Icon: Newspaper },
   { name: "Research & Blog", href: "/blog", Icon: BookOpen },
+  { name: "Tools", href: "/tools", Icon: Wrench },
 ];
 
 /** Places outside the app where people can follow or talk to us */
@@ -44,7 +45,7 @@ export default function MoreMenu() {
 
       {open && (
         <div className={`${styles.menu} ${styles.menuSmall}`}>
-          <span className={styles.groupLabel}>Papers &amp; blog</span>
+          <span className={styles.groupLabel}>Explore</span>
           {READ_LINKS.map(({ name, href, Icon }) => (
             <Link
               key={name}
