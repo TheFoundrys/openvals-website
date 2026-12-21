@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: slug === "openvals-integration" ? page.title : `${page.title} - AIxLence Docs`,
     description: page.lead,
     path: aixlencePagePath(slug),
-    keywords: ["AIxLence", "AI readiness assessment", aixlenceSection(slug), page.title],
+    keywords: ["AIxLence", "Enterprise AI Decision Intelligence", "AI readiness assessment", aixlenceSection(slug), page.title],
   });
 }
 
