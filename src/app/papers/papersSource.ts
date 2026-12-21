@@ -11,6 +11,7 @@
  * are cached (REVALIDATE_SECONDS, an hour for paper pages).
  */
 
+import { cache } from "react";
 import { addDaysToDay, listingWindow, stepListingDay } from "./papersDates";
 import { ARXIV_CATEGORIES, arxivTopicQuery, openValsTopics, type OpenValsTopic } from "./papersTopics";
 
@@ -118,11 +119,11 @@ function parseEntries(xml: string): { total: number; entries: ArxivEntry[] } {
   return { total, entries };
 }
 
-async function queryArxiv(params: Record<string, string>, revalidate = REVALIDATE_SECONDS) {
+async function queryArxiv(params: Record<string, string>, revalidate = REVALIDATE_SECONDS, timeout = FETCH_TIMEOUT_MS) {
   const url = `${API_URL}?${new URLSearchParams(params).toString()}`;
   const res = await fetch(url, {
     headers: HEADERS,
-    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeout),
     next: { revalidate },
   });
   if (!res.ok) {
@@ -241,23 +242,46 @@ export function cleanAuthorName(raw: string): string {
   return raw.replace(/["\\]/g, "").replace(/\s+/g, " ").trim().slice(0, 100);
 }
 
+/** An author's papers take arXiv up to ~15 s when it hasn't been asked for them lately */
+const AUTHOR_TIMEOUT_MS = 25_000;
+/** arXiv often refuses servers that share an address with others (HTTP 429): waits before asking again */
+const AUTHOR_RETRY_WAITS_MS = [4_000, 10_000];
+/** No new try after this long */
+const AUTHOR_GIVE_UP_MS = 30_000;
+
 /**
  * One page of an author's arXiv papers, newest first, by exact name (arXiv's au:"First Last").
  * arXiv has no author ids in its API, so two people with the same name share
- * one list. Throws if arXiv can't be reached.
+ * one list. Throws if arXiv can't be reached; day lists then don't ask arXiv
+ * for a minute either, so recentPapersBy() can read the saved ones at once.
  */
 export async function loadAuthorPapers(name: string, max: number, page = 1): Promise<{ total: number; papers: ResearchPaper[] }> {
-  const { total, entries } = await queryArxiv(
-    {
-      search_query: `au:"${name}"`,
-      start: String((page - 1) * max),
-      max_results: String(max),
-      sortBy: "submittedDate",
-      sortOrder: "descending",
-    },
-    3600,
-  );
-  return { total, papers: entries.map(toPaper) };
+  const query = () =>
+    queryArxiv(
+      {
+        search_query: `au:"${name}"`,
+        start: String((page - 1) * max),
+        max_results: String(max),
+        sortBy: "submittedDate",
+        sortOrder: "descending",
+      },
+      3600,
+      AUTHOR_TIMEOUT_MS,
+    );
+  const started = Date.now();
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const { total, entries } = await query();
+      return { total, papers: entries.map(toPaper) };
+    } catch (error) {
+      if (attempt === AUTHOR_RETRY_WAITS_MS.length || Date.now() - started > AUTHOR_GIVE_UP_MS) {
+        blockedUntil = Date.now() + COOL_DOWN_MS;
+        throw error;
+      }
+      await new Promise((r) => setTimeout(r, AUTHOR_RETRY_WAITS_MS[attempt]));
+      await apiTurn();
+    }
+  }
 }
 
 /* ── One paper (the /papers/<id> page) ─────────────────────────────────── */
@@ -283,11 +307,69 @@ export type PaperDetail = {
   topics: OpenValsTopic[];
 };
 
-/** One paper by arXiv id; null if the id is malformed or arXiv doesn't have it */
-export async function loadPaper(id: string): Promise<PaperDetail | null> {
+/** A row of the table on arxiv.org/abs/<id>, e.g. "comments" or "jref" */
+const absCell = (html: string, name: string) =>
+  clean(html.match(new RegExp(`<td class="tablecell ${name}[^"]*">([\\s\\S]*?)</td>`))?.[1].replace(/<[^>]+>/g, " ")) || null;
+
+/** "18 Dec 2026" → ISO */
+const absDate = (text: string | undefined) => {
+  const time = text ? Date.parse(`${text} 00:00 UTC`) : NaN;
+  return Number.isNaN(time) ? null : new Date(time).toISOString();
+};
+
+/** The same record from arXiv's own page for the paper. Null if its layout isn't what we expect */
+export function parseAbsPage(html: string, id: string): ArxivEntry | null {
+  const meta = (name: string) => clean(html.match(new RegExp(`<meta name="${name}" content="([^"]*)"`))?.[1]);
+  const title = meta("citation_title");
+  const dates = clean(html.match(/<div class="dateline">([\s\S]*?)<\/div>/)?.[1].replace(/<[^>]+>/g, " "));
+  const published = absDate(dates.match(/Submitted on (\d{1,2} \w{3} \d{4})/)?.[1]);
+  if (!title || !published) return null;
+  const revised = dates.match(/last revised (\d{1,2} \w{3} \d{4}) \(this version, (v\d+)\)/);
+  const authors = html.match(/<div class="authors">([\s\S]*?)<\/div>/)?.[1] ?? "";
+  const categories = Array.from((absCell(html, "subjects") ?? "").matchAll(/\(([a-zA-Z-]+(?:\.[a-zA-Z-]+)?)\)(?=\s*(?:;|$))/g), (m) => m[1]);
+  return {
+    id,
+    version: revised?.[2] ?? "v1",
+    title,
+    abstract: meta("citation_abstract"),
+    published,
+    updated: absDate(revised?.[1]) ?? published,
+    authors: tags(authors, "a").map((a) => clean(a.replace(/<[^>]+>/g, " "))).filter(Boolean),
+    primaryCategory: categories[0] ?? "",
+    categories,
+    comment: absCell(html, "comments"),
+    journalRef: absCell(html, "jref"),
+    doi: meta("citation_doi") || null,
+  };
+}
+
+async function loadAbsPage(id: string): Promise<ArxivEntry | null> {
+  const res = await fetch(`https://arxiv.org/abs/${id}`, {
+    headers: { ...HEADERS, Accept: "text/html" },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    next: { revalidate: 3600 },
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`HTTP ${res.status} from arxiv.org/abs/${id}`);
+  const entry = parseAbsPage(await res.text(), id);
+  if (!entry) throw new Error(`arxiv.org/abs/${id} could not be read`);
+  return entry;
+}
+
+/**
+ * One paper by arXiv id; null if the id is malformed or arXiv doesn't have it.
+ * Read from arXiv's own page when its API refuses. The page and its metadata
+ * share one request.
+ */
+export const loadPaper = cache(async (id: string): Promise<PaperDetail | null> => {
   if (!ARXIV_ID.test(id)) return null;
-  const { entries } = await queryArxiv({ id_list: id, max_results: "1" }, 3600);
-  const e = entries.find((x) => x.id === id);
+  let e: ArxivEntry | null | undefined;
+  try {
+    e = (await queryArxiv({ id_list: id, max_results: "1" }, 3600, 8000)).entries.find((x) => x.id === id);
+  } catch (error) {
+    console.error(`arXiv's API failed for ${id}; reading arxiv.org/abs instead`, error);
+    e = await loadAbsPage(id);
+  }
   if (!e) return null;
   return {
     id: e.id,
@@ -307,4 +389,4 @@ export async function loadPaper(id: string): Promise<PaperDetail | null> {
     htmlUrl: `https://arxiv.org/html/${e.id}`,
     topics: openValsTopics(e.title, e.abstract),
   };
-}
+});
