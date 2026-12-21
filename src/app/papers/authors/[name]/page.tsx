@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,9 +12,14 @@ import { initials } from "@/lib/initials";
 import { absoluteUrl, createPageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structuredData";
 import { PaperCard } from "../../PapersBrowser";
-import { cleanAuthorName, loadAuthorPapers } from "../../papersSource";
+import { latestPapersDay } from "../../papersDates";
+import { recentPapersBy } from "../../papersListing";
+import { cleanAuthorName, loadAuthorPapers, type ResearchPaper } from "../../papersSource";
 import { authorHref } from "../../papersLinks";
 import styles from "../../papers.module.css";
+
+/** arXiv may need a few tries, see loadAuthorPapers */
+export const maxDuration = 120;
 
 /** Papers on one page; ?page=2, … hold the rest */
 const PAGE_SIZE = 48;
@@ -47,21 +53,27 @@ export async function generateMetadata({ params }: Pick<Params, "params">): Prom
   });
 }
 
+type AuthorResult = {
+  /** Every paper on arXiv; null when arXiv refused */
+  total: number | null;
+  papers: ResearchPaper[];
+};
+
+async function loadAuthor(name: string, page: number): Promise<AuthorResult> {
+  try {
+    return await loadAuthorPapers(name, PAGE_SIZE, page);
+  } catch (error) {
+    console.error(`Failed to load arXiv papers by ${name}`, error);
+    return { total: null, papers: page === 1 ? await recentPapersBy(name, latestPapersDay()) : [] };
+  }
+}
+
 export default async function AuthorPage({ params, searchParams }: Params) {
   const name = await authorFromParams(params);
   const page = await pageFromParams(searchParams);
   if (!name) notFound();
 
-  let result: Awaited<ReturnType<typeof loadAuthorPapers>> | null = null;
-  try {
-    result = await loadAuthorPapers(name, PAGE_SIZE, page);
-  } catch (error) {
-    console.error(`Failed to load arXiv papers by ${name}`, error);
-  }
-  const first = (page - 1) * PAGE_SIZE + 1;
-  if (result && first > result.total) notFound();
-  const last = result ? Math.min(page * PAGE_SIZE, result.total) : 0;
-  const pageHref = (n: number) => `${authorHref(name)}${n > 1 ? `?page=${n}` : ""}`;
+  const loading = loadAuthor(name, page);
 
   const jsonLd = [
     breadcrumbJsonLd([
@@ -89,9 +101,9 @@ export default async function AuthorPage({ params, searchParams }: Params) {
             <div className={styles.authorText}>
               <h1 className={styles.authorName}>{name}</h1>
               <p className={styles.authorCount}>
-                {result
-                  ? `${result.total.toLocaleString("en-US")} ${result.total === 1 ? "paper" : "papers"} on arXiv`
-                  : "Papers on arXiv"}
+                <Suspense fallback="Papers on arXiv">
+                  <AuthorCount loading={loading} />
+                </Suspense>
               </p>
             </div>
             {FOLLOW_AUTHORS_ENABLED && (
@@ -99,39 +111,9 @@ export default async function AuthorPage({ params, searchParams }: Params) {
             )}
           </div>
 
-          {result ? (
-            <div className={styles.grid}>
-              {result.papers.map((paper) => (
-                <PaperCard key={paper.id} paper={paper} />
-              ))}
-            </div>
-          ) : (
-            <div className={styles.emptyState}>
-              <p className={styles.emptyText}>Papers couldn’t be loaded from arXiv right now. Please try again later.</p>
-            </div>
-          )}
-
-          {result && result.total > PAGE_SIZE && (
-            <nav className={styles.pager} aria-label={`More papers by ${name}`}>
-              {page > 1 ? (
-                <Link href={pageHref(page - 1)} className={styles.emptyBtn}>
-                  ← Previous
-                </Link>
-              ) : (
-                <span />
-              )}
-              <span className={styles.pagerText}>
-                Showing {first.toLocaleString("en-US")}–{last.toLocaleString("en-US")} of {result.total.toLocaleString("en-US")}
-              </span>
-              {last < result.total ? (
-                <Link href={pageHref(page + 1)} className={styles.emptyBtn}>
-                  Next page →
-                </Link>
-              ) : (
-                <span />
-              )}
-            </nav>
-          )}
+          <Suspense key={page} fallback={<Loading />}>
+            <AuthorPapers loading={loading} name={name} page={page} />
+          </Suspense>
 
           <p className={`${styles.paperSource} ${styles.authorNote}`}>
             Matched by name on arXiv, so different people with the same name appear together.{" "}
@@ -143,5 +125,86 @@ export default async function AuthorPage({ params, searchParams }: Params) {
       </main>
       <Footer />
     </>
+  );
+}
+
+async function AuthorCount({ loading }: { loading: Promise<AuthorResult> }) {
+  const { total } = await loading;
+  return total === null ? "Papers on arXiv" : `${total.toLocaleString("en-US")} ${total === 1 ? "paper" : "papers"} on arXiv`;
+}
+
+function Loading() {
+  return (
+    <div className={styles.emptyState}>
+      <p className={styles.emptyText} role="status">
+        Getting papers from arXiv. This can take up to a minute.
+      </p>
+    </div>
+  );
+}
+
+async function AuthorPapers({ loading, name, page }: { loading: Promise<AuthorResult>; name: string; page: number }) {
+  const { total, papers } = await loading;
+  const pageHref = (n: number) => `${authorHref(name)}${n > 1 ? `?page=${n}` : ""}`;
+
+  if (total === null) {
+    return (
+      <>
+        <div className={styles.emptyState}>
+          <p className={styles.emptyText}>
+            {papers.length > 0
+              ? "arXiv is busy, so these are only this author’s papers from the last two weeks."
+              : "arXiv is busy and didn’t send this author’s papers. Please try again in a few minutes."}
+          </p>
+          <div className={styles.emptyActions}>
+            <a href={pageHref(page)} className={styles.emptyBtn}>
+              Try again
+            </a>
+          </div>
+        </div>
+        <PaperGrid papers={papers} />
+      </>
+    );
+  }
+
+  const first = (page - 1) * PAGE_SIZE + 1;
+  if (first > total) notFound();
+  const last = Math.min(page * PAGE_SIZE, total);
+  return (
+    <>
+      <PaperGrid papers={papers} />
+      {total > PAGE_SIZE && (
+        <nav className={styles.pager} aria-label={`More papers by ${name}`}>
+          {page > 1 ? (
+            <Link href={pageHref(page - 1)} className={styles.emptyBtn}>
+              ← Previous
+            </Link>
+          ) : (
+            <span />
+          )}
+          <span className={styles.pagerText}>
+            Showing {first.toLocaleString("en-US")}–{last.toLocaleString("en-US")} of {total.toLocaleString("en-US")}
+          </span>
+          {last < total ? (
+            <Link href={pageHref(page + 1)} className={styles.emptyBtn}>
+              Next page →
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+      )}
+    </>
+  );
+}
+
+function PaperGrid({ papers }: { papers: ResearchPaper[] }) {
+  if (papers.length === 0) return null;
+  return (
+    <div className={styles.grid}>
+      {papers.map((paper) => (
+        <PaperCard key={paper.id} paper={paper} />
+      ))}
+    </div>
   );
 }

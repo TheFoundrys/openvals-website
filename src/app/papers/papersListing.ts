@@ -328,6 +328,21 @@ export async function prepareDays(latest: string, count: number, deadline: numbe
   return ready;
 }
 
+/** Days searched for an author when arXiv's API refuses */
+const RECENT_DAYS = 14;
+
+/**
+ * An author's papers from the last days we already have, newest first. For when
+ * loadAuthorPapers() failed: arXiv isn't asked, so days that aren't saved are skipped.
+ */
+export async function recentPapersBy(name: string, latest: string): Promise<ListingPaper[]> {
+  const same = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const wanted = same(name);
+  const days = Array.from({ length: RECENT_DAYS }, (_, i) => addDaysToDay(latest, -i));
+  const loaded = await loadDays(days);
+  return loaded.flatMap((l) => l?.papers.filter((p) => p.authors.some((a) => same(a) === wanted)) ?? []);
+}
+
 /* ── Filtering, search and paging ──────────────────────────────────────── */
 
 export type ListingFilters = {
