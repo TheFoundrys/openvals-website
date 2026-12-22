@@ -37,8 +37,8 @@ export const LEADERBOARD_META = {
   "previousVersion": "2026.12.21",
   "minRuns": 3,
   "rankedCount": 105,
-  "preliminaryCount": 491,
-  "totalModels": 596,
+  "preliminaryCount": 499,
+  "totalModels": 604,
   "tierCount": 7
 } as const;
 
