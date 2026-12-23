@@ -84,7 +84,7 @@ export const TOPICS: Topic[] = [
     name: "Integrations",
     guides: [
       guide("integrations", "Inference & Model Integrations", "Connect Ollama, Hugging Face, OpenAI, Anthropic, Gemini, AWS Bedrock, and custom API endpoints"),
-      guide("roadmap", "Platform Roadmap", "Milestones for v0.5.5, Trust Advisor v0.6.0, agentic evaluations, and cloud sandbox"),
+      guide("roadmap", "Platform Roadmap", "Milestones for v0.6.1 and earlier releases, agentic evaluations, and cloud sandbox"),
       guide("vision", "Mission and vision", "Our mission to provide transparent, open, and reproducible trust evaluation for enterprise AI"),
     ],
   },

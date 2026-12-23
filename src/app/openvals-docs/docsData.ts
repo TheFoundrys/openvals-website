@@ -195,7 +195,7 @@ export const docsPageMeta: Record<DocsPageId, { group: string; title: string; on
   },
   metrics: { group: "2. Measure trust", title: "Metrics Explained", onThisPage: ["Metric Guide", "Interpretation"] },
   domains: { group: "2. Measure trust", title: "Supported Benchmark Domains", onThisPage: ["Available Datasets", "Finance", "Healthcare", "Legal", "Developer", "Sample", "Cybersecurity", "Reasoning", "Math", "Enterprise Ops"] },
-  roadmap: { group: "5. Reference", title: "Product roadmap", onThisPage: ["v0.5.5", "v0.6.0", "Future"] },
+  roadmap: { group: "5. Reference", title: "Product roadmap", onThisPage: ["v0.6.1 (Current Release)", "v0.6.0", "v0.5.5", "Future"] },
   vision: { group: "5. Reference", title: "Mission and vision", onThisPage: ["Mission", "Vision", "Evaluation vs Validation", "OpenVals Ecosystem"] },
   contributing: { group: "5. Reference", title: "Contributing", onThisPage: ["Workflow", "License", "Developed By"] },
   "code-of-conduct": { group: "5. Reference", title: "OpenVals Code of Conduct", onThisPage: ["Purpose", "Ground Rules", "Unacceptable Behavior", "Questions"] },
