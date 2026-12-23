@@ -92,6 +92,24 @@ export const OWN_TOOLS: Tool[] = [
   { id: "openvals-pdf", name: "Merge and split PDFs", domain: "openvalidations.com", category: "files", text: "Join PDFs or keep only the pages you need", keywords: "combine extract remove delete reorder pages document", page: "/tools/pdf-pages", own: true },
 ];
 
+/* What it takes to use each tool inside OpenVals, not what its own website costs.
+   Prices and terms checked on 23 December 2026. */
+export const ACCESS = [
+  { id: "free", name: "Free" },
+  { id: "paid", name: "Paid" },
+  { id: "redirect", name: "Redirect" },
+] as const;
+
+export type AccessId = (typeof ACCESS)[number]["id"];
+
+const FREE = new Set("unpaywall doaj open-library openstax internet-archive haveibeenpwned photopea semantic-scholar".split(" "));
+const PAID = new Set("wolfram-alpha virustotal tineye remove-bg cleanup-pictures ilovepdf elicit consensus justwatch".split(" "));
+
+export function accessOf(tool: Tool): AccessId {
+  if (tool.own || FREE.has(tool.id)) return "free";
+  return PAID.has(tool.id) ? "paid" : "redirect";
+}
+
 export function isCategoryId(value: unknown): value is CategoryId {
   return CATEGORIES.some((category) => category.id === value);
 }

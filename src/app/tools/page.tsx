@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Search, type LucideIcon } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { CATEGORIES, isCategoryId, OWN_TOOLS, searchTools, TOOLS, type CategoryId, type Tool } from "@/lib/tools/catalog";
+import { ACCESS, accessOf, CATEGORIES, isCategoryId, OWN_TOOLS, searchTools, TOOLS, type CategoryId, type Tool } from "@/lib/tools/catalog";
 import { loadAnswer } from "@/lib/tools/answer";
 import { readQuery } from "@/lib/tools/query";
 import { searchLinks } from "@/lib/tools/searchLinks";
@@ -111,12 +111,20 @@ export default async function ToolsPage({ searchParams }: Props) {
             )}
           </>
         ) : (
-          CATEGORIES.filter(({ id }) => !category || id === category).map(({ id, name }) => (
-            <section key={id} className={styles.group}>
-              <h2>{name}</h2>
-              <ToolGrid tools={[...OWN_TOOLS, ...TOOLS].filter((tool) => tool.category === id)} />
-            </section>
-          ))
+          ACCESS.map(({ id, name }) => {
+            const group = [...OWN_TOOLS, ...TOOLS].filter(
+              (tool) => accessOf(tool) === id && (!category || tool.category === category),
+            );
+            if (group.length === 0) return null;
+            return (
+              <section key={id} className={styles.group}>
+                <h2>
+                  {name} <span className={styles.count}>{group.length}</span>
+                </h2>
+                <ToolGrid tools={group} />
+              </section>
+            );
+          })
         )}
 
         <p className={styles.notice}>
