@@ -104,6 +104,14 @@ const roadmapV050Infrastructure = [
   "User Worker Override (--max-workers)",
 ];
 
+const roadmapV061 = [
+  "Agent runtime monitoring",
+  "Live agent status in the terminal: openvals agents",
+  "Tasks active, completed and failed for each agent",
+  "Memory and CPU use for each agent",
+  "Adapters for LangChain, LangGraph and CrewAI agents",
+];
+
 const roadmapV060 = [
   "Unified model provider architecture",
   "Ollama, OpenAI, Anthropic and Google Gemini providers",
@@ -115,6 +123,8 @@ const roadmapV060 = [
   "Evaluation validity and execution status",
   "No DRS for failed or incomplete evaluations",
   "Safeguards against misleading rankings and recommendations",
+  "AI asset discovery and inventory scanner",
+  "Expanded system diagnostics",
   "Python 3.10+",
 ];
 
@@ -2033,12 +2043,17 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
           <H2>Requirements</H2>
           <BulletList
             items={[
-              "Python 3.10 or newer (the PyPI release v0.5.5 also runs on 3.8 and 3.9; v0.6.0 needs 3.10+).",
-              "pip or uv.",
-              "Your evaluation datasets, model adapters, and provider credentials.",
-              "For local models: a running provider such as Ollama. Run openvals doctor to check.",
+              "Python 3.10 or newer.",
+              "pip or uv. The other Python packages install with OpenVals. The first download is large, because it includes PyTorch.",
+              "For local models: Ollama, running on your computer.",
+              "For OpenAI models: a key in OPENAI_API_KEY.",
+              "For Anthropic models: a key in ANTHROPIC_API_KEY.",
+              "For Google Gemini models: a key in GEMINI_API_KEY or GOOGLE_API_KEY.",
+              "Optional: your own evaluation datasets.",
             ]}
           />
+          <Paragraph>To check your setup, run:</Paragraph>
+          <CodeBlock>{`openvals doctor`}</CodeBlock>
         </>
       );
     case "drs":
@@ -2838,7 +2853,16 @@ READY FOR PRODUCTION`}</CodeBlock>
     case "roadmap":
       return (
         <>
-          <H2>v0.5.5 (Current Release)</H2>
+          <H2>v0.6.1 (Current Release)</H2>
+          <PillGrid items={roadmapV061} />
+
+          <H2>v0.6.0</H2>
+          <Paragraph>
+            Offline benchmarking with Ollama models is verified; live inference with the cloud providers is still pending.
+          </Paragraph>
+          <PillGrid items={roadmapV060} />
+
+          <H2>v0.5.5</H2>
           
           <h3 style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Trust Advisor</h3>
           <PillGrid items={roadmapV050TrustAdvisor} />
@@ -2854,13 +2878,6 @@ READY FOR PRODUCTION`}</CodeBlock>
           
           <h3 style={{ fontSize: "var(--font-size-heading-medium)", color: "var(--docs-heading)", marginTop: "32px", marginBottom: "14px" }}>Infrastructure Intelligence</h3>
           <PillGrid items={roadmapV050Infrastructure} />
-          
-          <H2>v0.6.0 (Upcoming Release)</H2>
-          <Paragraph>
-            In development on GitHub and not yet on PyPI. Offline benchmarking with Ollama models is
-            verified; live inference with the cloud providers is still pending.
-          </Paragraph>
-          <PillGrid items={roadmapV060} />
           
           <H2>Future</H2>
           <PillGrid items={roadmapFuture} />
