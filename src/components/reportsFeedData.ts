@@ -30,32 +30,15 @@ export const REPORTS_FEED_META = {
   "oldestDate": "2026-12-11",
   "days": 14,
   "totalEvaluationDays": 56,
-  "runs": 683,
+  "runs": 682,
   "models": 343,
-  "newModels": 328,
+  "newModels": 327,
   "newlyRanked": 21,
   "minRuns": 3
 } as const;
 
 /** Newest first; covers the last 14 evaluation days */
 export const REPORTS_FEED: ReportFeedEntry[] = [
-  {
-    "date": "2026-12-28",
-    "modelId": "minicpm-2b-sft-bf16-2-7b",
-    "key": "MiniCPM-2B-sft-bf16|2.7b",
-    "name": "MiniCPM-2B-sft-bf16",
-    "params": "2.7B",
-    "lab": "Open BMB",
-    "runsAdded": 2,
-    "runsAfter": 4,
-    "drsDay": 60.9,
-    "drsBefore": 68.9,
-    "drsAfter": 64.9,
-    "isNewModel": false,
-    "becameRanked": true,
-    "rankNow": 3,
-    "runsNow": 4
-  },
   {
     "date": "2026-12-28",
     "modelId": "vikhr-qwen-2-5-1-5b-instruct-1-5b",
@@ -1041,6 +1024,23 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "becameRanked": false,
     "rankNow": null,
     "runsNow": 2
+  },
+  {
+    "date": "2026-12-28",
+    "modelId": "minicpm-2b-sft-bf16-2-7b",
+    "key": "MiniCPM-2B-sft-bf16|2.7b",
+    "name": "MiniCPM-2B-sft-bf16",
+    "params": "2.7B",
+    "lab": "Open BMB",
+    "runsAdded": 1,
+    "runsAfter": 4,
+    "drsDay": 64.2,
+    "drsBefore": 65.1,
+    "drsAfter": 64.9,
+    "isNewModel": false,
+    "becameRanked": false,
+    "rankNow": 3,
+    "runsNow": 4
   },
   {
     "date": "2026-12-28",
@@ -4025,12 +4025,12 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "params": "2.7B",
     "lab": "Open BMB",
     "runsAdded": 2,
-    "runsAfter": 2,
+    "runsAfter": 3,
     "drsDay": 68.9,
-    "drsBefore": null,
-    "drsAfter": 68.9,
-    "isNewModel": true,
-    "becameRanked": false,
+    "drsBefore": 57.5,
+    "drsAfter": 65.1,
+    "isNewModel": false,
+    "becameRanked": true,
     "rankNow": 3,
     "runsNow": 4
   },
