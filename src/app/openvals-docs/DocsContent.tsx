@@ -104,6 +104,14 @@ const roadmapV050Infrastructure = [
   "User Worker Override (--max-workers)",
 ];
 
+const roadmapV062 = [
+  "MCP server discovery: openvals mcp --project .",
+  "Finds MCP servers in a project without starting them",
+  "Health checks for local (stdio) and Streamable HTTP servers",
+  "Ping time and a list of each server's tools",
+  "Bearer token support with --token-env",
+];
+
 const roadmapV061 = [
   "Agent runtime monitoring",
   "Live agent status in the terminal: openvals agents",
@@ -2853,7 +2861,10 @@ READY FOR PRODUCTION`}</CodeBlock>
     case "roadmap":
       return (
         <>
-          <H2>v0.6.1 (Current Release)</H2>
+          <H2>v0.6.2 (Current Release)</H2>
+          <PillGrid items={roadmapV062} />
+
+          <H2>v0.6.1</H2>
           <PillGrid items={roadmapV061} />
 
           <H2>v0.6.0</H2>

@@ -71,7 +71,7 @@ export function ActionButtonsPart() {
       label: "Core metrics",
     },
     {
-      value: "v0.6.1",
+      value: "v0.6.2",
       label: "Current release",
     },
     {
