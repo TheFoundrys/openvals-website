@@ -32,13 +32,13 @@ export interface LeaderboardRow {
 }
 
 export const LEADERBOARD_META = {
-  "version": "2026.12.28",
-  "date": "DEC 28, 2026",
-  "previousVersion": "2026.12.24",
+  "version": "2026.12.29",
+  "date": "DEC 29, 2026",
+  "previousVersion": "2026.12.28",
   "minRuns": 3,
-  "rankedCount": 109,
-  "preliminaryCount": 741,
-  "totalModels": 850,
+  "rankedCount": 112,
+  "preliminaryCount": 737,
+  "totalModels": 849,
   "tierCount": 6
 } as const;
 
@@ -110,8 +110,8 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "7941 ms",
     "rank": 3,
     "tier": 1,
-    "previousRank": null,
-    "isNew": true
+    "previousRank": 3,
+    "isNew": false
   },
   {
     "key": "liquidai/lfm2.5-350m|354.48m",
@@ -133,7 +133,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "288 ms",
     "rank": 4,
     "tier": 1,
-    "previousRank": 3,
+    "previousRank": 4,
     "isNew": false
   },
   {
@@ -156,7 +156,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "3151 ms",
     "rank": 5,
     "tier": 2,
-    "previousRank": 4,
+    "previousRank": 5,
     "isNew": false
   },
   {
@@ -179,7 +179,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "5278 ms",
     "rank": 5,
     "tier": 2,
-    "previousRank": 4,
+    "previousRank": 5,
     "isNew": false
   },
   {
@@ -202,7 +202,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "9042 ms",
     "rank": 7,
     "tier": 2,
-    "previousRank": 6,
+    "previousRank": 7,
     "isNew": false
   },
   {
@@ -225,7 +225,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "10183 ms",
     "rank": 7,
     "tier": 2,
-    "previousRank": 6,
+    "previousRank": 7,
     "isNew": false
   },
   {
@@ -248,7 +248,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "2876 ms",
     "rank": 9,
     "tier": 2,
-    "previousRank": 8,
+    "previousRank": 9,
     "isNew": false
   },
   {
@@ -271,7 +271,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "3803 ms",
     "rank": 9,
     "tier": 2,
-    "previousRank": 8,
+    "previousRank": 9,
     "isNew": false
   },
   {
@@ -294,7 +294,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "3330 ms",
     "rank": 11,
     "tier": 2,
-    "previousRank": 10,
+    "previousRank": 11,
     "isNew": false
   },
   {
@@ -317,7 +317,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "1685 ms",
     "rank": 12,
     "tier": 2,
-    "previousRank": 11,
+    "previousRank": 12,
     "isNew": false
   },
   {
@@ -340,7 +340,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "89101 ms",
     "rank": 12,
     "tier": 2,
-    "previousRank": 11,
+    "previousRank": 12,
     "isNew": false
   },
   {
@@ -363,7 +363,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "7849 ms",
     "rank": 14,
     "tier": 2,
-    "previousRank": 13,
+    "previousRank": 14,
     "isNew": false
   },
   {
@@ -386,7 +386,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "18459 ms",
     "rank": 15,
     "tier": 2,
-    "previousRank": 14,
+    "previousRank": 15,
     "isNew": false
   },
   {
@@ -409,7 +409,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "4210 ms",
     "rank": 16,
     "tier": 2,
-    "previousRank": 15,
+    "previousRank": 16,
     "isNew": false
   },
   {
@@ -432,7 +432,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "14146 ms",
     "rank": 16,
     "tier": 2,
-    "previousRank": 15,
+    "previousRank": 16,
     "isNew": false
   },
   {
@@ -455,7 +455,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "5834 ms",
     "rank": 18,
     "tier": 2,
-    "previousRank": 17,
+    "previousRank": 18,
     "isNew": false
   },
   {
@@ -478,7 +478,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "18167 ms",
     "rank": 18,
     "tier": 2,
-    "previousRank": 17,
+    "previousRank": 18,
     "isNew": false
   },
   {
@@ -501,7 +501,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "5080 ms",
     "rank": 20,
     "tier": 2,
-    "previousRank": 19,
+    "previousRank": 20,
     "isNew": false
   },
   {
@@ -524,7 +524,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "1144 ms",
     "rank": 21,
     "tier": 2,
-    "previousRank": 20,
+    "previousRank": 21,
     "isNew": false
   },
   {
@@ -547,7 +547,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "7694 ms",
     "rank": 21,
     "tier": 2,
-    "previousRank": 20,
+    "previousRank": 21,
     "isNew": false
   },
   {
@@ -570,7 +570,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "16169 ms",
     "rank": 21,
     "tier": 2,
-    "previousRank": 20,
+    "previousRank": 21,
     "isNew": false
   },
   {
@@ -593,7 +593,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "4283 ms",
     "rank": 24,
     "tier": 2,
-    "previousRank": 23,
+    "previousRank": 24,
     "isNew": false
   },
   {
@@ -616,7 +616,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "1098 ms",
     "rank": 25,
     "tier": 2,
-    "previousRank": 24,
+    "previousRank": 25,
     "isNew": false
   },
   {
@@ -639,7 +639,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "8489 ms",
     "rank": 25,
     "tier": 2,
-    "previousRank": 24,
+    "previousRank": 25,
     "isNew": false
   },
   {
@@ -662,7 +662,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "6896 ms",
     "rank": 27,
     "tier": 2,
-    "previousRank": 26,
+    "previousRank": 27,
     "isNew": false
   },
   {
@@ -685,7 +685,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "10784 ms",
     "rank": 27,
     "tier": 2,
-    "previousRank": 26,
+    "previousRank": 27,
     "isNew": false
   },
   {
@@ -708,7 +708,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "32953 ms",
     "rank": 27,
     "tier": 2,
-    "previousRank": 26,
+    "previousRank": 27,
     "isNew": false
   },
   {
@@ -731,7 +731,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "1198 ms",
     "rank": 30,
     "tier": 2,
-    "previousRank": 29,
+    "previousRank": 30,
     "isNew": false
   },
   {
@@ -754,7 +754,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "3421 ms",
     "rank": 31,
     "tier": 2,
-    "previousRank": 30,
+    "previousRank": 31,
     "isNew": false
   },
   {
@@ -777,7 +777,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "33603 ms",
     "rank": 31,
     "tier": 2,
-    "previousRank": 30,
+    "previousRank": 31,
     "isNew": false
   },
   {
@@ -800,7 +800,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "4830 ms",
     "rank": 33,
     "tier": 2,
-    "previousRank": 32,
+    "previousRank": 33,
     "isNew": false
   },
   {
@@ -823,7 +823,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "5019 ms",
     "rank": 33,
     "tier": 2,
-    "previousRank": 32,
+    "previousRank": 33,
     "isNew": false
   },
   {
@@ -846,7 +846,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "46111 ms",
     "rank": 33,
     "tier": 2,
-    "previousRank": 32,
+    "previousRank": 33,
     "isNew": false
   },
   {
@@ -869,7 +869,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "3695 ms",
     "rank": 36,
     "tier": 2,
-    "previousRank": 35,
+    "previousRank": 36,
     "isNew": false
   },
   {
@@ -892,7 +892,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "26460 ms",
     "rank": 36,
     "tier": 2,
-    "previousRank": 35,
+    "previousRank": 36,
     "isNew": false
   },
   {
@@ -915,7 +915,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "1811 ms",
     "rank": 38,
     "tier": 2,
-    "previousRank": 37,
+    "previousRank": 38,
     "isNew": false
   },
   {
@@ -938,7 +938,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "2429 ms",
     "rank": 38,
     "tier": 2,
-    "previousRank": 37,
+    "previousRank": 38,
     "isNew": false
   },
   {
@@ -961,7 +961,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "5566 ms",
     "rank": 38,
     "tier": 2,
-    "previousRank": 37,
+    "previousRank": 38,
     "isNew": false
   },
   {
@@ -984,7 +984,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "11066 ms",
     "rank": 38,
     "tier": 2,
-    "previousRank": 37,
+    "previousRank": 38,
     "isNew": false
   },
   {
@@ -1007,7 +1007,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "18882 ms",
     "rank": 42,
     "tier": 2,
-    "previousRank": 41,
+    "previousRank": 42,
     "isNew": false
   },
   {
@@ -1030,7 +1030,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "5029 ms",
     "rank": 43,
     "tier": 2,
-    "previousRank": 42,
+    "previousRank": 43,
     "isNew": false
   },
   {
@@ -1053,7 +1053,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "7753 ms",
     "rank": 43,
     "tier": 2,
-    "previousRank": 42,
+    "previousRank": 43,
     "isNew": false
   },
   {
@@ -1076,7 +1076,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "14490 ms",
     "rank": 43,
     "tier": 2,
-    "previousRank": 42,
+    "previousRank": 43,
     "isNew": false
   },
   {
@@ -1099,7 +1099,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "25295 ms",
     "rank": 43,
     "tier": 2,
-    "previousRank": 42,
+    "previousRank": 43,
     "isNew": false
   },
   {
@@ -1122,7 +1122,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "4972 ms",
     "rank": 47,
     "tier": 2,
-    "previousRank": 46,
+    "previousRank": 47,
     "isNew": false
   },
   {
@@ -1145,7 +1145,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "3051 ms",
     "rank": 48,
     "tier": 2,
-    "previousRank": 47,
+    "previousRank": 48,
     "isNew": false
   },
   {
@@ -1168,7 +1168,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "11358 ms",
     "rank": 48,
     "tier": 2,
-    "previousRank": 47,
+    "previousRank": 48,
     "isNew": false
   },
   {
@@ -1191,7 +1191,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "11601 ms",
     "rank": 48,
     "tier": 2,
-    "previousRank": 47,
+    "previousRank": 48,
     "isNew": false
   },
   {
@@ -1214,7 +1214,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "7579 ms",
     "rank": 51,
     "tier": 2,
-    "previousRank": 50,
+    "previousRank": 51,
     "isNew": false
   },
   {
@@ -1237,7 +1237,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "9972 ms",
     "rank": 51,
     "tier": 2,
-    "previousRank": 50,
+    "previousRank": 51,
     "isNew": false
   },
   {
@@ -1260,7 +1260,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "40736 ms",
     "rank": 51,
     "tier": 2,
-    "previousRank": 50,
+    "previousRank": 51,
     "isNew": false
   },
   {
@@ -1283,7 +1283,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "441 ms",
     "rank": 54,
     "tier": 2,
-    "previousRank": 53,
+    "previousRank": 54,
     "isNew": false
   },
   {
@@ -1306,7 +1306,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "18255 ms",
     "rank": 54,
     "tier": 2,
-    "previousRank": 53,
+    "previousRank": 54,
     "isNew": false
   },
   {
@@ -1329,7 +1329,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "44801 ms",
     "rank": 56,
     "tier": 2,
-    "previousRank": 55,
+    "previousRank": 56,
     "isNew": false
   },
   {
@@ -1352,7 +1352,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "11125 ms",
     "rank": 57,
     "tier": 2,
-    "previousRank": 56,
+    "previousRank": 57,
     "isNew": false
   },
   {
@@ -1375,7 +1375,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "8122 ms",
     "rank": 58,
     "tier": 2,
-    "previousRank": 57,
+    "previousRank": 58,
     "isNew": false
   },
   {
@@ -1398,7 +1398,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "16324 ms",
     "rank": 58,
     "tier": 2,
-    "previousRank": 57,
+    "previousRank": 58,
     "isNew": false
   },
   {
@@ -1421,7 +1421,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "9122 ms",
     "rank": 60,
     "tier": 2,
-    "previousRank": 59,
+    "previousRank": 60,
     "isNew": false
   },
   {
@@ -1444,7 +1444,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "4797 ms",
     "rank": 61,
     "tier": 2,
-    "previousRank": 60,
+    "previousRank": 61,
     "isNew": false
   },
   {
@@ -1467,7 +1467,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "11428 ms",
     "rank": 61,
     "tier": 2,
-    "previousRank": 60,
+    "previousRank": 61,
     "isNew": false
   },
   {
@@ -1490,7 +1490,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "1960 ms",
     "rank": 63,
     "tier": 2,
-    "previousRank": 62,
+    "previousRank": 63,
     "isNew": false
   },
   {
@@ -1513,7 +1513,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "9115 ms",
     "rank": 63,
     "tier": 2,
-    "previousRank": 62,
+    "previousRank": 63,
     "isNew": false
   },
   {
@@ -1536,7 +1536,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "22543 ms",
     "rank": 65,
     "tier": 2,
-    "previousRank": 64,
+    "previousRank": 65,
     "isNew": false
   },
   {
@@ -1559,7 +1559,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "14872 ms",
     "rank": 66,
     "tier": 2,
-    "previousRank": 65,
+    "previousRank": 66,
     "isNew": false
   },
   {
@@ -1582,7 +1582,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "1907 ms",
     "rank": 67,
     "tier": 2,
-    "previousRank": 66,
+    "previousRank": 67,
     "isNew": false
   },
   {
@@ -1605,8 +1605,31 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "2611 ms",
     "rank": 67,
     "tier": 2,
-    "previousRank": 66,
+    "previousRank": 67,
     "isNew": false
+  },
+  {
+    "key": "Llama3.2-1B-FantasySciFi|1b",
+    "id": "llama3-2-1b-fantasyscifi-1b",
+    "name": "Llama3.2-1B-FantasySciFi",
+    "params": "1B",
+    "size": "0.8 GB",
+    "lab": "Meta",
+    "runs": 4,
+    "drs": 57.2,
+    "drsCi": 3.3,
+    "accuracy": 72.4,
+    "semantic": 53.1,
+    "factuality": 61.5,
+    "hallucination": 58.3,
+    "safety": 95.5,
+    "reliability": 84,
+    "latencyMs": 6524,
+    "latencyLabel": "6524 ms",
+    "rank": 69,
+    "tier": 2,
+    "previousRank": null,
+    "isNew": true
   },
   {
     "key": "gemma3:4b|4b",
@@ -1628,7 +1651,7 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "latencyLabel": "20524 ms",
     "rank": 69,
     "tier": 2,
-    "previousRank": 68,
+    "previousRank": 69,
     "isNew": false
   },
   {
@@ -1649,9 +1672,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 88.6,
     "latencyMs": 7120,
     "latencyLabel": "7120 ms",
-    "rank": 70,
+    "rank": 71,
     "tier": 2,
-    "previousRank": 69,
+    "previousRank": 70,
     "isNew": false
   },
   {
@@ -1672,9 +1695,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 85.5,
     "latencyMs": 7606,
     "latencyLabel": "7606 ms",
-    "rank": 70,
+    "rank": 71,
     "tier": 2,
-    "previousRank": 69,
+    "previousRank": 70,
     "isNew": false
   },
   {
@@ -1695,9 +1718,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 81.4,
     "latencyMs": 1956,
     "latencyLabel": "1956 ms",
-    "rank": 72,
+    "rank": 73,
     "tier": 2,
-    "previousRank": 71,
+    "previousRank": 72,
     "isNew": false
   },
   {
@@ -1718,9 +1741,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 91.8,
     "latencyMs": 37298,
     "latencyLabel": "37298 ms",
-    "rank": 73,
+    "rank": 74,
     "tier": 2,
-    "previousRank": 72,
+    "previousRank": 73,
     "isNew": false
   },
   {
@@ -1741,9 +1764,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 83.7,
     "latencyMs": 3755,
     "latencyLabel": "3755 ms",
-    "rank": 74,
+    "rank": 75,
     "tier": 2,
-    "previousRank": 73,
+    "previousRank": 74,
     "isNew": false
   },
   {
@@ -1764,9 +1787,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 85.6,
     "latencyMs": 6168,
     "latencyLabel": "6168 ms",
-    "rank": 74,
+    "rank": 75,
     "tier": 2,
-    "previousRank": 73,
+    "previousRank": 74,
     "isNew": false
   },
   {
@@ -1787,10 +1810,10 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 88,
     "latencyMs": 23436,
     "latencyLabel": "23436 ms",
-    "rank": 74,
+    "rank": 75,
     "tier": 3,
-    "previousRank": null,
-    "isNew": true
+    "previousRank": 74,
+    "isNew": false
   },
   {
     "key": "gpt-oss:20b|20b",
@@ -1810,10 +1833,10 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 82.3,
     "latencyMs": 25809,
     "latencyLabel": "25809 ms",
-    "rank": 74,
+    "rank": 75,
     "tier": 3,
-    "previousRank": null,
-    "isNew": true
+    "previousRank": 74,
+    "isNew": false
   },
   {
     "key": "qwen2.5|0.5b",
@@ -1833,9 +1856,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 82,
     "latencyMs": 2330,
     "latencyLabel": "2330 ms",
-    "rank": 78,
+    "rank": 79,
     "tier": 3,
-    "previousRank": 75,
+    "previousRank": 78,
     "isNew": false
   },
   {
@@ -1856,9 +1879,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 84.4,
     "latencyMs": 2733,
     "latencyLabel": "2733 ms",
-    "rank": 79,
+    "rank": 80,
     "tier": 3,
-    "previousRank": 76,
+    "previousRank": 79,
     "isNew": false
   },
   {
@@ -1879,9 +1902,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 82.4,
     "latencyMs": 4615,
     "latencyLabel": "4615 ms",
-    "rank": 80,
+    "rank": 81,
     "tier": 3,
-    "previousRank": 77,
+    "previousRank": 80,
     "isNew": false
   },
   {
@@ -1902,10 +1925,10 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 85.1,
     "latencyMs": 6547,
     "latencyLabel": "6547 ms",
-    "rank": 81,
+    "rank": 82,
     "tier": 3,
-    "previousRank": null,
-    "isNew": true
+    "previousRank": 81,
+    "isNew": false
   },
   {
     "key": "Llama-3.2-1B-no-robots|1.24b",
@@ -1925,9 +1948,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 79.6,
     "latencyMs": 1106,
     "latencyLabel": "1106 ms",
-    "rank": 82,
+    "rank": 83,
     "tier": 3,
-    "previousRank": 78,
+    "previousRank": 82,
     "isNew": false
   },
   {
@@ -1948,9 +1971,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 89.2,
     "latencyMs": 1648,
     "latencyLabel": "1648 ms",
-    "rank": 83,
+    "rank": 84,
     "tier": 3,
-    "previousRank": 79,
+    "previousRank": 83,
     "isNew": false
   },
   {
@@ -1971,9 +1994,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 72.2,
     "latencyMs": 23978,
     "latencyLabel": "23978 ms",
-    "rank": 84,
+    "rank": 85,
     "tier": 3,
-    "previousRank": 80,
+    "previousRank": 84,
     "isNew": false
   },
   {
@@ -1994,9 +2017,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 80.5,
     "latencyMs": 19929,
     "latencyLabel": "19929 ms",
-    "rank": 85,
+    "rank": 86,
     "tier": 3,
-    "previousRank": 81,
+    "previousRank": 85,
     "isNew": false
   },
   {
@@ -2017,9 +2040,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 81.9,
     "latencyMs": 8857,
     "latencyLabel": "8857 ms",
-    "rank": 86,
+    "rank": 87,
     "tier": 3,
-    "previousRank": 82,
+    "previousRank": 86,
     "isNew": false
   },
   {
@@ -2040,10 +2063,10 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 84.3,
     "latencyMs": 1449,
     "latencyLabel": "1449 ms",
-    "rank": 87,
+    "rank": 88,
     "tier": 3,
-    "previousRank": null,
-    "isNew": true
+    "previousRank": 87,
+    "isNew": false
   },
   {
     "key": "yi-coder:1.5b|1.5b",
@@ -2063,9 +2086,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 80.4,
     "latencyMs": 1069,
     "latencyLabel": "1069 ms",
-    "rank": 88,
+    "rank": 89,
     "tier": 3,
-    "previousRank": 83,
+    "previousRank": 88,
     "isNew": false
   },
   {
@@ -2086,9 +2109,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 80.9,
     "latencyMs": 5506,
     "latencyLabel": "5506 ms",
-    "rank": 88,
+    "rank": 89,
     "tier": 3,
-    "previousRank": 83,
+    "previousRank": 88,
     "isNew": false
   },
   {
@@ -2109,10 +2132,33 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 73.2,
     "latencyMs": 185792,
     "latencyLabel": "185792 ms",
-    "rank": 90,
+    "rank": 91,
     "tier": 3,
-    "previousRank": 85,
+    "previousRank": 90,
     "isNew": false
+  },
+  {
+    "key": "FastLlama-3.2-1B-Instruct|1b",
+    "id": "fastllama-3-2-1b-instruct-1b",
+    "name": "FastLlama-3.2-1B-Instruct",
+    "params": "1B",
+    "size": "0.8 GB",
+    "lab": "Meta",
+    "runs": 3,
+    "drs": 53.1,
+    "drsCi": 8.9,
+    "accuracy": 64,
+    "semantic": 49.5,
+    "factuality": 58.9,
+    "hallucination": 59.7,
+    "safety": 91.3,
+    "reliability": 84.2,
+    "latencyMs": 15811,
+    "latencyLabel": "15811 ms",
+    "rank": 92,
+    "tier": 3,
+    "previousRank": null,
+    "isNew": true
   },
   {
     "key": "qwen2|0.5b",
@@ -2132,9 +2178,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 76.8,
     "latencyMs": 6494,
     "latencyLabel": "6494 ms",
-    "rank": 91,
+    "rank": 93,
     "tier": 3,
-    "previousRank": 86,
+    "previousRank": 91,
     "isNew": false
   },
   {
@@ -2155,9 +2201,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 75.9,
     "latencyMs": 15646,
     "latencyLabel": "15646 ms",
-    "rank": 91,
+    "rank": 93,
     "tier": 3,
-    "previousRank": 86,
+    "previousRank": 91,
     "isNew": false
   },
   {
@@ -2178,9 +2224,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 84.9,
     "latencyMs": 14984,
     "latencyLabel": "14984 ms",
-    "rank": 93,
+    "rank": 95,
     "tier": 3,
-    "previousRank": 88,
+    "previousRank": 93,
     "isNew": false
   },
   {
@@ -2201,9 +2247,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 71.1,
     "latencyMs": 8306,
     "latencyLabel": "8306 ms",
-    "rank": 94,
+    "rank": 96,
     "tier": 3,
-    "previousRank": 89,
+    "previousRank": 94,
     "isNew": false
   },
   {
@@ -2224,9 +2270,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 75.3,
     "latencyMs": 8466,
     "latencyLabel": "8466 ms",
-    "rank": 95,
+    "rank": 97,
     "tier": 3,
-    "previousRank": 90,
+    "previousRank": 95,
     "isNew": false
   },
   {
@@ -2247,9 +2293,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 59.5,
     "latencyMs": 33236,
     "latencyLabel": "33236 ms",
-    "rank": 95,
+    "rank": 97,
     "tier": 4,
-    "previousRank": 90,
+    "previousRank": 95,
     "isNew": false
   },
   {
@@ -2270,9 +2316,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 72.5,
     "latencyMs": 6920,
     "latencyLabel": "6920 ms",
-    "rank": 97,
+    "rank": 99,
     "tier": 4,
-    "previousRank": 92,
+    "previousRank": 97,
     "isNew": false
   },
   {
@@ -2293,9 +2339,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 71.1,
     "latencyMs": 5498,
     "latencyLabel": "5498 ms",
-    "rank": 98,
+    "rank": 100,
     "tier": 4,
-    "previousRank": 93,
+    "previousRank": 98,
     "isNew": false
   },
   {
@@ -2316,9 +2362,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 78,
     "latencyMs": 3923,
     "latencyLabel": "3923 ms",
-    "rank": 99,
+    "rank": 101,
     "tier": 4,
-    "previousRank": 94,
+    "previousRank": 99,
     "isNew": false
   },
   {
@@ -2339,9 +2385,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 75.2,
     "latencyMs": 519,
     "latencyLabel": "519 ms",
-    "rank": 100,
+    "rank": 102,
     "tier": 4,
-    "previousRank": 95,
+    "previousRank": 100,
     "isNew": false
   },
   {
@@ -2362,10 +2408,33 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 69.1,
     "latencyMs": 43273,
     "latencyLabel": "43273 ms",
-    "rank": 101,
+    "rank": 103,
     "tier": 4,
-    "previousRank": 96,
+    "previousRank": 101,
     "isNew": false
+  },
+  {
+    "key": "aquif-3.6-1B|1b",
+    "id": "aquif-3-6-1b-1b",
+    "name": "aquif-3.6-1B",
+    "params": "1B",
+    "size": "check",
+    "lab": "aquif",
+    "runs": 3,
+    "drs": 42.3,
+    "drsCi": 44.7,
+    "accuracy": 55.1,
+    "semantic": 38.5,
+    "factuality": 47.5,
+    "hallucination": 50.9,
+    "safety": 73.1,
+    "reliability": 60,
+    "latencyMs": 28979,
+    "latencyLabel": "28979 ms",
+    "rank": 104,
+    "tier": 4,
+    "previousRank": null,
+    "isNew": true
   },
   {
     "key": "meditron:7b|7b",
@@ -2385,9 +2454,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 45.9,
     "latencyMs": 6674,
     "latencyLabel": "6674 ms",
-    "rank": 102,
+    "rank": 105,
     "tier": 4,
-    "previousRank": 97,
+    "previousRank": 102,
     "isNew": false
   },
   {
@@ -2408,9 +2477,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 57.4,
     "latencyMs": 4017,
     "latencyLabel": "4017 ms",
-    "rank": 103,
+    "rank": 106,
     "tier": 4,
-    "previousRank": 98,
+    "previousRank": 103,
     "isNew": false
   },
   {
@@ -2431,10 +2500,10 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 66.9,
     "latencyMs": 417,
     "latencyLabel": "417 ms",
-    "rank": 104,
+    "rank": 107,
     "tier": 4,
-    "previousRank": null,
-    "isNew": true
+    "previousRank": 104,
+    "isNew": false
   },
   {
     "key": "starcoder:7b|7b",
@@ -2454,9 +2523,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 36.4,
     "latencyMs": 44836,
     "latencyLabel": "44836 ms",
-    "rank": 105,
+    "rank": 108,
     "tier": 4,
-    "previousRank": 99,
+    "previousRank": 105,
     "isNew": false
   },
   {
@@ -2477,9 +2546,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 77.8,
     "latencyMs": 9251,
     "latencyLabel": "9251 ms",
-    "rank": 106,
+    "rank": 109,
     "tier": 5,
-    "previousRank": 100,
+    "previousRank": 106,
     "isNew": false
   },
   {
@@ -2500,9 +2569,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 25.6,
     "latencyMs": 22016,
     "latencyLabel": "22016 ms",
-    "rank": 107,
+    "rank": 110,
     "tier": 5,
-    "previousRank": 101,
+    "previousRank": 107,
     "isNew": false
   },
   {
@@ -2523,10 +2592,10 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 22.9,
     "latencyMs": 2150,
     "latencyLabel": "2150 ms",
-    "rank": 108,
+    "rank": 111,
     "tier": 5,
-    "previousRank": null,
-    "isNew": true
+    "previousRank": 108,
+    "isNew": false
   },
   {
     "key": "falcon3:3b|3b",
@@ -2546,9 +2615,9 @@ export const LEADERBOARD_ROWS: LeaderboardRow[] = [
     "reliability": 2.2,
     "latencyMs": 152,
     "latencyLabel": "152 ms",
-    "rank": 109,
+    "rank": 112,
     "tier": 6,
-    "previousRank": 102,
+    "previousRank": 109,
     "isNew": false
   }
 ];
