@@ -1,0 +1,23 @@
+# One copy of the website. The part after @ is its port:
+#   sudo systemctl enable --now openvals-web@3101 openvals-web@3102 openvals-web@3103
+# Install as /etc/systemd/system/openvals-web@.service, after changing the user and
+# folder below. See docs/load-balancing.md.
+
+[Unit]
+Description=OpenVals website on port %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=openvals
+# "current" links to the newest build, so a restart moves this copy to it
+WorkingDirectory=/srv/openvals-website/current
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/env node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port %i
+Restart=always
+RestartSec=2
+# Time to finish open requests before stopping
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
