@@ -46,6 +46,19 @@ export function blogPostPath(post: { externalUrl?: string; slug?: { current?: st
 
 export const localBlogPosts: LocalBlogPost[] = [
   {
+    _id: "local-openvals-inference-probe-manager-ipm",
+    title: "OpenVals — Inference Probe Manager (IPM)",
+    slug: { current: "openvals-inference-probe-manager-ipm" },
+    publishedAt: "2026-12-18T06:16:43.185Z",
+    author: { name: "Vishwanath Akuthota" },
+    imageUrl: "/openvals_inference_probe_manager_ipm_cover.jpg",
+    externalUrl:
+      "https://www.drpinnacle.com/post/openvals-inference-probe-manager-ipm",
+    topic: "AI Evaluation Architecture",
+    summary:
+      "Introducing the Inference Probe Manager (IPM) — a provider-independent orchestration component within OpenVals that manages, executes, validates, and records repeated AI model inference requests under controlled evaluation conditions, targeting a projected 57.14% reduction in inference calls per sample.",
+  },
+  {
     _id: "local-question-for-founders-cxos-investors-technology-leaders",
     title:
       "A question for fellow founders, CXOs, investors, and technology leaders:",

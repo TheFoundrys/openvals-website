@@ -356,13 +356,16 @@ async function loadAbsPage(id: string): Promise<ArxivEntry | null> {
   return entry;
 }
 
+/** Whether this is written like an arXiv id; arXiv may still not have the paper */
+export const isArxivId = (id: string) => ARXIV_ID.test(id);
+
 /**
  * One paper by arXiv id; null if the id is malformed or arXiv doesn't have it.
  * Read from arXiv's own page when its API refuses. The page and its metadata
  * share one request.
  */
 export const loadPaper = cache(async (id: string): Promise<PaperDetail | null> => {
-  if (!ARXIV_ID.test(id)) return null;
+  if (!isArxivId(id)) return null;
   let e: ArxivEntry | null | undefined;
   try {
     e = (await queryArxiv({ id_list: id, max_results: "1" }, 3600, 8000)).entries.find((x) => x.id === id);

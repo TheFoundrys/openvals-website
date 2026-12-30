@@ -3,6 +3,7 @@ const path = require('path');
 const xlsx = require('xlsx');
 const { buildLeaderboard, buildValsIndex } = require('./leaderboard');
 const { buildReportsFeed, parseRunDate } = require('./reportsFeed');
+const { isDbConfigured, loadTrackerRows } = require('./benchmarkDb');
 
 const DEFAULT_SHAREPOINT_URL =
   'https://techoptima1-my.sharepoint.com/:x:/g/personal/krishna_avula_techoptima_ai/IQBjWJjpczJyR7-ReQj5TzqtAc2o0S7BFX68DN2pQ8qOvMU?download=1';
@@ -138,7 +139,8 @@ function normalizeLab(rawLab, modelName) {
   }
 
   let l = cleanWhitespace(rawLab).replace(/^[:.\-·\s]+/, '').replace(/[:.\-·\s]+$/, '').trim();
-  if (!l) {
+  // The database stores a blank provider as "Unknown"
+  if (!l || l.toLowerCase() === 'unknown') {
     const norm = (modelName || '').toLowerCase();
     if (norm.includes('qwen')) return 'Alibaba';
     if (norm.includes('deepseek')) return 'Deepseek';
@@ -306,7 +308,8 @@ function parseRow(row, rowIndex, skippedRows) {
   };
 }
 
-async function sync(customBufferOrPath) {
+/** Runs from a tracker workbook: the one given, or the one on SharePoint */
+async function loadSheetRows(customBufferOrPath) {
   let buf;
   if (Buffer.isBuffer(customBufferOrPath)) {
     buf = customBufferOrPath;
@@ -335,14 +338,27 @@ async function sync(customBufferOrPath) {
   const rows = xlsx.utils.sheet_to_json(sheet, { header: 1 });
 
   console.log(`[Sync] Parsing sheet "${sheetName}" with ${rows.length} total rows...`);
+  // The first three rows are titles and headers
+  return rows.map((cells, index) => ({ index, cells })).slice(3);
+}
+
+/**
+ * Reads the evaluation runs and rewrites the site's data files. Runs come from
+ * the benchmark database where BENCHMARK_DB_HOST is set, otherwise from the
+ * tracker sheet. A workbook passed in, or on the command line, always wins.
+ */
+async function sync(customBufferOrPath) {
+  const useDb = !customBufferOrPath && !process.argv[2] && isDbConfigured();
+  const rows = useDb ? await loadTrackerRows() : await loadSheetRows(customBufferOrPath);
+  if (useDb) console.log(`[Sync] Read ${rows.length} rows from the benchmark database.`);
 
   const parsedRuns = [];
   const skippedRows = [];
-  // Row 0-3 are titles and headers; data starts at index 4
-  for (let i = 4; i < rows.length; i++) {
-    const parsed = parseRow(rows[i], i, skippedRows);
+  for (const { cells, index } of rows) {
+    const parsed = parseRow(cells, index, skippedRows);
     if (parsed) parsedRuns.push(parsed);
   }
+  if (parsedRuns.length === 0) throw new Error('No valid evaluation runs found; the data files were not changed');
 
   console.log(`[Sync] Extracted ${parsedRuns.length} valid evaluation runs.`);
   if (skippedRows.length > 0) {
@@ -524,12 +540,10 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = ${JSON.stringify(allRunsFla
   fs.writeFileSync(path.join(__dirname, '..', 'src', 'components', 'modelBenchmarkData.ts'), modelBenchmarkTs);
   console.log(`[Sync] Updated src/components/modelBenchmarkData.ts (${aggregatedModels.length} models, ${allRunsFlattened.length} runs)`);
 
-  // 3. Snapshot date = date of the latest evaluation run in the sheet
+  // 3. Snapshot date = date of the latest evaluation run
   let maxDateSerial = 0;
-  for (let i = 4; i < rows.length; i++) {
-    if (rows[i] && typeof rows[i][0] === 'number') {
-      maxDateSerial = Math.max(maxDateSerial, rows[i][0]);
-    }
+  for (const { cells } of rows) {
+    if (typeof cells?.[0] === 'number') maxDateSerial = Math.max(maxDateSerial, cells[0]);
   }
   let latestDateFormatted = 'UNKNOWN DATE';
   let leaderboardVersion = 'unversioned';
@@ -694,6 +708,11 @@ export const REPORTS_FEED: ReportFeedEntry[] = ${JSON.stringify(feed.entries, nu
 
 if (require.main === module) {
   sync().catch((err) => {
+    // A build away from the database's network uses the data files as committed
+    if (isDbConfigured() && process.env.npm_lifecycle_event === 'prebuild') {
+      console.warn(`[Sync] Benchmark database not read (${err.message}). Building with the existing data.`);
+      return;
+    }
     console.error('[Sync Error]', err);
     process.exit(1);
   });

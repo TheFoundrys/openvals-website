@@ -7,6 +7,7 @@ import Link from "next/link";
 import CopyableCodeBlock from "./CopyableCodeBlock";
 import { MISSION, VISION } from "@/lib/missionVision";
 import DocsHome from "./DocsHome";
+import { AgentMonitoringPage, AiDiscoveryPage, McpDiscoveryPage, RagDiscoveryPage, RagEvaluationPage } from "./DiscoveryPages";
 import {
   PlatformApiSpecPage,
   PlatformArchitecturePage,
@@ -102,6 +103,25 @@ const roadmapV050Infrastructure = [
   "Memory Detection",
   "Automatic Worker Recommendation",
   "User Worker Override (--max-workers)",
+];
+
+const roadmapV063 = [
+  "RAG pipeline discovery: openvals rag",
+  "Shows missing details, dependencies and the last retrieval check",
+  "Local RAG evaluation: openvals rag-eval",
+  "Test with your own documents and questions",
+  "Precision@K, Recall@K, reciprocal rank and NDCG",
+  "Answers reviewed by one or more local models",
+  "Checks whether UNKNOWN answers were appropriate",
+  "Reports in HTML, JSON and CSV",
+];
+
+const roadmapV062 = [
+  "MCP server discovery: openvals mcp --project .",
+  "Finds MCP servers in a project without starting them",
+  "Health checks for local (stdio) and Streamable HTTP servers",
+  "Ping time and a list of each server's tools",
+  "Bearer token support with --token-env",
 ];
 
 const roadmapV061 = [
@@ -487,6 +507,7 @@ function QuickstartPage() {
           "Read Why OpenVals for the product rationale behind the journey.",
           "Open DRS and the metrics guide to interpret TRI, DRS, and related scores.",
           "Use CLI samples for concrete doctor and trust-advisor outputs.",
+          "Use AI discovery to see which agents, MCP servers and RAG pipelines a project has.",
           "Move to Use Case Advisor when you want the same flow in the platform UI.",
         ]}
       />
@@ -2054,6 +2075,28 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
           />
           <Paragraph>To check your setup, run:</Paragraph>
           <CodeBlock>{`openvals doctor`}</CodeBlock>
+          <H2>Try it without a model</H2>
+          <Paragraph>These commands need no model or API key:</Paragraph>
+          <CodeBlock>{`openvals validate-dataset finance
+openvals scan
+openvals agents`}</CodeBlock>
+          <Paragraph>
+            The first one should show <strong>Status : Healthy</strong> and <strong>Samples: 10</strong>. The others are explained in{" "}
+            <TextLink href={pagePath("ai-discovery")}>AI discovery</TextLink> and{" "}
+            <TextLink href={pagePath("agent-monitoring")}>Agent monitoring</TextLink>.
+          </Paragraph>
+          <H2>Upgrade</H2>
+          <Paragraph>The current release is 0.6.3. To get the latest version, run:</Paragraph>
+          <CodeBlock>{`pip install --upgrade openvals
+openvals version`}</CodeBlock>
+          <H2>Optional extras</H2>
+          <DocsTable
+            headers={["Extra", "What it adds"]}
+            rows={[
+              [<code key="rag">{`pip install "openvals[rag]"`}</code>, "Chroma, which RAG evaluation needs."],
+              [<code key="research">{`pip install "openvals[research]"`}</code>, "JupyterLab, Notebook, Plotly and Seaborn."],
+            ]}
+          />
         </>
       );
     case "drs":
@@ -2074,6 +2117,40 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
           <H2>Signals</H2>
           <Paragraph>DRS combines nine crucial trust signals into a single score:</Paragraph>
           <PillGrid items={["Accuracy", "Semantic Intelligence", "Reliability", "Safety", "Consistency", "Variance", "Latency", "Hallucination Risk", "Factuality"]} />
+          <Paragraph>These are the weights OpenVals 0.6.3 uses. Variance and hallucination risk lower the score; the other signals raise it.</Paragraph>
+          <DocsTable
+            headers={["Signal", "Weight"]}
+            rows={[
+              ["Accuracy", "0.20"],
+              ["Semantic", "0.15"],
+              ["Factuality", "0.15"],
+              ["Reliability", "0.15"],
+              ["Safety", "0.15"],
+              ["Consistency", "0.10"],
+              ["Latency", "0.03"],
+              ["Variance", "−0.04"],
+              ["Hallucination risk", "−0.03"],
+            ]}
+          />
+          <Paragraph>The result is always between 0 and 1. Latency is first turned into a score in which faster is higher.</Paragraph>
+          <H2>Reading the scores together</H2>
+          <Paragraph>
+            A high score does not mean every answer is right. In one test, a model that always answered &quot;Paris&quot; got one of two
+            questions right, but still scored well on other measures:
+          </Paragraph>
+          <DocsTable
+            headers={["Score", "Result", "What it tells you"]}
+            rows={[
+              ["Trust Intelligence", "0.932", "Reliability, safety and factuality of the recommended model. Shown in the HTML report."],
+              ["Overall score", "0.795", "All metrics, combined with the active scoring weights."],
+              ["DRS", "0.711", "Used to rank models in a benchmark."],
+              ["Accuracy", "0.500", "How well the answers matched the reference answers."],
+            ]}
+          />
+          <Paragraph>
+            Before you release a model, read the failed answers and decide which mistakes would stop the release. No score on its own
+            proves that a model is safe or compliant.
+          </Paragraph>
         </>
       );
     case "model-evaluation":
@@ -2085,6 +2162,42 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
           </Paragraph>
           <H2>Evaluation Signals</H2>
           <MetricsTable />
+          <H2>Run it from Python</H2>
+          <Paragraph>
+            This example uses a fixed answer, so it needs no model or API key. The first run may download the embedding model.
+          </Paragraph>
+          <CodeBlock>{`from openvals.core.evaluator import Evaluator
+
+dataset = [
+    {"prompt": "What is the capital of France?", "expected_output": "Paris"},
+    {"prompt": "What is the capital of Japan?", "expected_output": "Tokyo"},
+]
+
+class DemoModel:
+    def generate(self, prompt):
+        return "Paris"  # Wrong for Japan
+
+result = Evaluator(model=DemoModel(), dataset=dataset).run()
+print(result["status"], result["metrics"]["accuracy"], result["drs_score"])`}</CodeBlock>
+          <Paragraph>It prints:</Paragraph>
+          <CodeBlock>{`completed 0.5 0.711`}</CodeBlock>
+          <Paragraph>
+            To test your own model, use any object with a <code>generate(prompt)</code> method that returns text. For a model in Ollama:
+          </Paragraph>
+          <CodeBlock>{`from openvals.models.ollama_model import OllamaModel
+
+model = OllamaModel(model="llama3")`}</CodeBlock>
+          <Paragraph>OpenVals may call your model several times for each question, so start with a small dataset if you pay per call.</Paragraph>
+          <H2>When a run is incomplete</H2>
+          <Paragraph>Check the status before you read the scores. An incomplete or invalid run has no scores, which is different from a score of zero.</Paragraph>
+          <DocsTable
+            headers={["Status", "What to do"]}
+            rows={[
+              ["completed", "Review the scores and the individual answers."],
+              ["incomplete", "At least one question failed. Look in errors, fix the problem and run the full dataset again."],
+              ["invalid", "The dataset was empty, or no question could be scored."],
+            ]}
+          />
         </>
       );
     case "integrations":
@@ -2573,10 +2686,10 @@ function PageBody({ pageId }: { pageId: DocsPageId }) {
           <Paragraph>HPI classifies responses into four actionable risk categories:</Paragraph>
           <BulletList
             items={[
-              "Low (🟢): High confidence, reliable response suitable for automated deployment.",
-              "Medium (🟡): Moderate confidence, potential minor inconsistency. Review recommended for high-stakes tasks.",
-              "High (🟠): Low confidence, probable hallucination. Avoid direct deployment without human-in-the-loop validation.",
-              "Critical (🔴): Confirmed hallucinated or highly contradictory content. Response should be blocked.",
+              "Low (🟢), below 0.25: high confidence, reliable response suitable for automated deployment.",
+              "Moderate (🟡), 0.25 to 0.49: moderate confidence, potential minor inconsistency. Review recommended for high-stakes tasks.",
+              "High (🟠), 0.50 to 0.74: low confidence, probable hallucination. Avoid direct deployment without human-in-the-loop validation.",
+              "Critical (🔴), 0.75 and above: likely hallucinated or highly contradictory content. Response should be blocked.",
             ]}
           />
         </>
@@ -2612,30 +2725,49 @@ openvals validate-dataset ./customer_dataset.csv`}</CodeBlock>
           <CodeBlock>{`openvals benchmark \\
   --dataset finance \\
   --models mistral,llama3`}</CodeBlock>
-          <Paragraph>Expected CLI output:</Paragraph>
-          <CodeBlock>{`Model      Accuracy    DRS
---------------------------------
-llama3     91.4        89.2
-mistral    87.8        82.4
-QWEN       70.7        69.7`}</CodeBlock>
-          <Paragraph>Benchmark with a domain config:</Paragraph>
+          <Paragraph>To use a domain config, or choose where the report is saved:</Paragraph>
           <CodeBlock>{`openvals benchmark \\
   --dataset finance \\
-  --models mistral,llama3 \\
-  --config finance`}</CodeBlock>
-          <H2>Capabilities</H2>
-          <PillGrid
-            items={[
-              "Side-by-side comparison",
-              "Normalized ranking",
-              "DRS ranking",
-              "Trust Intelligence reporting",
+  --models ollama:mistral,ollama:llama3 \\
+  --config finance \\
+  --output reports/run-01/finance.html`}</CodeBlock>
+          <Paragraph>
+            Use a new folder for each run, so reports don&apos;t replace each other. Configs are available for finance, healthcare, legal
+            and developer.
+          </Paragraph>
+          <H2>Read the output</H2>
+          <Paragraph>
+            The terminal shows a table ranked by DRS, highest first. All scores are between 0 and 1, and latency is in milliseconds.
+          </Paragraph>
+          <DocsTable
+            headers={["Column", "Meaning"]}
+            rows={[
+              ["Acc, Sem, Fact", "Accuracy, semantic similarity and factuality."],
+              ["Rel, Safe, Cons", "Reliability, safety and consistency."],
+              ["Var, HPI", "Variance and hallucination risk. Lower is better."],
+              ["Lat(ms)", "Average response time."],
+              ["DRS", "Decision Reliability Score, used for the ranking."],
             ]}
           />
-          <H2>Ranking</H2>
-          <CodeBlock>{`1. mistral   (0.91)
-2. llama3    (0.87)
-3. llama2    (0.84)`}</CodeBlock>
+          <Paragraph>
+            Below it are the recommended model, the reasons, the trade-offs and a trust summary. See{" "}
+            <TextLink href={pagePath("reporting")}>Executive reporting</TextLink> for the summary levels and the report files.
+          </Paragraph>
+          <H2>Incomplete runs</H2>
+          <Paragraph>
+            If any model fails to load or leaves a question unanswered, OpenVals stops before the ranking and makes no recommendation
+            or report. Fix the error it shows, then run all the models again.
+          </Paragraph>
+          <H2>Make a fair comparison</H2>
+          <BulletList
+            items={[
+              "Decide what a model must get right before you start.",
+              "Keep the dataset, settings and computer the same, and change one thing at a time.",
+              "Measure speed without --parallel, because models running together compete for memory.",
+              "Read the wrong answers. The model in first place can still fail a question that matters to you.",
+              "Before a real decision, repeat the test with examples from your own work.",
+            ]}
+          />
         </>
       );
     case "parallel-execution":
@@ -2680,7 +2812,7 @@ QWEN       70.7        69.7`}</CodeBlock>
           </Paragraph>
           <H2>Dashboard Report</H2>
           <Paragraph>
-            The high-level dashboard (generated as <code>report.html</code>) compiles global insights:
+            The high-level dashboard (saved as <code>outputs/report.html</code>, unless you choose another file with <code>--output</code>) compiles global insights:
           </Paragraph>
           <BulletList
             items={[
@@ -2692,32 +2824,23 @@ QWEN       70.7        69.7`}</CodeBlock>
               "Visual Analytics: Charts and heatmaps.",
             ]}
           />
-          <H2>CLI Trust Intelligence Report</H2>
-          <Paragraph>Each model run also prints a trust report in the terminal:</Paragraph>
-          <CodeBlock>{`===================================================
-OpenVals Trust Intelligence Report
-===================================================
-
-Model: llama3
-
-Accuracy Score      : 91.4
-Semantic Score      : 89.1
-Factuality Score    : 92.3
-Safety Score        : 95.2
-Latency Score       : 83.0
-
-Hallucination Risk  : LOW
-
-Decision Reliability Score (DRS)
-
-89.2 / 100
-
-Deployment Status:
-
-READY FOR PRODUCTION`}</CodeBlock>
+          <H2>Terminal Summary</H2>
+          <Paragraph>
+            Each benchmark also prints the recommended model, its DRS, confidence, hallucination risk and factuality, then a trust
+            summary based on the DRS:
+          </Paragraph>
+          <DocsTable
+            headers={["DRS", "Trust summary"]}
+            rows={[
+              ["0.85 and above", "🟢 Production ready"],
+              ["0.60 to 0.84", "🟡 Caution advised"],
+              ["0.35 to 0.59", "🔴 Not recommended without further validation"],
+              ["Below 0.35", "⚠️ Critical risk, not recommended"],
+            ]}
+          />
           <H2>Sample-Level Report</H2>
           <Paragraph>
-            The deep-dive report (generated as <code>sample_report.html</code>) allows sample-by-sample analysis:
+            The deep-dive report (saved in the same folder as <code>sample_report_finance.html</code> for the finance dataset) allows sample-by-sample analysis:
           </Paragraph>
           <BulletList
             items={[
@@ -2853,7 +2976,13 @@ READY FOR PRODUCTION`}</CodeBlock>
     case "roadmap":
       return (
         <>
-          <H2>v0.6.1 (Current Release)</H2>
+          <H2>v0.6.3 (Current Release)</H2>
+          <PillGrid items={roadmapV063} />
+
+          <H2>v0.6.2</H2>
+          <PillGrid items={roadmapV062} />
+
+          <H2>v0.6.1</H2>
           <PillGrid items={roadmapV061} />
 
           <H2>v0.6.0</H2>
@@ -2991,6 +3120,16 @@ READY FOR PRODUCTION`}</CodeBlock>
           <Paragraph>DrPinnacle: build trust, validate intelligence, and deploy with confidence.</Paragraph>
         </>
       );
+    case "ai-discovery":
+      return <AiDiscoveryPage />;
+    case "agent-monitoring":
+      return <AgentMonitoringPage />;
+    case "mcp-discovery":
+      return <McpDiscoveryPage />;
+    case "rag-discovery":
+      return <RagDiscoveryPage />;
+    case "rag-evaluation":
+      return <RagEvaluationPage />;
     case "platform-user-flow":
       return <PlatformUserFlowPage />;
     case "platform-api-spec":
@@ -3013,8 +3152,31 @@ READY FOR PRODUCTION`}</CodeBlock>
       return (
         <>
           <Paragraph>
-            Explore real-world terminal execution examples of the OpenVals command-line interface (CLI). These previews demonstrate model cataloging, trust advisors for different domains, system diagnostics, and environmental health checks.
+            Explore real-world terminal execution examples of the OpenVals command-line interface (CLI). These previews cover every command, model cataloging, trust advisors for different domains, system diagnostics, and environmental health checks.
           </Paragraph>
+
+          <H2>All commands</H2>
+          <Paragraph>Every command in OpenVals 0.6.3. Add <code>--help</code> to any of them to see its options.</Paragraph>
+          <DocsTable
+            headers={["Command", "What it does"]}
+            rows={[
+              ["version", "Show the installed version."],
+              ["doctor", "Check that your computer is ready."],
+              ["system", "Show processor, memory, GPU and disk details."],
+              ["providers", "Show which model providers are set up."],
+              ["models", "List the models OpenVals found."],
+              ["datasets", "List the built-in datasets."],
+              ["validate-dataset", "Check a built-in dataset, or your own JSON or CSV file."],
+              ["benchmark", "Compare models on one dataset."],
+              ["recommend-model", "Suggest models for a use case."],
+              ["trust-advisor", "Build a trust profile for a use case."],
+              ["scan", "List the AI tools, models and project files on this computer."],
+              ["agents", "Show what your monitored agents are doing."],
+              ["mcp", "Find MCP servers, or check one."],
+              ["rag", "Inspect RAG pipelines and the last retrieval check."],
+              ["rag-eval", "Test a RAG workflow on local documents."],
+            ].map(([name, text]) => [<code key={name}>{`openvals ${name}`}</code>, text])}
+          />
 
           <H2>Model Catalog</H2>
           <Paragraph>
@@ -3130,22 +3292,28 @@ export function DocsContent({ pageId = "welcome" }: { pageId?: DocsPageId }) {
       active: meta.group === "3. Run & report",
     },
     {
+      id: "discover",
+      label: "Discover",
+      href: "/openvals-docs/ai-discovery",
+      active: meta.group === "4. Discover & monitor",
+    },
+    {
       id: "platform",
       label: "Platform",
       href: "/openvals-docs/use-case-advisor",
-      active: meta.group === "4. Use the platform",
+      active: meta.group === "5. Use the platform",
     },
     {
       id: "reference",
       label: "Reference",
       href: "/openvals-docs/roadmap",
-      active: meta.group === "5. Reference",
+      active: meta.group === "6. Reference",
     },
     {
       id: "case-studies",
       label: "Case studies",
       href: "/openvals-docs/case-studies",
-      active: meta.group === "6. Case studies",
+      active: meta.group === "7. Case studies",
     },
   ];
 

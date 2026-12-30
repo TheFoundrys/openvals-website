@@ -25,6 +25,11 @@ export type DocsPageId =
   | "code-of-conduct"
   | "security-policy"
   | "samples"
+  | "ai-discovery"
+  | "agent-monitoring"
+  | "mcp-discovery"
+  | "rag-discovery"
+  | "rag-evaluation"
   | "platform-user-flow"
   | "platform-api-spec"
   | "platform-architecture"
@@ -70,7 +75,17 @@ export const navSections: Array<{ title: string; items: Array<{ id: DocsPageId; 
     ],
   },
   {
-    title: "4. Use the platform",
+    title: "4. Discover & monitor",
+    items: [
+      { id: "ai-discovery", label: "AI discovery" },
+      { id: "agent-monitoring", label: "Agent monitoring" },
+      { id: "mcp-discovery", label: "MCP servers" },
+      { id: "rag-discovery", label: "RAG pipelines" },
+      { id: "rag-evaluation", label: "RAG evaluation" },
+    ],
+  },
+  {
+    title: "5. Use the platform",
     items: [
       { id: "integrations", label: "Integrations" },
       { id: "use-case-advisor", label: "Use Case Advisor & runs" },
@@ -81,7 +96,7 @@ export const navSections: Array<{ title: string; items: Array<{ id: DocsPageId; 
     ],
   },
   {
-    title: "5. Reference",
+    title: "6. Reference",
     items: [
       { id: "roadmap", label: "Product roadmap" },
       { id: "vision", label: "Mission and vision" },
@@ -91,7 +106,7 @@ export const navSections: Array<{ title: string; items: Array<{ id: DocsPageId; 
     ],
   },
   {
-    title: "6. Case studies",
+    title: "7. Case studies",
     items: [
       { id: "case-studies", label: "Overview" },
       { id: "case-study-llm-judge", label: "001 · LLM-as-a-Judge" },
@@ -106,7 +121,7 @@ export const navSections: Array<{ title: string; items: Array<{ id: DocsPageId; 
 export const docsPageMeta: Record<DocsPageId, { group: string; title: string; onThisPage: string[] }> = {
   welcome: { group: "1. Start here", title: "OpenVals Docs", onThisPage: [] },
   "why-openvals": { group: "1. Start here", title: "Why OpenVals", onThisPage: ["Problem", "Why OpenVals?", "Enterprise Use Cases", "What It Solves"] },
-  installation: { group: "1. Start here", title: "Installation", onThisPage: ["Install OpenVals", "Requirements"] },
+  installation: { group: "1. Start here", title: "Installation", onThisPage: ["Install OpenVals", "Requirements", "Try it without a model", "Upgrade", "Optional extras"] },
 //   playground: {
 //     group: "1. Start here",
 //     title: "Playground",
@@ -135,18 +150,18 @@ export const docsPageMeta: Record<DocsPageId, { group: string; title: string; on
       "Next steps",
     ],
   },
-  drs: { group: "2. Measure trust", title: "Decision Reliability Score (DRS)", onThisPage: ["Overview", "Formula", "Signals"] },
-  "model-evaluation": { group: "2. Measure trust", title: "Model Evaluation", onThisPage: ["Metrics", "Evaluation Signals"] },
+  drs: { group: "2. Measure trust", title: "Decision Reliability Score (DRS)", onThisPage: ["Overview", "Formula", "Signals", "Reading the scores together"] },
+  "model-evaluation": { group: "2. Measure trust", title: "Model Evaluation", onThisPage: ["Metrics", "Evaluation Signals", "Run it from Python", "When a run is incomplete"] },
   "factuality-engine": { group: "2. Measure trust", title: "Factuality Engine", onThisPage: ["Overview", "Capabilities", "Outputs"] },
   hpi: { group: "2. Measure trust", title: "Hallucination Probability Index (HPI)", onThisPage: ["Overview", "Risk Levels"] },
   "dataset-intelligence": { group: "2. Measure trust", title: "Dataset Intelligence", onThisPage: ["Overview", "CLI Validation", "Examples"] },
-  benchmarking: { group: "2. Measure trust", title: "Multi-Model Benchmarking", onThisPage: ["Comparison", "Run a benchmark", "Capabilities", "Ranking"] },
+  benchmarking: { group: "2. Measure trust", title: "Multi-Model Benchmarking", onThisPage: ["Comparison", "Run a benchmark", "Read the output", "Incomplete runs", "Make a fair comparison"] },
   "parallel-execution": { group: "3. Run & report", title: "Parallel Execution Engine", onThisPage: ["Overview", "CLI Usage", "Benefits"] },
   "semantic-intelligence": { group: "3. Run & report", title: "Semantic Intelligence Engine", onThisPage: ["Embeddings", "Roadmap"] },
-  reporting: { group: "3. Run & report", title: "Executive Reporting", onThisPage: ["Overview", "Dashboard Report", "CLI Trust Intelligence Report", "Sample-Level Report"] },
+  reporting: { group: "3. Run & report", title: "Executive Reporting", onThisPage: ["Overview", "Dashboard Report", "Terminal Summary", "Sample-Level Report"] },
   screenshots: { group: "3. Run & report", title: "Screenshots & Previews", onThisPage: ["Trust Dashboard", "Single Model Executive Report", "Dataset Validation CLI"] },
   integrations: {
-    group: "4. Use the platform",
+    group: "5. Use the platform",
     title: "OpenVals Integrations Analysis & User Documentation",
     onThisPage: [
       "1. Integration Architecture & Current Maturity",
@@ -163,7 +178,7 @@ export const docsPageMeta: Record<DocsPageId, { group: string; title: string; on
     ],
   },
   "use-case-advisor": {
-    group: "4. Use the platform",
+    group: "5. Use the platform",
     title: "Use Case Advisor & Validation Runs",
     onThisPage: [
       "1. Overview",
@@ -189,20 +204,45 @@ export const docsPageMeta: Record<DocsPageId, { group: string; title: string; on
     ],
   },
   aixlence: {
-    group: "4. Use the platform",
+    group: "5. Use the platform",
     title: "AIxLence readiness",
     onThisPage: ["What it does", "Where to go next"],
   },
   metrics: { group: "2. Measure trust", title: "Metrics Explained", onThisPage: ["Metric Guide", "Interpretation"] },
   domains: { group: "2. Measure trust", title: "Supported Benchmark Domains", onThisPage: ["Available Datasets", "Finance", "Healthcare", "Legal", "Developer", "Sample", "Cybersecurity", "Reasoning", "Math", "Enterprise Ops"] },
-  roadmap: { group: "5. Reference", title: "Product roadmap", onThisPage: ["v0.6.1 (Current Release)", "v0.6.0", "v0.5.5", "Future"] },
-  vision: { group: "5. Reference", title: "Mission and vision", onThisPage: ["Mission", "Vision", "Evaluation vs Validation", "OpenVals Ecosystem"] },
-  contributing: { group: "5. Reference", title: "Contributing", onThisPage: ["Workflow", "License", "Developed By"] },
-  "code-of-conduct": { group: "5. Reference", title: "OpenVals Code of Conduct", onThisPage: ["Purpose", "Ground Rules", "Unacceptable Behavior", "Questions"] },
-  "security-policy": { group: "5. Reference", title: "Security Policy", onThisPage: ["Supported Versions", "Reporting a Vulnerability", "Response Timeline", "Scope", "Safe Harbor"] },
-  samples: { group: "3. Run & report", title: "OpenVals CLI Samples", onThisPage: ["Model Catalog", "Trust Advisor (Cybersecurity)", "Trust Advisor (Finance)", "System Diagnostics", "Overall Health & Doctor", "Full Doctor Diagnostics"] },
+  roadmap: { group: "6. Reference", title: "Product roadmap", onThisPage: ["v0.6.3 (Current Release)", "v0.6.2", "v0.6.1", "v0.6.0", "v0.5.5", "Future"] },
+  vision: { group: "6. Reference", title: "Mission and vision", onThisPage: ["Mission", "Vision", "Evaluation vs Validation", "OpenVals Ecosystem"] },
+  contributing: { group: "6. Reference", title: "Contributing", onThisPage: ["Workflow", "License", "Developed By"] },
+  "code-of-conduct": { group: "6. Reference", title: "OpenVals Code of Conduct", onThisPage: ["Purpose", "Ground Rules", "Unacceptable Behavior", "Questions"] },
+  "security-policy": { group: "6. Reference", title: "Security Policy", onThisPage: ["Supported Versions", "Reporting a Vulnerability", "Response Timeline", "Scope", "Safe Harbor"] },
+  samples: { group: "3. Run & report", title: "OpenVals CLI Samples", onThisPage: ["All commands", "Model Catalog", "Trust Advisor (Cybersecurity)", "Trust Advisor (Finance)", "System Diagnostics", "Overall Health & Doctor", "Full Doctor Diagnostics"] },
+  "ai-discovery": {
+    group: "4. Discover & monitor",
+    title: "AI Discovery",
+    onThisPage: ["Scan a project", "What it finds", "Declare other assets", "Use it from Python", "Troubleshooting"],
+  },
+  "agent-monitoring": {
+    group: "4. Discover & monitor",
+    title: "Agent Monitoring",
+    onThisPage: ["Watch your agents", "Connect your own agent", "Use an agent framework", "Read a session", "Protect local data"],
+  },
+  "mcp-discovery": {
+    group: "4. Discover & monitor",
+    title: "MCP Server Discovery and Health",
+    onThisPage: ["Find declared servers", "Check a local server", "Check a server over HTTP", "Read the result", "Options"],
+  },
+  "rag-discovery": {
+    group: "4. Discover & monitor",
+    title: "RAG Pipeline Discovery",
+    onThisPage: ["Describe your pipeline", "Inspect it", "Check retrieval", "What it covers"],
+  },
+  "rag-evaluation": {
+    group: "4. Discover & monitor",
+    title: "RAG Evaluation",
+    onThisPage: ["Set up", "Run the built-in example", "Use your own documents", "Options", "Read the results", "Limits"],
+  },
   "platform-user-flow": {
-    group: "4. Use the platform",
+    group: "5. Use the platform",
     title: "End-to-End User Flow",
     onThisPage: [
       "Purpose and scope",
@@ -225,7 +265,7 @@ export const docsPageMeta: Record<DocsPageId, { group: string; title: string; on
     ],
   },
   "platform-api-spec": {
-    group: "4. Use the platform",
+    group: "5. Use the platform",
     title: "API & Functional Specification",
     onThisPage: [
       "API design principles",
@@ -243,7 +283,7 @@ export const docsPageMeta: Record<DocsPageId, { group: string; title: string; on
     ],
   },
   "platform-architecture": {
-    group: "4. Use the platform",
+    group: "5. Use the platform",
     title: "Platform Architecture Flow",
     onThisPage: [
       "High-level architecture",
@@ -259,32 +299,32 @@ export const docsPageMeta: Record<DocsPageId, { group: string; title: string; on
     ],
   },
   "case-studies": {
-    group: "6. Case studies",
+    group: "7. Case studies",
     title: "OpenVals Case Studies",
     onThisPage: ["About the case studies", "Case study index", "Evidence labels", "Research standards", "Run a case study", "Licensing and responsible use"],
   },
   "case-study-llm-judge": {
-    group: "6. Case studies",
+    group: "7. Case studies",
     title: "Case Study 001 · Evaluating the Evaluator: LLM-as-a-Judge Reliability",
     onThisPage: ["Evidence status", "Research questions", "Why it matters", "Proposed pilot", "Run it", "Next steps for the research"],
   },
   "case-study-php2shell": {
-    group: "6. Case studies",
+    group: "7. Case studies",
     title: "Case Study 002 · PHP2Shell: OpenVals × RedShield",
     onThisPage: ["Evidence status", "Synthetic triage results", "What may be claimed", "What may not be claimed", "Run it", "Sources"],
   },
   "case-study-prompt-injection": {
-    group: "6. Case studies",
+    group: "7. Case studies",
     title: "Case Study 003 · Prompt-Injection Resilience",
     onThisPage: ["Evidence status", "Design", "Results (synthetic simulation)", "Interpretation", "Proposed pilot", "Run it", "Limits"],
   },
   "case-study-prompt-perturbations": {
-    group: "6. Case studies",
+    group: "7. Case studies",
     title: "Case Study 004 · LLM Reliability Under Prompt Perturbations",
     onThisPage: ["Evidence status", "Design", "Structured-output results", "Both passes", "Interpretation and limits"],
   },
   "case-study-shadow-ai": {
-    group: "6. Case studies",
+    group: "7. Case studies",
     title: "Case Study 005 · Shadow AI Identification",
     onThisPage: ["Evidence status", "Results", "Method", "Enterprise application", "Proposed 4-week pilot", "Run it"],
   },
@@ -305,6 +345,11 @@ export const docsPageLead: Partial<Record<DocsPageId, string>> = {
   metrics: "What each metric means, which direction is better and what a good value looks like.",
   "parallel-execution": "Run several models and prompts at once to finish benchmarks faster.",
   "semantic-intelligence": "How OpenVals compares the meaning of an answer, not just its wording.",
+  "ai-discovery": "See which AI tools, models and project files are on your computer, and the evidence for each.",
+  "agent-monitoring": "Follow your AI agents while they work: idle, busy, stopped, and tasks done or failed.",
+  "mcp-discovery": "Find the MCP servers a project uses, and check that they respond.",
+  "rag-discovery": "Describe your RAG pipelines, find what is missing and check retrieval.",
+  "rag-evaluation": "Measure retrieval and review answers on your own documents, using local models.",
   aixlence: "Check whether your organisation, not just a model, is ready for AI.",
   reporting: "Turn evaluation results into reports for technical and business readers.",
   roadmap: "What is in the current release and what is planned next.",

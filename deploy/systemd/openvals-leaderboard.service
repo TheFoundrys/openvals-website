@@ -1,0 +1,14 @@
+# Updates the leaderboard once. Started by openvals-leaderboard.timer, or by hand:
+#   sudo systemctl start openvals-leaderboard
+
+[Unit]
+Description=Update the OpenVals leaderboard from the benchmark database
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/srv/openvals-website/current/deploy/update-leaderboard.sh
+TimeoutStartSec=30min
+# Visitors come first
+Nice=10
