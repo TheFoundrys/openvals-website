@@ -1,0 +1,193 @@
+/* Loading screens (PageSkeleton.tsx) */
+.page {
+  min-height: 100vh;
+  background: var(--primary-bg);
+  color: var(--text-main);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 48px var(--container-padding) 80px;
+  box-sizing: border-box;
+}
+
+.narrow {
+  max-width: 850px;
+}
+
+.header {
+  margin-bottom: 28px;
+}
+
+.title {
+  margin: 0 0 8px;
+  font: var(--font-heading-xxlarge);
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0;
+  font: var(--font-body-large);
+  color: var(--text-muted);
+}
+
+/* ── Grey shapes ── */
+.bar,
+.avatar,
+.picture,
+.chart {
+  display: block;
+  max-width: 100%;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text-muted) 16%, var(--card-bg));
+}
+
+.avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+}
+
+.picture {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+
+.chart {
+  height: 420px;
+  border-radius: 10px;
+}
+
+.pulse {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ── Layouts ── */
+.stack {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.listLayout {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 40px;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.filters > .stack {
+  flex: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rows,
+.twoColumns {
+  display: grid;
+  gap: 12px;
+}
+
+.twoColumns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.row,
+.card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-bg);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pictureCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+}
+
+.card {
+  overflow: hidden;
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 135px;
+  padding: 20px;
+}
+
+.detailHeader {
+  margin-bottom: 40px;
+}
+
+.detailLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 32px;
+}
+
+@media (max-width: 1200px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .listLayout,
+  .detailLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .cards,
+  .twoColumns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}

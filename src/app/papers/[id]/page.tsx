@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -5,10 +6,11 @@ import { ArrowLeft, Code2, ExternalLink, FileText, Link2 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLdScript from "@/components/JsonLd";
+import { DetailSkeleton } from "@/components/PageSkeleton";
 import { absoluteUrl, createPageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structuredData";
 import { formatLongDay, keyFromSegment, latestPapersDay, periodHref } from "../papersDates";
-import { loadPaper } from "../papersSource";
+import { isArxivId, loadPaper } from "../papersSource";
 import { authorHref } from "../papersLinks";
 import styles from "../papers.module.css";
 
@@ -31,6 +33,18 @@ export default async function PaperPage({ params, searchParams }: Params) {
   const { from } = await searchParams;
   const day = typeof from === "string" ? keyFromSegment(from, "day") : null;
   const fromDay = day && day <= latestPapersDay() ? day : null;
+  // Outside Suspense, so that a wrong address still answers 404
+  if (!isArxivId(id)) notFound();
+
+  return (
+    <Suspense fallback={<DetailSkeleton label="paper" side />}>
+      <Paper id={id} fromDay={fromDay} />
+    </Suspense>
+  );
+}
+
+/** Waits for arXiv, which can take a few seconds */
+async function Paper({ id, fromDay }: { id: string; fromDay: string | null }) {
   const paper = await loadPaper(id);
   if (!paper) notFound();
 
