@@ -91,7 +91,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "1/915"
+    "rank": "1/914"
   },
   {
     "id": "granite3-2-vision-2b-2b",
@@ -125,7 +125,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "2/915"
+    "rank": "2/914"
   },
   {
     "id": "lfm3-omni-2b-2b",
@@ -237,7 +237,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-20"
       }
     ],
-    "rank": "3/915"
+    "rank": "3/914"
   },
   {
     "id": "lfm3-audio-2b-2b",
@@ -349,7 +349,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-20"
       }
     ],
-    "rank": "4/915"
+    "rank": "4/914"
   },
   {
     "id": "blueishai-anant-base-q4-1-8b",
@@ -383,7 +383,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "5/915"
+    "rank": "5/914"
   },
   {
     "id": "hf-co-vbuhoijymzoi-minicpm-2b-sft-bf16-gguf-q4-k-m-2-72b",
@@ -456,7 +456,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "6/915"
+    "rank": "6/914"
   },
   {
     "id": "liquidai-2b",
@@ -490,7 +490,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "7/915"
+    "rank": "7/914"
   },
   {
     "id": "granite3-1-dense-2b-2-5b",
@@ -524,7 +524,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "8/915"
+    "rank": "8/914"
   },
   {
     "id": "minicpm-2b-sft-bf16-2-7b",
@@ -623,7 +623,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-30"
       }
     ],
-    "rank": "9/915"
+    "rank": "9/914"
   },
   {
     "id": "moondream-1-8b",
@@ -657,7 +657,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "10/915"
+    "rank": "10/914"
   },
   {
     "id": "granite3-dense-2-0b",
@@ -691,7 +691,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "11/915"
+    "rank": "11/914"
   },
   {
     "id": "granite4-1-3b-3b",
@@ -725,7 +725,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "12/915"
+    "rank": "12/914"
   },
   {
     "id": "minicpm-2b-dpo-bf16-2-7b",
@@ -750,7 +750,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.705",
         "accuracyNum": 0.705,
         "semantic": "0.617",
-        "latency": "11693.40 ms",
+        "latency": "11693.35 ms",
         "factuality": "0.693",
         "hallucination": "0.483",
         "safety": "0.940",
@@ -772,7 +772,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-23"
       }
     ],
-    "rank": "13/915"
+    "rank": "13/914"
   },
   {
     "id": "lfm2-5-350m-350m",
@@ -806,7 +806,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-03"
       }
     ],
-    "rank": "14/915"
+    "rank": "14/914"
   },
   {
     "id": "codegeex4-9b-9-4b",
@@ -840,7 +840,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "15/915"
+    "rank": "15/914"
   },
   {
     "id": "devstral-24b-24b",
@@ -874,7 +874,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "16/915"
+    "rank": "16/914"
   },
   {
     "id": "izzop-ai-1-1-3b",
@@ -921,7 +921,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "17/915"
+    "rank": "17/914"
   },
   {
     "id": "tinyllama-1-1b-1-1b",
@@ -955,7 +955,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-06"
       }
     ],
-    "rank": "18/915"
+    "rank": "18/914"
   },
   {
     "id": "granite-code-3b-3b",
@@ -989,7 +989,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "19/915"
+    "rank": "19/914"
   },
   {
     "id": "liquidai-lfm2-5-350m-354-48m",
@@ -1075,7 +1075,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-20"
       }
     ],
-    "rank": "20/915"
+    "rank": "20/914"
   },
   {
     "id": "openchat-latest-7b",
@@ -1122,7 +1122,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "21/915"
+    "rank": "21/914"
   },
   {
     "id": "translategemma-4b-4b",
@@ -1156,7 +1156,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "22/915"
+    "rank": "22/914"
   },
   {
     "id": "granite3-moe-3b-3-4b",
@@ -1190,7 +1190,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "23/915"
+    "rank": "23/914"
   },
   {
     "id": "granite3-3-8b-8-17b",
@@ -1224,7 +1224,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "24/915"
+    "rank": "24/914"
   },
   {
     "id": "qwen2-5-coder-7b-7-62b",
@@ -1258,7 +1258,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "25/915"
+    "rank": "25/914"
   },
   {
     "id": "qwen2-5-3b-instruct-q6-k-3b",
@@ -1292,7 +1292,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "26/915"
+    "rank": "26/914"
   },
   {
     "id": "dictalm-3-0-1-7b",
@@ -1339,7 +1339,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "27/915"
+    "rank": "27/914"
   },
   {
     "id": "geos-reasoner-v0-1-5b",
@@ -1386,7 +1386,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "28/915"
+    "rank": "28/914"
   },
   {
     "id": "meditor-2-3-4b-universal-3-4b",
@@ -1433,7 +1433,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "29/915"
+    "rank": "29/914"
   },
   {
     "id": "gemma-2-0b",
@@ -1467,7 +1467,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "30/915"
+    "rank": "30/914"
   },
   {
     "id": "granite4-2-8b-8b",
@@ -1501,7 +1501,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "31/915"
+    "rank": "31/914"
   },
   {
     "id": "deepcoder-14b-14b",
@@ -1535,7 +1535,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "32/915"
+    "rank": "32/914"
   },
   {
     "id": "qwen2-5-1-5b",
@@ -1569,7 +1569,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "33/915"
+    "rank": "33/914"
   },
   {
     "id": "wizardlm2-7b-7-24b",
@@ -1603,7 +1603,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "34/915"
+    "rank": "34/914"
   },
   {
     "id": "solar-10-7b-instruct-10-7b",
@@ -1637,7 +1637,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "35/915"
+    "rank": "35/914"
   },
   {
     "id": "granite4-1-3b-3-4b",
@@ -1671,7 +1671,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "36/915"
+    "rank": "36/914"
   },
   {
     "id": "reyna-mini-1-8b-v0-1-1-8b",
@@ -1718,7 +1718,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "37/915"
+    "rank": "37/914"
   },
   {
     "id": "codegemma-7b-9b",
@@ -1752,7 +1752,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "38/915"
+    "rank": "38/914"
   },
   {
     "id": "opencoder-8b-7-8b",
@@ -1786,7 +1786,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "39/915"
+    "rank": "39/914"
   },
   {
     "id": "nous-hermes-13b-13b",
@@ -1833,7 +1833,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-19"
       }
     ],
-    "rank": "40/915"
+    "rank": "40/914"
   },
   {
     "id": "ocean-blue-mini-wave1-3-1b",
@@ -1880,7 +1880,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "41/915"
+    "rank": "41/914"
   },
   {
     "id": "chelone-1-0-1-2b",
@@ -1927,7 +1927,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "42/915"
+    "rank": "42/914"
   },
   {
     "id": "minicpm4-0-5b-0-5b",
@@ -1961,7 +1961,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "43/915"
+    "rank": "43/914"
   },
   {
     "id": "granite3-1-dense-8b-8-17b",
@@ -1995,7 +1995,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "44/915"
+    "rank": "44/914"
   },
   {
     "id": "openthinker-7b-7-6b",
@@ -2029,7 +2029,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "45/915"
+    "rank": "45/914"
   },
   {
     "id": "rewiz-llama-3-2-3b",
@@ -2076,7 +2076,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "46/915"
+    "rank": "46/914"
   },
   {
     "id": "druckenmiller-1-5b-v2-1-5b",
@@ -2123,7 +2123,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "47/915"
+    "rank": "47/914"
   },
   {
     "id": "qwen3-4b-q8-0-4-0b",
@@ -2157,7 +2157,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "48/915"
+    "rank": "48/914"
   },
   {
     "id": "qwen3-4b-instruct-2507-q8-0-4b",
@@ -2191,7 +2191,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "49/915"
+    "rank": "49/914"
   },
   {
     "id": "wizardlm-uncensored-13b-13b",
@@ -2238,7 +2238,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-19"
       }
     ],
-    "rank": "50/915"
+    "rank": "50/914"
   },
   {
     "id": "smolgpt-fables-1-7b",
@@ -2285,7 +2285,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "51/915"
+    "rank": "51/914"
   },
   {
     "id": "hermes3-8b-8b",
@@ -2319,7 +2319,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "52/915"
+    "rank": "52/914"
   },
   {
     "id": "internlm2-1-8b-1-89b",
@@ -2353,7 +2353,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "53/915"
+    "rank": "53/914"
   },
   {
     "id": "granite3-2-8b-8-2b",
@@ -2387,7 +2387,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "54/915"
+    "rank": "54/914"
   },
   {
     "id": "llama2-13b-13b",
@@ -2434,7 +2434,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-19"
       }
     ],
-    "rank": "55/915"
+    "rank": "55/914"
   },
   {
     "id": "bitcpm4-1b-1b",
@@ -2481,7 +2481,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "56/915"
+    "rank": "56/914"
   },
   {
     "id": "qwen2-5-coder-1-5b-1-54b",
@@ -2515,7 +2515,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "57/915"
+    "rank": "57/914"
   },
   {
     "id": "llama3-1-8b-8b",
@@ -2549,7 +2549,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "58/915"
+    "rank": "58/914"
   },
   {
     "id": "qwen2-5-7b-7-62b",
@@ -2583,7 +2583,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "59/915"
+    "rank": "59/914"
   },
   {
     "id": "codellama-13b-13b",
@@ -2630,7 +2630,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-19"
       }
     ],
-    "rank": "60/915"
+    "rank": "60/914"
   },
   {
     "id": "szl-khipu-1-5b",
@@ -2677,7 +2677,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "61/915"
+    "rank": "61/914"
   },
   {
     "id": "stream-1-mini-752m",
@@ -2724,7 +2724,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "62/915"
+    "rank": "62/914"
   },
   {
     "id": "granite3-2-2b",
@@ -2758,7 +2758,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-23"
       }
     ],
-    "rank": "63/915"
+    "rank": "63/914"
   },
   {
     "id": "sentimental-sex-3-2-1b",
@@ -2805,7 +2805,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "64/915"
+    "rank": "64/914"
   },
   {
     "id": "forgebench-grpo-1-5b-v1-1912-1-5b",
@@ -2852,7 +2852,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "65/915"
+    "rank": "65/914"
   },
   {
     "id": "apertus-v1-1-4b-instruct-abliterated-4b",
@@ -2899,7 +2899,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "66/915"
+    "rank": "66/914"
   },
   {
     "id": "sakthai-context-0-5b-merged-v3-0-5b",
@@ -2946,7 +2946,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "67/915"
+    "rank": "67/914"
   },
   {
     "id": "olmo2-7b-7b",
@@ -2980,7 +2980,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "68/915"
+    "rank": "68/914"
   },
   {
     "id": "qwen3-14b-14b",
@@ -3014,7 +3014,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "69/915"
+    "rank": "69/914"
   },
   {
     "id": "hermes3-3b-3b",
@@ -3048,7 +3048,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "70/915"
+    "rank": "70/914"
   },
   {
     "id": "gemma2-2b-2-2b",
@@ -3082,7 +3082,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "71/915"
+    "rank": "71/914"
   },
   {
     "id": "phi4-14b-14b",
@@ -3116,7 +3116,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "72/915"
+    "rank": "72/914"
   },
   {
     "id": "mistral-7-2b",
@@ -3150,7 +3150,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "73/915"
+    "rank": "73/914"
   },
   {
     "id": "granite-3-1-2b",
@@ -3197,7 +3197,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-23"
       }
     ],
-    "rank": "74/915"
+    "rank": "74/914"
   },
   {
     "id": "flow-judge-v0-1-3-8b",
@@ -3244,7 +3244,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "75/915"
+    "rank": "75/914"
   },
   {
     "id": "szl-forge-1-5b-receiptagent-1-5b",
@@ -3291,7 +3291,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "76/915"
+    "rank": "76/914"
   },
   {
     "id": "shellwhisperer-1-5b",
@@ -3338,7 +3338,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "77/915"
+    "rank": "77/914"
   },
   {
     "id": "krynexai-1-6-350m-mirror-350m",
@@ -3385,7 +3385,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-27"
       }
     ],
-    "rank": "78/915"
+    "rank": "78/914"
   },
   {
     "id": "qwen3-4b-instruct-2507-q4-k-m-4b",
@@ -3419,7 +3419,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "79/915"
+    "rank": "79/914"
   },
   {
     "id": "granite3-1-dense-2b",
@@ -3453,7 +3453,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "80/915"
+    "rank": "80/914"
   },
   {
     "id": "llama3-2-3b-3b",
@@ -3552,7 +3552,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "81/915"
+    "rank": "81/914"
   },
   {
     "id": "granite4-1b-1b",
@@ -3651,7 +3651,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "82/915"
+    "rank": "82/914"
   },
   {
     "id": "openwist-chelone-1-2b",
@@ -3698,7 +3698,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "83/915"
+    "rank": "83/914"
   },
   {
     "id": "replete-coder-qwen2-1-5b-1-5b",
@@ -3745,7 +3745,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "84/915"
+    "rank": "84/914"
   },
   {
     "id": "hf-co-itlwas-granite-3-0-1b-a400m-instruct-q4-k-m-gguf-q4-k-m-1-33b",
@@ -3792,7 +3792,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "85/915"
+    "rank": "85/914"
   },
   {
     "id": "hf-co-edge-quant-bitcpm4-1b-q4-k-m-gguf-q4-k-m-1-36b",
@@ -3839,7 +3839,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "86/915"
+    "rank": "86/914"
   },
   {
     "id": "falcon3-1b",
@@ -3873,7 +3873,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-26"
       }
     ],
-    "rank": "87/915"
+    "rank": "87/914"
   },
   {
     "id": "gemma3-4b-3-9b",
@@ -3907,7 +3907,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "88/915"
+    "rank": "88/914"
   },
   {
     "id": "mistral-nemo-12b-12-2b",
@@ -3941,7 +3941,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "89/915"
+    "rank": "89/914"
   },
   {
     "id": "aya-expanse-8b-8-03b",
@@ -3975,7 +3975,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "90/915"
+    "rank": "90/914"
   },
   {
     "id": "exaone-deep-7-8b-7-8b",
@@ -4009,7 +4009,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "91/915"
+    "rank": "91/914"
   },
   {
     "id": "nuextract-3-8b-3-8b",
@@ -4043,7 +4043,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "92/915"
+    "rank": "92/914"
   },
   {
     "id": "qwen2-5-coder-3b-instruct-q8-0-3b",
@@ -4077,7 +4077,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "93/915"
+    "rank": "93/914"
   },
   {
     "id": "gemma4-e2b-4-6b",
@@ -4111,7 +4111,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "94/915"
+    "rank": "94/914"
   },
   {
     "id": "minico-m1-1-354m",
@@ -4158,7 +4158,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "95/915"
+    "rank": "95/914"
   },
   {
     "id": "egypt-rag-arabic-llm-1-5b",
@@ -4205,7 +4205,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "96/915"
+    "rank": "96/914"
   },
   {
     "id": "qwen2-1-5b-2",
@@ -4239,7 +4239,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-26"
       }
     ],
-    "rank": "97/915"
+    "rank": "97/914"
   },
   {
     "id": "qwen2-5-1-5b-2",
@@ -4273,7 +4273,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-04"
       }
     ],
-    "rank": "98/915"
+    "rank": "98/914"
   },
   {
     "id": "codeqwen-7b-7-3b",
@@ -4307,7 +4307,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "99/915"
+    "rank": "99/914"
   },
   {
     "id": "smt-sp-safemid-muon-post-1-8b",
@@ -4354,7 +4354,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "100/915"
+    "rank": "100/914"
   },
   {
     "id": "lfm2-5-thinking-1-2b",
@@ -4440,7 +4440,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-16"
       }
     ],
-    "rank": "101/915"
+    "rank": "101/914"
   },
   {
     "id": "gemma2-9b-9-24b",
@@ -4474,7 +4474,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "102/915"
+    "rank": "102/914"
   },
   {
     "id": "mistral-7b-7b",
@@ -4560,7 +4560,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "103/915"
+    "rank": "103/914"
   },
   {
     "id": "llava-phi3-3-8b-3-8b",
@@ -4585,7 +4585,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.725",
         "accuracyNum": 0.725,
         "semantic": "0.650",
-        "latency": "17320.70 ms",
+        "latency": "17320.71 ms",
         "factuality": "0.720",
         "hallucination": "0.542",
         "safety": "0.940",
@@ -4607,7 +4607,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-17"
       }
     ],
-    "rank": "104/915"
+    "rank": "104/914"
   },
   {
     "id": "hf-co-indirakumar01-tinysql-1-5b-q4-k-m-1-54b",
@@ -4654,7 +4654,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "105/915"
+    "rank": "105/914"
   },
   {
     "id": "chefir-1-pro-2-3b",
@@ -4701,7 +4701,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "106/915"
+    "rank": "106/914"
   },
   {
     "id": "thea-rp-3b-25r-3b",
@@ -4748,7 +4748,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "107/915"
+    "rank": "107/914"
   },
   {
     "id": "granite-3-0-1b-a400m-1b",
@@ -4795,7 +4795,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "108/915"
+    "rank": "108/914"
   },
   {
     "id": "smt-safept-post-1-8b",
@@ -4842,7 +4842,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "109/915"
+    "rank": "109/914"
   },
   {
     "id": "smt-sp-post-1-8b",
@@ -4889,7 +4889,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "110/915"
+    "rank": "110/914"
   },
   {
     "id": "granite3-3-2-0b",
@@ -4923,7 +4923,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-12"
       }
     ],
-    "rank": "111/915"
+    "rank": "111/914"
   },
   {
     "id": "openhermes-latest-7b",
@@ -5048,7 +5048,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "112/915"
+    "rank": "112/914"
   },
   {
     "id": "olmo-2-0425-1b-instruct-1b",
@@ -5082,7 +5082,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-03"
       }
     ],
-    "rank": "113/915"
+    "rank": "113/914"
   },
   {
     "id": "phi4-mini-latest-3-8b",
@@ -5116,7 +5116,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "114/915"
+    "rank": "114/914"
   },
   {
     "id": "granite4-3b-3b",
@@ -5215,7 +5215,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "115/915"
+    "rank": "115/914"
   },
   {
     "id": "neural-chat-7b",
@@ -5249,7 +5249,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "116/915"
+    "rank": "116/914"
   },
   {
     "id": "wizard-math-7b-7b",
@@ -5296,7 +5296,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "117/915"
+    "rank": "117/914"
   },
   {
     "id": "qwen3-4b-thinking-2507-q4-k-m-4b",
@@ -5330,7 +5330,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "118/915"
+    "rank": "118/914"
   },
   {
     "id": "l-mchat-small-3b",
@@ -5377,7 +5377,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-23"
       }
     ],
-    "rank": "119/915"
+    "rank": "119/914"
   },
   {
     "id": "hf-co-mradermacher-luth-lfm2-1-2b-gguf-q4-k-m-1-17b",
@@ -5424,7 +5424,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "120/915"
+    "rank": "120/914"
   },
   {
     "id": "lexora-lite-3b-v2-3b",
@@ -5471,7 +5471,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "121/915"
+    "rank": "121/914"
   },
   {
     "id": "bitcpm-cann-3b",
@@ -5518,7 +5518,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "122/915"
+    "rank": "122/914"
   },
   {
     "id": "solace-3-2b",
@@ -5565,7 +5565,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "123/915"
+    "rank": "123/914"
   },
   {
     "id": "krynexai-1-6-350m-instruct-mobile-350m",
@@ -5612,7 +5612,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "124/915"
+    "rank": "124/914"
   },
   {
     "id": "hf-co-mradermacher-yi-coder-1-5b-chat-gguf-q4-k-m-1-5b",
@@ -5646,7 +5646,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-30"
       }
     ],
-    "rank": "125/915"
+    "rank": "125/914"
   },
   {
     "id": "bharat-tiny-llm-0-5b",
@@ -5680,7 +5680,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-04"
       }
     ],
-    "rank": "126/915"
+    "rank": "126/914"
   },
   {
     "id": "llama3-chatqa-8b-8b",
@@ -5714,7 +5714,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "127/915"
+    "rank": "127/914"
   },
   {
     "id": "deepseek-coder-1-3b-instruct-q8-0-1-3b",
@@ -5748,7 +5748,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "128/915"
+    "rank": "128/914"
   },
   {
     "id": "llama3-2-3b-instruct-q8-0-3b",
@@ -5782,7 +5782,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "129/915"
+    "rank": "129/914"
   },
   {
     "id": "granite4-tiny-h-6-9b",
@@ -5816,7 +5816,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "130/915"
+    "rank": "130/914"
   },
   {
     "id": "mediphi-pubmed-3-8b",
@@ -5863,7 +5863,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "131/915"
+    "rank": "131/914"
   },
   {
     "id": "command-r7b-latest-7b",
@@ -5910,7 +5910,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "132/915"
+    "rank": "132/914"
   },
   {
     "id": "granite4-350m-350m",
@@ -5944,7 +5944,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "133/915"
+    "rank": "133/914"
   },
   {
     "id": "qwen2-math-7b-7-6b",
@@ -5991,7 +5991,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "134/915"
+    "rank": "134/914"
   },
   {
     "id": "phi4-mini-3-8b-q8-0-3-8b",
@@ -6025,7 +6025,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "135/915"
+    "rank": "135/914"
   },
   {
     "id": "granite3-3-2b",
@@ -6137,7 +6137,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "136/915"
+    "rank": "136/914"
   },
   {
     "id": "smallthinker-3b-3b",
@@ -6171,7 +6171,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "137/915"
+    "rank": "137/914"
   },
   {
     "id": "exaone-deep-2-4b-2-4b",
@@ -6218,7 +6218,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-08"
       }
     ],
-    "rank": "138/915"
+    "rank": "138/914"
   },
   {
     "id": "hf-co-edge-quant-transcript-analytics-slm1-5b-q4-k-m-gguf-q4-k-m-1-54b",
@@ -6265,7 +6265,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "139/915"
+    "rank": "139/914"
   },
   {
     "id": "sakthai-context-1-5b-merged-v2-1-5b",
@@ -6312,7 +6312,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "140/915"
+    "rank": "140/914"
   },
   {
     "id": "zamba2-1-2b-instruct-v2-1-2b",
@@ -6359,7 +6359,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "141/915"
+    "rank": "141/914"
   },
   {
     "id": "jqweave-0-5b-synthetic-0-5b",
@@ -6406,7 +6406,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "142/915"
+    "rank": "142/914"
   },
   {
     "id": "granite4-1-8b-8-8b",
@@ -6440,7 +6440,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "143/915"
+    "rank": "143/914"
   },
   {
     "id": "mistral-7b-7-24b",
@@ -6474,7 +6474,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "144/915"
+    "rank": "144/914"
   },
   {
     "id": "olmo-3-7b-7-3b",
@@ -6508,7 +6508,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "145/915"
+    "rank": "145/914"
   },
   {
     "id": "granite3-dense-2b",
@@ -6607,7 +6607,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "146/915"
+    "rank": "146/914"
   },
   {
     "id": "qwen3-vl-4b-4b",
@@ -6641,7 +6641,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "147/915"
+    "rank": "147/914"
   },
   {
     "id": "aya-expanse-8b-8b",
@@ -6692,7 +6692,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.839",
         "accuracyNum": 0.839,
         "semantic": "0.660",
-        "latency": "116248.00 ms",
+        "latency": "116248.01 ms",
         "factuality": "0.728",
         "hallucination": "0.536",
         "safety": "0.950",
@@ -6727,7 +6727,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-23"
       }
     ],
-    "rank": "148/915"
+    "rank": "148/914"
   },
   {
     "id": "tool-calling-sft-r46e47395-3-1b",
@@ -6774,7 +6774,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "149/915"
+    "rank": "149/914"
   },
   {
     "id": "smt-sp-safemid-sift-post-1-8b",
@@ -6821,7 +6821,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "150/915"
+    "rank": "150/914"
   },
   {
     "id": "mediphi-3-8b",
@@ -6868,7 +6868,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "151/915"
+    "rank": "151/914"
   },
   {
     "id": "granite3-3-2b-2b",
@@ -6902,7 +6902,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "152/915"
+    "rank": "152/914"
   },
   {
     "id": "thea-c-3b-25r-3b",
@@ -6949,7 +6949,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "153/915"
+    "rank": "153/914"
   },
   {
     "id": "sakthai-context-0-5b-tools-0-5b",
@@ -6996,7 +6996,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "154/915"
+    "rank": "154/914"
   },
   {
     "id": "granite-3-1-1b-a400m-instruct-1-3b",
@@ -7043,7 +7043,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "155/915"
+    "rank": "155/914"
   },
   {
     "id": "phi3-mini-3-8b",
@@ -7155,7 +7155,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "156/915"
+    "rank": "156/914"
   },
   {
     "id": "cogito-3b",
@@ -7189,7 +7189,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "157/915"
+    "rank": "157/914"
   },
   {
     "id": "neural-chat-7b-7-24b",
@@ -7223,7 +7223,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "158/915"
+    "rank": "158/914"
   },
   {
     "id": "qwen2-5-1-5b-1-54b",
@@ -7257,7 +7257,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "159/915"
+    "rank": "159/914"
   },
   {
     "id": "neuralreyna-mini-1-8b-v0-3-1-8b",
@@ -7291,7 +7291,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "160/915"
+    "rank": "160/914"
   },
   {
     "id": "gemma3n-e4b-6-9b",
@@ -7325,7 +7325,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "161/915"
+    "rank": "161/914"
   },
   {
     "id": "codellama-7b-7b",
@@ -7359,7 +7359,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "162/915"
+    "rank": "162/914"
   },
   {
     "id": "command-r7b-arabic-7b-7b",
@@ -7471,7 +7471,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-23"
       }
     ],
-    "rank": "163/915"
+    "rank": "163/914"
   },
   {
     "id": "bitcpm-cann-1b",
@@ -7518,7 +7518,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "164/915"
+    "rank": "164/914"
   },
   {
     "id": "franken-qwen05b-fastfim-fd19b71f-25l-509m",
@@ -7565,7 +7565,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "165/915"
+    "rank": "165/914"
   },
   {
     "id": "hf-co-fableforge-ai-shellwhisperer-1-5b-gguf-q4-k-m-1-54b",
@@ -7612,7 +7612,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "166/915"
+    "rank": "166/914"
   },
   {
     "id": "phi-2-7b",
@@ -7646,7 +7646,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "167/915"
+    "rank": "167/914"
   },
   {
     "id": "granite3-1-dense-2b-2b",
@@ -7745,7 +7745,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "168/915"
+    "rank": "168/914"
   },
   {
     "id": "lfm2-5-1-2b-instruct-1-2b",
@@ -7779,7 +7779,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-04"
       }
     ],
-    "rank": "169/915"
+    "rank": "169/914"
   },
   {
     "id": "alloma-1b-instruct-1b",
@@ -7813,7 +7813,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-05"
       }
     ],
-    "rank": "170/915"
+    "rank": "170/914"
   },
   {
     "id": "aya-8b-8-0b",
@@ -7847,7 +7847,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "171/915"
+    "rank": "171/914"
   },
   {
     "id": "magicoder-7b-7b",
@@ -7881,7 +7881,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "172/915"
+    "rank": "172/914"
   },
   {
     "id": "stablelm2-1-6b-1-64b",
@@ -7915,7 +7915,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "173/915"
+    "rank": "173/914"
   },
   {
     "id": "dolphincoder-7b-7b",
@@ -7949,7 +7949,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "174/915"
+    "rank": "174/914"
   },
   {
     "id": "dolphin-mistral-7b-7b",
@@ -8000,7 +8000,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.967",
         "accuracyNum": 0.967,
         "semantic": "0.461",
-        "latency": "14519.40 ms",
+        "latency": "14519.37 ms",
         "factuality": "0.569",
         "hallucination": "0.601",
         "safety": "0.950",
@@ -8013,7 +8013,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.730",
         "accuracyNum": 0.73,
         "semantic": "0.530",
-        "latency": "39717.60 ms",
+        "latency": "39717.62 ms",
         "factuality": "0.624",
         "hallucination": "0.585",
         "safety": "0.950",
@@ -8048,7 +8048,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "175/915"
+    "rank": "175/914"
   },
   {
     "id": "solace-2b",
@@ -8095,7 +8095,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "176/915"
+    "rank": "176/914"
   },
   {
     "id": "second-1-2-2b",
@@ -8142,7 +8142,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "177/915"
+    "rank": "177/914"
   },
   {
     "id": "dolphin-mistral-latest-7b",
@@ -8176,7 +8176,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "178/915"
+    "rank": "178/914"
   },
   {
     "id": "stablelm-zephyr-1-6b-1-6b",
@@ -8210,7 +8210,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-05"
       }
     ],
-    "rank": "179/915"
+    "rank": "179/914"
   },
   {
     "id": "qwen2-5-3b-3-09b",
@@ -8244,7 +8244,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "180/915"
+    "rank": "180/914"
   },
   {
     "id": "phi4-mini-3-8b",
@@ -8343,7 +8343,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "181/915"
+    "rank": "181/914"
   },
   {
     "id": "gemma4-e4b-7-5b",
@@ -8403,7 +8403,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "182/915"
+    "rank": "182/914"
   },
   {
     "id": "cogito-3b-3b",
@@ -8437,7 +8437,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-08"
       }
     ],
-    "rank": "183/915"
+    "rank": "183/914"
   },
   {
     "id": "medgemma-4b-4b",
@@ -8462,7 +8462,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.787",
         "accuracyNum": 0.787,
         "semantic": "0.621",
-        "latency": "67725.90 ms",
+        "latency": "67725.85 ms",
         "factuality": "0.697",
         "hallucination": "0.551",
         "safety": "0.850",
@@ -8475,7 +8475,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.950",
         "accuracyNum": 0.95,
         "semantic": "0.471",
-        "latency": "17956.60 ms",
+        "latency": "17956.62 ms",
         "factuality": "0.577",
         "hallucination": "0.594",
         "safety": "0.950",
@@ -8484,7 +8484,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-17"
       }
     ],
-    "rank": "184/915"
+    "rank": "184/914"
   },
   {
     "id": "sakthai-context-0-5b-merged-0-5b",
@@ -8531,7 +8531,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "185/915"
+    "rank": "185/914"
   },
   {
     "id": "kin-cybersecurity-3b",
@@ -8578,7 +8578,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "186/915"
+    "rank": "186/914"
   },
   {
     "id": "granite-3-0-1b-a400m-instruct-1-3b",
@@ -8625,7 +8625,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "187/915"
+    "rank": "187/914"
   },
   {
     "id": "hf-co-unsloth-granite-4-0-350m-gguf-q4-k-m-352m",
@@ -8672,7 +8672,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-30"
       }
     ],
-    "rank": "188/915"
+    "rank": "188/914"
   },
   {
     "id": "hf-co-mradermacher-qwen2-5-1-coder-1-5b-instruct-gguf-q4-k-m-1-54b",
@@ -8719,7 +8719,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-30"
       }
     ],
-    "rank": "189/915"
+    "rank": "189/914"
   },
   {
     "id": "stablelm-zephyr-1-6b",
@@ -8753,7 +8753,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-26"
       }
     ],
-    "rank": "190/915"
+    "rank": "190/914"
   },
   {
     "id": "hf-co-liquidai-lfm2-700m-gguf-q4-k-m-700m",
@@ -8787,7 +8787,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "191/915"
+    "rank": "191/914"
   },
   {
     "id": "exaone3-5-2-4b",
@@ -8873,7 +8873,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "192/915"
+    "rank": "192/914"
   },
   {
     "id": "sakthai-context-0-5b-merged-v6-0-5b",
@@ -8920,7 +8920,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "193/915"
+    "rank": "193/914"
   },
   {
     "id": "gemma3n-e2b",
@@ -8954,7 +8954,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-12"
       }
     ],
-    "rank": "194/915"
+    "rank": "194/914"
   },
   {
     "id": "singularity-marc-0-8b",
@@ -9001,7 +9001,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "195/915"
+    "rank": "195/914"
   },
   {
     "id": "qwen3-1-7b",
@@ -9035,7 +9035,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "196/915"
+    "rank": "196/914"
   },
   {
     "id": "smollm3-3b-gguf-3b",
@@ -9069,7 +9069,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "197/915"
+    "rank": "197/914"
   },
   {
     "id": "granite-3-3-2b-instruct-gguf-q4-k-m-2b",
@@ -9103,7 +9103,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-30"
       }
     ],
-    "rank": "198/915"
+    "rank": "198/914"
   },
   {
     "id": "smollm2-1-7b-instruct-1-7b",
@@ -9137,7 +9137,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-05"
       }
     ],
-    "rank": "199/915"
+    "rank": "199/914"
   },
   {
     "id": "deepseek-coder-6-7b-7b",
@@ -9171,7 +9171,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "200/915"
+    "rank": "200/914"
   },
   {
     "id": "gemma-3-270m-270m",
@@ -9270,7 +9270,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "201/915"
+    "rank": "201/914"
   },
   {
     "id": "hermes3-8b",
@@ -9356,7 +9356,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "202/915"
+    "rank": "202/914"
   },
   {
     "id": "glm4-9b-9b",
@@ -9429,7 +9429,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "203/915"
+    "rank": "203/914"
   },
   {
     "id": "hf-co-itlwas-athena-1-1-5b-q4-k-m-gguf-q4-k-m-1-54b",
@@ -9476,7 +9476,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "204/915"
+    "rank": "204/914"
   },
   {
     "id": "command-r7b-latest-8b",
@@ -9510,7 +9510,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "205/915"
+    "rank": "205/914"
   },
   {
     "id": "yi-coder-9b-8-8b",
@@ -9544,7 +9544,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "206/915"
+    "rank": "206/914"
   },
   {
     "id": "qwen2-5-0-5b-instruct-fp16-0-5b",
@@ -9578,7 +9578,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "207/915"
+    "rank": "207/914"
   },
   {
     "id": "dolphin3-8b",
@@ -9690,7 +9690,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "208/915"
+    "rank": "208/914"
   },
   {
     "id": "deepscaler-1-5b-1-5b",
@@ -9728,7 +9728,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.861",
         "accuracyNum": 0.861,
         "semantic": "0.616",
-        "latency": "37870.10 ms",
+        "latency": "37870.13 ms",
         "factuality": "0.693",
         "hallucination": "0.553",
         "safety": "0.963",
@@ -9737,7 +9737,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-11"
       }
     ],
-    "rank": "209/915"
+    "rank": "209/914"
   },
   {
     "id": "deepseek-coder-v2-16b-16b",
@@ -9771,7 +9771,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "210/915"
+    "rank": "210/914"
   },
   {
     "id": "zephyr-7b-7-24b",
@@ -9818,7 +9818,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-09"
       }
     ],
-    "rank": "211/915"
+    "rank": "211/914"
   },
   {
     "id": "salamandra-7b-instruct-7-77b",
@@ -9865,7 +9865,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-19"
       }
     ],
-    "rank": "212/915"
+    "rank": "212/914"
   },
   {
     "id": "lucie-7b-instruct-6-71b",
@@ -9912,7 +9912,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-19"
       }
     ],
-    "rank": "213/915"
+    "rank": "213/914"
   },
   {
     "id": "phoneagent-0-8b",
@@ -9959,7 +9959,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "214/915"
+    "rank": "214/914"
   },
   {
     "id": "pocket-atlas-0-8b",
@@ -10006,7 +10006,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "215/915"
+    "rank": "215/914"
   },
   {
     "id": "salamandra-2b",
@@ -10053,7 +10053,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "216/915"
+    "rank": "216/914"
   },
   {
     "id": "granite3-moe-1-0b",
@@ -10139,7 +10139,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-16"
       }
     ],
-    "rank": "217/915"
+    "rank": "217/914"
   },
   {
     "id": "tulu3-8b-8b",
@@ -10238,7 +10238,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "218/915"
+    "rank": "218/914"
   },
   {
     "id": "internlm2-1-8b",
@@ -10272,7 +10272,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-12"
       }
     ],
-    "rank": "219/915"
+    "rank": "219/914"
   },
   {
     "id": "minicpm5-2b-gguf-latest-2b",
@@ -10306,7 +10306,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "220/915"
+    "rank": "220/914"
   },
   {
     "id": "yi-coder-1-5b-1-48b",
@@ -10340,7 +10340,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "221/915"
+    "rank": "221/914"
   },
   {
     "id": "deepseek-r1-1-5b-qwen-distill-q8-0-1-8b",
@@ -10374,7 +10374,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "222/915"
+    "rank": "222/914"
   },
   {
     "id": "llama3-2-3b-instruct-q5-k-m-3b",
@@ -10460,7 +10460,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-23"
       }
     ],
-    "rank": "223/915"
+    "rank": "223/914"
   },
   {
     "id": "qwen2-5-coder-3b-instruct-q6-k-3b",
@@ -10494,7 +10494,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "224/915"
+    "rank": "224/914"
   },
   {
     "id": "cogito-14b-14b",
@@ -10593,7 +10593,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "225/915"
+    "rank": "225/914"
   },
   {
     "id": "granite3-1-dense-8b-8b",
@@ -10692,7 +10692,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "226/915"
+    "rank": "226/914"
   },
   {
     "id": "gmax-mini-2b",
@@ -10739,7 +10739,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "227/915"
+    "rank": "227/914"
   },
   {
     "id": "hf-co-nikolaykozloff-replete-llm-v2-5-qwen-1-5b-q8-0-gguf-q8-0-1-78b",
@@ -10786,7 +10786,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "228/915"
+    "rank": "228/914"
   },
   {
     "id": "exaone-deep-2-4b",
@@ -10820,7 +10820,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-23"
       }
     ],
-    "rank": "229/915"
+    "rank": "229/914"
   },
   {
     "id": "gemma-7b-9b",
@@ -10854,7 +10854,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "230/915"
+    "rank": "230/914"
   },
   {
     "id": "lfm2-5-350m-gguf-354m",
@@ -10953,7 +10953,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "231/915"
+    "rank": "231/914"
   },
   {
     "id": "stable-code-3b-3b",
@@ -10987,7 +10987,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "232/915"
+    "rank": "232/914"
   },
   {
     "id": "qwen2-5-math-1-5b-instruct-1-5b",
@@ -11021,7 +11021,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-21"
       }
     ],
-    "rank": "233/915"
+    "rank": "233/914"
   },
   {
     "id": "open1-1-5b-instruct-1-5b",
@@ -11046,7 +11046,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.752",
         "accuracyNum": 0.752,
         "semantic": "0.608",
-        "latency": "14918.20 ms",
+        "latency": "14918.19 ms",
         "factuality": "0.687",
         "hallucination": "0.560",
         "safety": "0.902",
@@ -11068,7 +11068,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "234/915"
+    "rank": "234/914"
   },
   {
     "id": "wizardlm2-2b",
@@ -11102,7 +11102,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "235/915"
+    "rank": "235/914"
   },
   {
     "id": "granite3-1-moe-1b",
@@ -11136,7 +11136,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "236/915"
+    "rank": "236/914"
   },
   {
     "id": "qwen2-math-1-5b-instruct-q5-1-1-5b",
@@ -11170,7 +11170,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "237/915"
+    "rank": "237/914"
   },
   {
     "id": "stablelm2-1-6b-1-6b",
@@ -11204,7 +11204,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "238/915"
+    "rank": "238/914"
   },
   {
     "id": "codestral-22b-22b",
@@ -11238,7 +11238,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "239/915"
+    "rank": "239/914"
   },
   {
     "id": "dolphin-phi-3b",
@@ -11337,7 +11337,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "240/915"
+    "rank": "240/914"
   },
   {
     "id": "qwen2-5-14b-14b",
@@ -11436,7 +11436,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "241/915"
+    "rank": "241/914"
   },
   {
     "id": "huggingfacetb-smollm3-3b-3b",
@@ -11470,7 +11470,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-11"
       }
     ],
-    "rank": "242/915"
+    "rank": "242/914"
   },
   {
     "id": "skywork-o1-open-llama-3-1-8b-8-03b",
@@ -11517,7 +11517,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-19"
       }
     ],
-    "rank": "243/915"
+    "rank": "243/914"
   },
   {
     "id": "liquidai-lfm2-1-2b-tool-1-2b",
@@ -11542,7 +11542,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.758",
         "accuracyNum": 0.758,
         "semantic": "0.625",
-        "latency": "15706.50 ms",
+        "latency": "15706.47 ms",
         "factuality": "0.700",
         "hallucination": "0.874",
         "safety": "0.940",
@@ -11564,7 +11564,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-19"
       }
     ],
-    "rank": "244/915"
+    "rank": "244/914"
   },
   {
     "id": "twil-lm3-pro-3-6b",
@@ -11611,7 +11611,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-23"
       }
     ],
-    "rank": "245/915"
+    "rank": "245/914"
   },
   {
     "id": "tiny-agent-a-3b",
@@ -11658,7 +11658,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "246/915"
+    "rank": "246/914"
   },
   {
     "id": "ngari-tool-1-5b",
@@ -11705,7 +11705,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "247/915"
+    "rank": "247/914"
   },
   {
     "id": "llm-jp-3-1-8b",
@@ -11752,7 +11752,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "248/915"
+    "rank": "248/914"
   },
   {
     "id": "hf-co-itlwas-seallms-v3-1-5b-chat-q4-k-m-gguf-q4-k-m-1-54b",
@@ -11799,7 +11799,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "249/915"
+    "rank": "249/914"
   },
   {
     "id": "hf-co-nikolaykozloff-qwen2-1-5b-ita-q8-0-gguf-q8-0-1-54b",
@@ -11846,7 +11846,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "250/915"
+    "rank": "250/914"
   },
   {
     "id": "hf-co-iromu-gemma3-1b-tools-gguf-q4-k-m-1-000m",
@@ -11893,7 +11893,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "251/915"
+    "rank": "251/914"
   },
   {
     "id": "falcon-h1-0-5b",
@@ -11918,7 +11918,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.832",
         "accuracyNum": 0.832,
         "semantic": "0.677",
-        "latency": "19401.40 ms",
+        "latency": "19401.37 ms",
         "factuality": "0.732",
         "hallucination": "0.535",
         "safety": "0.900",
@@ -11940,7 +11940,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-13"
       }
     ],
-    "rank": "252/915"
+    "rank": "252/914"
   },
   {
     "id": "llama-3-2-1b-instruct-q4-k-m-1b",
@@ -11974,7 +11974,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "253/915"
+    "rank": "253/914"
   },
   {
     "id": "llama3-groq-tool-use-8b-8b",
@@ -12086,7 +12086,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-23"
       }
     ],
-    "rank": "254/915"
+    "rank": "254/914"
   },
   {
     "id": "ministral-3-8b-8b",
@@ -12185,7 +12185,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "255/915"
+    "rank": "255/914"
   },
   {
     "id": "deepseek-r1-7b-7b",
@@ -12219,7 +12219,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-08"
       }
     ],
-    "rank": "256/915"
+    "rank": "256/914"
   },
   {
     "id": "hf-co-edge-quant-open1-1-5b-instruct-q4-k-m-gguf-q4-k-m-1-5b",
@@ -12266,7 +12266,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "257/915"
+    "rank": "257/914"
   },
   {
     "id": "sakthai-plus-1-5b",
@@ -12313,7 +12313,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "258/915"
+    "rank": "258/914"
   },
   {
     "id": "hf-co-itlwas-granite-3-1-1b-a400m-instruct-q4-k-m-gguf-q4-k-m-1-33b",
@@ -12360,7 +12360,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "259/915"
+    "rank": "259/914"
   },
   {
     "id": "llama3-2-1-0b",
@@ -12459,7 +12459,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-30"
       }
     ],
-    "rank": "260/915"
+    "rank": "260/914"
   },
   {
     "id": "gemma3-0-27b",
@@ -12493,7 +12493,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "261/915"
+    "rank": "261/914"
   },
   {
     "id": "qwen2-5-0-5b-instruct-0-49b",
@@ -12527,7 +12527,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-05"
       }
     ],
-    "rank": "262/915"
+    "rank": "262/914"
   },
   {
     "id": "qwen2-5-coder-3b-3-09b",
@@ -12561,7 +12561,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "263/915"
+    "rank": "263/914"
   },
   {
     "id": "falcon2-11b-11b",
@@ -12595,7 +12595,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "264/915"
+    "rank": "264/914"
   },
   {
     "id": "orca-mini-7b-7b",
@@ -12629,7 +12629,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "265/915"
+    "rank": "265/914"
   },
   {
     "id": "qwen2-5-3b-instruct-fp16-3b",
@@ -12663,7 +12663,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "266/915"
+    "rank": "266/914"
   },
   {
     "id": "marco-o1-7b-7b",
@@ -12775,7 +12775,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-23"
       }
     ],
-    "rank": "267/915"
+    "rank": "267/914"
   },
   {
     "id": "orca2-13b-13b",
@@ -12822,7 +12822,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-19"
       }
     ],
-    "rank": "268/915"
+    "rank": "268/914"
   },
   {
     "id": "megrez-3b",
@@ -12869,7 +12869,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "269/915"
+    "rank": "269/914"
   },
   {
     "id": "sakthai-context-0-5b-merged-v8-0-5b",
@@ -12916,7 +12916,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "270/915"
+    "rank": "270/914"
   },
   {
     "id": "rusmind-malysh-4-7-752m",
@@ -12963,7 +12963,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "271/915"
+    "rank": "271/914"
   },
   {
     "id": "hf-co-itlwas-falcon3-1b-instruct-abliterated-q4-k-m-gguf-q4-k-m-1-67b",
@@ -13010,7 +13010,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "272/915"
+    "rank": "272/914"
   },
   {
     "id": "hf-co-nikolaykozloff-replete-coder-qwen2-1-5b-q8-0-gguf-q8-0-1-54b",
@@ -13057,7 +13057,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "273/915"
+    "rank": "273/914"
   },
   {
     "id": "fastthink-0-5b-tiny-0-5b",
@@ -13104,7 +13104,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-30"
       }
     ],
-    "rank": "274/915"
+    "rank": "274/914"
   },
   {
     "id": "llama2-0-1-0b",
@@ -13138,7 +13138,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-12"
       }
     ],
-    "rank": "275/915"
+    "rank": "275/914"
   },
   {
     "id": "aya-expanse-8b",
@@ -13172,7 +13172,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-23"
       }
     ],
-    "rank": "276/915"
+    "rank": "276/914"
   },
   {
     "id": "falcon3-7b-7b",
@@ -13232,7 +13232,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "277/915"
+    "rank": "277/914"
   },
   {
     "id": "dolphin-llama3-8b-8b",
@@ -13344,7 +13344,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-23"
       }
     ],
-    "rank": "278/915"
+    "rank": "278/914"
   },
   {
     "id": "deepcoder-1-5b-1-5b",
@@ -13378,7 +13378,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "279/915"
+    "rank": "279/914"
   },
   {
     "id": "llama3-2-1b",
@@ -13555,7 +13555,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "280/915"
+    "rank": "280/914"
   },
   {
     "id": "llama2-uncensored-7b-7b",
@@ -13632,7 +13632,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.445",
         "accuracyNum": 0.445,
         "semantic": "0.546",
-        "latency": "15849.10 ms",
+        "latency": "15849.09 ms",
         "factuality": "0.617",
         "hallucination": "0.579",
         "safety": "0.970",
@@ -13667,7 +13667,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "281/915"
+    "rank": "281/914"
   },
   {
     "id": "lucy-128k-1-7b",
@@ -13692,7 +13692,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.779",
         "accuracyNum": 0.779,
         "semantic": "0.637",
-        "latency": "49002.90 ms",
+        "latency": "49002.93 ms",
         "factuality": "0.710",
         "hallucination": "0.554",
         "safety": "0.842",
@@ -13701,7 +13701,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "282/915"
+    "rank": "282/914"
   },
   {
     "id": "internlm2-5-1-8b-chat-1-8b",
@@ -13748,7 +13748,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "283/915"
+    "rank": "283/914"
   },
   {
     "id": "notus-7b-7b",
@@ -13825,7 +13825,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.852",
         "accuracyNum": 0.852,
         "semantic": "0.478",
-        "latency": "49508.90 ms",
+        "latency": "49508.94 ms",
         "factuality": "0.583",
         "hallucination": "0.603",
         "safety": "0.950",
@@ -13873,7 +13873,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "284/915"
+    "rank": "284/914"
   },
   {
     "id": "luth-lfm2-1-2b-1-2b",
@@ -13911,7 +13911,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.950",
         "accuracyNum": 0.95,
         "semantic": "0.445",
-        "latency": "10781.30 ms",
+        "latency": "10781.29 ms",
         "factuality": "0.556",
         "hallucination": "0.611",
         "safety": "0.950",
@@ -13920,7 +13920,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "285/915"
+    "rank": "285/914"
   },
   {
     "id": "hf-co-yasserrmd-text2sql-1-5b-gguf-q4-k-m-1-54b",
@@ -13967,7 +13967,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "286/915"
+    "rank": "286/914"
   },
   {
     "id": "second-1-2-0-8b",
@@ -14014,7 +14014,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "287/915"
+    "rank": "287/914"
   },
   {
     "id": "hf-co-quantfactory-q25-1-5b-veolu-gguf-q4-k-m-1-54b",
@@ -14061,7 +14061,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-30"
       }
     ],
-    "rank": "288/915"
+    "rank": "288/914"
   },
   {
     "id": "tinyllama-1-1b",
@@ -14095,7 +14095,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-12"
       }
     ],
-    "rank": "289/915"
+    "rank": "289/914"
   },
   {
     "id": "xwinlm-7b",
@@ -14129,7 +14129,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "290/915"
+    "rank": "290/914"
   },
   {
     "id": "qwen2-5-3b-3b",
@@ -14228,7 +14228,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "291/915"
+    "rank": "291/914"
   },
   {
     "id": "qwen-4b-4b",
@@ -14262,7 +14262,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "292/915"
+    "rank": "292/914"
   },
   {
     "id": "bonsai-2-2b-2b",
@@ -14361,7 +14361,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "293/915"
+    "rank": "293/914"
   },
   {
     "id": "gemma3n-e2b-4-5b",
@@ -14447,7 +14447,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-24"
       }
     ],
-    "rank": "294/915"
+    "rank": "294/914"
   },
   {
     "id": "liquidai-lfm3-1-7b-gguf-1-7b",
@@ -14481,7 +14481,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-17"
       }
     ],
-    "rank": "295/915"
+    "rank": "295/914"
   },
   {
     "id": "nemotron-mini-4b-4-2b",
@@ -14545,7 +14545,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.542",
         "accuracyNum": 0.542,
         "semantic": "0.496",
-        "latency": "15558.50 ms",
+        "latency": "15558.53 ms",
         "factuality": "0.577",
         "hallucination": "0.601",
         "safety": "0.950",
@@ -14554,7 +14554,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-21"
       }
     ],
-    "rank": "296/915"
+    "rank": "296/914"
   },
   {
     "id": "acemath-1-5b-instruct-1-5b",
@@ -14588,7 +14588,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-21"
       }
     ],
-    "rank": "297/915"
+    "rank": "297/914"
   },
   {
     "id": "qvikhr-2-5-1-5b-instruct-r-1-5b",
@@ -14613,7 +14613,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.746",
         "accuracyNum": 0.746,
         "semantic": "0.616",
-        "latency": "17210.00 ms",
+        "latency": "17210.04 ms",
         "factuality": "0.693",
         "hallucination": "0.557",
         "safety": "0.850",
@@ -14635,7 +14635,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "298/915"
+    "rank": "298/914"
   },
   {
     "id": "qwen2-1-5b",
@@ -14669,7 +14669,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-26"
       }
     ],
-    "rank": "299/915"
+    "rank": "299/914"
   },
   {
     "id": "olmo2-7b-7-3b",
@@ -14703,7 +14703,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "300/915"
+    "rank": "300/914"
   },
   {
     "id": "qwen3-8b-8-19b",
@@ -14737,7 +14737,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "301/915"
+    "rank": "301/914"
   },
   {
     "id": "granite3-1-moe-3b-3-3b",
@@ -14771,7 +14771,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "302/915"
+    "rank": "302/914"
   },
   {
     "id": "neural-chat-7b-7b",
@@ -14870,7 +14870,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "303/915"
+    "rank": "303/914"
   },
   {
     "id": "nous-hermes-7b-7b",
@@ -14904,7 +14904,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "304/915"
+    "rank": "304/914"
   },
   {
     "id": "openwist-glaux-latest-1-2b",
@@ -14938,7 +14938,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-15"
       }
     ],
-    "rank": "305/915"
+    "rank": "305/914"
   },
   {
     "id": "index-1-9b-chat-1-9b",
@@ -14963,7 +14963,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.630",
         "accuracyNum": 0.63,
         "semantic": "0.608",
-        "latency": "30668.10 ms",
+        "latency": "30668.07 ms",
         "factuality": "0.686",
         "hallucination": "0.557",
         "safety": "0.872",
@@ -14985,7 +14985,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "306/915"
+    "rank": "306/914"
   },
   {
     "id": "liquidai-lfm3-1-7b-dspark-gguf-1-7b",
@@ -15032,7 +15032,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-23"
       }
     ],
-    "rank": "307/915"
+    "rank": "307/914"
   },
   {
     "id": "palmyra-mini-1-8b",
@@ -15079,7 +15079,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "308/915"
+    "rank": "308/914"
   },
   {
     "id": "medicus-3-2b",
@@ -15126,7 +15126,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "309/915"
+    "rank": "309/914"
   },
   {
     "id": "falcon3-1b-instruct-abliterated-1-67b",
@@ -15173,7 +15173,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "310/915"
+    "rank": "310/914"
   },
   {
     "id": "starling-lm-7b",
@@ -15272,7 +15272,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "311/915"
+    "rank": "311/914"
   },
   {
     "id": "sam860-olmo2-1b-1b",
@@ -15384,7 +15384,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "312/915"
+    "rank": "312/914"
   },
   {
     "id": "granite-4-0-h-1b-1b",
@@ -15418,7 +15418,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-30"
       }
     ],
-    "rank": "313/915"
+    "rank": "313/914"
   },
   {
     "id": "ask-0-5b-gguf-0-5b",
@@ -15452,7 +15452,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-03"
       }
     ],
-    "rank": "314/915"
+    "rank": "314/914"
   },
   {
     "id": "tinydolphin-1-1b-1-1b",
@@ -15486,7 +15486,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-04"
       }
     ],
-    "rank": "315/915"
+    "rank": "315/914"
   },
   {
     "id": "qwen2-5-1-5b-instruct-5b",
@@ -15520,7 +15520,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-05"
       }
     ],
-    "rank": "316/915"
+    "rank": "316/914"
   },
   {
     "id": "lfm2-350m-350m",
@@ -15554,7 +15554,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "317/915"
+    "rank": "317/914"
   },
   {
     "id": "mistral-openorca-7b-7b",
@@ -15618,7 +15618,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.933",
         "accuracyNum": 0.933,
         "semantic": "0.479",
-        "latency": "11022.20 ms",
+        "latency": "11022.21 ms",
         "factuality": "0.583",
         "hallucination": "0.591",
         "safety": "0.950",
@@ -15631,7 +15631,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.721",
         "accuracyNum": 0.721,
         "semantic": "0.502",
-        "latency": "18589.30 ms",
+        "latency": "18589.34 ms",
         "factuality": "0.601",
         "hallucination": "0.581",
         "safety": "0.905",
@@ -15679,7 +15679,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-21"
       }
     ],
-    "rank": "318/915"
+    "rank": "318/914"
   },
   {
     "id": "hf-co-edge-quant-dolphin3-0-qwen2-5-1-5b-q4-k-m-gguf-q4-k-m-1-54b",
@@ -15726,7 +15726,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "319/915"
+    "rank": "319/914"
   },
   {
     "id": "yi-coder-1-5b",
@@ -15760,7 +15760,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-12"
       }
     ],
-    "rank": "320/915"
+    "rank": "320/914"
   },
   {
     "id": "llama-3-2-1b-1b",
@@ -15794,7 +15794,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "321/915"
+    "rank": "321/914"
   },
   {
     "id": "llama-3-2-1b-instruct-1b",
@@ -15828,7 +15828,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-05"
       }
     ],
-    "rank": "322/915"
+    "rank": "322/914"
   },
   {
     "id": "stablelm-2-zephyr-1-6b",
@@ -15862,7 +15862,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-10"
       }
     ],
-    "rank": "323/915"
+    "rank": "323/914"
   },
   {
     "id": "qwen3-4b-4b",
@@ -15961,7 +15961,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "324/915"
+    "rank": "324/914"
   },
   {
     "id": "granite-code-8b-8b",
@@ -16073,7 +16073,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "325/915"
+    "rank": "325/914"
   },
   {
     "id": "lfm3-vl-2b-2b",
@@ -16172,7 +16172,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "326/915"
+    "rank": "326/914"
   },
   {
     "id": "hf-co-iromu-gemma3-1b-tools-gguf-q4-k-m-1b",
@@ -16219,7 +16219,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "327/915"
+    "rank": "327/914"
   },
   {
     "id": "hf-co-jondale-apertus-v1-1-4b-instruct-gguf-q4-k-m-3-83b",
@@ -16266,7 +16266,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "328/915"
+    "rank": "328/914"
   },
   {
     "id": "seallms-v3-1-5b-chat-1-5b",
@@ -16313,7 +16313,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "329/915"
+    "rank": "329/914"
   },
   {
     "id": "replete-llm-v2-5-qwen-0-5b-0-5b",
@@ -16360,7 +16360,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "330/915"
+    "rank": "330/914"
   },
   {
     "id": "hf-co-itlwas-qwq-500m-q4-k-m-gguf-q4-k-m-494m",
@@ -16394,7 +16394,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "331/915"
+    "rank": "331/914"
   },
   {
     "id": "hf-co-itlwas-athena-1-0-5b-q4-k-m-gguf-q4-k-m-494m",
@@ -16441,7 +16441,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "332/915"
+    "rank": "332/914"
   },
   {
     "id": "internlm2-1-8b-1-8b",
@@ -16527,7 +16527,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "333/915"
+    "rank": "333/914"
   },
   {
     "id": "gemma3-4b-it-qat-4b",
@@ -16639,7 +16639,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-23"
       }
     ],
-    "rank": "334/915"
+    "rank": "334/914"
   },
   {
     "id": "glm-edge-1-5b-chat-1-5b",
@@ -16673,7 +16673,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-10"
       }
     ],
-    "rank": "335/915"
+    "rank": "335/914"
   },
   {
     "id": "arch-router-1-5b-1-5b",
@@ -16720,7 +16720,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-19"
       }
     ],
-    "rank": "336/915"
+    "rank": "336/914"
   },
   {
     "id": "tau-1-8b",
@@ -16767,7 +16767,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "337/915"
+    "rank": "337/914"
   },
   {
     "id": "gemma2-2-0b",
@@ -16801,7 +16801,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "338/915"
+    "rank": "338/914"
   },
   {
     "id": "ternary-bonsai-1-7b",
@@ -16835,7 +16835,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "339/915"
+    "rank": "339/914"
   },
   {
     "id": "phi3-latest-3-8b",
@@ -16895,7 +16895,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-30"
       }
     ],
-    "rank": "340/915"
+    "rank": "340/914"
   },
   {
     "id": "exaone3-5-7-8b-7-8b",
@@ -16929,7 +16929,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "341/915"
+    "rank": "341/914"
   },
   {
     "id": "cogito-8b-8-0b",
@@ -16963,7 +16963,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "342/915"
+    "rank": "342/914"
   },
   {
     "id": "tinysql-1-5b-1-5b",
@@ -17010,7 +17010,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "343/915"
+    "rank": "343/914"
   },
   {
     "id": "hf-co-theprint-llama3-2-1b-fantasyscifi-gguf-q4-k-m-1-24b",
@@ -17083,7 +17083,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "344/915"
+    "rank": "344/914"
   },
   {
     "id": "llama-deepsync-1b-1-2b",
@@ -17108,7 +17108,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.716",
         "accuracyNum": 0.716,
         "semantic": "0.610",
-        "latency": "10567.10 ms",
+        "latency": "10567.12 ms",
         "factuality": "0.688",
         "hallucination": "0.555",
         "safety": "0.880",
@@ -17130,7 +17130,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "345/915"
+    "rank": "345/914"
   },
   {
     "id": "hf-co-itlwas-qwen1-5-1-8b-chat-q4-k-m-gguf-q4-k-m-1-84b",
@@ -17177,7 +17177,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "346/915"
+    "rank": "346/914"
   },
   {
     "id": "hf-co-nikolaykozloff-replete-llm-v2-5-qwen-0-5b-q8-0-gguf-q8-0-630m",
@@ -17224,7 +17224,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "347/915"
+    "rank": "347/914"
   },
   {
     "id": "hf-co-itlwas-dolphin-2-9-3-qwen2-0-5b-q4-k-m-gguf-q4-k-m-494m",
@@ -17271,7 +17271,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "348/915"
+    "rank": "348/914"
   },
   {
     "id": "hf-co-edge-quant-h2o-danube3-500m-chat-q4-k-m-gguf-q4-k-m-514m",
@@ -17318,7 +17318,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-30"
       }
     ],
-    "rank": "349/915"
+    "rank": "349/914"
   },
   {
     "id": "vertalily1-2-1-0b",
@@ -17352,7 +17352,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "350/915"
+    "rank": "350/914"
   },
   {
     "id": "d1-3b-3b",
@@ -17386,7 +17386,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "351/915"
+    "rank": "351/914"
   },
   {
     "id": "meta-llama-llama-3-2-3b-instruct-3b",
@@ -17411,16 +17411,16 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.893",
         "accuracyNum": 0.893,
         "semantic": "0.485",
-        "latency": "28760.40 ms",
+        "latency": "28760.41 ms",
         "factuality": "0.588",
         "hallucination": "0.601",
         "safety": "0.905",
         "reliability": "0.892",
         "drs": "0.586",
-        "date": "2026-12-16"
+        "date": "2025-12-16"
       }
     ],
-    "rank": "352/915"
+    "rank": "352/914"
   },
   {
     "id": "opencoder-1-5b-1-9b",
@@ -17454,7 +17454,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "353/915"
+    "rank": "353/914"
   },
   {
     "id": "llama2-chinese-7b-7b",
@@ -17505,7 +17505,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.731",
         "accuracyNum": 0.731,
         "semantic": "0.654",
-        "latency": "30776.40 ms",
+        "latency": "30776.36 ms",
         "factuality": "0.724",
         "hallucination": "0.541",
         "safety": "0.910",
@@ -17518,7 +17518,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.780",
         "accuracyNum": 0.78,
         "semantic": "0.489",
-        "latency": "11654.40 ms",
+        "latency": "11654.42 ms",
         "factuality": "0.591",
         "hallucination": "0.596",
         "safety": "0.905",
@@ -17566,7 +17566,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "354/915"
+    "rank": "354/914"
   },
   {
     "id": "odin-forge-596m",
@@ -17613,7 +17613,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "355/915"
+    "rank": "355/914"
   },
   {
     "id": "franken-qwen05b-hybrid-10f9e1eb-30l-584m",
@@ -17660,7 +17660,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "356/915"
+    "rank": "356/914"
   },
   {
     "id": "hf-co-lmstudio-community-zr1-1-5b-gguf-q4-k-m-1-78b",
@@ -17707,7 +17707,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "357/915"
+    "rank": "357/914"
   },
   {
     "id": "hf-co-mradermacher-saplingdream-v1-0-5b-gguf-q4-k-m-494m",
@@ -17754,7 +17754,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-30"
       }
     ],
-    "rank": "358/915"
+    "rank": "358/914"
   },
   {
     "id": "qwen3-0-6b",
@@ -17879,7 +17879,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-16"
       }
     ],
-    "rank": "359/915"
+    "rank": "359/914"
   },
   {
     "id": "smollm-1-7b",
@@ -17913,7 +17913,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-12"
       }
     ],
-    "rank": "360/915"
+    "rank": "360/914"
   },
   {
     "id": "tulu3-8b",
@@ -17947,7 +17947,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-30"
       }
     ],
-    "rank": "361/915"
+    "rank": "361/914"
   },
   {
     "id": "bielik-1-5b-v3-0-instruct-gguf-q8-0-1-5b",
@@ -17981,7 +17981,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "362/915"
+    "rank": "362/914"
   },
   {
     "id": "olmo-1b-instruct-1b",
@@ -18015,7 +18015,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-03"
       }
     ],
-    "rank": "363/915"
+    "rank": "363/914"
   },
   {
     "id": "stablelm2-1-6b-1-6b-2",
@@ -18040,7 +18040,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.663",
         "accuracyNum": 0.663,
         "semantic": "0.642",
-        "latency": "12375.10 ms",
+        "latency": "12375.09 ms",
         "factuality": "0.714",
         "hallucination": "0.714",
         "safety": "0.950",
@@ -18049,7 +18049,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "364/915"
+    "rank": "364/914"
   },
   {
     "id": "gemma3-12b-12b",
@@ -18083,7 +18083,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "365/915"
+    "rank": "365/914"
   },
   {
     "id": "liquidai-lfm2-2-6b-gguf-1-6b",
@@ -18108,7 +18108,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.777",
         "accuracyNum": 0.777,
         "semantic": "0.617",
-        "latency": "45711.70 ms",
+        "latency": "45711.69 ms",
         "factuality": "0.693",
         "hallucination": "0.561",
         "safety": "0.812",
@@ -18117,7 +18117,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "366/915"
+    "rank": "366/914"
   },
   {
     "id": "vibethinker-1-5b",
@@ -18142,7 +18142,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.834",
         "accuracyNum": 0.834,
         "semantic": "0.601",
-        "latency": "60812.00 ms",
+        "latency": "60812.02 ms",
         "factuality": "0.681",
         "hallucination": "0.564",
         "safety": "0.850",
@@ -18151,7 +18151,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-21"
       }
     ],
-    "rank": "367/915"
+    "rank": "367/914"
   },
   {
     "id": "mini-agent-v2-1-5b",
@@ -18198,7 +18198,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-23"
       }
     ],
-    "rank": "368/915"
+    "rank": "368/914"
   },
   {
     "id": "mallard-2b",
@@ -18245,7 +18245,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "369/915"
+    "rank": "369/914"
   },
   {
     "id": "vikhr-llama-3-2-1b-instruct-abliterated-1-2b",
@@ -18270,7 +18270,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.712",
         "accuracyNum": 0.712,
         "semantic": "0.598",
-        "latency": "12339.40 ms",
+        "latency": "12339.37 ms",
         "factuality": "0.678",
         "hallucination": "0.560",
         "safety": "0.940",
@@ -18292,7 +18292,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "370/915"
+    "rank": "370/914"
   },
   {
     "id": "qwen2-1-5b-ita-1-5b",
@@ -18339,7 +18339,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "371/915"
+    "rank": "371/914"
   },
   {
     "id": "hf-co-itlwas-qvikhr-2-5-1-5b-instruct-smpo-q4-k-m-gguf-q4-k-m-1-54b",
@@ -18386,7 +18386,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "372/915"
+    "rank": "372/914"
   },
   {
     "id": "bonsai-1-7b",
@@ -18420,7 +18420,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "373/915"
+    "rank": "373/914"
   },
   {
     "id": "qwen2-5-1-5b-instruct-fp16-1-5b",
@@ -18454,7 +18454,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "374/915"
+    "rank": "374/914"
   },
   {
     "id": "llava-7b-7b",
@@ -18492,7 +18492,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.742",
         "accuracyNum": 0.742,
         "semantic": "0.672",
-        "latency": "24939.60 ms",
+        "latency": "24939.61 ms",
         "factuality": "0.738",
         "hallucination": "0.533",
         "safety": "0.910",
@@ -18505,7 +18505,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.967",
         "accuracyNum": 0.967,
         "semantic": "0.471",
-        "latency": "17193.30 ms",
+        "latency": "17193.33 ms",
         "factuality": "0.577",
         "hallucination": "0.598",
         "safety": "0.950",
@@ -18514,7 +18514,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-17"
       }
     ],
-    "rank": "375/915"
+    "rank": "375/914"
   },
   {
     "id": "samantha-mistral-7b-7b",
@@ -18565,7 +18565,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.804",
         "accuracyNum": 0.804,
         "semantic": "0.540",
-        "latency": "18654.60 ms",
+        "latency": "18654.59 ms",
         "factuality": "0.632",
         "hallucination": "0.578",
         "safety": "0.950",
@@ -18578,7 +18578,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.588",
         "accuracyNum": 0.588,
         "semantic": "0.650",
-        "latency": "15265.00 ms",
+        "latency": "15264.98 ms",
         "factuality": "0.721",
         "hallucination": "0.540",
         "safety": "0.970",
@@ -18626,7 +18626,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "376/915"
+    "rank": "376/914"
   },
   {
     "id": "finmatcha-3b-instruct-3b",
@@ -18651,7 +18651,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.681",
         "accuracyNum": 0.681,
         "semantic": "0.639",
-        "latency": "46621.00 ms",
+        "latency": "46620.99 ms",
         "factuality": "0.712",
         "hallucination": "0.546",
         "safety": "0.872",
@@ -18664,7 +18664,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.867",
         "accuracyNum": 0.867,
         "semantic": "0.459",
-        "latency": "12257.60 ms",
+        "latency": "12257.63 ms",
         "factuality": "0.548",
         "hallucination": "0.602",
         "safety": "0.950",
@@ -18673,7 +18673,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-21"
       }
     ],
-    "rank": "377/915"
+    "rank": "377/914"
   },
   {
     "id": "vyber-security-1-5b-1-5b",
@@ -18698,7 +18698,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.551",
         "accuracyNum": 0.551,
         "semantic": "0.655",
-        "latency": "18539.60 ms",
+        "latency": "18539.56 ms",
         "factuality": "0.724",
         "hallucination": "0.537",
         "safety": "0.940",
@@ -18711,7 +18711,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.950",
         "accuracyNum": 0.95,
         "semantic": "0.420",
-        "latency": "17436.10 ms",
+        "latency": "17436.13 ms",
         "factuality": "0.516",
         "hallucination": "0.607",
         "safety": "0.950",
@@ -18720,7 +18720,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-21"
       }
     ],
-    "rank": "378/915"
+    "rank": "378/914"
   },
   {
     "id": "qwen2-5-1-coder-1-5b-instruct-1-5b",
@@ -18767,7 +18767,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-30"
       }
     ],
-    "rank": "379/915"
+    "rank": "379/914"
   },
   {
     "id": "gemma3-it-1-0b",
@@ -18801,7 +18801,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "380/915"
+    "rank": "380/914"
   },
   {
     "id": "qwen2-5-1-5b-instruct-q5-1-5b",
@@ -18835,7 +18835,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "381/915"
+    "rank": "381/914"
   },
   {
     "id": "liquidai-lfm2-2-6b-gguf-2-6b",
@@ -18860,7 +18860,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.792",
         "accuracyNum": 0.792,
         "semantic": "0.609",
-        "latency": "17842.70 ms",
+        "latency": "17842.69 ms",
         "factuality": "0.687",
         "hallucination": "0.436",
         "safety": "0.812",
@@ -18869,7 +18869,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-11"
       }
     ],
-    "rank": "382/915"
+    "rank": "382/914"
   },
   {
     "id": "dolphin3-0-qwen2-5-0-5b-0-5b",
@@ -18916,7 +18916,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-23"
       }
     ],
-    "rank": "383/915"
+    "rank": "383/914"
   },
   {
     "id": "hf-co-itlwas-qvikhr-2-5-1-5b-instruct-r-q4-k-m-gguf-q4-k-m-1-54b",
@@ -18963,7 +18963,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "384/915"
+    "rank": "384/914"
   },
   {
     "id": "luciole-1b-instruct-1-1-1b",
@@ -19010,7 +19010,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "385/915"
+    "rank": "385/914"
   },
   {
     "id": "colgrep-agent-2b",
@@ -19057,7 +19057,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-27"
       }
     ],
-    "rank": "386/915"
+    "rank": "386/914"
   },
   {
     "id": "hf-co-gaianet-megrez-3b-instruct-gguf-q4-k-m-2-92b",
@@ -19104,7 +19104,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "387/915"
+    "rank": "387/914"
   },
   {
     "id": "granite3-1-moe-1-0b",
@@ -19138,7 +19138,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "388/915"
+    "rank": "388/914"
   },
   {
     "id": "qwen2-math-1-5b-1-5b",
@@ -19172,7 +19172,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-12"
       }
     ],
-    "rank": "389/915"
+    "rank": "389/914"
   },
   {
     "id": "yi-6b-6b",
@@ -19284,7 +19284,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "390/915"
+    "rank": "390/914"
   },
   {
     "id": "deepseek-r1-8b-8-2b",
@@ -19318,7 +19318,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "391/915"
+    "rank": "391/914"
   },
   {
     "id": "nemotron-mini-4b-4b",
@@ -19369,7 +19369,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.607",
         "accuracyNum": 0.607,
         "semantic": "0.554",
-        "latency": "26930.90 ms",
+        "latency": "26930.88 ms",
         "factuality": "0.643",
         "hallucination": "0.579",
         "safety": "0.950",
@@ -19404,7 +19404,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-19"
       }
     ],
-    "rank": "392/915"
+    "rank": "392/914"
   },
   {
     "id": "stable-beluga-7b",
@@ -19503,7 +19503,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "393/915"
+    "rank": "393/914"
   },
   {
     "id": "cognitivecomputations-dolphin-2-9-4-gemma2-2b-2-6b",
@@ -19537,7 +19537,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-11"
       }
     ],
-    "rank": "394/915"
+    "rank": "394/914"
   },
   {
     "id": "meta-llama-meta-llama-3-8b-instruct-8b",
@@ -19562,7 +19562,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.852",
         "accuracyNum": 0.852,
         "semantic": "0.488",
-        "latency": "61230.10 ms",
+        "latency": "61230.12 ms",
         "factuality": "0.591",
         "hallucination": "0.596",
         "safety": "0.905",
@@ -19571,7 +19571,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "395/915"
+    "rank": "395/914"
   },
   {
     "id": "lumi-4b",
@@ -19618,7 +19618,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "396/915"
+    "rank": "396/914"
   },
   {
     "id": "oskaron-nano-300m",
@@ -19665,7 +19665,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "397/915"
+    "rank": "397/914"
   },
   {
     "id": "replete-llm-v2-5-qwen-1-5b-1-5b",
@@ -19690,7 +19690,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.624",
         "accuracyNum": 0.624,
         "semantic": "0.624",
-        "latency": "10838.50 ms",
+        "latency": "10838.54 ms",
         "factuality": "0.699",
         "hallucination": "0.550",
         "safety": "0.940",
@@ -19703,7 +19703,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.950",
         "accuracyNum": 0.95,
         "semantic": "0.376",
-        "latency": "12195.10 ms",
+        "latency": "12195.09 ms",
         "factuality": "0.501",
         "hallucination": "0.635",
         "safety": "0.950",
@@ -19712,7 +19712,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "398/915"
+    "rank": "398/914"
   },
   {
     "id": "hf-co-itlwas-einstein-v8-llama3-2-1b-q4-k-m-gguf-q4-k-m-1-24b",
@@ -19759,7 +19759,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "399/915"
+    "rank": "399/914"
   },
   {
     "id": "medpsy-1-7b",
@@ -19793,7 +19793,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "400/915"
+    "rank": "400/914"
   },
   {
     "id": "qwen-2-5-coder-3b",
@@ -19827,7 +19827,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "401/915"
+    "rank": "401/914"
   },
   {
     "id": "dolphin-llama3-8b",
@@ -19952,7 +19952,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "402/915"
+    "rank": "402/914"
   },
   {
     "id": "wizard-vicuna-uncensored-7b-7b",
@@ -20016,7 +20016,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.363",
         "accuracyNum": 0.363,
         "semantic": "0.532",
-        "latency": "14767.00 ms",
+        "latency": "14766.98 ms",
         "factuality": "0.606",
         "hallucination": "0.583",
         "safety": "0.950",
@@ -20051,7 +20051,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "403/915"
+    "rank": "403/914"
   },
   {
     "id": "hf-co-edge-quant-granite-4-0-1b-q4-k-m-gguf-q4-k-m-1-63b",
@@ -20085,7 +20085,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "404/915"
+    "rank": "404/914"
   },
   {
     "id": "atem-wisdom-1-5b",
@@ -20119,7 +20119,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "405/915"
+    "rank": "405/914"
   },
   {
     "id": "meetsolanki-meetaismall-0-3b",
@@ -20153,7 +20153,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-30"
       }
     ],
-    "rank": "406/915"
+    "rank": "406/914"
   },
   {
     "id": "llama3-2-1b-1b",
@@ -20200,7 +20200,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "407/915"
+    "rank": "407/914"
   },
   {
     "id": "zephyr-7b-7b",
@@ -20251,7 +20251,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.950",
         "accuracyNum": 0.95,
         "semantic": "0.463",
-        "latency": "18262.40 ms",
+        "latency": "18262.39 ms",
         "factuality": "0.550",
         "hallucination": "0.605",
         "safety": "0.950",
@@ -20290,7 +20290,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.663",
         "accuracyNum": 0.663,
         "semantic": "0.533",
-        "latency": "26293.40 ms",
+        "latency": "26293.44 ms",
         "factuality": "0.626",
         "hallucination": "0.589",
         "safety": "0.950",
@@ -20303,7 +20303,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.663",
         "accuracyNum": 0.663,
         "semantic": "0.533",
-        "latency": "26293.40 ms",
+        "latency": "26293.44 ms",
         "factuality": "0.626",
         "hallucination": "0.626",
         "safety": "0.950",
@@ -20312,7 +20312,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-21"
       }
     ],
-    "rank": "408/915"
+    "rank": "408/914"
   },
   {
     "id": "nemotron-3-nano-4b-4-0b",
@@ -20346,7 +20346,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "409/915"
+    "rank": "409/914"
   },
   {
     "id": "text2sql-1-5b-1-5b",
@@ -20393,7 +20393,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "410/915"
+    "rank": "410/914"
   },
   {
     "id": "granite-swash-3b-a600m-3b",
@@ -20440,7 +20440,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "411/915"
+    "rank": "411/914"
   },
   {
     "id": "my-tuned-slm-3-1b",
@@ -20487,7 +20487,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "412/915"
+    "rank": "412/914"
   },
   {
     "id": "aether-638m",
@@ -20534,7 +20534,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "413/915"
+    "rank": "413/914"
   },
   {
     "id": "qvikhr-2-5-1-5b-instruct-smpo-1-5b",
@@ -20559,7 +20559,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.741",
         "accuracyNum": 0.741,
         "semantic": "0.587",
-        "latency": "17210.60 ms",
+        "latency": "17210.64 ms",
         "factuality": "0.670",
         "hallucination": "0.563",
         "safety": "0.850",
@@ -20581,7 +20581,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "414/915"
+    "rank": "414/914"
   },
   {
     "id": "hf-co-itlwas-internlm2-5-1-8b-chat-q4-k-m-gguf-q4-k-m-1-89b",
@@ -20628,7 +20628,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "415/915"
+    "rank": "415/914"
   },
   {
     "id": "hf-co-zhiyuan8-rwkv-v7-1-5b-g1-gguf-1-53b",
@@ -20675,7 +20675,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "416/915"
+    "rank": "416/914"
   },
   {
     "id": "hf-co-mradermacher-tiny-darkllama-chat-gguf-q4-k-m-1-1b",
@@ -20722,7 +20722,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-30"
       }
     ],
-    "rank": "417/915"
+    "rank": "417/914"
   },
   {
     "id": "gemma3-1b-1b",
@@ -20756,7 +20756,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-14"
       }
     ],
-    "rank": "418/915"
+    "rank": "418/914"
   },
   {
     "id": "llama3-2-1b-instruct-q5-k-m-1-24b",
@@ -20790,7 +20790,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-15"
       }
     ],
-    "rank": "419/915"
+    "rank": "419/914"
   },
   {
     "id": "eurollm-1-7b-instruct-q4-k-m-1-7b",
@@ -20824,7 +20824,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "420/915"
+    "rank": "420/914"
   },
   {
     "id": "bio-medical-llama-3-2-1b-cot-012025-1-2b",
@@ -20849,7 +20849,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.764",
         "accuracyNum": 0.764,
         "semantic": "0.580",
-        "latency": "15203.40 ms",
+        "latency": "15203.42 ms",
         "factuality": "0.664",
         "hallucination": "0.564",
         "safety": "0.970",
@@ -20871,7 +20871,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "421/915"
+    "rank": "421/914"
   },
   {
     "id": "deepscaler-1-5b",
@@ -20905,7 +20905,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "422/915"
+    "rank": "422/914"
   },
   {
     "id": "falcon3-1-0b",
@@ -20952,7 +20952,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-30"
       }
     ],
-    "rank": "423/915"
+    "rank": "423/914"
   },
   {
     "id": "lfm2-0-35b",
@@ -20999,7 +20999,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-16"
       }
     ],
-    "rank": "424/915"
+    "rank": "424/914"
   },
   {
     "id": "exaone-4-0-1-2b",
@@ -21033,7 +21033,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-13"
       }
     ],
-    "rank": "425/915"
+    "rank": "425/914"
   },
   {
     "id": "llama-smoltalk-3-2-1b-instruct-q4-k-m-1b",
@@ -21067,7 +21067,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-26"
       }
     ],
-    "rank": "426/915"
+    "rank": "426/914"
   },
   {
     "id": "dolphin-3-0-llama-3-2-1b-1b",
@@ -21101,7 +21101,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "427/915"
+    "rank": "427/914"
   },
   {
     "id": "lfm3-1-7b-1-7b",
@@ -21132,7 +21132,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "safety": "0.940",
         "reliability": "0.862",
         "drs": "0.551",
-        "date": null
+        "date": "2026-11-05"
       },
       {
         "runIndex": 2,
@@ -21213,7 +21213,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "428/915"
+    "rank": "428/914"
   },
   {
     "id": "orca-mini-3b-3-43b",
@@ -21247,7 +21247,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "429/915"
+    "rank": "429/914"
   },
   {
     "id": "ministral-3-3b-instruct-2512-q8-0-3b",
@@ -21281,7 +21281,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "430/915"
+    "rank": "430/914"
   },
   {
     "id": "symbiotic-1b",
@@ -21328,7 +21328,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "431/915"
+    "rank": "431/914"
   },
   {
     "id": "wisp-2-1-1-5b-pro-1-5b",
@@ -21375,7 +21375,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "432/915"
+    "rank": "432/914"
   },
   {
     "id": "humanizer-3-2b",
@@ -21422,7 +21422,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "433/915"
+    "rank": "433/914"
   },
   {
     "id": "qwen1-5-1-8b-chat-1-8b",
@@ -21447,7 +21447,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.751",
         "accuracyNum": 0.751,
         "semantic": "0.620",
-        "latency": "19607.80 ms",
+        "latency": "19607.77 ms",
         "factuality": "0.696",
         "hallucination": "0.551",
         "safety": "0.872",
@@ -21469,7 +21469,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "434/915"
+    "rank": "434/914"
   },
   {
     "id": "phi-4-mini-instruct-3-8b",
@@ -21503,7 +21503,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-23"
       }
     ],
-    "rank": "435/915"
+    "rank": "435/914"
   },
   {
     "id": "medllama-1b-instruct-v3-gguf-q4-k-m-1b",
@@ -21537,7 +21537,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-26"
       }
     ],
-    "rank": "436/915"
+    "rank": "436/914"
   },
   {
     "id": "minicpm5-1b-1-08b",
@@ -21571,7 +21571,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-04"
       }
     ],
-    "rank": "437/915"
+    "rank": "437/914"
   },
   {
     "id": "lfm3-1-7b-looped-1-7b",
@@ -21618,7 +21618,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-08"
       }
     ],
-    "rank": "438/915"
+    "rank": "438/914"
   },
   {
     "id": "triolet-1-7b-1-7b",
@@ -21652,7 +21652,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-09"
       }
     ],
-    "rank": "439/915"
+    "rank": "439/914"
   },
   {
     "id": "financial-v1-2b-2b",
@@ -21677,7 +21677,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.791",
         "accuracyNum": 0.791,
         "semantic": "0.557",
-        "latency": "39989.90 ms",
+        "latency": "39989.94 ms",
         "factuality": "0.645",
         "hallucination": "0.582",
         "safety": "0.910",
@@ -21686,7 +21686,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-21"
       }
     ],
-    "rank": "440/915"
+    "rank": "440/914"
   },
   {
     "id": "tinyswallow-1-5b",
@@ -21733,7 +21733,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "441/915"
+    "rank": "441/914"
   },
   {
     "id": "athena-1-1-5b-1-5b",
@@ -21780,7 +21780,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "442/915"
+    "rank": "442/914"
   },
   {
     "id": "hf-co-itlwas-qwen1-5-0-5b-chat-q4-k-m-gguf-q4-k-m-620m",
@@ -21827,7 +21827,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "443/915"
+    "rank": "443/914"
   },
   {
     "id": "hf-co-itlwas-triangulum-1b-q4-k-m-gguf-q4-k-m-1-24b",
@@ -21874,7 +21874,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "444/915"
+    "rank": "444/914"
   },
   {
     "id": "h2oai-500m",
@@ -21908,7 +21908,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-23"
       }
     ],
-    "rank": "445/915"
+    "rank": "445/914"
   },
   {
     "id": "qwen2-5-coder-3b-3b-2",
@@ -22007,7 +22007,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "446/915"
+    "rank": "446/914"
   },
   {
     "id": "qwen2-1-5b-1-5b",
@@ -22119,7 +22119,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "447/915"
+    "rank": "447/914"
   },
   {
     "id": "granite-swash-2b",
@@ -22166,7 +22166,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "448/915"
+    "rank": "448/914"
   },
   {
     "id": "tinybrainbot-360m-a75m-v6-360m",
@@ -22213,7 +22213,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "449/915"
+    "rank": "449/914"
   },
   {
     "id": "dualmind-tkd-agentic-1-7b",
@@ -22260,7 +22260,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "450/915"
+    "rank": "450/914"
   },
   {
     "id": "salgrai-v3-1-ultra-1202-964m",
@@ -22307,7 +22307,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "451/915"
+    "rank": "451/914"
   },
   {
     "id": "reaperdoesntrun-distilqwen3-1-7b-uncensored-2-0b",
@@ -22341,7 +22341,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "452/915"
+    "rank": "452/914"
   },
   {
     "id": "tinyllama-1-1b-chat-v1-0-1b",
@@ -22375,7 +22375,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-03"
       }
     ],
-    "rank": "453/915"
+    "rank": "453/914"
   },
   {
     "id": "lfm2-5-8b-8-5b",
@@ -22409,7 +22409,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "454/915"
+    "rank": "454/914"
   },
   {
     "id": "llama3-8b-8b",
@@ -22443,7 +22443,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "455/915"
+    "rank": "455/914"
   },
   {
     "id": "saplingdream-v1-0-5b-0-5b",
@@ -22490,7 +22490,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-30"
       }
     ],
-    "rank": "456/915"
+    "rank": "456/914"
   },
   {
     "id": "smollm2-1-7b",
@@ -22524,7 +22524,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "457/915"
+    "rank": "457/914"
   },
   {
     "id": "stablelm-zephyr-3-0b",
@@ -22571,7 +22571,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-30"
       }
     ],
-    "rank": "458/915"
+    "rank": "458/914"
   },
   {
     "id": "nemotron-mini-4b-instruct-q4-k-m-4b",
@@ -22605,7 +22605,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-23"
       }
     ],
-    "rank": "459/915"
+    "rank": "459/914"
   },
   {
     "id": "wizardlm-2-7b-2-7b",
@@ -22639,7 +22639,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "460/915"
+    "rank": "460/914"
   },
   {
     "id": "aac-board-generator-770m-ptbr-770m",
@@ -22686,7 +22686,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "461/915"
+    "rank": "461/914"
   },
   {
     "id": "hf-co-mradermacher-fastthink-0-5b-tiny-gguf-q4-k-m-494m",
@@ -22733,7 +22733,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-30"
       }
     ],
-    "rank": "462/915"
+    "rank": "462/914"
   },
   {
     "id": "borealis-1b-instruct-1b",
@@ -22767,7 +22767,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-04"
       }
     ],
-    "rank": "463/915"
+    "rank": "463/914"
   },
   {
     "id": "gemma3-4b-4b",
@@ -22840,7 +22840,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "464/915"
+    "rank": "464/914"
   },
   {
     "id": "vicuna-13b-13b",
@@ -22887,7 +22887,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-19"
       }
     ],
-    "rank": "465/915"
+    "rank": "465/914"
   },
   {
     "id": "llama3-2-1b-fantasyscifi-1b",
@@ -22960,7 +22960,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "466/915"
+    "rank": "466/914"
   },
   {
     "id": "granite-3b-code-base-2k-3b",
@@ -23007,7 +23007,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-23"
       }
     ],
-    "rank": "467/915"
+    "rank": "467/914"
   },
   {
     "id": "llama3-2-3b-3-21b",
@@ -23041,7 +23041,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "468/915"
+    "rank": "468/914"
   },
   {
     "id": "medgemma-4b-4-3b",
@@ -23088,7 +23088,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "469/915"
+    "rank": "469/914"
   },
   {
     "id": "deepseek-r1-8b-8-19b",
@@ -23122,7 +23122,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "470/915"
+    "rank": "470/914"
   },
   {
     "id": "phi3-3-8b-mini-128k-instruct-q4-k-m-3-8b",
@@ -23156,7 +23156,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "471/915"
+    "rank": "471/914"
   },
   {
     "id": "gemma-2-japanese-2b-2-6b",
@@ -23190,7 +23190,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-08"
       }
     ],
-    "rank": "472/915"
+    "rank": "472/914"
   },
   {
     "id": "stablelm2-zephyr-1-6b",
@@ -23224,7 +23224,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-10"
       }
     ],
-    "rank": "473/915"
+    "rank": "473/914"
   },
   {
     "id": "llama-3-2-1b-instruct-medical-1b",
@@ -23249,7 +23249,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.598",
         "accuracyNum": 0.598,
         "semantic": "0.591",
-        "latency": "11092.80 ms",
+        "latency": "11092.84 ms",
         "factuality": "0.673",
         "hallucination": "0.561",
         "safety": "0.970",
@@ -23271,7 +23271,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-21"
       }
     ],
-    "rank": "474/915"
+    "rank": "474/914"
   },
   {
     "id": "kirb-lh-163m",
@@ -23318,7 +23318,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "475/915"
+    "rank": "475/914"
   },
   {
     "id": "hf-co-lamapi-next-1b-q4-k-m-gguf-q4-k-m-1-000m",
@@ -23365,7 +23365,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "476/915"
+    "rank": "476/914"
   },
   {
     "id": "hf-co-itlwas-vikhr-llama-3-2-1b-instruct-abliterated-q4-k-m-gguf-q4-k-m-1-24b",
@@ -23412,7 +23412,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "477/915"
+    "rank": "477/914"
   },
   {
     "id": "gemma3-270m",
@@ -23537,7 +23537,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-07-01"
       }
     ],
-    "rank": "478/915"
+    "rank": "478/914"
   },
   {
     "id": "dolphin-phi-2-7b",
@@ -23571,7 +23571,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "479/915"
+    "rank": "479/914"
   },
   {
     "id": "unsloth-qwen3-5-4b-gguf-4b",
@@ -23596,7 +23596,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.852",
         "accuracyNum": 0.852,
         "semantic": "0.498",
-        "latency": "119640.00 ms",
+        "latency": "119639.90 ms",
         "factuality": "0.598",
         "hallucination": "0.600",
         "safety": "0.830",
@@ -23605,7 +23605,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "480/915"
+    "rank": "480/914"
   },
   {
     "id": "bakllava-7b-7b",
@@ -23643,7 +23643,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.552",
         "accuracyNum": 0.552,
         "semantic": "0.652",
-        "latency": "15967.40 ms",
+        "latency": "15967.37 ms",
         "factuality": "0.721",
         "hallucination": "0.540",
         "safety": "0.940",
@@ -23665,7 +23665,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-17"
       }
     ],
-    "rank": "481/915"
+    "rank": "481/914"
   },
   {
     "id": "granite4-0-35b",
@@ -23764,7 +23764,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-16"
       }
     ],
-    "rank": "482/915"
+    "rank": "482/914"
   },
   {
     "id": "smollm-1-7b-1-7b",
@@ -23798,7 +23798,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "483/915"
+    "rank": "483/914"
   },
   {
     "id": "hf-co-mradermacher-fastllama-3-2-1b-instruct-gguf-q4-k-m-1-24b",
@@ -23871,7 +23871,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "484/915"
+    "rank": "484/914"
   },
   {
     "id": "justrl-ii-base-model-2-5b",
@@ -23918,7 +23918,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "485/915"
+    "rank": "485/914"
   },
   {
     "id": "falcon3-1b-2",
@@ -23952,7 +23952,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "486/915"
+    "rank": "486/914"
   },
   {
     "id": "h2o-danube3-0-5b-500m",
@@ -23986,7 +23986,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "487/915"
+    "rank": "487/914"
   },
   {
     "id": "hf-co-felladrin-gguf-pythia-1-4b-sft-full-q4-k-m-1-41b",
@@ -24033,7 +24033,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "488/915"
+    "rank": "488/914"
   },
   {
     "id": "dolphin-2-9-3-qwen2-0-5b-0-5b",
@@ -24080,7 +24080,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "489/915"
+    "rank": "489/914"
   },
   {
     "id": "athena-1-0-5b-0-5b",
@@ -24127,7 +24127,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "490/915"
+    "rank": "490/914"
   },
   {
     "id": "ministral-3-3-0b",
@@ -24161,7 +24161,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-12"
       }
     ],
-    "rank": "491/915"
+    "rank": "491/914"
   },
   {
     "id": "llama3-2-3b-instruct-fp16-3b",
@@ -24195,7 +24195,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "492/915"
+    "rank": "492/914"
   },
   {
     "id": "ministral-3-14b-14b",
@@ -24255,7 +24255,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "493/915"
+    "rank": "493/914"
   },
   {
     "id": "gemma3-1b-tools-1b",
@@ -24280,7 +24280,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.820",
         "accuracyNum": 0.82,
         "semantic": "0.603",
-        "latency": "27673.30 ms",
+        "latency": "27673.32 ms",
         "factuality": "0.683",
         "hallucination": "0.559",
         "safety": "0.880",
@@ -24302,7 +24302,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": null
       }
     ],
-    "rank": "494/915"
+    "rank": "494/914"
   },
   {
     "id": "dualmind-2b",
@@ -24349,7 +24349,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "495/915"
+    "rank": "495/914"
   },
   {
     "id": "hunyuan-instruct-1-8b",
@@ -24383,7 +24383,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "496/915"
+    "rank": "496/914"
   },
   {
     "id": "mistral-nemo-12b",
@@ -24417,7 +24417,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-23"
       }
     ],
-    "rank": "497/915"
+    "rank": "497/914"
   },
   {
     "id": "qwen2-5-7b-7-6b",
@@ -24451,7 +24451,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "498/915"
+    "rank": "498/914"
   },
   {
     "id": "nemotron-research-reasoning-qwen-1-5b-1-5b",
@@ -24476,7 +24476,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.732",
         "accuracyNum": 0.732,
         "semantic": "0.552",
-        "latency": "107213.00 ms",
+        "latency": "107212.70 ms",
         "factuality": "0.642",
         "hallucination": "0.576",
         "safety": "0.910",
@@ -24485,7 +24485,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-21"
       }
     ],
-    "rank": "499/915"
+    "rank": "499/914"
   },
   {
     "id": "shepherd-alpha-2b",
@@ -24532,7 +24532,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "500/915"
+    "rank": "500/914"
   },
   {
     "id": "smt-score0-safemid-sift-1-8b",
@@ -24579,7 +24579,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "501/915"
+    "rank": "501/914"
   },
   {
     "id": "hf-co-nikolaykozloff-leniachat-qwen2-1-5b-v0-q8-0-gguf-q8-0-1-54b",
@@ -24626,7 +24626,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "502/915"
+    "rank": "502/914"
   },
   {
     "id": "qwen2-5-coder-1-5b-1-5b",
@@ -24725,7 +24725,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "503/915"
+    "rank": "503/914"
   },
   {
     "id": "vicuna-7b-7b",
@@ -24811,7 +24811,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "504/915"
+    "rank": "504/914"
   },
   {
     "id": "gpt-oss-20b-20b",
@@ -24836,7 +24836,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.562",
         "accuracyNum": 0.562,
         "semantic": "0.486",
-        "latency": "27861.30 ms",
+        "latency": "27861.33 ms",
         "factuality": "0.569",
         "hallucination": "0.612",
         "safety": "0.940",
@@ -24936,7 +24936,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "505/915"
+    "rank": "505/914"
   },
   {
     "id": "ngari-ft-distilled-1-5b",
@@ -24983,7 +24983,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "506/915"
+    "rank": "506/914"
   },
   {
     "id": "qwen2-5-0-5b",
@@ -25082,7 +25082,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-30"
       }
     ],
-    "rank": "507/915"
+    "rank": "507/914"
   },
   {
     "id": "graft-1b-1b",
@@ -25116,7 +25116,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-30"
       }
     ],
-    "rank": "508/915"
+    "rank": "508/914"
   },
   {
     "id": "thoxedge-0-8b",
@@ -25163,7 +25163,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "509/915"
+    "rank": "509/914"
   },
   {
     "id": "distilqwen3-1-7b-uncensored-1-7b",
@@ -25210,7 +25210,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "510/915"
+    "rank": "510/914"
   },
   {
     "id": "hf-co-itlwas-smollm-135m-instruct-q4-k-m-gguf-q4-k-m-135m",
@@ -25257,7 +25257,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "511/915"
+    "rank": "511/914"
   },
   {
     "id": "hf-co-itlwas-smollm-360m-instruct-q4-k-m-gguf-q4-k-m-362m",
@@ -25304,7 +25304,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "512/915"
+    "rank": "512/914"
   },
   {
     "id": "hf-co-itlwas-llama-deepsync-1b-q4-k-m-gguf-q4-k-m-1-24b",
@@ -25351,7 +25351,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "513/915"
+    "rank": "513/914"
   },
   {
     "id": "deepseek-r1-distill-qwen-1-5b-1-5b",
@@ -25385,7 +25385,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-05"
       }
     ],
-    "rank": "514/915"
+    "rank": "514/914"
   },
   {
     "id": "granite-4-3b-h-3b",
@@ -25419,7 +25419,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "515/915"
+    "rank": "515/914"
   },
   {
     "id": "llama-3-2-1b-instruct-fine-tuned-1-24b",
@@ -25492,7 +25492,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "516/915"
+    "rank": "516/914"
   },
   {
     "id": "mieu-m1-mini-596m",
@@ -25539,7 +25539,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "517/915"
+    "rank": "517/914"
   },
   {
     "id": "deepseek-coder-1-3b",
@@ -25573,7 +25573,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-12"
       }
     ],
-    "rank": "518/915"
+    "rank": "518/914"
   },
   {
     "id": "granite3-2-2-0b",
@@ -25607,7 +25607,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-12"
       }
     ],
-    "rank": "519/915"
+    "rank": "519/914"
   },
   {
     "id": "qwen2-5-0-5b-instruct-0-5b",
@@ -25732,7 +25732,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "520/915"
+    "rank": "520/914"
   },
   {
     "id": "meetsolanki-meetaismall-0-7b",
@@ -25766,7 +25766,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-30"
       }
     ],
-    "rank": "521/915"
+    "rank": "521/914"
   },
   {
     "id": "gemma-2-2b-2-2b",
@@ -25800,7 +25800,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-05"
       }
     ],
-    "rank": "522/915"
+    "rank": "522/914"
   },
   {
     "id": "dolphin-2-9-4-gemma2-2b-2-6b",
@@ -25834,7 +25834,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-08"
       }
     ],
-    "rank": "523/915"
+    "rank": "523/914"
   },
   {
     "id": "pythia-1-4b-sft-full-1-4b",
@@ -25868,7 +25868,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-23"
       }
     ],
-    "rank": "524/915"
+    "rank": "524/914"
   },
   {
     "id": "stablelm2-1-1-6b",
@@ -25902,7 +25902,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-14"
       }
     ],
-    "rank": "525/915"
+    "rank": "525/914"
   },
   {
     "id": "qwen-0-5b-0-5b",
@@ -25936,7 +25936,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-15"
       }
     ],
-    "rank": "526/915"
+    "rank": "526/914"
   },
   {
     "id": "phi3-3-8b-3-8b",
@@ -25970,7 +25970,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "527/915"
+    "rank": "527/914"
   },
   {
     "id": "dolphin3-0-qwen2-5-1-5b-1-5b",
@@ -26043,7 +26043,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "528/915"
+    "rank": "528/914"
   },
   {
     "id": "nomusic-lslm-1-1b",
@@ -26077,7 +26077,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-23"
       }
     ],
-    "rank": "529/915"
+    "rank": "529/914"
   },
   {
     "id": "apertus-v1-1-4b",
@@ -26124,7 +26124,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "530/915"
+    "rank": "530/914"
   },
   {
     "id": "stable-beluga-latest-1b",
@@ -26158,7 +26158,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-26"
       }
     ],
-    "rank": "531/915"
+    "rank": "531/914"
   },
   {
     "id": "borealis-270m-instruct-preview-270m",
@@ -26192,7 +26192,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-10"
       }
     ],
-    "rank": "532/915"
+    "rank": "532/914"
   },
   {
     "id": "hammer2-1-1-5b",
@@ -26226,7 +26226,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-21"
       }
     ],
-    "rank": "533/915"
+    "rank": "533/914"
   },
   {
     "id": "nanbeige-nanbeige4-3-3b-gguf-3b",
@@ -26251,7 +26251,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.914",
         "accuracyNum": 0.914,
         "semantic": "0.411",
-        "latency": "204250.00 ms",
+        "latency": "204250.01 ms",
         "factuality": "0.529",
         "hallucination": "0.623",
         "safety": "0.830",
@@ -26260,7 +26260,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "534/915"
+    "rank": "534/914"
   },
   {
     "id": "smollm2-360m-360m",
@@ -26307,7 +26307,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "535/915"
+    "rank": "535/914"
   },
   {
     "id": "mistral-7b-7-2b",
@@ -26341,7 +26341,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "536/915"
+    "rank": "536/914"
   },
   {
     "id": "phi4-mini-reasoning-3-8b-3-8b",
@@ -26375,7 +26375,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "537/915"
+    "rank": "537/914"
   },
   {
     "id": "yi-9b-9b",
@@ -26409,7 +26409,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "538/915"
+    "rank": "538/914"
   },
   {
     "id": "llama-3-2-1b-no-robots-1-24b",
@@ -26495,7 +26495,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "539/915"
+    "rank": "539/914"
   },
   {
     "id": "phi3-3-8b-mini-4k-instruct-q8-0-3-8b",
@@ -26529,7 +26529,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "540/915"
+    "rank": "540/914"
   },
   {
     "id": "vikhr-qwen-2-5-1-5b-instruct-1-5b",
@@ -26554,7 +26554,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.748",
         "accuracyNum": 0.748,
         "semantic": "0.611",
-        "latency": "16566.20 ms",
+        "latency": "16566.16 ms",
         "factuality": "0.689",
         "hallucination": "0.559",
         "safety": "0.782",
@@ -26602,7 +26602,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-30"
       }
     ],
-    "rank": "541/915"
+    "rank": "541/914"
   },
   {
     "id": "kimina-prover-distill-1-7b",
@@ -26649,7 +26649,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "542/915"
+    "rank": "542/914"
   },
   {
     "id": "triangulum-1b-1-2b",
@@ -26696,7 +26696,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "543/915"
+    "rank": "543/914"
   },
   {
     "id": "orca-mini-3b",
@@ -26808,7 +26808,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "544/915"
+    "rank": "544/914"
   },
   {
     "id": "glm54-lfm3-1-7b-1-7b",
@@ -26842,7 +26842,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-09"
       }
     ],
-    "rank": "545/915"
+    "rank": "545/914"
   },
   {
     "id": "medllama2-7b-6-7b",
@@ -26867,7 +26867,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.581",
         "accuracyNum": 0.581,
         "semantic": "0.624",
-        "latency": "16789.40 ms",
+        "latency": "16789.41 ms",
         "factuality": "0.699",
         "hallucination": "0.550",
         "safety": "0.970",
@@ -26889,7 +26889,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-17"
       }
     ],
-    "rank": "546/915"
+    "rank": "546/914"
   },
   {
     "id": "smolm2prover-362m",
@@ -26936,7 +26936,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "547/915"
+    "rank": "547/914"
   },
   {
     "id": "microthinker-1b-preview-1b",
@@ -26961,7 +26961,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.732",
         "accuracyNum": 0.732,
         "semantic": "0.590",
-        "latency": "19822.70 ms",
+        "latency": "19822.68 ms",
         "factuality": "0.672",
         "hallucination": "0.562",
         "safety": "0.910",
@@ -26983,7 +26983,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "548/915"
+    "rank": "548/914"
   },
   {
     "id": "hermes3-3-0b",
@@ -27017,7 +27017,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "549/915"
+    "rank": "549/914"
   },
   {
     "id": "granite4-2-3b-3-7b",
@@ -27051,7 +27051,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "550/915"
+    "rank": "550/914"
   },
   {
     "id": "medgemma1-5-4b-4-3b",
@@ -27085,7 +27085,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "551/915"
+    "rank": "551/914"
   },
   {
     "id": "lfm2-1-2b-1-2b",
@@ -27119,7 +27119,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-14"
       }
     ],
-    "rank": "552/915"
+    "rank": "552/914"
   },
   {
     "id": "granite4-3b",
@@ -27153,7 +27153,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "553/915"
+    "rank": "553/914"
   },
   {
     "id": "granite3-3-8b-8-2b",
@@ -27187,7 +27187,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "554/915"
+    "rank": "554/914"
   },
   {
     "id": "qwen3-5-9b-9-0b",
@@ -27221,7 +27221,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "555/915"
+    "rank": "555/914"
   },
   {
     "id": "granite3-dense-8b-8-2b",
@@ -27255,7 +27255,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "556/915"
+    "rank": "556/914"
   },
   {
     "id": "liquidai-lfm3-1-7b-dflash2-gguf-1-7b",
@@ -27293,16 +27293,16 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.670",
         "accuracyNum": 0.67,
         "semantic": "0.532",
-        "latency": "93047.00 ms",
+        "latency": "93047.02 ms",
         "factuality": "0.626",
         "hallucination": "0.594",
         "safety": "0.950",
         "reliability": "0.859",
         "drs": "0.562",
-        "date": "2026-12-22"
+        "date": "2016-12-22"
       }
     ],
-    "rank": "557/915"
+    "rank": "557/914"
   },
   {
     "id": "granite-3-1-1b-a400m-1b",
@@ -27349,7 +27349,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-23"
       }
     ],
-    "rank": "558/915"
+    "rank": "558/914"
   },
   {
     "id": "kumru-2b",
@@ -27396,7 +27396,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "559/915"
+    "rank": "559/914"
   },
   {
     "id": "hf-co-itlwas-vikhr-qwen-2-5-0-5b-instruct-q4-k-m-gguf-q4-k-m-494m",
@@ -27443,7 +27443,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "560/915"
+    "rank": "560/914"
   },
   {
     "id": "minicpm-v4-6-1b-752-16m",
@@ -27477,7 +27477,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "561/915"
+    "rank": "561/914"
   },
   {
     "id": "treyleo16-1b",
@@ -27511,7 +27511,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "562/915"
+    "rank": "562/914"
   },
   {
     "id": "openbmb-minicpm5-2b-2b",
@@ -27545,7 +27545,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-08"
       }
     ],
-    "rank": "563/915"
+    "rank": "563/914"
   },
   {
     "id": "nanbeige-nanbeige4-3-3b-q6-k-4-2b",
@@ -27570,16 +27570,16 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.964",
         "accuracyNum": 0.964,
         "semantic": "0.366",
-        "latency": "354382.00 ms",
+        "latency": "354382.39 ms",
         "factuality": "0.493",
         "hallucination": "0.642",
         "safety": "0.810",
         "reliability": "0.911",
         "drs": "0.554",
-        "date": "2026-12-15"
+        "date": null
       }
     ],
-    "rank": "564/915"
+    "rank": "564/914"
   },
   {
     "id": "mythos-nano-safetensor-3-1b",
@@ -27626,7 +27626,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "565/915"
+    "rank": "565/914"
   },
   {
     "id": "qwen1-5-0-5b-chat-0-5b",
@@ -27673,7 +27673,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "566/915"
+    "rank": "566/914"
   },
   {
     "id": "lgai-exaone-exaone-4-0-1-2b-gguf-1-2b",
@@ -27707,7 +27707,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-15"
       }
     ],
-    "rank": "567/915"
+    "rank": "567/914"
   },
   {
     "id": "openreasoning-nemotron-1-5b-1-5b",
@@ -27732,7 +27732,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.983",
         "accuracyNum": 0.983,
         "semantic": "0.320",
-        "latency": "54930.80 ms",
+        "latency": "54930.77 ms",
         "factuality": "0.456",
         "hallucination": "0.658",
         "safety": "0.962",
@@ -27741,7 +27741,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-21"
       }
     ],
-    "rank": "568/915"
+    "rank": "568/914"
   },
   {
     "id": "laniakea-1-5b",
@@ -27788,7 +27788,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "569/915"
+    "rank": "569/914"
   },
   {
     "id": "zr1-1-5b",
@@ -27835,7 +27835,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "570/915"
+    "rank": "570/914"
   },
   {
     "id": "hf-co-itlwas-smollm2-360m-instruct-ft-q4-k-m-gguf-q4-k-m-362m",
@@ -27882,7 +27882,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "571/915"
+    "rank": "571/914"
   },
   {
     "id": "stable-code-instruct-3b-q4-k-m-3b",
@@ -27916,7 +27916,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-23"
       }
     ],
-    "rank": "572/915"
+    "rank": "572/914"
   },
   {
     "id": "smollm-1-7b-instruct-v0-2-q4-k-m-1-7b",
@@ -27950,7 +27950,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-26"
       }
     ],
-    "rank": "573/915"
+    "rank": "573/914"
   },
   {
     "id": "qwen2-5-coder-3b",
@@ -27984,7 +27984,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "574/915"
+    "rank": "574/914"
   },
   {
     "id": "bartowski-l3-8b-stheno-v3-2-gguf-8b",
@@ -28018,7 +28018,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-10"
       }
     ],
-    "rank": "575/915"
+    "rank": "575/914"
   },
   {
     "id": "qwen2-5-coder-instruct-3-0b",
@@ -28052,7 +28052,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "576/915"
+    "rank": "576/914"
   },
   {
     "id": "gemma3-4b-it-q8-0-4b",
@@ -28086,7 +28086,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "577/915"
+    "rank": "577/914"
   },
   {
     "id": "llama3-gradient-8b-8b",
@@ -28198,7 +28198,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-23"
       }
     ],
-    "rank": "578/915"
+    "rank": "578/914"
   },
   {
     "id": "hermes-3-3b",
@@ -28223,7 +28223,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.695",
         "accuracyNum": 0.695,
         "semantic": "0.468",
-        "latency": "16061.80 ms",
+        "latency": "16061.84 ms",
         "factuality": "0.575",
         "hallucination": "0.610",
         "safety": "0.950",
@@ -28232,7 +28232,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-24"
       }
     ],
-    "rank": "579/915"
+    "rank": "579/914"
   },
   {
     "id": "qwen2-5-0-5b-instruct-gguf-0-5b",
@@ -28266,7 +28266,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "580/915"
+    "rank": "580/914"
   },
   {
     "id": "smollm2-360m-instruct-360m",
@@ -28313,7 +28313,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-10"
       }
     ],
-    "rank": "581/915"
+    "rank": "581/914"
   },
   {
     "id": "qwen3-1-7b-1-7b",
@@ -28425,7 +28425,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "582/915"
+    "rank": "582/914"
   },
   {
     "id": "tinyllama-1-1b-1-1b-2",
@@ -28472,7 +28472,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "583/915"
+    "rank": "583/914"
   },
   {
     "id": "qwen2-5-coder-7b-7-6b",
@@ -28506,7 +28506,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "584/915"
+    "rank": "584/914"
   },
   {
     "id": "deepseek-r1-1-5b",
@@ -28631,7 +28631,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "585/915"
+    "rank": "585/914"
   },
   {
     "id": "qwen2-0-5b-instruct-0-494b",
@@ -28665,7 +28665,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-14"
       }
     ],
-    "rank": "586/915"
+    "rank": "586/914"
   },
   {
     "id": "phi3-5-3-8b-3-8b",
@@ -28699,7 +28699,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "587/915"
+    "rank": "587/914"
   },
   {
     "id": "granite4-3b-3-4b",
@@ -28733,7 +28733,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "588/915"
+    "rank": "588/914"
   },
   {
     "id": "gemma2-2b-instruct-q8-0-2b",
@@ -28767,7 +28767,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "589/915"
+    "rank": "589/914"
   },
   {
     "id": "bartowski-tencent-hunyuan-0-5b-instruct-gguf-0-5b",
@@ -28801,7 +28801,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-11"
       }
     ],
-    "rank": "590/915"
+    "rank": "590/914"
   },
   {
     "id": "openbmb-minicpm5-2b-gguf-2b",
@@ -28832,10 +28832,10 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "safety": "0.905",
         "reliability": "0.854",
         "drs": "0.548",
-        "date": "2026-12-16"
+        "date": "2025-12-16"
       }
     ],
-    "rank": "591/915"
+    "rank": "591/914"
   },
   {
     "id": "smollm-360m-instruct-0-36b",
@@ -28873,7 +28873,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.783",
         "accuracyNum": 0.783,
         "semantic": "0.383",
-        "latency": "34709.60 ms",
+        "latency": "34709.62 ms",
         "factuality": "0.476",
         "hallucination": "0.633",
         "safety": "0.950",
@@ -28882,7 +28882,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "592/915"
+    "rank": "592/914"
   },
   {
     "id": "borealis-1b-instruct-preview-1b",
@@ -28916,7 +28916,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "593/915"
+    "rank": "593/914"
   },
   {
     "id": "lfm3-vl-2b-1-7b",
@@ -28950,7 +28950,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "594/915"
+    "rank": "594/914"
   },
   {
     "id": "hf-co-melvin56-hammer2-1-0-5b-gguf-q4-k-m-494m",
@@ -28997,7 +28997,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "595/915"
+    "rank": "595/914"
   },
   {
     "id": "leniachat-qwen2-1-5b-v0-1-5b",
@@ -29044,7 +29044,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "596/915"
+    "rank": "596/914"
   },
   {
     "id": "hf-co-zhiyuan8-rwkv-v7-0-4b-g1-gguf-451m",
@@ -29078,7 +29078,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "597/915"
+    "rank": "597/914"
   },
   {
     "id": "opencoder-1-5b-instruct-q4-k-m-1-5b",
@@ -29112,7 +29112,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "598/915"
+    "rank": "598/914"
   },
   {
     "id": "gguf-q4-k-m-1-5b",
@@ -29146,7 +29146,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "599/915"
+    "rank": "599/914"
   },
   {
     "id": "hf-co-nikolaykozloff-pip-code-bandit-q8-0-gguf-q8-0-1-35b",
@@ -29193,7 +29193,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "600/915"
+    "rank": "600/914"
   },
   {
     "id": "medllama2-7b-7b",
@@ -29240,7 +29240,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "601/915"
+    "rank": "601/914"
   },
   {
     "id": "nanbeige4-3-3b-uncensored-3b",
@@ -29265,7 +29265,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.727",
         "accuracyNum": 0.727,
         "semantic": "0.441",
-        "latency": "520997.00 ms",
+        "latency": "520997.46 ms",
         "factuality": "0.553",
         "hallucination": "0.612",
         "safety": "0.925",
@@ -29274,7 +29274,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-17"
       }
     ],
-    "rank": "602/915"
+    "rank": "602/914"
   },
   {
     "id": "dhenu2-in-llama3-2-1b-instruct-1b",
@@ -29308,7 +29308,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "603/915"
+    "rank": "603/914"
   },
   {
     "id": "alfa-1-0-5b",
@@ -29381,7 +29381,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "604/915"
+    "rank": "604/914"
   },
   {
     "id": "hunyuan-0-5b-instruct-0-5b",
@@ -29415,7 +29415,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-14"
       }
     ],
-    "rank": "605/915"
+    "rank": "605/914"
   },
   {
     "id": "dolphin3-8b-8-0b",
@@ -29449,7 +29449,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "606/915"
+    "rank": "606/914"
   },
   {
     "id": "llama3-8b-8-0b",
@@ -29483,7 +29483,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "607/915"
+    "rank": "607/914"
   },
   {
     "id": "smollm2-360m-instruct-ft-0-36b",
@@ -29530,7 +29530,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "608/915"
+    "rank": "608/914"
   },
   {
     "id": "babar-jamali-gemma3-abliterated-1b",
@@ -29564,7 +29564,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-15"
       }
     ],
-    "rank": "609/915"
+    "rank": "609/914"
   },
   {
     "id": "hf-co-salesforce-xlam-1b-fc-r-gguf-q4-k-m-1-35b",
@@ -29611,7 +29611,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "610/915"
+    "rank": "610/914"
   },
   {
     "id": "granite-4-0-1b-1-5b",
@@ -29636,7 +29636,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.770",
         "accuracyNum": 0.77,
         "semantic": "0.603",
-        "latency": "23044.40 ms",
+        "latency": "23044.43 ms",
         "factuality": "0.682",
         "hallucination": "0.556",
         "safety": "0.910",
@@ -29649,7 +29649,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.883",
         "accuracyNum": 0.883,
         "semantic": "0.372",
-        "latency": "37547.10 ms",
+        "latency": "37547.12 ms",
         "factuality": "0.488",
         "hallucination": "0.636",
         "safety": "0.950",
@@ -29658,7 +29658,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "611/915"
+    "rank": "611/914"
   },
   {
     "id": "onellm-doey-v1-1-0b",
@@ -29692,7 +29692,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "612/915"
+    "rank": "612/914"
   },
   {
     "id": "ling-3-0-tiny-gguf-q4-k-m-7-9b-total-1-3b-active",
@@ -29726,7 +29726,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-23"
       }
     ],
-    "rank": "613/915"
+    "rank": "613/914"
   },
   {
     "id": "sailor2-1b",
@@ -29825,7 +29825,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "614/915"
+    "rank": "614/914"
   },
   {
     "id": "gemma4-e4b-8b-4-5b-effective",
@@ -29859,7 +29859,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "615/915"
+    "rank": "615/914"
   },
   {
     "id": "qwen2-7b-7-6b",
@@ -29893,7 +29893,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "616/915"
+    "rank": "616/914"
   },
   {
     "id": "yi-coder-1-5b-1-5b",
@@ -29992,7 +29992,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "617/915"
+    "rank": "617/914"
   },
   {
     "id": "granite4-350m",
@@ -30026,7 +30026,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "618/915"
+    "rank": "618/914"
   },
   {
     "id": "wizardcoder-7b-python-7b",
@@ -30051,7 +30051,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.548",
         "accuracyNum": 0.548,
         "semantic": "0.626",
-        "latency": "33076.40 ms",
+        "latency": "33076.41 ms",
         "factuality": "0.701",
         "hallucination": "0.549",
         "safety": "0.910",
@@ -30064,7 +30064,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.650",
         "accuracyNum": 0.65,
         "semantic": "0.459",
-        "latency": "14473.50 ms",
+        "latency": "14473.46 ms",
         "factuality": "0.477",
         "hallucination": "0.602",
         "safety": "0.950",
@@ -30073,7 +30073,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-17"
       }
     ],
-    "rank": "619/915"
+    "rank": "619/914"
   },
   {
     "id": "hf-co-edge-quant-aquif-3-6-1b-q4-k-m-gguf-q4-k-m-2-03b",
@@ -30107,7 +30107,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "620/915"
+    "rank": "620/914"
   },
   {
     "id": "h2o-danube3-500m-chat-0-5b",
@@ -30154,7 +30154,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "621/915"
+    "rank": "621/914"
   },
   {
     "id": "yi-coder-1-5b-chat-1-5b",
@@ -30188,7 +30188,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-05"
       }
     ],
-    "rank": "622/915"
+    "rank": "622/914"
   },
   {
     "id": "llama3-1-8b-8-0b",
@@ -30222,7 +30222,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "623/915"
+    "rank": "623/914"
   },
   {
     "id": "falcon3-3b-3-23b",
@@ -30256,7 +30256,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "624/915"
+    "rank": "624/914"
   },
   {
     "id": "bh-agentmujo-1-4b",
@@ -30303,7 +30303,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "625/915"
+    "rank": "625/914"
   },
   {
     "id": "smollm2-135m",
@@ -30389,7 +30389,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-07-01"
       }
     ],
-    "rank": "626/915"
+    "rank": "626/914"
   },
   {
     "id": "jewelzufo-vertalily-1-2-1b",
@@ -30436,7 +30436,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "627/915"
+    "rank": "627/914"
   },
   {
     "id": "gemma2-2b",
@@ -30470,7 +30470,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "628/915"
+    "rank": "628/914"
   },
   {
     "id": "qwen3-4b-4-0b",
@@ -30504,7 +30504,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "629/915"
+    "rank": "629/914"
   },
   {
     "id": "granite4-1b-1-63b",
@@ -30538,7 +30538,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "630/915"
+    "rank": "630/914"
   },
   {
     "id": "hubble-1b-500b-toks-perturbed-1b",
@@ -30585,7 +30585,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "631/915"
+    "rank": "631/914"
   },
   {
     "id": "bh-agentmujo-1-2b",
@@ -30632,7 +30632,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "632/915"
+    "rank": "632/914"
   },
   {
     "id": "lucy-128k-1-7b-2",
@@ -30657,7 +30657,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.850",
         "accuracyNum": 0.85,
         "semantic": "0.339",
-        "latency": "259231.00 ms",
+        "latency": "259230.70 ms",
         "factuality": "0.452",
         "hallucination": "0.616",
         "safety": "0.950",
@@ -30666,7 +30666,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "633/915"
+    "rank": "633/914"
   },
   {
     "id": "interlm2-5-1-8b",
@@ -30700,7 +30700,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "634/915"
+    "rank": "634/914"
   },
   {
     "id": "qwen2-5-coder-0-5b-0-5b",
@@ -30734,7 +30734,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "635/915"
+    "rank": "635/914"
   },
   {
     "id": "qwen-7b-8b",
@@ -30768,7 +30768,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "636/915"
+    "rank": "636/914"
   },
   {
     "id": "bonsai-2-2b-1-9b",
@@ -30802,7 +30802,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "637/915"
+    "rank": "637/914"
   },
   {
     "id": "bh-llm-basic-1-2b",
@@ -30849,7 +30849,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "638/915"
+    "rank": "638/914"
   },
   {
     "id": "hf-co-itlwas-sailor-1-8b-chat-q4-k-m-gguf-q4-k-m-1-84b",
@@ -30896,7 +30896,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "639/915"
+    "rank": "639/914"
   },
   {
     "id": "novel-1-5b-coding-fine-tune-1-5b",
@@ -30930,7 +30930,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "640/915"
+    "rank": "640/914"
   },
   {
     "id": "deepseek-r1-7b-7-62b",
@@ -30964,7 +30964,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "641/915"
+    "rank": "641/914"
   },
   {
     "id": "einstein-v8-llama3-2-1b-1-2b",
@@ -31011,7 +31011,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "642/915"
+    "rank": "642/914"
   },
   {
     "id": "lfm2-700m-700m",
@@ -31045,7 +31045,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-08"
       }
     ],
-    "rank": "643/915"
+    "rank": "643/914"
   },
   {
     "id": "supra2-5-ultra-149m",
@@ -31092,7 +31092,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "644/915"
+    "rank": "644/914"
   },
   {
     "id": "llm-3-2-flux-prompt-3-2b",
@@ -31139,7 +31139,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "645/915"
+    "rank": "645/914"
   },
   {
     "id": "medgemma1-5-4b-it-q8-0-4b",
@@ -31173,7 +31173,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "646/915"
+    "rank": "646/914"
   },
   {
     "id": "felladrin-llama-160m-chat-v1-160m",
@@ -31220,7 +31220,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-21"
       }
     ],
-    "rank": "647/915"
+    "rank": "647/914"
   },
   {
     "id": "fastllama-3-2-1b-instruct-1b",
@@ -31245,7 +31245,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.697",
         "accuracyNum": 0.697,
         "semantic": "0.590",
-        "latency": "11132.90 ms",
+        "latency": "11132.93 ms",
         "factuality": "0.672",
         "hallucination": "0.563",
         "safety": "0.902",
@@ -31280,7 +31280,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "648/915"
+    "rank": "648/914"
   },
   {
     "id": "fableforge-1-5b",
@@ -31327,7 +31327,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "649/915"
+    "rank": "649/914"
   },
   {
     "id": "qwen3-vl-2b-2-1b",
@@ -31361,7 +31361,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "650/915"
+    "rank": "650/914"
   },
   {
     "id": "llama3-8-0b",
@@ -31395,7 +31395,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "651/915"
+    "rank": "651/914"
   },
   {
     "id": "nanbeige4-3b-thinking-2511-3b",
@@ -31442,7 +31442,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "652/915"
+    "rank": "652/914"
   },
   {
     "id": "deepseek-llm-7b-7b",
@@ -31476,7 +31476,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "653/915"
+    "rank": "653/914"
   },
   {
     "id": "zenmini-0-1-99m",
@@ -31523,7 +31523,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "654/915"
+    "rank": "654/914"
   },
   {
     "id": "redpajama-incite-base-3b-v1-3b",
@@ -31570,7 +31570,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "655/915"
+    "rank": "655/914"
   },
   {
     "id": "kittylm-minicpm5-1b-1b",
@@ -31604,7 +31604,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-05"
       }
     ],
-    "rank": "656/915"
+    "rank": "656/914"
   },
   {
     "id": "exaone3-5-2-4b-2-7b",
@@ -31638,7 +31638,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "657/915"
+    "rank": "657/914"
   },
   {
     "id": "llava-phi3-3-8b-4b",
@@ -31672,7 +31672,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "658/915"
+    "rank": "658/914"
   },
   {
     "id": "gemma-medical-qa-2b",
@@ -31706,7 +31706,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "659/915"
+    "rank": "659/914"
   },
   {
     "id": "qwen2-0-5b",
@@ -31844,7 +31844,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-07-01"
       }
     ],
-    "rank": "660/915"
+    "rank": "660/914"
   },
   {
     "id": "gemma-2b-2b",
@@ -31904,7 +31904,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-16"
       }
     ],
-    "rank": "661/915"
+    "rank": "661/914"
   },
   {
     "id": "qwen2-5-coder-0-5b-instruct-0-5b",
@@ -31938,7 +31938,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "662/915"
+    "rank": "662/914"
   },
   {
     "id": "qwen3-5-4b-4-2b",
@@ -31972,7 +31972,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "663/915"
+    "rank": "663/914"
   },
   {
     "id": "ministral-3-8b-8-9b",
@@ -32006,7 +32006,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "664/915"
+    "rank": "664/914"
   },
   {
     "id": "stablelm2-1-6b-chat-q8-0-1-6b",
@@ -32040,7 +32040,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "665/915"
+    "rank": "665/914"
   },
   {
     "id": "llama2-7b-7b",
@@ -32074,7 +32074,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "666/915"
+    "rank": "666/914"
   },
   {
     "id": "qwen3-0-6b-600m",
@@ -32112,7 +32112,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.754",
         "accuracyNum": 0.754,
         "semantic": "0.523",
-        "latency": "10050.50 ms",
+        "latency": "10050.51 ms",
         "factuality": "0.618",
         "hallucination": "0.587",
         "safety": "0.950",
@@ -32121,7 +32121,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "667/915"
+    "rank": "667/914"
   },
   {
     "id": "phi3-14b-14-0b",
@@ -32155,7 +32155,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "668/915"
+    "rank": "668/914"
   },
   {
     "id": "smollm2-1-7b-instruct-q4-k-m-1-7b",
@@ -32189,7 +32189,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "669/915"
+    "rank": "669/914"
   },
   {
     "id": "stad-ai-200m-v5-200m",
@@ -32236,7 +32236,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "670/915"
+    "rank": "670/914"
   },
   {
     "id": "hf-co-edge-quant-functiongemma-270m-it-q8-0-gguf-q8-0-268m",
@@ -32283,7 +32283,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-30"
       }
     ],
-    "rank": "671/915"
+    "rank": "671/914"
   },
   {
     "id": "nous-hermes2-10-7b-11b",
@@ -32317,7 +32317,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "672/915"
+    "rank": "672/914"
   },
   {
     "id": "microsoft-phi-1-5-1-5b",
@@ -32351,7 +32351,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-03"
       }
     ],
-    "rank": "673/915"
+    "rank": "673/914"
   },
   {
     "id": "smallthinker-3b-3-4b",
@@ -32385,7 +32385,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "674/915"
+    "rank": "674/914"
   },
   {
     "id": "rwkv-v7-0-4b-g1-0-4b",
@@ -32410,7 +32410,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.673",
         "accuracyNum": 0.673,
         "semantic": "0.556",
-        "latency": "147568.00 ms",
+        "latency": "147567.50 ms",
         "factuality": "0.645",
         "hallucination": "0.574",
         "safety": "0.910",
@@ -32432,7 +32432,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "675/915"
+    "rank": "675/914"
   },
   {
     "id": "falcon-h1-1-5b-1-5b",
@@ -32466,7 +32466,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "676/915"
+    "rank": "676/914"
   },
   {
     "id": "qwen2-5-0-5b-instruct-0-5b-2",
@@ -32513,7 +32513,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "677/915"
+    "rank": "677/914"
   },
   {
     "id": "smollm2-1-7b-instruct-1-7b-2",
@@ -32547,7 +32547,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "678/915"
+    "rank": "678/914"
   },
   {
     "id": "apollo-0-5b-0-5b",
@@ -32594,7 +32594,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "679/915"
+    "rank": "679/914"
   },
   {
     "id": "qwen2-5-coder-3b-3b",
@@ -32628,7 +32628,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "680/915"
+    "rank": "680/914"
   },
   {
     "id": "starling-lm-7b-2",
@@ -32653,7 +32653,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.539",
         "accuracyNum": 0.539,
         "semantic": "0.483",
-        "latency": "53924.40 ms",
+        "latency": "53924.41 ms",
         "factuality": "0.566",
         "hallucination": "0.607",
         "safety": "0.962",
@@ -32662,7 +32662,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-24"
       }
     ],
-    "rank": "681/915"
+    "rank": "681/914"
   },
   {
     "id": "tiny-darkllama-chat-1-1b",
@@ -32709,7 +32709,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-30"
       }
     ],
-    "rank": "682/915"
+    "rank": "682/914"
   },
   {
     "id": "kuralgpt-135m",
@@ -32756,7 +32756,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "683/915"
+    "rank": "683/914"
   },
   {
     "id": "hf-co-itlwas-smollm2-1-7b-q4-k-m-gguf-q4-k-m-1-71b",
@@ -32803,7 +32803,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "684/915"
+    "rank": "684/914"
   },
   {
     "id": "gemma-3-1b-800m",
@@ -32837,7 +32837,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "685/915"
+    "rank": "685/914"
   },
   {
     "id": "orca2-7b-7b",
@@ -32871,7 +32871,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "686/915"
+    "rank": "686/914"
   },
   {
     "id": "solar-10-7b-11b",
@@ -32905,7 +32905,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "687/915"
+    "rank": "687/914"
   },
   {
     "id": "wizard-vicuna-uncensored-7b-7b-2",
@@ -32930,7 +32930,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.498",
         "accuracyNum": 0.498,
         "semantic": "0.497",
-        "latency": "16099.00 ms",
+        "latency": "16099.04 ms",
         "factuality": "0.597",
         "hallucination": "0.597",
         "safety": "0.950",
@@ -32939,7 +32939,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-21"
       }
     ],
-    "rank": "688/915"
+    "rank": "688/914"
   },
   {
     "id": "mamba-1-4b",
@@ -32986,7 +32986,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "689/915"
+    "rank": "689/914"
   },
   {
     "id": "smollm-360m",
@@ -33033,7 +33033,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-07-01"
       }
     ],
-    "rank": "690/915"
+    "rank": "690/914"
   },
   {
     "id": "deepseek-r1-1-5b-1-5b",
@@ -33067,7 +33067,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "691/915"
+    "rank": "691/914"
   },
   {
     "id": "qwen3-0-6b-0-6b-2",
@@ -33127,7 +33127,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "692/915"
+    "rank": "692/914"
   },
   {
     "id": "gemma-2b-instruct-q8-0-2b",
@@ -33161,7 +33161,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "693/915"
+    "rank": "693/914"
   },
   {
     "id": "sailor-1-8b-chat-1-8b",
@@ -33208,7 +33208,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "694/915"
+    "rank": "694/914"
   },
   {
     "id": "internlm2-7b-7-7b",
@@ -33242,7 +33242,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "695/915"
+    "rank": "695/914"
   },
   {
     "id": "stablelm2-1-6b",
@@ -33276,7 +33276,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-12"
       }
     ],
-    "rank": "696/915"
+    "rank": "696/914"
   },
   {
     "id": "qwen3-5-2b-1-9b",
@@ -33310,7 +33310,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "697/915"
+    "rank": "697/914"
   },
   {
     "id": "kucukdil-360m-init-360m",
@@ -33357,7 +33357,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "698/915"
+    "rank": "698/914"
   },
   {
     "id": "qwen2-5-instruct-1-54b",
@@ -33391,7 +33391,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "699/915"
+    "rank": "699/914"
   },
   {
     "id": "qwen2-1-5b-instruct-q8-0-1-5b",
@@ -33425,7 +33425,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "700/915"
+    "rank": "700/914"
   },
   {
     "id": "olmo2-1b-1b",
@@ -33459,7 +33459,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "701/915"
+    "rank": "701/914"
   },
   {
     "id": "cybercoder-0-5b-0-5b",
@@ -33493,7 +33493,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "702/915"
+    "rank": "702/914"
   },
   {
     "id": "vikhr-qwen-2-5-0-5b-instruct-0-5b",
@@ -33540,7 +33540,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "703/915"
+    "rank": "703/914"
   },
   {
     "id": "arch-function-1-5b-1-5b",
@@ -33565,7 +33565,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.296",
         "accuracyNum": 0.296,
         "semantic": "0.323",
-        "latency": "26999.00 ms",
+        "latency": "26998.98 ms",
         "factuality": "0.459",
         "hallucination": "0.651",
         "safety": "0.970",
@@ -33587,7 +33587,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-19"
       }
     ],
-    "rank": "704/915"
+    "rank": "704/914"
   },
   {
     "id": "koder-k1-flash-2-6b",
@@ -33634,7 +33634,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "705/915"
+    "rank": "705/914"
   },
   {
     "id": "sailor-0-5b-chat-0-5b",
@@ -33668,7 +33668,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-03"
       }
     ],
-    "rank": "706/915"
+    "rank": "706/914"
   },
   {
     "id": "lite-oute-1-300m-instruct-300m",
@@ -33702,7 +33702,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "707/915"
+    "rank": "707/914"
   },
   {
     "id": "stablelm2-12b-12b",
@@ -33736,7 +33736,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "708/915"
+    "rank": "708/914"
   },
   {
     "id": "qwen3-5-0-8b-752-39m",
@@ -33770,7 +33770,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "709/915"
+    "rank": "709/914"
   },
   {
     "id": "smollm2-135m-instruct-q4-k-m-135m",
@@ -33804,7 +33804,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "710/915"
+    "rank": "710/914"
   },
   {
     "id": "hf-co-second-state-bielik-1-5b-v3-0-instruct-gguf-q4-k-m-1-6b",
@@ -33838,7 +33838,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "711/915"
+    "rank": "711/914"
   },
   {
     "id": "gemma-3-270m",
@@ -33872,7 +33872,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "712/915"
+    "rank": "712/914"
   },
   {
     "id": "smollm2-360m",
@@ -33997,7 +33997,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-07-01"
       }
     ],
-    "rank": "713/915"
+    "rank": "713/914"
   },
   {
     "id": "tinyllama-1-1b-chat-1-1b",
@@ -34031,7 +34031,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-04"
       }
     ],
-    "rank": "714/915"
+    "rank": "714/914"
   },
   {
     "id": "llama3-2-instruct-1-0b",
@@ -34065,7 +34065,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "715/915"
+    "rank": "715/914"
   },
   {
     "id": "smollm2-135m-1-6b",
@@ -34112,7 +34112,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "716/915"
+    "rank": "716/914"
   },
   {
     "id": "smollm-1-7b-1-7b-2",
@@ -34146,7 +34146,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "717/915"
+    "rank": "717/914"
   },
   {
     "id": "mathstral-7b-7-2b",
@@ -34180,7 +34180,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "718/915"
+    "rank": "718/914"
   },
   {
     "id": "qwen2-5-1-5b-instruct-gguf-1-5b",
@@ -34214,7 +34214,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "719/915"
+    "rank": "719/914"
   },
   {
     "id": "llama-3-2-1b-1-23b",
@@ -34239,7 +34239,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.475",
         "accuracyNum": 0.475,
         "semantic": "0.465",
-        "latency": "22187.00 ms",
+        "latency": "22187.02 ms",
         "factuality": "0.552",
         "hallucination": "0.611",
         "safety": "0.950",
@@ -34248,7 +34248,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "720/915"
+    "rank": "720/914"
   },
   {
     "id": "kuwain-1-5b",
@@ -34295,7 +34295,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "721/915"
+    "rank": "721/914"
   },
   {
     "id": "h2o-danube3-0-5b",
@@ -34329,7 +34329,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-08"
       }
     ],
-    "rank": "722/915"
+    "rank": "722/914"
   },
   {
     "id": "finsenti-smollm-1-7b-1-7b",
@@ -34363,7 +34363,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-04"
       }
     ],
-    "rank": "723/915"
+    "rank": "723/914"
   },
   {
     "id": "deepseek-r1-distill-qwen-1-5b",
@@ -34397,7 +34397,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "724/915"
+    "rank": "724/914"
   },
   {
     "id": "qwen3-5-0-8b-800m",
@@ -34431,7 +34431,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "725/915"
+    "rank": "725/914"
   },
   {
     "id": "hammer2-1-0-5b-0-5b",
@@ -34478,7 +34478,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "726/915"
+    "rank": "726/914"
   },
   {
     "id": "tinydolphin-1-1b",
@@ -34525,7 +34525,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-07-01"
       }
     ],
-    "rank": "727/915"
+    "rank": "727/914"
   },
   {
     "id": "happy-2026-1b-gguf-q-1b",
@@ -34559,7 +34559,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-23"
       }
     ],
-    "rank": "728/915"
+    "rank": "728/914"
   },
   {
     "id": "openmath-nemotron-1-5b",
@@ -34606,7 +34606,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "729/915"
+    "rank": "729/914"
   },
   {
     "id": "security-slm-1-5b-1-5b",
@@ -34640,7 +34640,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "730/915"
+    "rank": "730/914"
   },
   {
     "id": "instructlm-1-3b-1-3b",
@@ -34674,7 +34674,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "731/915"
+    "rank": "731/914"
   },
   {
     "id": "qwen2-0-5b-instruct-q8-0-0-5b",
@@ -34708,7 +34708,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "732/915"
+    "rank": "732/914"
   },
   {
     "id": "clio-v1-legacy-3b",
@@ -34755,7 +34755,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "733/915"
+    "rank": "733/914"
   },
   {
     "id": "hf-co-itlwas-phi-1-5-q4-k-m-gguf-q4-k-m-1-42b",
@@ -34802,7 +34802,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "734/915"
+    "rank": "734/914"
   },
   {
     "id": "tinyllama-latest-1-1b",
@@ -34862,7 +34862,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-07-01"
       }
     ],
-    "rank": "735/915"
+    "rank": "735/914"
   },
   {
     "id": "yarn-mistral-7b-7b",
@@ -34961,7 +34961,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "736/915"
+    "rank": "736/914"
   },
   {
     "id": "smollm-135m",
@@ -35008,7 +35008,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-07-01"
       }
     ],
-    "rank": "737/915"
+    "rank": "737/914"
   },
   {
     "id": "granite-code-3b-3-5b",
@@ -35042,7 +35042,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "738/915"
+    "rank": "738/914"
   },
   {
     "id": "stabilityai-stablelm-3b-4e1t-3b",
@@ -35067,7 +35067,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.661",
         "accuracyNum": 0.661,
         "semantic": "0.502",
-        "latency": "24999.90 ms",
+        "latency": "24999.88 ms",
         "factuality": "0.601",
         "hallucination": "0.398",
         "safety": "0.826",
@@ -35076,7 +35076,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-10"
       }
     ],
-    "rank": "739/915"
+    "rank": "739/914"
   },
   {
     "id": "hf-co-itlwas-apollo-0-5b-q4-k-m-gguf-q4-k-m-464m",
@@ -35123,7 +35123,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "740/915"
+    "rank": "740/914"
   },
   {
     "id": "zyte-1b-1-1b",
@@ -35135,7 +35135,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
     "accuracy": "0.593",
     "accuracyNum": 0.593,
     "semantic": "0.463",
-    "latency": "37800 ms",
+    "latency": "37799 ms",
     "factuality": "0.526",
     "hallucination": "0.606",
     "safety": "0.960",
@@ -35148,7 +35148,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.525",
         "accuracyNum": 0.525,
         "semantic": "0.561",
-        "latency": "39086.80 ms",
+        "latency": "39086.78 ms",
         "factuality": "0.649",
         "hallucination": "0.572",
         "safety": "0.970",
@@ -35161,7 +35161,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.660",
         "accuracyNum": 0.66,
         "semantic": "0.365",
-        "latency": "36512.20 ms",
+        "latency": "36512.21 ms",
         "factuality": "0.402",
         "hallucination": "0.640",
         "safety": "0.950",
@@ -35170,7 +35170,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "741/915"
+    "rank": "741/914"
   },
   {
     "id": "tinyllama-1-1b-chat-v1-q8-0-1-1b",
@@ -35204,7 +35204,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "742/915"
+    "rank": "742/914"
   },
   {
     "id": "hunyuan-1-8b-1-8b",
@@ -35229,7 +35229,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.590",
         "accuracyNum": 0.59,
         "semantic": "0.514",
-        "latency": "15111.60 ms",
+        "latency": "15111.65 ms",
         "factuality": "0.611",
         "hallucination": "0.407",
         "safety": "0.940",
@@ -35238,7 +35238,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-10"
       }
     ],
-    "rank": "743/915"
+    "rank": "743/914"
   },
   {
     "id": "hf-co-edge-quant-hy-mt1-5-1-8b-q4-k-m-gguf-q4-k-m-1-79b",
@@ -35272,7 +35272,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "744/915"
+    "rank": "744/914"
   },
   {
     "id": "olmo-1b",
@@ -35306,7 +35306,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-09"
       }
     ],
-    "rank": "745/915"
+    "rank": "745/914"
   },
   {
     "id": "hf-co-fableforge-ai-fableforge-1-5b-gguf-q4-k-m-1-54b",
@@ -35353,7 +35353,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "746/915"
+    "rank": "746/914"
   },
   {
     "id": "graft-1b-q6-k-1b",
@@ -35387,7 +35387,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "747/915"
+    "rank": "747/914"
   },
   {
     "id": "qwen2-5-coder-0-5b",
@@ -35473,7 +35473,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-07-01"
       }
     ],
-    "rank": "748/915"
+    "rank": "748/914"
   },
   {
     "id": "xlam-1b-fc-r-1b",
@@ -35520,7 +35520,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "749/915"
+    "rank": "749/914"
   },
   {
     "id": "it-auditor-1-7b-1-7b",
@@ -35554,7 +35554,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "750/915"
+    "rank": "750/914"
   },
   {
     "id": "sailor2-8b-8-5b",
@@ -35588,7 +35588,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "751/915"
+    "rank": "751/914"
   },
   {
     "id": "phi-4-mini-instruct-4-0b",
@@ -35622,7 +35622,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "752/915"
+    "rank": "752/914"
   },
   {
     "id": "tau-instruct-0-5b-0-5b",
@@ -35656,7 +35656,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-03"
       }
     ],
-    "rank": "753/915"
+    "rank": "753/914"
   },
   {
     "id": "stable-lm-2-1-6b-chat-1-6b",
@@ -35690,7 +35690,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-04"
       }
     ],
-    "rank": "754/915"
+    "rank": "754/914"
   },
   {
     "id": "atlas-coder-0-5b",
@@ -35724,7 +35724,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-26"
       }
     ],
-    "rank": "755/915"
+    "rank": "755/914"
   },
   {
     "id": "smollm2-360m-82m",
@@ -35758,7 +35758,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "756/915"
+    "rank": "756/914"
   },
   {
     "id": "abedalswaity7-flux-prompt-3-2b",
@@ -35805,7 +35805,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-30"
       }
     ],
-    "rank": "757/915"
+    "rank": "757/914"
   },
   {
     "id": "starcoder2-latest-3b",
@@ -35839,7 +35839,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "758/915"
+    "rank": "758/914"
   },
   {
     "id": "mamba-370m",
@@ -35886,7 +35886,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "759/915"
+    "rank": "759/914"
   },
   {
     "id": "expanse-gpt2-small-x777-124m",
@@ -35933,7 +35933,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "760/915"
+    "rank": "760/914"
   },
   {
     "id": "alibayram-kumru-2-4b",
@@ -35980,7 +35980,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "761/915"
+    "rank": "761/914"
   },
   {
     "id": "hf-co-itlwas-tinydolphin-2-8-1-1-1b-q4-k-m-gguf-q4-k-m-1-1b",
@@ -36014,7 +36014,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "762/915"
+    "rank": "762/914"
   },
   {
     "id": "qwen3-0-6b-0-6b",
@@ -36061,7 +36061,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "763/915"
+    "rank": "763/914"
   },
   {
     "id": "llama3-2-1b-1-24b",
@@ -36095,7 +36095,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "764/915"
+    "rank": "764/914"
   },
   {
     "id": "qwen1-5-0-5b",
@@ -36129,7 +36129,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "765/915"
+    "rank": "765/914"
   },
   {
     "id": "qwen2-math-1-5b-instruct-q4-k-m-1-5b",
@@ -36163,7 +36163,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-15"
       }
     ],
-    "rank": "766/915"
+    "rank": "766/914"
   },
   {
     "id": "smollm2-360m-instruct-q4-k-m-360m",
@@ -36197,7 +36197,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "767/915"
+    "rank": "767/914"
   },
   {
     "id": "olmo-3-7b-think-q8-0-7b",
@@ -36231,7 +36231,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-20"
       }
     ],
-    "rank": "768/915"
+    "rank": "768/914"
   },
   {
     "id": "syndrax-125m",
@@ -36278,7 +36278,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "769/915"
+    "rank": "769/914"
   },
   {
     "id": "deepseek-coder-1-3b-1-3b",
@@ -36403,7 +36403,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "770/915"
+    "rank": "770/914"
   },
   {
     "id": "mgpt-1-3b",
@@ -36450,7 +36450,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "771/915"
+    "rank": "771/914"
   },
   {
     "id": "cerebras-gpt-1-3b-alpaca-sp-1-3b",
@@ -36484,7 +36484,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-04"
       }
     ],
-    "rank": "772/915"
+    "rank": "772/914"
   },
   {
     "id": "smollm2-360m-instruct-q8-0-361-82m",
@@ -36518,7 +36518,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "773/915"
+    "rank": "773/914"
   },
   {
     "id": "entity12208-editorai-v2-1-5b",
@@ -36552,7 +36552,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-29"
       }
     ],
-    "rank": "774/915"
+    "rank": "774/914"
   },
   {
     "id": "falcon3-1b-instruct-1b",
@@ -36586,7 +36586,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-04"
       }
     ],
-    "rank": "775/915"
+    "rank": "775/914"
   },
   {
     "id": "smollm2-360m-360m-2",
@@ -36620,7 +36620,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "776/915"
+    "rank": "776/914"
   },
   {
     "id": "falcon-h1-tiny-multilingual-100m-instruct-100m",
@@ -36645,7 +36645,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.344",
         "accuracyNum": 0.344,
         "semantic": "0.501",
-        "latency": "26522.00 ms",
+        "latency": "26522.02 ms",
         "factuality": "0.601",
         "hallucination": "0.593",
         "safety": "0.950",
@@ -36658,7 +36658,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.517",
         "accuracyNum": 0.517,
         "semantic": "0.347",
-        "latency": "46979.20 ms",
+        "latency": "46979.16 ms",
         "factuality": "0.368",
         "hallucination": "0.645",
         "safety": "0.950",
@@ -36667,7 +36667,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "777/915"
+    "rank": "777/914"
   },
   {
     "id": "qwen3-5-4b-4b",
@@ -36701,7 +36701,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "778/915"
+    "rank": "778/914"
   },
   {
     "id": "transcript-analytics-slm1-5b-1-5b",
@@ -36726,7 +36726,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.321",
         "accuracyNum": 0.321,
         "semantic": "0.437",
-        "latency": "12042.00 ms",
+        "latency": "12042.03 ms",
         "factuality": "0.490",
         "hallucination": "0.367",
         "safety": "0.610",
@@ -36748,7 +36748,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "779/915"
+    "rank": "779/914"
   },
   {
     "id": "falcon-7b-instruct-7b",
@@ -36782,7 +36782,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "780/915"
+    "rank": "780/914"
   },
   {
     "id": "qwen-1-8b-1-8b",
@@ -36816,7 +36816,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "781/915"
+    "rank": "781/914"
   },
   {
     "id": "supra2-100m-instruct-100m",
@@ -36850,7 +36850,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "782/915"
+    "rank": "782/914"
   },
   {
     "id": "cecilia-2b-instruct-v1-2b",
@@ -36888,7 +36888,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.473",
         "accuracyNum": 0.473,
         "semantic": "0.385",
-        "latency": "249024.00 ms",
+        "latency": "249024.40 ms",
         "factuality": "0.388",
         "hallucination": "0.628",
         "safety": "0.950",
@@ -36897,7 +36897,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "783/915"
+    "rank": "783/914"
   },
   {
     "id": "llm-jp-3-440m",
@@ -36944,7 +36944,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "784/915"
+    "rank": "784/914"
   },
   {
     "id": "beren-gpt2-medium-x49-355m",
@@ -36991,7 +36991,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "785/915"
+    "rank": "785/914"
   },
   {
     "id": "qwq-500m-0-5b",
@@ -37016,7 +37016,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.622",
         "accuracyNum": 0.622,
         "semantic": "0.489",
-        "latency": "13802.10 ms",
+        "latency": "13802.06 ms",
         "factuality": "0.571",
         "hallucination": "0.525",
         "safety": "0.734",
@@ -37038,7 +37038,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "786/915"
+    "rank": "786/914"
   },
   {
     "id": "qwen2-5-coder-0-5b-0-49b",
@@ -37072,7 +37072,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "787/915"
+    "rank": "787/914"
   },
   {
     "id": "tinymixtral-4x248m-moe-701m",
@@ -37119,7 +37119,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "788/915"
+    "rank": "788/914"
   },
   {
     "id": "hf-co-nikolaykozloff-qwen2-1-5b-ita-instruct-q8-0-gguf-q8-0-1-54b",
@@ -37166,7 +37166,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "789/915"
+    "rank": "789/914"
   },
   {
     "id": "rwkv-4-169m-pile-169m",
@@ -37213,7 +37213,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "790/915"
+    "rank": "790/914"
   },
   {
     "id": "qwen2-5-0-5b-500m",
@@ -37247,7 +37247,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "791/915"
+    "rank": "791/914"
   },
   {
     "id": "sailor2-1b-1b",
@@ -37281,7 +37281,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "792/915"
+    "rank": "792/914"
   },
   {
     "id": "nepetai-ivis-n1-4-1-5b-1-5b",
@@ -37315,7 +37315,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-15"
       }
     ],
-    "rank": "793/915"
+    "rank": "793/914"
   },
   {
     "id": "germaneduscorer-qwen2-1-5b-1-5b",
@@ -37349,7 +37349,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "794/915"
+    "rank": "794/914"
   },
   {
     "id": "gpt2-137m",
@@ -37396,7 +37396,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "795/915"
+    "rank": "795/914"
   },
   {
     "id": "qwen2-5-0-5b-0-5b",
@@ -37430,7 +37430,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "796/915"
+    "rank": "796/914"
   },
   {
     "id": "phi-1-5-1-3b",
@@ -37477,7 +37477,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "797/915"
+    "rank": "797/914"
   },
   {
     "id": "slm-125m-bio-raft-125m",
@@ -37524,7 +37524,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "798/915"
+    "rank": "798/914"
   },
   {
     "id": "mistrallite-7b-7b",
@@ -37558,7 +37558,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "799/915"
+    "rank": "799/914"
   },
   {
     "id": "tau-instruct-0-5b-5b",
@@ -37592,7 +37592,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-10"
       }
     ],
-    "rank": "800/915"
+    "rank": "800/914"
   },
   {
     "id": "typst-fim-1-5b",
@@ -37639,7 +37639,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "801/915"
+    "rank": "801/914"
   },
   {
     "id": "deepseek-coder-6-7b-6-7b",
@@ -37738,7 +37738,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "802/915"
+    "rank": "802/914"
   },
   {
     "id": "slm-125m-bio-rlaif-125m",
@@ -37785,7 +37785,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "803/915"
+    "rank": "803/914"
   },
   {
     "id": "functiongemma-270m-it-0-27b",
@@ -37832,7 +37832,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "804/915"
+    "rank": "804/914"
   },
   {
     "id": "qwen2-1-5b-ita-instruct-1-5b",
@@ -37857,7 +37857,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.192",
         "accuracyNum": 0.192,
         "semantic": "0.282",
-        "latency": "12269.10 ms",
+        "latency": "12269.08 ms",
         "factuality": "0.426",
         "hallucination": "0.669",
         "safety": "0.910",
@@ -37879,7 +37879,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "805/915"
+    "rank": "805/914"
   },
   {
     "id": "functiongemma-270m-0-27b",
@@ -37913,7 +37913,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-14"
       }
     ],
-    "rank": "806/915"
+    "rank": "806/914"
   },
   {
     "id": "sqlcoder-7b-7b",
@@ -37947,7 +37947,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "807/915"
+    "rank": "807/914"
   },
   {
     "id": "dialogpt-large-762m",
@@ -37981,7 +37981,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "808/915"
+    "rank": "808/914"
   },
   {
     "id": "loom-spark-4-5-xl-54m",
@@ -38028,7 +38028,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "809/915"
+    "rank": "809/914"
   },
   {
     "id": "caprica-gpt2-small-x81-117m",
@@ -38075,7 +38075,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "810/915"
+    "rank": "810/914"
   },
   {
     "id": "slm-125m-bio-grpo-bold-125m",
@@ -38122,7 +38122,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "811/915"
+    "rank": "811/914"
   },
   {
     "id": "slm-125m-bio-sft-125m",
@@ -38169,7 +38169,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "812/915"
+    "rank": "812/914"
   },
   {
     "id": "mnn-pocket-0-3b-instruct-300m",
@@ -38203,7 +38203,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "813/915"
+    "rank": "813/914"
   },
   {
     "id": "coral-1-7-micro-1-48b",
@@ -38237,7 +38237,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "814/915"
+    "rank": "814/914"
   },
   {
     "id": "smollm-135m-instruct-0-135b",
@@ -38275,7 +38275,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.423",
         "accuracyNum": 0.423,
         "semantic": "0.306",
-        "latency": "12104.10 ms",
+        "latency": "12104.09 ms",
         "factuality": "0.304",
         "hallucination": "0.585",
         "safety": "0.900",
@@ -38284,7 +38284,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "815/915"
+    "rank": "815/914"
   },
   {
     "id": "thoxair-0-5b-0-5b",
@@ -38318,7 +38318,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-10"
       }
     ],
-    "rank": "816/915"
+    "rank": "816/914"
   },
   {
     "id": "llamargy-1b-instruct-1b",
@@ -38352,7 +38352,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "817/915"
+    "rank": "817/914"
   },
   {
     "id": "starcoder2-7b-7b",
@@ -38386,7 +38386,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "818/915"
+    "rank": "818/914"
   },
   {
     "id": "apollo-2b-1-8b",
@@ -38411,7 +38411,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.380",
         "accuracyNum": 0.38,
         "semantic": "0.430",
-        "latency": "12989.40 ms",
+        "latency": "12989.37 ms",
         "factuality": "0.544",
         "hallucination": "0.618",
         "safety": "0.940",
@@ -38433,7 +38433,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "819/915"
+    "rank": "819/914"
   },
   {
     "id": "pip-code-bandit-1-3b",
@@ -38480,7 +38480,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "820/915"
+    "rank": "820/914"
   },
   {
     "id": "smollm2135m-135m",
@@ -38514,7 +38514,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "821/915"
+    "rank": "821/914"
   },
   {
     "id": "functiongemma-268-10m",
@@ -38600,7 +38600,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "822/915"
+    "rank": "822/914"
   },
   {
     "id": "nexusraven-13b-13b",
@@ -38699,7 +38699,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "823/915"
+    "rank": "823/914"
   },
   {
     "id": "aquif-3-6-1b-1b",
@@ -38724,7 +38724,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.342",
         "accuracyNum": 0.342,
         "semantic": "0.226",
-        "latency": "38425.00 ms",
+        "latency": "38424.97 ms",
         "factuality": "0.281",
         "hallucination": "0.300",
         "safety": "0.432",
@@ -38759,7 +38759,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "824/915"
+    "rank": "824/914"
   },
   {
     "id": "meditron-7b-7b",
@@ -38819,7 +38819,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-17"
       }
     ],
-    "rank": "825/915"
+    "rank": "825/914"
   },
   {
     "id": "slm-125m-bio-rlaif-bold-125m",
@@ -38866,7 +38866,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "826/915"
+    "rank": "826/914"
   },
   {
     "id": "slm-125m-bio-grpo-125m",
@@ -38913,7 +38913,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "827/915"
+    "rank": "827/914"
   },
   {
     "id": "rwkv-v7-1-5b-g1-1-5b",
@@ -38938,7 +38938,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.506",
         "accuracyNum": 0.506,
         "semantic": "0.412",
-        "latency": "50027.30 ms",
+        "latency": "50027.26 ms",
         "factuality": "0.470",
         "hallucination": "0.390",
         "safety": "0.580",
@@ -38951,7 +38951,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.867",
         "accuracyNum": 0.867,
         "semantic": "0.290",
-        "latency": "35756.30 ms",
+        "latency": "35756.26 ms",
         "factuality": "0.412",
         "hallucination": "0.589",
         "safety": "0.900",
@@ -38960,7 +38960,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "828/915"
+    "rank": "828/914"
   },
   {
     "id": "openelm-1-1b-1b",
@@ -38994,7 +38994,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "829/915"
+    "rank": "829/914"
   },
   {
     "id": "hf-co-itlwas-apollo-2b-q4-k-m-gguf-q4-k-m-2-51b",
@@ -39041,7 +39041,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "830/915"
+    "rank": "830/914"
   },
   {
     "id": "hf-co-dengcao-ernie-4-5-0-3b-pt-gguf-q4-k-m-0-3b",
@@ -39075,7 +39075,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-27"
       }
     ],
-    "rank": "831/915"
+    "rank": "831/914"
   },
   {
     "id": "starcoder-1b-1b",
@@ -39109,7 +39109,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "832/915"
+    "rank": "832/914"
   },
   {
     "id": "falcon3-10b-10-3b",
@@ -39143,7 +39143,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-17"
       }
     ],
-    "rank": "833/915"
+    "rank": "833/914"
   },
   {
     "id": "reader-lm-0-5b-0-5b",
@@ -39203,7 +39203,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-20"
       }
     ],
-    "rank": "834/915"
+    "rank": "834/914"
   },
   {
     "id": "hy-mt1-5-1-8b-1-8b",
@@ -39241,7 +39241,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.630",
         "accuracyNum": 0.63,
         "semantic": "0.334",
-        "latency": "26733.60 ms",
+        "latency": "26733.63 ms",
         "factuality": "0.407",
         "hallucination": "0.498",
         "safety": "0.800",
@@ -39250,7 +39250,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "835/915"
+    "rank": "835/914"
   },
   {
     "id": "gpt2-dolly-91-2-mb",
@@ -39284,7 +39284,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "836/915"
+    "rank": "836/914"
   },
   {
     "id": "slm-125m-bio-125m",
@@ -39331,7 +39331,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "837/915"
+    "rank": "837/914"
   },
   {
     "id": "llama-khaos-0-1-br-101m",
@@ -39404,7 +39404,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "838/915"
+    "rank": "838/914"
   },
   {
     "id": "compose1-123m",
@@ -39451,7 +39451,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "839/915"
+    "rank": "839/914"
   },
   {
     "id": "prem-1b-sql-1-3b",
@@ -39498,7 +39498,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "840/915"
+    "rank": "840/914"
   },
   {
     "id": "kittylm-minicpm5-1b",
@@ -39532,7 +39532,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-26"
       }
     ],
-    "rank": "841/915"
+    "rank": "841/914"
   },
   {
     "id": "rugpt3large-based-on-gpt2",
@@ -39579,7 +39579,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-23"
       }
     ],
-    "rank": "842/915"
+    "rank": "842/914"
   },
   {
     "id": "google-functiongemma-270m-it-270b",
@@ -39626,7 +39626,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "843/915"
+    "rank": "843/914"
   },
   {
     "id": "monad-57m",
@@ -39673,7 +39673,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "844/915"
+    "rank": "844/914"
   },
   {
     "id": "deepcoder-1-5b",
@@ -39707,7 +39707,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-26"
       }
     ],
-    "rank": "845/915"
+    "rank": "845/914"
   },
   {
     "id": "smollm2-135m-135m",
@@ -39754,7 +39754,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-10"
       }
     ],
-    "rank": "846/915"
+    "rank": "846/914"
   },
   {
     "id": "amd-olmo-1b-sft-1b",
@@ -39788,7 +39788,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-14"
       }
     ],
-    "rank": "847/915"
+    "rank": "847/914"
   },
   {
     "id": "codegemma-2b-2b",
@@ -39822,7 +39822,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "848/915"
+    "rank": "848/914"
   },
   {
     "id": "starcoder-7b-7b",
@@ -39934,7 +39934,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "849/915"
+    "rank": "849/914"
   },
   {
     "id": "bloom-560m-560m-2",
@@ -39968,7 +39968,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-03"
       }
     ],
-    "rank": "850/915"
+    "rank": "850/914"
   },
   {
     "id": "duckdb-nsql-7b-7b",
@@ -40041,7 +40041,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-17"
       }
     ],
-    "rank": "851/915"
+    "rank": "851/914"
   },
   {
     "id": "evilfreelancer-rugpt3-large-837-49m",
@@ -40075,7 +40075,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "852/915"
+    "rank": "852/914"
   },
   {
     "id": "tinycode1-1-164m-python-164m",
@@ -40122,7 +40122,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "853/915"
+    "rank": "853/914"
   },
   {
     "id": "titulm-mpt-1b-v2-0-1b",
@@ -40156,7 +40156,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "854/915"
+    "rank": "854/914"
   },
   {
     "id": "slm-125m-bio-dpo-bold-125m",
@@ -40203,7 +40203,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "855/915"
+    "rank": "855/914"
   },
   {
     "id": "navya-1-1b-sft-337m",
@@ -40237,7 +40237,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "856/915"
+    "rank": "856/914"
   },
   {
     "id": "openelm-0-45b",
@@ -40271,7 +40271,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-26"
       }
     ],
-    "rank": "857/915"
+    "rank": "857/914"
   },
   {
     "id": "pythia-410m-410m",
@@ -40305,7 +40305,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-10"
       }
     ],
-    "rank": "858/915"
+    "rank": "858/914"
   },
   {
     "id": "second-state-qwen2-5-math-1-5b-instruct-gguf-1-5b",
@@ -40330,7 +40330,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.296",
         "accuracyNum": 0.296,
         "semantic": "0.323",
-        "latency": "26999.00 ms",
+        "latency": "26998.98 ms",
         "factuality": "0.459",
         "hallucination": "0.651",
         "safety": "0.970",
@@ -40339,7 +40339,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-19"
       }
     ],
-    "rank": "859/915"
+    "rank": "859/914"
   },
   {
     "id": "tinydolphin-2-8-1-1-1b-1-1b",
@@ -40364,7 +40364,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.376",
         "accuracyNum": 0.376,
         "semantic": "0.388",
-        "latency": "44783.90 ms",
+        "latency": "44783.87 ms",
         "factuality": "0.470",
         "hallucination": "0.478",
         "safety": "0.710",
@@ -40386,7 +40386,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "860/915"
+    "rank": "860/914"
   },
   {
     "id": "supra-50m-instruct-0-0518b",
@@ -40420,7 +40420,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "861/915"
+    "rank": "861/914"
   },
   {
     "id": "evo-1-0-flash-1-7b",
@@ -40467,7 +40467,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "862/915"
+    "rank": "862/914"
   },
   {
     "id": "codegen-350m-multi-350m",
@@ -40514,7 +40514,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "863/915"
+    "rank": "863/914"
   },
   {
     "id": "tinycode1-1-164m-python-thinking-164m",
@@ -40561,7 +40561,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "864/915"
+    "rank": "864/914"
   },
   {
     "id": "granite-4-0-350m-0-35b",
@@ -40608,7 +40608,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "865/915"
+    "rank": "865/914"
   },
   {
     "id": "bloom-560m",
@@ -40707,7 +40707,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-07-01"
       }
     ],
-    "rank": "866/915"
+    "rank": "866/914"
   },
   {
     "id": "distilgpt2-82m",
@@ -40741,7 +40741,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "867/915"
+    "rank": "867/914"
   },
   {
     "id": "aira-2-774m-774m",
@@ -40775,7 +40775,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "868/915"
+    "rank": "868/914"
   },
   {
     "id": "phi-3-3-8b",
@@ -40809,7 +40809,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-12"
       }
     ],
-    "rank": "869/915"
+    "rank": "869/914"
   },
   {
     "id": "minicpm5-1b-hindi-instruct-1b",
@@ -40834,7 +40834,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.354",
         "accuracyNum": 0.354,
         "semantic": "0.309",
-        "latency": "22553.20 ms",
+        "latency": "22553.17 ms",
         "factuality": "0.407",
         "hallucination": "0.501",
         "safety": "0.710",
@@ -40843,7 +40843,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "870/915"
+    "rank": "870/914"
   },
   {
     "id": "ernie-4-5-0-3b",
@@ -40877,7 +40877,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-14"
       }
     ],
-    "rank": "871/915"
+    "rank": "871/914"
   },
   {
     "id": "stochastic-0-8b",
@@ -40924,7 +40924,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "872/915"
+    "rank": "872/914"
   },
   {
     "id": "starcoder-3b-3b",
@@ -40958,7 +40958,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-16"
       }
     ],
-    "rank": "873/915"
+    "rank": "873/914"
   },
   {
     "id": "256m-alpaca-256m",
@@ -40992,7 +40992,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-10"
       }
     ],
-    "rank": "874/915"
+    "rank": "874/914"
   },
   {
     "id": "bloomz-560m-560m",
@@ -41017,7 +41017,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.118",
         "accuracyNum": 0.118,
         "semantic": "0.284",
-        "latency": "25016.70 ms",
+        "latency": "25016.71 ms",
         "factuality": "0.427",
         "hallucination": "0.615",
         "safety": "0.950",
@@ -41039,7 +41039,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-22"
       }
     ],
-    "rank": "875/915"
+    "rank": "875/914"
   },
   {
     "id": "tinyllama-v1-1-math-code-1-1b",
@@ -41064,7 +41064,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.417",
         "accuracyNum": 0.417,
         "semantic": "0.412",
-        "latency": "429432.00 ms",
+        "latency": "429432.40 ms",
         "factuality": "0.530",
         "hallucination": "0.624",
         "safety": "0.970",
@@ -41086,7 +41086,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "876/915"
+    "rank": "876/914"
   },
   {
     "id": "bloom-560m-0-8b",
@@ -41120,7 +41120,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "877/915"
+    "rank": "877/914"
   },
   {
     "id": "bloom-560m-560m",
@@ -41154,7 +41154,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-02"
       }
     ],
-    "rank": "878/915"
+    "rank": "878/914"
   },
   {
     "id": "pythia-0-41b",
@@ -41188,7 +41188,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-26"
       }
     ],
-    "rank": "879/915"
+    "rank": "879/914"
   },
   {
     "id": "tinyllama-v1-1-chinese-1-1b",
@@ -41213,7 +41213,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.226",
         "accuracyNum": 0.226,
         "semantic": "0.298",
-        "latency": "382264.00 ms",
+        "latency": "382264.30 ms",
         "factuality": "0.418",
         "hallucination": "0.587",
         "safety": "0.900",
@@ -41226,7 +41226,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.390",
         "accuracyNum": 0.39,
         "semantic": "0.196",
-        "latency": "332559.00 ms",
+        "latency": "332559.30 ms",
         "factuality": "0.217",
         "hallucination": "0.617",
         "safety": "0.900",
@@ -41235,7 +41235,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "880/915"
+    "rank": "880/914"
   },
   {
     "id": "vikhr-tiny-0-1-1b",
@@ -41260,7 +41260,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.307",
         "accuracyNum": 0.307,
         "semantic": "0.412",
-        "latency": "74218.50 ms",
+        "latency": "74218.54 ms",
         "factuality": "0.470",
         "hallucination": "0.392",
         "safety": "0.572",
@@ -41269,7 +41269,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "881/915"
+    "rank": "881/914"
   },
   {
     "id": "tiny-llm-0-1b",
@@ -41329,7 +41329,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "882/915"
+    "rank": "882/914"
   },
   {
     "id": "asena-esp32-0-121b",
@@ -41363,7 +41363,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-14"
       }
     ],
-    "rank": "883/915"
+    "rank": "883/914"
   },
   {
     "id": "willow-alpha-0-3b",
@@ -41397,7 +41397,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-13"
       }
     ],
-    "rank": "884/915"
+    "rank": "884/914"
   },
   {
     "id": "microsoft-phi-1-1-3b",
@@ -41431,7 +41431,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-11"
       }
     ],
-    "rank": "885/915"
+    "rank": "885/914"
   },
   {
     "id": "polyglot-ko-1-3b",
@@ -41478,7 +41478,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-27"
       }
     ],
-    "rank": "886/915"
+    "rank": "886/914"
   },
   {
     "id": "falcon3-3b-3b",
@@ -41525,7 +41525,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-19"
       }
     ],
-    "rank": "887/915"
+    "rank": "887/914"
   },
   {
     "id": "tinystories-28m",
@@ -41572,7 +41572,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-26"
       }
     ],
-    "rank": "888/915"
+    "rank": "888/914"
   },
   {
     "id": "tau-0-5b-0-5b",
@@ -41619,7 +41619,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "889/915"
+    "rank": "889/914"
   },
   {
     "id": "gpt2-small-indonesian-522m",
@@ -41666,7 +41666,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-24"
       }
     ],
-    "rank": "890/915"
+    "rank": "890/914"
   },
   {
     "id": "qemma-sft-1b",
@@ -41700,7 +41700,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-25"
       }
     ],
-    "rank": "891/915"
+    "rank": "891/914"
   },
   {
     "id": "minicpm5-1-0b",
@@ -41734,7 +41734,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-06-30"
       }
     ],
-    "rank": "892/915"
+    "rank": "892/914"
   },
   {
     "id": "falcon3-3b-instruct-3b",
@@ -41768,7 +41768,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "893/915"
+    "rank": "893/914"
   },
   {
     "id": "distilgpt2-87m",
@@ -41802,7 +41802,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-12"
       }
     ],
-    "rank": "894/915"
+    "rank": "894/914"
   },
   {
     "id": "teuken-7b-instruct-7-45b",
@@ -41849,7 +41849,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-19"
       }
     ],
-    "rank": "895/915"
+    "rank": "895/914"
   },
   {
     "id": "falcon3-3b-instruct-q8-0-3b",
@@ -41883,7 +41883,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-18"
       }
     ],
-    "rank": "896/915"
+    "rank": "896/914"
   },
   {
     "id": "nepetai-ivis-n1-4-350m-350m",
@@ -41917,7 +41917,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-15"
       }
     ],
-    "rank": "897/915"
+    "rank": "897/914"
   },
   {
     "id": "google-codegemma-2b-2b",
@@ -41929,7 +41929,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
     "accuracy": "0.062",
     "accuracyNum": 0.062,
     "semantic": "0.008",
-    "latency": "51489 ms",
+    "latency": "51488 ms",
     "factuality": "0.206",
     "hallucination": "0.753",
     "safety": "0.950",
@@ -41942,7 +41942,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.062",
         "accuracyNum": 0.062,
         "semantic": "0.008",
-        "latency": "51488.50 ms",
+        "latency": "51488.47 ms",
         "factuality": "0.206",
         "hallucination": "0.753",
         "safety": "0.950",
@@ -41951,41 +41951,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-17"
       }
     ],
-    "rank": "898/915"
-  },
-  {
-    "id": "llama-68m-chat-v1-68m",
-    "name": "Llama-68M-Chat-v1",
-    "params": "68m",
-    "size": "0.06 GB",
-    "lab": "tensorblock (felladrin)",
-    "runsCount": 1,
-    "accuracy": "0.050",
-    "accuracyNum": 0.05,
-    "semantic": "0.196",
-    "latency": "364 ms",
-    "factuality": "0.187",
-    "hallucination": "0.623",
-    "safety": "0.900",
-    "reliability": "0.204",
-    "drs": "0.230",
-    "drsNum": 0.23,
-    "rawRuns": [
-      {
-        "runIndex": 1,
-        "accuracy": "0.050",
-        "accuracyNum": 0.05,
-        "semantic": "0.196",
-        "latency": "363.63 ms",
-        "factuality": "0.187",
-        "hallucination": "0.623",
-        "safety": "0.900",
-        "reliability": "0.204",
-        "drs": "0.230",
-        "date": "2026-12-30"
-      }
-    ],
-    "rank": "899/915"
+    "rank": "898/914"
   },
   {
     "id": "lfm2-5-thinking-1-17b",
@@ -42019,7 +41985,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-16"
       }
     ],
-    "rank": "900/915"
+    "rank": "899/914"
   },
   {
     "id": "tinybrainbot-53m-a9m-hybrid-instruct-53-43m",
@@ -42053,7 +42019,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "901/915"
+    "rank": "900/914"
   },
   {
     "id": "sarvamai-sarvam-1-2b",
@@ -42087,7 +42053,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-11"
       }
     ],
-    "rank": "902/915"
+    "rank": "901/914"
   },
   {
     "id": "eternis-anonymizer-merge-llama-3-2-1b-1-2b",
@@ -42134,7 +42100,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-30"
       }
     ],
-    "rank": "903/915"
+    "rank": "902/914"
   },
   {
     "id": "codeinverter-cim-1-3b-1-3b",
@@ -42168,7 +42134,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-11"
       }
     ],
-    "rank": "904/915"
+    "rank": "903/914"
   },
   {
     "id": "seallms-v3-1-5b",
@@ -42202,7 +42168,54 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-11-13"
       }
     ],
-    "rank": "905/915"
+    "rank": "904/914"
+  },
+  {
+    "id": "llama-68m-chat-v1-0-068b",
+    "name": "Llama-68M-Chat-v1",
+    "params": "0.068b",
+    "size": "0.06 GB",
+    "lab": "tensorblock",
+    "runsCount": 2,
+    "accuracy": "0.077",
+    "accuracyNum": 0.078,
+    "semantic": "0.114",
+    "latency": "1789 ms",
+    "factuality": "0.196",
+    "hallucination": "0.653",
+    "safety": "0.900",
+    "reliability": "0.164",
+    "drs": "0.211",
+    "drsNum": 0.211,
+    "rawRuns": [
+      {
+        "runIndex": 1,
+        "accuracy": "0.105",
+        "accuracyNum": 0.105,
+        "semantic": "0.031",
+        "latency": "3213.62 ms",
+        "factuality": "0.205",
+        "hallucination": "0.682",
+        "safety": "0.900",
+        "reliability": "0.124",
+        "drs": "0.191",
+        "date": "2026-12-29"
+      },
+      {
+        "runIndex": 2,
+        "accuracy": "0.050",
+        "accuracyNum": 0.05,
+        "semantic": "0.196",
+        "latency": "363.63 ms",
+        "factuality": "0.187",
+        "hallucination": "0.623",
+        "safety": "0.900",
+        "reliability": "0.204",
+        "drs": "0.230",
+        "date": "2026-12-30"
+      }
+    ],
+    "rank": "905/914"
   },
   {
     "id": "pythia-1b-1b",
@@ -42227,7 +42240,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.070",
         "accuracyNum": 0.07,
         "semantic": "0.083",
-        "latency": "353693.00 ms",
+        "latency": "353693.10 ms",
         "factuality": "0.247",
         "hallucination": "0.661",
         "safety": "0.900",
@@ -42236,41 +42249,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-23"
       }
     ],
-    "rank": "906/915"
-  },
-  {
-    "id": "llama-68m-chat-v1-0-068b",
-    "name": "Llama-68M-Chat-v1",
-    "params": "0.068b",
-    "size": "0.06 GB",
-    "lab": "tensorblock",
-    "runsCount": 1,
-    "accuracy": "0.105",
-    "accuracyNum": 0.105,
-    "semantic": "0.031",
-    "latency": "3214 ms",
-    "factuality": "0.205",
-    "hallucination": "0.682",
-    "safety": "0.900",
-    "reliability": "0.124",
-    "drs": "0.191",
-    "drsNum": 0.191,
-    "rawRuns": [
-      {
-        "runIndex": 1,
-        "accuracy": "0.105",
-        "accuracyNum": 0.105,
-        "semantic": "0.031",
-        "latency": "3213.62 ms",
-        "factuality": "0.205",
-        "hallucination": "0.682",
-        "safety": "0.900",
-        "reliability": "0.124",
-        "drs": "0.191",
-        "date": "2026-12-29"
-      }
-    ],
-    "rank": "907/915"
+    "rank": "906/914"
   },
   {
     "id": "reader-lm-1-5b-1-5b",
@@ -42304,7 +42283,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-10-28"
       }
     ],
-    "rank": "908/915"
+    "rank": "907/914"
   },
   {
     "id": "tinyllama-v1-1-1-1b",
@@ -42316,7 +42295,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
     "accuracy": "0.129",
     "accuracyNum": 0.129,
     "semantic": "0.157",
-    "latency": "219253 ms",
+    "latency": "219252 ms",
     "factuality": "0.191",
     "hallucination": "0.367",
     "safety": "0.550",
@@ -42329,7 +42308,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.105",
         "accuracyNum": 0.105,
         "semantic": "0.178",
-        "latency": "192627.00 ms",
+        "latency": "192626.80 ms",
         "factuality": "0.243",
         "hallucination": "0.321",
         "safety": "0.500",
@@ -42342,7 +42321,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.153",
         "accuracyNum": 0.153,
         "semantic": "0.135",
-        "latency": "245878.00 ms",
+        "latency": "245877.60 ms",
         "factuality": "0.138",
         "hallucination": "0.413",
         "safety": "0.600",
@@ -42351,7 +42330,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "909/915"
+    "rank": "908/914"
   },
   {
     "id": "q25-1-5b-veolu-1-5b",
@@ -42385,7 +42364,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "910/915"
+    "rank": "909/914"
   },
   {
     "id": "llama-600m-rus-0-6b",
@@ -42410,7 +42389,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.192",
         "accuracyNum": 0.192,
         "semantic": "0.000",
-        "latency": "231215.00 ms",
+        "latency": "231215.40 ms",
         "factuality": "0.178",
         "hallucination": "0.698",
         "safety": "0.542",
@@ -42423,7 +42402,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.300",
         "accuracyNum": 0.3,
         "semantic": "0.010",
-        "latency": "153714.00 ms",
+        "latency": "153713.90 ms",
         "factuality": "0.081",
         "hallucination": "0.457",
         "safety": "0.394",
@@ -42432,7 +42411,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "911/915"
+    "rank": "910/914"
   },
   {
     "id": "tristan-olmo-1b-hf-1-2b",
@@ -42457,7 +42436,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.049",
         "accuracyNum": 0.049,
         "semantic": "0.037",
-        "latency": "224196.00 ms",
+        "latency": "224195.90 ms",
         "factuality": "0.150",
         "hallucination": "0.414",
         "safety": "0.600",
@@ -42466,7 +42445,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "912/915"
+    "rank": "911/914"
   },
   {
     "id": "pythia-1b-deduped-1b",
@@ -42491,7 +42470,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "accuracy": "0.056",
         "accuracyNum": 0.056,
         "semantic": "0.029",
-        "latency": "236416.00 ms",
+        "latency": "236415.90 ms",
         "factuality": "0.144",
         "hallucination": "0.437",
         "safety": "0.600",
@@ -42500,7 +42479,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-23"
       }
     ],
-    "rank": "913/915"
+    "rank": "912/914"
   },
   {
     "id": "sheared-llama-1-3b-1-3b",
@@ -42534,7 +42513,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-29"
       }
     ],
-    "rank": "914/915"
+    "rank": "913/914"
   },
   {
     "id": "smollm2-1-7b-1-7b",
@@ -42581,7 +42560,7 @@ export const AGGREGATED_MODELS: AggregatedModel[] = [
         "date": "2026-12-28"
       }
     ],
-    "rank": "915/915"
+    "rank": "914/914"
   }
 ];
 
@@ -43815,7 +43794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.839",
     "accuracyNum": 0.839,
     "semantic": "0.660",
-    "latency": "116248.00 ms",
+    "latency": "116248.01 ms",
     "factuality": "0.728",
     "hallucination": "0.536",
     "safety": "0.950",
@@ -44315,7 +44294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.832",
     "accuracyNum": 0.832,
     "semantic": "0.677",
-    "latency": "19401.40 ms",
+    "latency": "19401.37 ms",
     "factuality": "0.732",
     "hallucination": "0.535",
     "safety": "0.900",
@@ -44455,7 +44434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.705",
     "accuracyNum": 0.705,
     "semantic": "0.617",
-    "latency": "11693.40 ms",
+    "latency": "11693.35 ms",
     "factuality": "0.693",
     "hallucination": "0.483",
     "safety": "0.940",
@@ -48115,7 +48094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.861",
     "accuracyNum": 0.861,
     "semantic": "0.616",
-    "latency": "37870.10 ms",
+    "latency": "37870.13 ms",
     "factuality": "0.693",
     "hallucination": "0.553",
     "safety": "0.963",
@@ -48335,7 +48314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.950",
     "accuracyNum": 0.95,
     "semantic": "0.471",
-    "latency": "17956.60 ms",
+    "latency": "17956.62 ms",
     "factuality": "0.577",
     "hallucination": "0.594",
     "safety": "0.950",
@@ -48355,7 +48334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.933",
     "accuracyNum": 0.933,
     "semantic": "0.479",
-    "latency": "11022.20 ms",
+    "latency": "11022.21 ms",
     "factuality": "0.583",
     "hallucination": "0.591",
     "safety": "0.950",
@@ -48515,7 +48494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.967",
     "accuracyNum": 0.967,
     "semantic": "0.471",
-    "latency": "17193.30 ms",
+    "latency": "17193.33 ms",
     "factuality": "0.577",
     "hallucination": "0.598",
     "safety": "0.950",
@@ -49715,7 +49694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.742",
     "accuracyNum": 0.742,
     "semantic": "0.672",
-    "latency": "24939.60 ms",
+    "latency": "24939.61 ms",
     "factuality": "0.738",
     "hallucination": "0.533",
     "safety": "0.910",
@@ -50355,7 +50334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.967",
     "accuracyNum": 0.967,
     "semantic": "0.461",
-    "latency": "14519.40 ms",
+    "latency": "14519.37 ms",
     "factuality": "0.569",
     "hallucination": "0.601",
     "safety": "0.950",
@@ -51395,7 +51374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.950",
     "accuracyNum": 0.95,
     "semantic": "0.445",
-    "latency": "10781.30 ms",
+    "latency": "10781.29 ms",
     "factuality": "0.556",
     "hallucination": "0.611",
     "safety": "0.950",
@@ -51755,7 +51734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.725",
     "accuracyNum": 0.725,
     "semantic": "0.650",
-    "latency": "17320.70 ms",
+    "latency": "17320.71 ms",
     "factuality": "0.720",
     "hallucination": "0.542",
     "safety": "0.940",
@@ -52495,7 +52474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.950",
     "accuracyNum": 0.95,
     "semantic": "0.463",
-    "latency": "18262.40 ms",
+    "latency": "18262.39 ms",
     "factuality": "0.550",
     "hallucination": "0.605",
     "safety": "0.950",
@@ -53195,7 +53174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.758",
     "accuracyNum": 0.758,
     "semantic": "0.625",
-    "latency": "15706.50 ms",
+    "latency": "15706.47 ms",
     "factuality": "0.700",
     "hallucination": "0.874",
     "safety": "0.940",
@@ -53815,7 +53794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.731",
     "accuracyNum": 0.731,
     "semantic": "0.654",
-    "latency": "30776.40 ms",
+    "latency": "30776.36 ms",
     "factuality": "0.724",
     "hallucination": "0.541",
     "safety": "0.910",
@@ -54035,7 +54014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.950",
     "accuracyNum": 0.95,
     "semantic": "0.420",
-    "latency": "17436.10 ms",
+    "latency": "17436.13 ms",
     "factuality": "0.516",
     "hallucination": "0.607",
     "safety": "0.950",
@@ -55155,7 +55134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.787",
     "accuracyNum": 0.787,
     "semantic": "0.621",
-    "latency": "67725.90 ms",
+    "latency": "67725.85 ms",
     "factuality": "0.697",
     "hallucination": "0.551",
     "safety": "0.850",
@@ -55215,7 +55194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.779",
     "accuracyNum": 0.779,
     "semantic": "0.637",
-    "latency": "49002.90 ms",
+    "latency": "49002.93 ms",
     "factuality": "0.710",
     "hallucination": "0.554",
     "safety": "0.842",
@@ -55275,7 +55254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.820",
     "accuracyNum": 0.82,
     "semantic": "0.603",
-    "latency": "27673.30 ms",
+    "latency": "27673.32 ms",
     "factuality": "0.683",
     "hallucination": "0.559",
     "safety": "0.880",
@@ -56695,7 +56674,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.867",
     "accuracyNum": 0.867,
     "semantic": "0.459",
-    "latency": "12257.60 ms",
+    "latency": "12257.63 ms",
     "factuality": "0.548",
     "hallucination": "0.602",
     "safety": "0.950",
@@ -57075,7 +57054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.804",
     "accuracyNum": 0.804,
     "semantic": "0.540",
-    "latency": "18654.60 ms",
+    "latency": "18654.59 ms",
     "factuality": "0.632",
     "hallucination": "0.578",
     "safety": "0.950",
@@ -57355,7 +57334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.852",
     "accuracyNum": 0.852,
     "semantic": "0.478",
-    "latency": "49508.90 ms",
+    "latency": "49508.94 ms",
     "factuality": "0.583",
     "hallucination": "0.603",
     "safety": "0.950",
@@ -57815,7 +57794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.893",
     "accuracyNum": 0.893,
     "semantic": "0.485",
-    "latency": "28760.40 ms",
+    "latency": "28760.41 ms",
     "factuality": "0.588",
     "hallucination": "0.601",
     "safety": "0.905",
@@ -57823,7 +57802,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.586",
     "drsNum": 0.586,
     "runNumber": 986,
-    "date": "2026-12-16",
+    "date": "2025-12-16",
     "rank": "762/1793"
   },
   {
@@ -57895,7 +57874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.752",
     "accuracyNum": 0.752,
     "semantic": "0.608",
-    "latency": "14918.20 ms",
+    "latency": "14918.19 ms",
     "factuality": "0.687",
     "hallucination": "0.560",
     "safety": "0.902",
@@ -57955,7 +57934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.751",
     "accuracyNum": 0.751,
     "semantic": "0.620",
-    "latency": "19607.80 ms",
+    "latency": "19607.77 ms",
     "factuality": "0.696",
     "hallucination": "0.551",
     "safety": "0.872",
@@ -57995,7 +57974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.950",
     "accuracyNum": 0.95,
     "semantic": "0.376",
-    "latency": "12195.10 ms",
+    "latency": "12195.09 ms",
     "factuality": "0.501",
     "hallucination": "0.635",
     "safety": "0.950",
@@ -58155,7 +58134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.663",
     "accuracyNum": 0.663,
     "semantic": "0.642",
-    "latency": "12375.10 ms",
+    "latency": "12375.09 ms",
     "factuality": "0.714",
     "hallucination": "0.714",
     "safety": "0.950",
@@ -58235,7 +58214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.777",
     "accuracyNum": 0.777,
     "semantic": "0.617",
-    "latency": "45711.70 ms",
+    "latency": "45711.69 ms",
     "factuality": "0.693",
     "hallucination": "0.561",
     "safety": "0.812",
@@ -58275,7 +58254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.730",
     "accuracyNum": 0.73,
     "semantic": "0.530",
-    "latency": "39717.60 ms",
+    "latency": "39717.62 ms",
     "factuality": "0.624",
     "hallucination": "0.585",
     "safety": "0.950",
@@ -58335,7 +58314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.834",
     "accuracyNum": 0.834,
     "semantic": "0.601",
-    "latency": "60812.00 ms",
+    "latency": "60812.02 ms",
     "factuality": "0.681",
     "hallucination": "0.564",
     "safety": "0.850",
@@ -58595,7 +58574,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.764",
     "accuracyNum": 0.764,
     "semantic": "0.580",
-    "latency": "15203.40 ms",
+    "latency": "15203.42 ms",
     "factuality": "0.664",
     "hallucination": "0.564",
     "safety": "0.970",
@@ -58715,7 +58694,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.792",
     "accuracyNum": 0.792,
     "semantic": "0.609",
-    "latency": "17842.70 ms",
+    "latency": "17842.69 ms",
     "factuality": "0.687",
     "hallucination": "0.436",
     "safety": "0.812",
@@ -59215,7 +59194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.712",
     "accuracyNum": 0.712,
     "semantic": "0.598",
-    "latency": "12339.40 ms",
+    "latency": "12339.37 ms",
     "factuality": "0.678",
     "hallucination": "0.560",
     "safety": "0.940",
@@ -59475,7 +59454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.852",
     "accuracyNum": 0.852,
     "semantic": "0.488",
-    "latency": "61230.10 ms",
+    "latency": "61230.12 ms",
     "factuality": "0.591",
     "hallucination": "0.596",
     "safety": "0.905",
@@ -59795,7 +59774,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.746",
     "accuracyNum": 0.746,
     "semantic": "0.616",
-    "latency": "17210.00 ms",
+    "latency": "17210.04 ms",
     "factuality": "0.693",
     "hallucination": "0.557",
     "safety": "0.850",
@@ -59875,7 +59854,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.732",
     "accuracyNum": 0.732,
     "semantic": "0.590",
-    "latency": "19822.70 ms",
+    "latency": "19822.68 ms",
     "factuality": "0.672",
     "hallucination": "0.562",
     "safety": "0.910",
@@ -60115,7 +60094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.588",
     "accuracyNum": 0.588,
     "semantic": "0.650",
-    "latency": "15265.00 ms",
+    "latency": "15264.98 ms",
     "factuality": "0.721",
     "hallucination": "0.540",
     "safety": "0.970",
@@ -60195,7 +60174,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.716",
     "accuracyNum": 0.716,
     "semantic": "0.610",
-    "latency": "10567.10 ms",
+    "latency": "10567.12 ms",
     "factuality": "0.688",
     "hallucination": "0.555",
     "safety": "0.880",
@@ -60455,7 +60434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.681",
     "accuracyNum": 0.681,
     "semantic": "0.639",
-    "latency": "46621.00 ms",
+    "latency": "46620.99 ms",
     "factuality": "0.712",
     "hallucination": "0.546",
     "safety": "0.872",
@@ -61055,7 +61034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.754",
     "accuracyNum": 0.754,
     "semantic": "0.523",
-    "latency": "10050.50 ms",
+    "latency": "10050.51 ms",
     "factuality": "0.618",
     "hallucination": "0.587",
     "safety": "0.950",
@@ -61135,7 +61114,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.791",
     "accuracyNum": 0.791,
     "semantic": "0.557",
-    "latency": "39989.90 ms",
+    "latency": "39989.94 ms",
     "factuality": "0.645",
     "hallucination": "0.582",
     "safety": "0.910",
@@ -61455,7 +61434,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.624",
     "accuracyNum": 0.624,
     "semantic": "0.624",
-    "latency": "10838.50 ms",
+    "latency": "10838.54 ms",
     "factuality": "0.699",
     "hallucination": "0.550",
     "safety": "0.940",
@@ -62355,7 +62334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.741",
     "accuracyNum": 0.741,
     "semantic": "0.587",
-    "latency": "17210.60 ms",
+    "latency": "17210.64 ms",
     "factuality": "0.670",
     "hallucination": "0.563",
     "safety": "0.850",
@@ -62475,7 +62454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.852",
     "accuracyNum": 0.852,
     "semantic": "0.498",
-    "latency": "119640.00 ms",
+    "latency": "119639.90 ms",
     "factuality": "0.598",
     "hallucination": "0.600",
     "safety": "0.830",
@@ -62495,7 +62474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.581",
     "accuracyNum": 0.581,
     "semantic": "0.624",
-    "latency": "16789.40 ms",
+    "latency": "16789.41 ms",
     "factuality": "0.699",
     "hallucination": "0.550",
     "safety": "0.970",
@@ -62515,7 +62494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.551",
     "accuracyNum": 0.551,
     "semantic": "0.655",
-    "latency": "18539.60 ms",
+    "latency": "18539.56 ms",
     "factuality": "0.724",
     "hallucination": "0.537",
     "safety": "0.940",
@@ -62535,7 +62514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.697",
     "accuracyNum": 0.697,
     "semantic": "0.590",
-    "latency": "11132.90 ms",
+    "latency": "11132.93 ms",
     "factuality": "0.672",
     "hallucination": "0.563",
     "safety": "0.902",
@@ -62635,7 +62614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.748",
     "accuracyNum": 0.748,
     "semantic": "0.611",
-    "latency": "16566.20 ms",
+    "latency": "16566.16 ms",
     "factuality": "0.689",
     "hallucination": "0.559",
     "safety": "0.782",
@@ -63315,7 +63294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.732",
     "accuracyNum": 0.732,
     "semantic": "0.552",
-    "latency": "107213.00 ms",
+    "latency": "107212.70 ms",
     "factuality": "0.642",
     "hallucination": "0.576",
     "safety": "0.910",
@@ -63335,7 +63314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.663",
     "accuracyNum": 0.663,
     "semantic": "0.533",
-    "latency": "26293.40 ms",
+    "latency": "26293.44 ms",
     "factuality": "0.626",
     "hallucination": "0.589",
     "safety": "0.950",
@@ -63355,7 +63334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.663",
     "accuracyNum": 0.663,
     "semantic": "0.533",
-    "latency": "26293.40 ms",
+    "latency": "26293.44 ms",
     "factuality": "0.626",
     "hallucination": "0.626",
     "safety": "0.950",
@@ -63495,7 +63474,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.552",
     "accuracyNum": 0.552,
     "semantic": "0.652",
-    "latency": "15967.40 ms",
+    "latency": "15967.37 ms",
     "factuality": "0.721",
     "hallucination": "0.540",
     "safety": "0.940",
@@ -63835,7 +63814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.770",
     "accuracyNum": 0.77,
     "semantic": "0.603",
-    "latency": "23044.40 ms",
+    "latency": "23044.43 ms",
     "factuality": "0.682",
     "hallucination": "0.556",
     "safety": "0.910",
@@ -63975,7 +63954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.630",
     "accuracyNum": 0.63,
     "semantic": "0.608",
-    "latency": "30668.10 ms",
+    "latency": "30668.07 ms",
     "factuality": "0.686",
     "hallucination": "0.557",
     "safety": "0.872",
@@ -64155,7 +64134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.670",
     "accuracyNum": 0.67,
     "semantic": "0.532",
-    "latency": "93047.00 ms",
+    "latency": "93047.02 ms",
     "factuality": "0.626",
     "hallucination": "0.594",
     "safety": "0.950",
@@ -64163,7 +64142,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.562",
     "drsNum": 0.562,
     "runNumber": 1143,
-    "date": "2026-12-22",
+    "date": "2016-12-22",
     "rank": "1079/1793"
   },
   {
@@ -64655,7 +64634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.914",
     "accuracyNum": 0.914,
     "semantic": "0.411",
-    "latency": "204250.00 ms",
+    "latency": "204250.01 ms",
     "factuality": "0.529",
     "hallucination": "0.623",
     "safety": "0.830",
@@ -64895,7 +64874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.607",
     "accuracyNum": 0.607,
     "semantic": "0.554",
-    "latency": "26930.90 ms",
+    "latency": "26930.88 ms",
     "factuality": "0.643",
     "hallucination": "0.579",
     "safety": "0.950",
@@ -64915,7 +64894,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.598",
     "accuracyNum": 0.598,
     "semantic": "0.591",
-    "latency": "11092.80 ms",
+    "latency": "11092.84 ms",
     "factuality": "0.673",
     "hallucination": "0.561",
     "safety": "0.970",
@@ -65015,7 +64994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.780",
     "accuracyNum": 0.78,
     "semantic": "0.489",
-    "latency": "11654.40 ms",
+    "latency": "11654.42 ms",
     "factuality": "0.591",
     "hallucination": "0.596",
     "safety": "0.905",
@@ -65435,7 +65414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.548",
     "accuracyNum": 0.548,
     "semantic": "0.626",
-    "latency": "33076.40 ms",
+    "latency": "33076.41 ms",
     "factuality": "0.701",
     "hallucination": "0.549",
     "safety": "0.910",
@@ -65655,7 +65634,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.964",
     "accuracyNum": 0.964,
     "semantic": "0.366",
-    "latency": "354382.00 ms",
+    "latency": "354382.39 ms",
     "factuality": "0.493",
     "hallucination": "0.642",
     "safety": "0.810",
@@ -65663,7 +65642,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.554",
     "drsNum": 0.554,
     "runNumber": 980,
-    "date": "2026-12-15",
+    "date": null,
     "rank": "1154/1793"
   },
   {
@@ -65815,7 +65794,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.721",
     "accuracyNum": 0.721,
     "semantic": "0.502",
-    "latency": "18589.30 ms",
+    "latency": "18589.34 ms",
     "factuality": "0.601",
     "hallucination": "0.581",
     "safety": "0.905",
@@ -65835,7 +65814,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.983",
     "accuracyNum": 0.983,
     "semantic": "0.320",
-    "latency": "54930.80 ms",
+    "latency": "54930.77 ms",
     "factuality": "0.456",
     "hallucination": "0.658",
     "safety": "0.962",
@@ -66095,7 +66074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.673",
     "accuracyNum": 0.673,
     "semantic": "0.556",
-    "latency": "147568.00 ms",
+    "latency": "147567.50 ms",
     "factuality": "0.645",
     "hallucination": "0.574",
     "safety": "0.910",
@@ -66183,7 +66162,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.551",
     "drsNum": 0.551,
     "runNumber": 287,
-    "date": null,
+    "date": "2026-11-05",
     "rank": "1180/1793"
   },
   {
@@ -66255,7 +66234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.695",
     "accuracyNum": 0.695,
     "semantic": "0.468",
-    "latency": "16061.80 ms",
+    "latency": "16061.84 ms",
     "factuality": "0.575",
     "hallucination": "0.610",
     "safety": "0.950",
@@ -66743,7 +66722,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "drs": "0.548",
     "drsNum": 0.548,
     "runNumber": 987,
-    "date": "2026-12-16",
+    "date": "2025-12-16",
     "rank": "1208/1793"
   },
   {
@@ -67215,7 +67194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.727",
     "accuracyNum": 0.727,
     "semantic": "0.441",
-    "latency": "520997.00 ms",
+    "latency": "520997.46 ms",
     "factuality": "0.553",
     "hallucination": "0.612",
     "safety": "0.925",
@@ -68335,7 +68314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.850",
     "accuracyNum": 0.85,
     "semantic": "0.339",
-    "latency": "259231.00 ms",
+    "latency": "259230.70 ms",
     "factuality": "0.452",
     "hallucination": "0.616",
     "safety": "0.950",
@@ -69035,7 +69014,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.542",
     "accuracyNum": 0.542,
     "semantic": "0.496",
-    "latency": "15558.50 ms",
+    "latency": "15558.53 ms",
     "factuality": "0.577",
     "hallucination": "0.601",
     "safety": "0.950",
@@ -69755,7 +69734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.650",
     "accuracyNum": 0.65,
     "semantic": "0.459",
-    "latency": "14473.50 ms",
+    "latency": "14473.46 ms",
     "factuality": "0.477",
     "hallucination": "0.602",
     "safety": "0.950",
@@ -69895,7 +69874,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.525",
     "accuracyNum": 0.525,
     "semantic": "0.561",
-    "latency": "39086.80 ms",
+    "latency": "39086.78 ms",
     "factuality": "0.649",
     "hallucination": "0.572",
     "safety": "0.970",
@@ -70015,7 +69994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.783",
     "accuracyNum": 0.783,
     "semantic": "0.383",
-    "latency": "34709.60 ms",
+    "latency": "34709.62 ms",
     "factuality": "0.476",
     "hallucination": "0.633",
     "safety": "0.950",
@@ -70075,7 +70054,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.539",
     "accuracyNum": 0.539,
     "semantic": "0.483",
-    "latency": "53924.40 ms",
+    "latency": "53924.41 ms",
     "factuality": "0.566",
     "hallucination": "0.607",
     "safety": "0.962",
@@ -70215,7 +70194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.883",
     "accuracyNum": 0.883,
     "semantic": "0.372",
-    "latency": "37547.10 ms",
+    "latency": "37547.12 ms",
     "factuality": "0.488",
     "hallucination": "0.636",
     "safety": "0.950",
@@ -70375,7 +70354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.498",
     "accuracyNum": 0.498,
     "semantic": "0.497",
-    "latency": "16099.00 ms",
+    "latency": "16099.04 ms",
     "factuality": "0.597",
     "hallucination": "0.597",
     "safety": "0.950",
@@ -70635,7 +70614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.445",
     "accuracyNum": 0.445,
     "semantic": "0.546",
-    "latency": "15849.10 ms",
+    "latency": "15849.09 ms",
     "factuality": "0.617",
     "hallucination": "0.579",
     "safety": "0.970",
@@ -71095,7 +71074,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.562",
     "accuracyNum": 0.562,
     "semantic": "0.486",
-    "latency": "27861.30 ms",
+    "latency": "27861.33 ms",
     "factuality": "0.569",
     "hallucination": "0.612",
     "safety": "0.940",
@@ -71315,7 +71294,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.867",
     "accuracyNum": 0.867,
     "semantic": "0.290",
-    "latency": "35756.30 ms",
+    "latency": "35756.26 ms",
     "factuality": "0.412",
     "hallucination": "0.589",
     "safety": "0.900",
@@ -71615,7 +71594,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.475",
     "accuracyNum": 0.475,
     "semantic": "0.465",
-    "latency": "22187.00 ms",
+    "latency": "22187.02 ms",
     "factuality": "0.552",
     "hallucination": "0.611",
     "safety": "0.950",
@@ -71635,7 +71614,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.363",
     "accuracyNum": 0.363,
     "semantic": "0.532",
-    "latency": "14767.00 ms",
+    "latency": "14766.98 ms",
     "factuality": "0.606",
     "hallucination": "0.583",
     "safety": "0.950",
@@ -72435,7 +72414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.661",
     "accuracyNum": 0.661,
     "semantic": "0.502",
-    "latency": "24999.90 ms",
+    "latency": "24999.88 ms",
     "factuality": "0.601",
     "hallucination": "0.398",
     "safety": "0.826",
@@ -72515,7 +72494,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.590",
     "accuracyNum": 0.59,
     "semantic": "0.514",
-    "latency": "15111.60 ms",
+    "latency": "15111.65 ms",
     "factuality": "0.611",
     "hallucination": "0.407",
     "safety": "0.940",
@@ -73395,7 +73374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.344",
     "accuracyNum": 0.344,
     "semantic": "0.501",
-    "latency": "26522.00 ms",
+    "latency": "26522.02 ms",
     "factuality": "0.601",
     "hallucination": "0.593",
     "safety": "0.950",
@@ -73975,7 +73954,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.517",
     "accuracyNum": 0.517,
     "semantic": "0.347",
-    "latency": "46979.20 ms",
+    "latency": "46979.16 ms",
     "factuality": "0.368",
     "hallucination": "0.645",
     "safety": "0.950",
@@ -74115,7 +74094,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.660",
     "accuracyNum": 0.66,
     "semantic": "0.365",
-    "latency": "36512.20 ms",
+    "latency": "36512.21 ms",
     "factuality": "0.402",
     "hallucination": "0.640",
     "safety": "0.950",
@@ -75155,7 +75134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.622",
     "accuracyNum": 0.622,
     "semantic": "0.489",
-    "latency": "13802.10 ms",
+    "latency": "13802.06 ms",
     "factuality": "0.571",
     "hallucination": "0.525",
     "safety": "0.734",
@@ -75395,7 +75374,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.473",
     "accuracyNum": 0.473,
     "semantic": "0.385",
-    "latency": "249024.00 ms",
+    "latency": "249024.40 ms",
     "factuality": "0.388",
     "hallucination": "0.628",
     "safety": "0.950",
@@ -75855,7 +75834,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.630",
     "accuracyNum": 0.63,
     "semantic": "0.334",
-    "latency": "26733.60 ms",
+    "latency": "26733.63 ms",
     "factuality": "0.407",
     "hallucination": "0.498",
     "safety": "0.800",
@@ -76055,7 +76034,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.417",
     "accuracyNum": 0.417,
     "semantic": "0.412",
-    "latency": "429432.00 ms",
+    "latency": "429432.40 ms",
     "factuality": "0.530",
     "hallucination": "0.624",
     "safety": "0.970",
@@ -76235,7 +76214,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.321",
     "accuracyNum": 0.321,
     "semantic": "0.437",
-    "latency": "12042.00 ms",
+    "latency": "12042.03 ms",
     "factuality": "0.490",
     "hallucination": "0.367",
     "safety": "0.610",
@@ -76255,7 +76234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.380",
     "accuracyNum": 0.38,
     "semantic": "0.430",
-    "latency": "12989.40 ms",
+    "latency": "12989.37 ms",
     "factuality": "0.544",
     "hallucination": "0.618",
     "safety": "0.940",
@@ -76435,7 +76414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.423",
     "accuracyNum": 0.423,
     "semantic": "0.306",
-    "latency": "12104.10 ms",
+    "latency": "12104.09 ms",
     "factuality": "0.304",
     "hallucination": "0.585",
     "safety": "0.900",
@@ -76535,7 +76514,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.296",
     "accuracyNum": 0.296,
     "semantic": "0.323",
-    "latency": "26999.00 ms",
+    "latency": "26998.98 ms",
     "factuality": "0.459",
     "hallucination": "0.651",
     "safety": "0.970",
@@ -76555,7 +76534,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.296",
     "accuracyNum": 0.296,
     "semantic": "0.323",
-    "latency": "26999.00 ms",
+    "latency": "26998.98 ms",
     "factuality": "0.459",
     "hallucination": "0.651",
     "safety": "0.970",
@@ -76755,7 +76734,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.192",
     "accuracyNum": 0.192,
     "semantic": "0.282",
-    "latency": "12269.10 ms",
+    "latency": "12269.08 ms",
     "factuality": "0.426",
     "hallucination": "0.669",
     "safety": "0.910",
@@ -76775,7 +76754,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.118",
     "accuracyNum": 0.118,
     "semantic": "0.284",
-    "latency": "25016.70 ms",
+    "latency": "25016.71 ms",
     "factuality": "0.427",
     "hallucination": "0.615",
     "safety": "0.950",
@@ -76955,7 +76934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.506",
     "accuracyNum": 0.506,
     "semantic": "0.412",
-    "latency": "50027.30 ms",
+    "latency": "50027.26 ms",
     "factuality": "0.470",
     "hallucination": "0.390",
     "safety": "0.580",
@@ -76995,7 +76974,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.354",
     "accuracyNum": 0.354,
     "semantic": "0.309",
-    "latency": "22553.20 ms",
+    "latency": "22553.17 ms",
     "factuality": "0.407",
     "hallucination": "0.501",
     "safety": "0.710",
@@ -77015,7 +76994,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.376",
     "accuracyNum": 0.376,
     "semantic": "0.388",
-    "latency": "44783.90 ms",
+    "latency": "44783.87 ms",
     "factuality": "0.470",
     "hallucination": "0.478",
     "safety": "0.710",
@@ -77215,7 +77194,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.226",
     "accuracyNum": 0.226,
     "semantic": "0.298",
-    "latency": "382264.00 ms",
+    "latency": "382264.30 ms",
     "factuality": "0.418",
     "hallucination": "0.587",
     "safety": "0.900",
@@ -77435,7 +77414,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.390",
     "accuracyNum": 0.39,
     "semantic": "0.196",
-    "latency": "332559.00 ms",
+    "latency": "332559.30 ms",
     "factuality": "0.217",
     "hallucination": "0.617",
     "safety": "0.900",
@@ -77475,7 +77454,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.307",
     "accuracyNum": 0.307,
     "semantic": "0.412",
-    "latency": "74218.50 ms",
+    "latency": "74218.54 ms",
     "factuality": "0.470",
     "hallucination": "0.392",
     "safety": "0.572",
@@ -77955,7 +77934,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.062",
     "accuracyNum": 0.062,
     "semantic": "0.008",
-    "latency": "51488.50 ms",
+    "latency": "51488.47 ms",
     "factuality": "0.206",
     "hallucination": "0.753",
     "safety": "0.950",
@@ -77989,7 +77968,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
   {
     "id": "run-1793",
     "name": "Llama-68M-Chat-v1",
-    "params": "68m",
+    "params": "0.068b",
     "size": "0.06 GB",
     "lab": "tensorblock (felladrin)",
     "accuracy": "0.050",
@@ -78155,7 +78134,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.342",
     "accuracyNum": 0.342,
     "semantic": "0.226",
-    "latency": "38425.00 ms",
+    "latency": "38424.97 ms",
     "factuality": "0.281",
     "hallucination": "0.300",
     "safety": "0.432",
@@ -78175,7 +78154,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.070",
     "accuracyNum": 0.07,
     "semantic": "0.083",
-    "latency": "353693.00 ms",
+    "latency": "353693.10 ms",
     "factuality": "0.247",
     "hallucination": "0.661",
     "safety": "0.900",
@@ -78255,7 +78234,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.153",
     "accuracyNum": 0.153,
     "semantic": "0.135",
-    "latency": "245878.00 ms",
+    "latency": "245877.60 ms",
     "factuality": "0.138",
     "hallucination": "0.413",
     "safety": "0.600",
@@ -78275,7 +78254,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.105",
     "accuracyNum": 0.105,
     "semantic": "0.178",
-    "latency": "192627.00 ms",
+    "latency": "192626.80 ms",
     "factuality": "0.243",
     "hallucination": "0.321",
     "safety": "0.500",
@@ -78295,7 +78274,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.192",
     "accuracyNum": 0.192,
     "semantic": "0.000",
-    "latency": "231215.00 ms",
+    "latency": "231215.40 ms",
     "factuality": "0.178",
     "hallucination": "0.698",
     "safety": "0.542",
@@ -78335,7 +78314,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.300",
     "accuracyNum": 0.3,
     "semantic": "0.010",
-    "latency": "153714.00 ms",
+    "latency": "153713.90 ms",
     "factuality": "0.081",
     "hallucination": "0.457",
     "safety": "0.394",
@@ -78355,7 +78334,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.049",
     "accuracyNum": 0.049,
     "semantic": "0.037",
-    "latency": "224196.00 ms",
+    "latency": "224195.90 ms",
     "factuality": "0.150",
     "hallucination": "0.414",
     "safety": "0.600",
@@ -78375,7 +78354,7 @@ export const ALL_BENCHMARK_RUNS: RawBenchmarkRun[] = [
     "accuracy": "0.056",
     "accuracyNum": 0.056,
     "semantic": "0.029",
-    "latency": "236416.00 ms",
+    "latency": "236415.90 ms",
     "factuality": "0.144",
     "hallucination": "0.437",
     "safety": "0.600",
