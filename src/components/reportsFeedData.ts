@@ -26,19 +26,308 @@ export interface ReportFeedEntry {
 }
 
 export const REPORTS_FEED_META = {
-  "latestDate": "2026-12-29",
-  "oldestDate": "2026-12-15",
+  "latestDate": "2026-12-30",
+  "oldestDate": "2026-12-16",
   "days": 14,
-  "totalEvaluationDays": 57,
-  "runs": 784,
-  "models": 393,
-  "newModels": 379,
+  "totalEvaluationDays": 56,
+  "runs": 808,
+  "models": 399,
+  "newModels": 386,
   "newlyRanked": 27,
   "minRuns": 3
 } as const;
 
 /** Newest first; covers the last 14 evaluation days */
 export const REPORTS_FEED: ReportFeedEntry[] = [
+  {
+    "date": "2026-12-30",
+    "modelId": "hf-co-mradermacher-qwen2-5-1-coder-1-5b-instruct-gguf-q4-k-m-1-54b",
+    "key": "hf.co/mradermacher/Qwen2.5.1-Coder-1.5B-Instruct-GGUF:Q4_K_M|1.54b",
+    "name": "hf.co/mradermacher/Qwen2.5.1-Coder-1.5B-Instruct-GGUF:Q4_K_M",
+    "params": "1.54B",
+    "lab": "bartowski",
+    "runsAdded": 2,
+    "runsAfter": 2,
+    "drsDay": 60.5,
+    "drsBefore": null,
+    "drsAfter": 60.5,
+    "isNewModel": true,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 2
+  },
+  {
+    "date": "2026-12-30",
+    "modelId": "hf-co-unsloth-granite-4-0-350m-gguf-q4-k-m-352m",
+    "key": "hf.co/unsloth/granite-4.0-350m-GGUF:Q4_K_M|352m",
+    "name": "hf.co/unsloth/granite-4.0-350m-GGUF:Q4_K_M",
+    "params": "352M",
+    "lab": "edge-quant",
+    "runsAdded": 2,
+    "runsAfter": 2,
+    "drsDay": 60.5,
+    "drsBefore": null,
+    "drsAfter": 60.5,
+    "isNewModel": true,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 2
+  },
+  {
+    "date": "2026-12-30",
+    "modelId": "hf-co-quantfactory-q25-1-5b-veolu-gguf-q4-k-m-1-54b",
+    "key": "hf.co/QuantFactory/Q25-1.5B-VeoLu-GGUF:Q4_K_M|1.54b",
+    "name": "hf.co/QuantFactory/Q25-1.5B-VeoLu-GGUF:Q4_K_M",
+    "params": "1.54B",
+    "lab": "quantfactory",
+    "runsAdded": 2,
+    "runsAfter": 2,
+    "drsDay": 59.4,
+    "drsBefore": null,
+    "drsAfter": 59.4,
+    "isNewModel": true,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 2
+  },
+  {
+    "date": "2026-12-30",
+    "modelId": "hf-co-edge-quant-h2o-danube3-500m-chat-q4-k-m-gguf-q4-k-m-514m",
+    "key": "hf.co/Edge-Quant/h2o-danube3-500m-chat-Q4_K_M-GGUF:Q4_K_M|514m",
+    "name": "hf.co/Edge-Quant/h2o-danube3-500m-chat-Q4_K_M-GGUF:Q4_K_M",
+    "params": "514M",
+    "lab": "edge-quant",
+    "runsAdded": 2,
+    "runsAfter": 2,
+    "drsDay": 58.7,
+    "drsBefore": null,
+    "drsAfter": 58.7,
+    "isNewModel": true,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 2
+  },
+  {
+    "date": "2026-12-30",
+    "modelId": "hf-co-mradermacher-saplingdream-v1-0-5b-gguf-q4-k-m-494m",
+    "key": "hf.co/mradermacher/SaplingDream_V1-0.5B-GGUF:Q4_K_M|494m",
+    "name": "hf.co/mradermacher/SaplingDream_V1-0.5B-GGUF:Q4_K_M",
+    "params": "494M",
+    "lab": "mradermacher",
+    "runsAdded": 2,
+    "runsAfter": 2,
+    "drsDay": 58.6,
+    "drsBefore": null,
+    "drsAfter": 58.6,
+    "isNewModel": true,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 2
+  },
+  {
+    "date": "2026-12-30",
+    "modelId": "hf-co-mradermacher-tiny-darkllama-chat-gguf-q4-k-m-1-1b",
+    "key": "hf.co/mradermacher/Tiny-DarkLlama-Chat-GGUF:Q4_K_M|1.1b",
+    "name": "hf.co/mradermacher/Tiny-DarkLlama-Chat-GGUF:Q4_K_M",
+    "params": "1.1B",
+    "lab": "mradermacher",
+    "runsAdded": 2,
+    "runsAfter": 2,
+    "drsDay": 58,
+    "drsBefore": null,
+    "drsAfter": 58,
+    "isNewModel": true,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 2
+  },
+  {
+    "date": "2026-12-30",
+    "modelId": "hf-co-mradermacher-fastthink-0-5b-tiny-gguf-q4-k-m-494m",
+    "key": "hf.co/mradermacher/FastThink-0.5B-Tiny-GGUF:Q4_K_M|494m",
+    "name": "hf.co/mradermacher/FastThink-0.5B-Tiny-GGUF:Q4_K_M",
+    "params": "494M",
+    "lab": "mradermacher",
+    "runsAdded": 2,
+    "runsAfter": 2,
+    "drsDay": 57.3,
+    "drsBefore": null,
+    "drsAfter": 57.3,
+    "isNewModel": true,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 2
+  },
+  {
+    "date": "2026-12-30",
+    "modelId": "hf-co-edge-quant-functiongemma-270m-it-q8-0-gguf-q8-0-268m",
+    "key": "hf.co/Edge-Quant/functiongemma-270m-it-Q8_0-GGUF:Q8_0|268m",
+    "name": "hf.co/Edge-Quant/functiongemma-270m-it-Q8_0-GGUF:Q8_0",
+    "params": "268M",
+    "lab": "edge-quant",
+    "runsAdded": 2,
+    "runsAfter": 2,
+    "drsDay": 52.4,
+    "drsBefore": null,
+    "drsAfter": 52.4,
+    "isNewModel": true,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 2
+  },
+  {
+    "date": "2026-12-30",
+    "modelId": "abedalswaity7-flux-prompt-3-2b",
+    "key": "abedalswaity7/flux-prompt|3.2b",
+    "name": "abedalswaity7/flux-prompt",
+    "params": "3.2B",
+    "lab": "ABDALLALSWAITI",
+    "runsAdded": 2,
+    "runsAfter": 2,
+    "drsDay": 48,
+    "drsBefore": null,
+    "drsAfter": 48,
+    "isNewModel": true,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 2
+  },
+  {
+    "date": "2026-12-30",
+    "modelId": "llama-68m-chat-v1-68m",
+    "key": "Llama-68M-Chat-v1|68m",
+    "name": "Llama-68M-Chat-v1",
+    "params": "68M",
+    "lab": "tensorblock (felladrin)",
+    "runsAdded": 1,
+    "runsAfter": 1,
+    "drsDay": 23,
+    "drsBefore": null,
+    "drsAfter": 23,
+    "isNewModel": true,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 1
+  },
+  {
+    "date": "2026-12-30",
+    "modelId": "minicpm-2b-sft-bf16-2-7b",
+    "key": "MiniCPM-2B-sft-bf16|2.7b",
+    "name": "MiniCPM-2B-sft-bf16",
+    "params": "2.7B",
+    "lab": "Open BMB",
+    "runsAdded": 2,
+    "runsAfter": 6,
+    "drsDay": 64.3,
+    "drsBefore": 64.9,
+    "drsAfter": 64.7,
+    "isNewModel": false,
+    "becameRanked": false,
+    "rankNow": 4,
+    "runsNow": 6
+  },
+  {
+    "date": "2026-12-30",
+    "modelId": "fastthink-0-5b-tiny-0-5b",
+    "key": "FastThink-0.5B-Tiny|0.5b",
+    "name": "FastThink-0.5B-Tiny",
+    "params": "0.5B",
+    "lab": "mradermacher",
+    "runsAdded": 1,
+    "runsAfter": 2,
+    "drsDay": 62.6,
+    "drsBefore": 56.4,
+    "drsAfter": 59.5,
+    "isNewModel": false,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 2
+  },
+  {
+    "date": "2026-12-30",
+    "modelId": "qwen2-5-1-coder-1-5b-instruct-1-5b",
+    "key": "Qwen2.5.1-Coder-1.5B-Instruct|1.5b",
+    "name": "Qwen2.5.1-Coder-1.5B-Instruct",
+    "params": "1.5B",
+    "lab": "bartowski",
+    "runsAdded": 1,
+    "runsAfter": 2,
+    "drsDay": 58.7,
+    "drsBefore": 58.1,
+    "drsAfter": 58.4,
+    "isNewModel": false,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 2
+  },
+  {
+    "date": "2026-12-30",
+    "modelId": "saplingdream-v1-0-5b-0-5b",
+    "key": "SaplingDream_V1-0.5B|0.5b",
+    "name": "SaplingDream_V1-0.5B",
+    "params": "0.5B",
+    "lab": "mradermacher",
+    "runsAdded": 1,
+    "runsAfter": 2,
+    "drsDay": 59.1,
+    "drsBefore": 55.7,
+    "drsAfter": 57.4,
+    "isNewModel": false,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 2
+  },
+  {
+    "date": "2026-12-30",
+    "modelId": "vikhr-qwen-2-5-1-5b-instruct-1-5b",
+    "key": "Vikhr-Qwen-2.5-1.5B-Instruct|1.5b",
+    "name": "Vikhr-Qwen-2.5-1.5B-Instruct",
+    "params": "1.5B",
+    "lab": "vikhr",
+    "runsAdded": 1,
+    "runsAfter": 4,
+    "drsDay": 53.7,
+    "drsBefore": 56.5,
+    "drsAfter": 55.8,
+    "isNewModel": false,
+    "becameRanked": false,
+    "rankNow": 85,
+    "runsNow": 4
+  },
+  {
+    "date": "2026-12-30",
+    "modelId": "tiny-darkllama-chat-1-1b",
+    "key": "Tiny-DarkLlama-Chat|1.1b",
+    "name": "Tiny-DarkLlama-Chat",
+    "params": "1.1B",
+    "lab": "mradermacher",
+    "runsAdded": 1,
+    "runsAfter": 2,
+    "drsDay": 47.3,
+    "drsBefore": 56.5,
+    "drsAfter": 51.9,
+    "isNewModel": false,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 2
+  },
+  {
+    "date": "2026-12-30",
+    "modelId": "eternis-anonymizer-merge-llama-3-2-1b-1-2b",
+    "key": "eternis_anonymizer_merge_Llama-3.2-1B|1.2b",
+    "name": "eternis_anonymizer_merge_Llama-3.2-1B",
+    "params": "1.2B",
+    "lab": "tensorblock",
+    "runsAdded": 1,
+    "runsAfter": 2,
+    "drsDay": 22.1,
+    "drsBefore": 21.6,
+    "drsAfter": 21.9,
+    "isNewModel": false,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 2
+  },
   {
     "date": "2026-12-29",
     "modelId": "hf-co-vbuhoijymzoi-minicpm-2b-sft-bf16-gguf-q4-k-m-2-72b",
@@ -70,7 +359,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 58.7,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 57,
+    "rankNow": 56,
     "runsNow": 4
   },
   {
@@ -462,7 +751,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "isNewModel": true,
     "becameRanked": false,
     "rankNow": null,
-    "runsNow": 1
+    "runsNow": 2
   },
   {
     "date": "2026-12-29",
@@ -598,7 +887,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "isNewModel": true,
     "becameRanked": false,
     "rankNow": null,
-    "runsNow": 1
+    "runsNow": 2
   },
   {
     "date": "2026-12-29",
@@ -615,7 +904,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "isNewModel": true,
     "becameRanked": false,
     "rankNow": null,
-    "runsNow": 1
+    "runsNow": 2
   },
   {
     "date": "2026-12-29",
@@ -683,7 +972,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "isNewModel": true,
     "becameRanked": false,
     "rankNow": null,
-    "runsNow": 1
+    "runsNow": 2
   },
   {
     "date": "2026-12-29",
@@ -718,23 +1007,6 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "becameRanked": false,
     "rankNow": null,
     "runsNow": 2
-  },
-  {
-    "date": "2026-12-29",
-    "modelId": "dolphin3-0-qwen2-5-1-5b-5b",
-    "key": "Dolphin3.0-Qwen2.5-1.5B|5b",
-    "name": "Dolphin3.0-Qwen2.5-1.5B",
-    "params": "5B",
-    "lab": "cognitive computations",
-    "runsAdded": 1,
-    "runsAfter": 1,
-    "drsDay": 54.7,
-    "drsBefore": null,
-    "drsAfter": 54.7,
-    "isNewModel": true,
-    "becameRanked": false,
-    "rankNow": null,
-    "runsNow": 1
   },
   {
     "date": "2026-12-29",
@@ -1057,7 +1329,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "isNewModel": true,
     "becameRanked": false,
     "rankNow": null,
-    "runsNow": 1
+    "runsNow": 2
   },
   {
     "date": "2026-12-29",
@@ -1142,7 +1414,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "isNewModel": false,
     "becameRanked": true,
     "rankNow": 4,
-    "runsNow": 4
+    "runsNow": 6
   },
   {
     "date": "2026-12-28",
@@ -1158,8 +1430,8 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 56.5,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 78,
-    "runsNow": 3
+    "rankNow": 85,
+    "runsNow": 4
   },
   {
     "date": "2026-12-28",
@@ -1175,7 +1447,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 56.1,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 85,
+    "rankNow": 84,
     "runsNow": 4
   },
   {
@@ -4609,7 +4881,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 58.1,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 57,
+    "rankNow": 56,
     "runsNow": 4
   },
   {
@@ -5103,7 +5375,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "isNewModel": true,
     "becameRanked": false,
     "rankNow": 4,
-    "runsNow": 4
+    "runsNow": 6
   },
   {
     "date": "2026-12-23",
@@ -5221,7 +5493,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 58.4,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 85,
+    "rankNow": 84,
     "runsNow": 4
   },
   {
@@ -5289,8 +5561,8 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 57.1,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 78,
-    "runsNow": 3
+    "rankNow": 85,
+    "runsNow": 4
   },
   {
     "date": "2026-12-23",
@@ -5617,6 +5889,23 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
   },
   {
     "date": "2026-12-22",
+    "modelId": "liquidai-lfm3-1-7b-dflash2-gguf-1-7b",
+    "key": "LiquidAI/LFM3-1.7B-DFlash2-GGUF|1.7b",
+    "name": "LiquidAI/LFM3-1.7B-DFlash2-GGUF",
+    "params": "1.7B",
+    "lab": "Liquid AI",
+    "runsAdded": 2,
+    "runsAfter": 2,
+    "drsDay": 55.5,
+    "drsBefore": null,
+    "drsAfter": 55.5,
+    "isNewModel": true,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 2
+  },
+  {
+    "date": "2026-12-22",
     "modelId": "lucy-128k-1-7b-2",
     "key": "Lucy-128k|1.7b",
     "name": "Lucy-128k",
@@ -5782,7 +6071,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59.4,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 39,
+    "rankNow": 38,
     "runsNow": 7
   },
   {
@@ -5799,7 +6088,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59.3,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 43,
+    "rankNow": 42,
     "runsNow": 8
   },
   {
@@ -5816,7 +6105,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 58.6,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 59,
+    "rankNow": 58,
     "runsNow": 7
   },
   {
@@ -5852,23 +6141,6 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "becameRanked": false,
     "rankNow": 65,
     "runsNow": 6
-  },
-  {
-    "date": "2026-12-22",
-    "modelId": "liquidai-lfm3-1-7b-dflash2-gguf-1-7b",
-    "key": "LiquidAI/LFM3-1.7B-DFlash2-GGUF|1.7b",
-    "name": "LiquidAI/LFM3-1.7B-DFlash2-GGUF",
-    "params": "1.7B",
-    "lab": "Liquid AI",
-    "runsAdded": 1,
-    "runsAfter": 2,
-    "drsDay": 54.7,
-    "drsBefore": 56.2,
-    "drsAfter": 55.5,
-    "isNewModel": false,
-    "becameRanked": false,
-    "rankNow": null,
-    "runsNow": 2
   },
   {
     "date": "2026-12-21",
@@ -6088,7 +6360,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59.2,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 44,
+    "rankNow": 43,
     "runsNow": 4
   },
   {
@@ -6105,7 +6377,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 49,
+    "rankNow": 48,
     "runsNow": 8
   },
   {
@@ -6122,7 +6394,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 43,
+    "rankNow": 42,
     "runsNow": 8
   },
   {
@@ -6139,7 +6411,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 58.6,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 39,
+    "rankNow": 38,
     "runsNow": 7
   },
   {
@@ -6173,7 +6445,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 58.1,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 59,
+    "rankNow": 58,
     "runsNow": 7
   },
   {
@@ -6462,7 +6734,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59.9,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 49,
+    "rankNow": 48,
     "runsNow": 8
   },
   {
@@ -6513,7 +6785,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 61,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 59,
+    "rankNow": 58,
     "runsNow": 7
   },
   {
@@ -6547,7 +6819,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 60.8,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 39,
+    "rankNow": 38,
     "runsNow": 7
   },
   {
@@ -6632,7 +6904,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 60.1,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 43,
+    "rankNow": 42,
     "runsNow": 8
   },
   {
@@ -6649,7 +6921,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 59.6,
     "isNewModel": false,
     "becameRanked": false,
-    "rankNow": 49,
+    "rankNow": 48,
     "runsNow": 8
   },
   {
@@ -6666,7 +6938,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 61.3,
     "isNewModel": true,
     "becameRanked": true,
-    "rankNow": 44,
+    "rankNow": 43,
     "runsNow": 4
   },
   {
@@ -6683,7 +6955,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 60.8,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 43,
+    "rankNow": 42,
     "runsNow": 8
   },
   {
@@ -6700,7 +6972,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 60.3,
     "isNewModel": false,
     "becameRanked": true,
-    "rankNow": 49,
+    "rankNow": 48,
     "runsNow": 8
   },
   {
@@ -6802,7 +7074,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 61.6,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 39,
+    "rankNow": 38,
     "runsNow": 7
   },
   {
@@ -6819,7 +7091,7 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsAfter": 61.5,
     "isNewModel": true,
     "becameRanked": false,
-    "rankNow": 59,
+    "rankNow": 58,
     "runsNow": 7
   },
   {
@@ -7011,6 +7283,23 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
   },
   {
     "date": "2026-12-16",
+    "modelId": "meta-llama-llama-3-2-3b-instruct-3b",
+    "key": "meta-llama/Llama-3.2-3B-Instruct|3b",
+    "name": "meta-llama/Llama-3.2-3B-Instruct",
+    "params": "3B",
+    "lab": "Meta",
+    "runsAdded": 1,
+    "runsAfter": 1,
+    "drsDay": 58.6,
+    "drsBefore": null,
+    "drsAfter": 58.6,
+    "isNewModel": true,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 1
+  },
+  {
+    "date": "2026-12-16",
     "modelId": "opencoder-1-5b-1-9b",
     "key": "opencoder:1.5b|1.9b",
     "name": "opencoder:1.5b",
@@ -7072,6 +7361,23 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "drsDay": 55.1,
     "drsBefore": null,
     "drsAfter": 55.1,
+    "isNewModel": true,
+    "becameRanked": false,
+    "rankNow": null,
+    "runsNow": 1
+  },
+  {
+    "date": "2026-12-16",
+    "modelId": "openbmb-minicpm5-2b-gguf-2b",
+    "key": "openbmb/MiniCPM5-2B-GGUF|2b",
+    "name": "openbmb/MiniCPM5-2B-GGUF",
+    "params": "2B",
+    "lab": "Open BMB",
+    "runsAdded": 1,
+    "runsAfter": 1,
+    "drsDay": 54.8,
+    "drsBefore": null,
+    "drsAfter": 54.8,
     "isNewModel": true,
     "becameRanked": false,
     "rankNow": null,
@@ -7314,90 +7620,5 @@ export const REPORTS_FEED: ReportFeedEntry[] = [
     "becameRanked": false,
     "rankNow": 112,
     "runsNow": 4
-  },
-  {
-    "date": "2026-12-15",
-    "modelId": "openwist-glaux-latest-1-2b",
-    "key": "Openwist/glaux:latest|1.2b",
-    "name": "Openwist/glaux:latest",
-    "params": "1.2B",
-    "lab": "Openwist",
-    "runsAdded": 1,
-    "runsAfter": 1,
-    "drsDay": 59.1,
-    "drsBefore": null,
-    "drsAfter": 59.1,
-    "isNewModel": true,
-    "becameRanked": false,
-    "rankNow": null,
-    "runsNow": 1
-  },
-  {
-    "date": "2026-12-15",
-    "modelId": "lgai-exaone-exaone-4-0-1-2b-gguf-1-2b",
-    "key": "LGAI-EXAONE/EXAONE-4.0-1.2B-GGUF|1.2b",
-    "name": "LGAI-EXAONE/EXAONE-4.0-1.2B-GGUF",
-    "params": "1.2B",
-    "lab": "LG AI Research",
-    "runsAdded": 1,
-    "runsAfter": 1,
-    "drsDay": 55.3,
-    "drsBefore": null,
-    "drsAfter": 55.3,
-    "isNewModel": true,
-    "becameRanked": false,
-    "rankNow": null,
-    "runsNow": 1
-  },
-  {
-    "date": "2026-12-15",
-    "modelId": "qwen2-math-1-5b-instruct-q4-k-m-1-5b",
-    "key": "qwen2-math:1.5b-instruct-q4_K_M|1.5b",
-    "name": "qwen2-math:1.5b-instruct-q4_K_M",
-    "params": "1.5B",
-    "lab": "Alibaba",
-    "runsAdded": 1,
-    "runsAfter": 1,
-    "drsDay": 47.4,
-    "drsBefore": null,
-    "drsAfter": 47.4,
-    "isNewModel": true,
-    "becameRanked": false,
-    "rankNow": null,
-    "runsNow": 1
-  },
-  {
-    "date": "2026-12-15",
-    "modelId": "nepetai-ivis-n1-4-1-5b-1-5b",
-    "key": "nepetai/ivis-n1.4:1.5b|1.5b",
-    "name": "nepetai/ivis-n1.4:1.5b",
-    "params": "1.5B",
-    "lab": "NepetAI",
-    "runsAdded": 1,
-    "runsAfter": 1,
-    "drsDay": 45.3,
-    "drsBefore": null,
-    "drsAfter": 45.3,
-    "isNewModel": true,
-    "becameRanked": false,
-    "rankNow": null,
-    "runsNow": 1
-  },
-  {
-    "date": "2026-12-15",
-    "modelId": "nepetai-ivis-n1-4-350m-350m",
-    "key": "nepetai/ivis-n1.4:350m|350m",
-    "name": "nepetai/ivis-n1.4:350m",
-    "params": "350M",
-    "lab": "NepetAI",
-    "runsAdded": 1,
-    "runsAfter": 1,
-    "drsDay": 23.6,
-    "drsBefore": null,
-    "drsAfter": 23.6,
-    "isNewModel": true,
-    "becameRanked": false,
-    "rankNow": null,
-    "runsNow": 1
   }
 ];
