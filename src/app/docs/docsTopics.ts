@@ -84,8 +84,19 @@ export const TOPICS: Topic[] = [
     name: "Integrations",
     guides: [
       guide("integrations", "Inference & Model Integrations", "Connect Ollama, Hugging Face, OpenAI, Anthropic, Gemini, AWS Bedrock, and custom API endpoints"),
-      guide("roadmap", "Platform Roadmap", "Milestones for v0.6.2 and earlier releases, agentic evaluations, and cloud sandbox"),
+      guide("roadmap", "Platform Roadmap", "Milestones for v0.6.3 and earlier releases, agentic evaluations, and cloud sandbox"),
       guide("vision", "Mission and vision", "Our mission to provide transparent, open, and reproducible trust evaluation for enterprise AI"),
+    ],
+  },
+  {
+    id: "discover",
+    name: "Discover & monitor",
+    guides: [
+      guide("ai-discovery", "AI Discovery", "Use openvals scan to list AI tools, models, MCP servers, agents and RAG pipelines on your computer"),
+      guide("agent-monitoring", "Agent Monitoring", "Use openvals agents to follow idle, busy and stopped agents, with LangChain, LangGraph and CrewAI adapters"),
+      guide("mcp-discovery", "MCP Servers", "Use openvals mcp to find MCP servers, check their health and list their tools over stdio or Streamable HTTP"),
+      guide("rag-discovery", "RAG Pipelines", "Use openvals rag to describe retrieval-augmented generation pipelines and check retrieval"),
+      guide("rag-evaluation", "RAG Evaluation", "Use openvals rag-eval to measure precision, recall, reciprocal rank and NDCG on your own documents with Ollama and Chroma"),
     ],
   },
   {
