@@ -46,7 +46,7 @@ export const TOOLS: Tool[] = [
   { id: "open-culture", name: "Open Culture", domain: "openculture.com", category: "learning", text: "Free courses, films and audiobooks", keywords: "books class lecture movie education" },
   { id: "wolfram-alpha", name: "WolframAlpha", domain: "wolframalpha.com", category: "learning", text: "Solve maths, science and data problems", keywords: "calculator equation math compute" },
   { id: "learn-anything", name: "Learn Anything", domain: "learn-anything.xyz", category: "learning", text: "Find learning resources for almost any topic", keywords: "study course guide tutorial map curated education" },
-  { id: "quickref", name: "QuickRef.ME", domain: "quickref.me", category: "learning", text: "Cheat sheets for developers", keywords: "programming code commands shortcuts reference syntax python git" },
+  { id: "quickref", name: "QuickRef.ME", domain: "quickref.me", category: "learning", text: "Cheat sheets for developers", keywords: "programming code commands shortcuts reference syntax python git", page: "/tools/cheat-sheets" },
   { id: "servier-medical-art", name: "Servier Medical Art", domain: "smart.servier.com", category: "learning", text: "Free medical images for slides and papers, with credit", keywords: "medicine biology anatomy health illustration picture drawing presentation science", page: "/tools/medical-images" },
   { id: "internet-archive", name: "Internet Archive", domain: "archive.org", category: "web", text: "Old web pages, books, films and software", keywords: "wayback machine history library" },
   { id: "archive-today", name: "archive.today", domain: "archive.ph", category: "web", text: "Save a lasting copy of a web page", keywords: "snapshot screenshot backup" },
@@ -106,7 +106,7 @@ export const ACCESS = [
 
 export type AccessId = (typeof ACCESS)[number]["id"];
 
-const FREE = new Set("unpaywall doaj open-library openstax internet-archive haveibeenpwned photopea semantic-scholar servier-medical-art".split(" "));
+const FREE = new Set("unpaywall doaj open-library openstax internet-archive haveibeenpwned photopea semantic-scholar servier-medical-art quickref".split(" "));
 const PAID = new Set("wolfram-alpha virustotal tineye remove-bg cleanup-pictures ilovepdf elicit consensus justwatch".split(" "));
 
 export function accessOf(tool: Tool): AccessId {

@@ -1,4 +1,5 @@
 import type { CategoryId } from "./catalog";
+import { searchCheatSheets, SHEETS_PATH } from "./cheatSheets";
 import { searchMedicalImages } from "./medicalImages";
 import { readQuery, type QueryKind } from "./query";
 
@@ -213,6 +214,18 @@ export const SOURCES: Source[] = [
         `https://openstax.org/apps/cms/api/v2/pages/?type=books.Book&fields=title&locale=en&limit=${limit}&search=${encodeURIComponent(query)}`,
       );
       return (data.items ?? []).map((book) => ({ title: book.title, url: book.meta.html_url, detail: "Free textbook" }));
+    },
+  },
+  {
+    id: "quickref",
+    name: "Cheat sheets",
+    category: "learning",
+    paid: false,
+    kinds: ["words"],
+    async search(query, limit) {
+      return searchCheatSheets(query)
+        .slice(0, limit)
+        .map(({ id, title, category }) => ({ title: `${title} cheat sheet`, url: `${SHEETS_PATH}/${id}`, detail: category }));
     },
   },
   {

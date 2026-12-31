@@ -260,6 +260,12 @@ export const PAGE_SEO: Record<string, SeoEntry> = {
     keywords: ["merge PDF", "split PDF", "extract PDF pages", "OpenVals"],
     priority: 0.5,
   },
+  "/tools/cheat-sheets": {
+    title: "Cheat sheets",
+    description: "Over 200 quick guides to programming languages, Linux commands, developer tools and keyboard shortcuts, with examples to copy.",
+    keywords: ["cheat sheets", "programming reference", "Linux commands", "keyboard shortcuts", "QuickRef", "OpenVals"],
+    priority: 0.5,
+  },
   "/tools/medical-images": {
     title: "Free medical images",
     description: "Search over 2,600 free medical and biology drawings from Servier Medical Art and other artists, and download them as PNG or SVG for slides, papers and posters.",
