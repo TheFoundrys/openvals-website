@@ -217,6 +217,72 @@ export const PAGE_SEO: Record<string, SeoEntry> = {
     priority: 0.8,
     changeFrequency: "weekly",
   },
+  "/tools": {
+    title: "Tools",
+    description:
+      "Search 53 useful websites in one place: research papers, free books, image editing, developer tools, privacy checks and PDFs.",
+    keywords: ["free online tools", "research papers", "free books", "developer tools", "PDF tools", "OpenVals"],
+    priority: 0.7,
+    changeFrequency: "weekly",
+  },
+  "/tools/password-check": {
+    title: "Password check",
+    description: "Check whether a password has appeared in a known data breach. The password never leaves your device.",
+    keywords: ["password check", "leaked password", "data breach", "Have I Been Pwned", "OpenVals"],
+    priority: 0.5,
+  },
+  "/tools/api": {
+    title: "Search API",
+    description: "Add the OpenVals Tools search to your own app: 53 tools and live results for papers, books and data breaches in one request.",
+    priority: 0.5,
+  },
+  "/tools/json-formatter": {
+    title: "JSON formatter",
+    description: "Check, format and compact JSON in your browser. Nothing is uploaded.",
+    keywords: ["JSON formatter", "JSON validator", "format JSON", "OpenVals"],
+    priority: 0.5,
+  },
+  "/tools/regex-tester": {
+    title: "Regex tester",
+    description: "Test a JavaScript regular expression on your own text and see every match and group.",
+    keywords: ["regex tester", "regular expression", "test regex", "OpenVals"],
+    priority: 0.5,
+  },
+  "/tools/image-compressor": {
+    title: "Image compressor",
+    description: "Make photos smaller in your browser: choose the quality, size and file type. Nothing is uploaded.",
+    keywords: ["image compressor", "compress image", "resize photo", "WebP", "OpenVals"],
+    priority: 0.5,
+  },
+  "/tools/pdf-pages": {
+    title: "Merge and split PDFs",
+    description: "Join PDFs, change their order or keep only the pages you need, in your browser. Nothing is uploaded.",
+    keywords: ["merge PDF", "split PDF", "extract PDF pages", "OpenVals"],
+    priority: 0.5,
+  },
+  "/tools/cheat-sheets": {
+    title: "Cheat sheets",
+    description: "Over 200 quick guides to programming languages, Linux commands, developer tools and keyboard shortcuts, with examples to copy.",
+    keywords: ["cheat sheets", "programming reference", "Linux commands", "keyboard shortcuts", "QuickRef", "OpenVals"],
+    priority: 0.5,
+  },
+  "/tools/learn-anything": {
+    title: "Learn anything",
+    description: "Find courses, books, videos and articles for 800 topics, from programming and physics to music and philosophy.",
+    keywords: ["learning resources", "free courses", "study topics", "Learn Anything", "OpenVals"],
+    priority: 0.5,
+  },
+  "/tools/medical-images": {
+    title: "Free medical images",
+    description: "Search over 2,600 free medical and biology drawings from Servier Medical Art and other artists, and download them as PNG or SVG for slides, papers and posters.",
+    keywords: ["free medical images", "medical illustrations", "Servier Medical Art", "anatomy drawings", "OpenVals"],
+    priority: 0.5,
+  },
+  "/tools/photopea": {
+    title: "Photopea image editor",
+    description: "Edit photos and PSD files in the browser with Photopea, inside OpenVals.",
+    priority: 0.4,
+  },
   "/spaces": {
     title: "Spaces",
     description: "Interactive OpenVals validation spaces for exploring model risk, compliance, and assurance workflows.",

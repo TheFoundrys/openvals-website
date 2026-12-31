@@ -1,0 +1,325 @@
+/* The "cs-" classes are written by src/lib/tools/renderSheet.ts */
+
+.sheet {
+  --code-word: #1d4ed8;
+  --code-text: #15803d;
+  --code-number: #b45309;
+  --code-name: #7e22ce;
+}
+
+:global(html.dark) .sheet {
+  --code-word: #93c5fd;
+  --code-text: #86efac;
+  --code-number: #fcd34d;
+  --code-name: #d8b4fe;
+}
+
+.section {
+  margin-top: 56px;
+}
+
+.section,
+.card {
+  scroll-margin-top: 96px;
+}
+
+.sheet .section > h2 {
+  margin-bottom: 20px;
+  font: var(--font-heading-large);
+  letter-spacing: -0.015em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.section > .text + .cards {
+  margin-top: 20px;
+}
+
+.card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.sheet .card h3 {
+  margin-bottom: 16px;
+  font: var(--font-heading-small);
+  color: var(--accent-light);
+}
+
+.cards:global(.cs-cols-1) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cards:global(.cs-cols-2) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card:global(.cs-col-span-2) {
+  grid-column: span 2;
+}
+
+.card:is(:global(.cs-col-span-3), :global(.cs-col-span-4), :global(.cs-col-span-5), :global(.cs-col-span-6)),
+.cards:global(.cs-cols-1) > .card,
+.cards:global(.cs-cols-2) > .card:global(.cs-col-span-2) {
+  grid-column: 1 / -1;
+}
+
+.card:global(.cs-row-span-2) {
+  grid-row: span 2;
+}
+
+.card:global(.cs-row-span-3) {
+  grid-row: span 3;
+}
+
+.card:global(.cs-row-span-4) {
+  grid-row: span 4;
+}
+
+.card:global(.cs-row-span-5) {
+  grid-row: span 5;
+}
+
+.card:global(.cs-row-span-6) {
+  grid-row: span 6;
+}
+
+/* ── Text ── */
+.text {
+  font: var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.sheet .text > * {
+  margin: 0;
+}
+
+.sheet .text > * + * {
+  margin-top: 14px;
+}
+
+.text :is(h4, h5, h6) {
+  font: var(--font-body);
+  font-weight: 600;
+}
+
+.sheet .text > * + :is(h4, h5, h6) {
+  margin-top: 24px;
+}
+
+.text a {
+  color: var(--accent-light);
+  text-decoration: none;
+}
+
+.text a:hover {
+  text-decoration: underline;
+}
+
+.text :is(ul, ol) {
+  padding-left: 20px;
+}
+
+.text li + li {
+  margin-top: 6px;
+}
+
+.sheet .text li > :global(.cs-code) {
+  margin-top: 8px;
+}
+
+.text :global(ul.cs-marker-none) {
+  padding-left: 0;
+  list-style: none;
+}
+
+.text :is(ul, ol):is(:global(.cs-cols-2), :global(.cs-cols-3), :global(.cs-cols-4), :global(.cs-cols-5), :global(.cs-cols-6)) {
+  columns: 160px auto;
+  column-gap: 24px;
+}
+
+.text blockquote {
+  margin-inline: 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--block);
+}
+
+.text hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.text [title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.text :global(.cs-a) {
+  color: var(--code-name);
+}
+
+.text :global(.cs-b) {
+  color: var(--code-number);
+}
+
+.text :is(code, kbd) {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--block);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-body-small);
+}
+
+/* ── Tables ── */
+.text :global(.cs-table) {
+  overflow-x: auto;
+}
+
+.text table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* The sheets leave the heading row empty unless they ask to show it */
+.text table:not(:global(.cs-show-header)) thead {
+  display: none;
+}
+
+.text :is(th, td) {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.text tr:last-child td {
+  border-bottom: 0;
+}
+
+.text th {
+  font-weight: 600;
+}
+
+.text :is(td, th):last-child {
+  padding-right: 0;
+}
+
+.text :global(table.cs-bold-first) td:first-child {
+  font-weight: 600;
+}
+
+.text td:not(:first-child) {
+  color: var(--text-muted);
+}
+
+.text td code {
+  color: var(--text-main);
+}
+
+/* ── Code ── */
+.text :global(.cs-code) {
+  position: relative;
+  border-radius: 8px;
+  background: var(--block);
+}
+
+.text pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+}
+
+.text pre code {
+  padding: 0;
+  background: none;
+  font-size: var(--font-size-body-small);
+  line-height: 1.6;
+  overflow-wrap: normal;
+}
+
+.text :global(.cs-wrap) pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.text button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--primary-bg);
+  font: var(--font-body-small);
+  color: inherit;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.text :global(.cs-code):hover button,
+.text button:focus-visible {
+  opacity: 1;
+}
+
+.text button:focus-visible,
+.text a:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
+}
+
+.text :global(:is(.hljs-comment, .hljs-quote, .hljs-meta)) {
+  color: var(--text-muted);
+}
+
+.text :global(:is(.hljs-keyword, .hljs-tag, .hljs-name, .hljs-selector-tag, .hljs-literal)) {
+  color: var(--code-word);
+}
+
+.text :global(:is(.hljs-string, .hljs-regexp, .hljs-addition, .hljs-symbol)) {
+  color: var(--code-text);
+}
+
+.text :global(:is(.hljs-number, .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-deletion)) {
+  color: var(--code-number);
+}
+
+.text :global(:is(.hljs-title, .hljs-built_in, .hljs-type, .hljs-selector-class, .hljs-selector-id)) {
+  color: var(--code-name);
+}
+
+@media (max-width: 1023px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card:global(.cs-col-span-2) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .cards,
+  .cards:global(.cs-cols-2) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card[class] {
+    grid-row: auto;
+  }
+}
+
+/* No hovering on phones, so the button always shows */
+@media (hover: none) {
+  .text button {
+    opacity: 1;
+  }
+}

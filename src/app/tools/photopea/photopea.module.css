@@ -1,0 +1,52 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 64px);
+  min-height: 480px;
+  color: var(--text-main);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px var(--container-padding);
+}
+
+.bar h1,
+.bar p {
+  margin: 0;
+}
+
+.bar h1 {
+  font: var(--font-heading-small);
+}
+
+.bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-light);
+  text-decoration: none;
+}
+
+.bar a,
+.bar p {
+  font: var(--font-body);
+}
+
+.bar p {
+  margin-left: auto;
+  color: var(--text-muted);
+}
+
+.bar a:hover {
+  text-decoration: underline;
+}
+
+.editor {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
