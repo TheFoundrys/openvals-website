@@ -1,5 +1,6 @@
 import type { CategoryId } from "./catalog";
 import { searchCheatSheets, SHEETS_PATH } from "./cheatSheets";
+import { searchTopics, TOPICS_PATH } from "./learnTopics";
 import { searchMedicalImages } from "./medicalImages";
 import { readQuery, type QueryKind } from "./query";
 
@@ -226,6 +227,18 @@ export const SOURCES: Source[] = [
       return searchCheatSheets(query)
         .slice(0, limit)
         .map(({ id, title, category }) => ({ title: `${title} cheat sheet`, url: `${SHEETS_PATH}/${id}`, detail: category }));
+    },
+  },
+  {
+    id: "learn-anything",
+    name: "Learn Anything",
+    category: "learning",
+    paid: false,
+    kinds: ["words"],
+    async search(query, limit) {
+      return searchTopics(query)
+        .slice(0, limit)
+        .map(({ id, name, links }) => ({ title: `Learn ${name}`, url: `${TOPICS_PATH}/${id}`, detail: `${links.toLocaleString("en")} links` }));
     },
   },
   {

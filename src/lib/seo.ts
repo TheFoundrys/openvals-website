@@ -266,6 +266,12 @@ export const PAGE_SEO: Record<string, SeoEntry> = {
     keywords: ["cheat sheets", "programming reference", "Linux commands", "keyboard shortcuts", "QuickRef", "OpenVals"],
     priority: 0.5,
   },
+  "/tools/learn-anything": {
+    title: "Learn anything",
+    description: "Find courses, books, videos and articles for 800 topics, from programming and physics to music and philosophy.",
+    keywords: ["learning resources", "free courses", "study topics", "Learn Anything", "OpenVals"],
+    priority: 0.5,
+  },
   "/tools/medical-images": {
     title: "Free medical images",
     description: "Search over 2,600 free medical and biology drawings from Servier Medical Art and other artists, and download them as PNG or SVG for slides, papers and posters.",
