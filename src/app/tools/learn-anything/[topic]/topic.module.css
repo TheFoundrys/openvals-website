@@ -1,10 +1,34 @@
 /*
- * Learn Anything's page always starts dark, and its theme can't be set from here.
- * In our light theme its colors are turned around: dark becomes light, and the
- * hue is turned back so that blue stays blue.
+ * Learn Anything's page always starts dark, and its theme can't be set from here,
+ * so its colors are matched to ours from the outside.
  */
-:global(html:not(.dark)) .frame {
-  /* Turned around too, so this shows as a light gray line */
-  border-top-color: #2e2e2e;
+.frame {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  border-top: 1px solid var(--border);
+}
+
+.frame iframe {
+  border-top: 0;
+}
+
+/*
+ * Dark: this layer takes a little off each color, so that their gray background
+ * (24, 25, 28) becomes our navy (11, 15, 25, --primary-bg). Clicks go through it.
+ */
+:global(html.dark) .frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(13, 10, 3);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+/* Light: dark becomes light, and the hue is turned back so that blue stays blue */
+:global(html:not(.dark)) .frame iframe {
   filter: invert(1) hue-rotate(180deg) brightness(1.12);
 }

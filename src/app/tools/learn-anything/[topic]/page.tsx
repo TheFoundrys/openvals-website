@@ -47,13 +47,15 @@ export default async function LearnTopicPage({ params }: Props) {
           </p>
         </div>
         {/* It can open links in new tabs, but can't move this page elsewhere */}
-        <iframe
-          src={topicUrl(id)}
-          title={`${topic.name} on Learn Anything`}
-          className={`${styles.editor} ${topicStyles.frame}`}
-          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
-          referrerPolicy="origin"
-        />
+        <div className={topicStyles.frame}>
+          <iframe
+            src={topicUrl(id)}
+            title={`${topic.name} on Learn Anything`}
+            className={styles.editor}
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+            referrerPolicy="origin"
+          />
+        </div>
       </main>
     </>
   );
