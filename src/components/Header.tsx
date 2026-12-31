@@ -23,7 +23,7 @@ const QUICK_SEARCH_LINKS = [
   { name: "Datasets", category: "Explore", href: "/datasets", desc: "Domain-specific AI datasets" },
   { name: "Daily Papers", category: "Explore", href: "/papers", desc: "Research notes & briefs by date" },
   { name: "Spaces", category: "Explore", href: "/spaces", desc: "Interactive validation spaces" },
-  { name: "Tools", category: "Explore", href: "/tools", desc: "53 useful websites in one search" },
+  { name: "Tools", category: "Explore", href: "/tools", desc: "15 free tools in one search" },
   { name: "AIxLence", category: "Solutions", href: "/aixlence", desc: "Evaluation & benchmarking engine" },
   { name: "OpenLxM", category: "Solutions", href: "/openlxm", desc: "Autonomous agent evaluation" },
   { name: "RedShield", category: "Solutions", href: "/redshield", desc: "AI red teaming & security defense" },

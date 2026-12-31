@@ -4,8 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Search, type LucideIcon } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { ACCESS, accessOf, CATEGORIES, isCategoryId, OWN_TOOLS, searchTools, TOOLS, type CategoryId, type Tool } from "@/lib/tools/catalog";
-import { loadAnswer } from "@/lib/tools/answer";
+import { CATEGORIES, isCategoryId, OWN_TOOLS, searchTools, TOOLS, type CategoryId, type Tool } from "@/lib/tools/catalog";
 import { readQuery } from "@/lib/tools/query";
 import { searchLinks } from "@/lib/tools/searchLinks";
 import { searchSources, SOURCES } from "@/lib/tools/sources";
@@ -18,6 +17,9 @@ type Props = { searchParams: Promise<{ q?: string | string[]; category?: string 
 const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" };
 
 const LIVE = new Set(SOURCES.map((source) => source.id));
+
+/** Only the categories that have a tool */
+const SHOWN_CATEGORIES = CATEGORIES.filter(({ id }) => [...OWN_TOOLS, ...TOOLS].some((tool) => tool.category === id));
 
 const first = (value?: string | string[]) => (Array.isArray(value) ? value[0] : value);
 
@@ -44,7 +46,7 @@ export default async function ToolsPage({ searchParams }: Props) {
       <main className={styles.page}>
         <h1 className={styles.title}>Tools</h1>
         <p className={styles.lead}>
-          {TOOLS.length} useful websites and our own tools in one search, with live results for papers, books and data breaches.
+          {TOOLS.length + OWN_TOOLS.length} free tools in one search, with live results for papers, books and data breaches.
         </p>
 
         <Form action="/tools" className={styles.search} role="search">
@@ -67,7 +69,7 @@ export default async function ToolsPage({ searchParams }: Props) {
           <Link href={href(query)} scroll={false} aria-current={category ? undefined : "page"}>
             All
           </Link>
-          {CATEGORIES.map(({ id, name }) => (
+          {SHOWN_CATEGORIES.map(({ id, name }) => (
             <Link key={id} href={href(query, id)} scroll={false} aria-current={category === id ? "page" : undefined}>
               {name}
             </Link>
@@ -76,11 +78,7 @@ export default async function ToolsPage({ searchParams }: Props) {
 
         {query ? (
           <>
-            {!category && (
-              <Suspense key={query}>
-                <QuickAnswer query={query} />
-              </Suspense>
-            )}
+            {/* Short answers from Wolfram|Alpha are off: it is a paid service */}
             {(tools.length > 0 || (!hasSources && links.length === 0)) && (
               <section className={styles.group}>
                 <h2>{tools.length > 0 ? "Tools that can help" : "No tools match this search"}</h2>
@@ -111,48 +109,21 @@ export default async function ToolsPage({ searchParams }: Props) {
             )}
           </>
         ) : (
-          ACCESS.map(({ id, name }) => {
-            const group = [...OWN_TOOLS, ...TOOLS].filter(
-              (tool) => accessOf(tool) === id && (!category || tool.category === category),
-            );
-            if (group.length === 0) return null;
-            return (
-              <section key={id} className={styles.group}>
-                <h2>
-                  {name} <span className={styles.count}>{group.length}</span>
-                </h2>
-                <ToolGrid tools={group} />
-              </section>
-            );
-          })
+          <div className={styles.group}>
+            {/* The Free, Paid and Redirect groups are off while only the free tools are shown.
+                To bring them back, map over ACCESS and filter with accessOf(tool) from the catalog. */}
+            <ToolGrid tools={[...OWN_TOOLS, ...TOOLS].filter((tool) => !category || tool.category === category)} />
+          </div>
         )}
 
+        {/* The link to the paid search API (/tools/api) is off while only the free tools are shown */}
         <p className={styles.notice}>
-          Building something? <Link href="/tools/api">Use this search in your own app</Link>.
-        </p>
-        <p className={styles.terms}>
           Apart from the tools marked OpenVals, these websites belong to other companies. Each has its own terms and privacy policy. OpenVals doesn&apos;t run or
           endorse them.
         </p>
       </main>
       <Footer />
     </>
-  );
-}
-
-async function QuickAnswer({ query }: { query: string }) {
-  const answer = await loadAnswer(query);
-  if (!answer) return null;
-  return (
-    <section className={styles.answer} aria-label="Answer">
-      <p className={styles.answerText}>{answer.text}</p>
-      <p className={styles.answerSource}>
-        <a href={answer.url} {...NEW_TAB}>
-          Computed by Wolfram|Alpha
-        </a>
-        . Don&apos;t rely on it for legal, financial, medical or safety decisions.
-      </p>
-    </section>
   );
 }
 
