@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import { createPageMetadata } from "@/lib/seo";
 import { findTopic, TOPICS_PATH, topicUrl } from "@/lib/tools/learnTopics";
 import styles from "../../photopea/photopea.module.css";
+import topicStyles from "./topic.module.css";
 
 type Props = { params: Promise<{ topic: string }> };
 
@@ -49,7 +50,7 @@ export default async function LearnTopicPage({ params }: Props) {
         <iframe
           src={topicUrl(id)}
           title={`${topic.name} on Learn Anything`}
-          className={styles.editor}
+          className={`${styles.editor} ${topicStyles.frame}`}
           sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
           referrerPolicy="origin"
         />

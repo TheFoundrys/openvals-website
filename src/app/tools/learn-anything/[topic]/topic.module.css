@@ -1,0 +1,10 @@
+/*
+ * Learn Anything's page always starts dark, and its theme can't be set from here.
+ * In our light theme its colors are turned around: dark becomes light, and the
+ * hue is turned back so that blue stays blue.
+ */
+:global(html:not(.dark)) .frame {
+  /* Turned around too, so this shows as a light gray line */
+  border-top-color: #2e2e2e;
+  filter: invert(1) hue-rotate(180deg) brightness(1.12);
+}
