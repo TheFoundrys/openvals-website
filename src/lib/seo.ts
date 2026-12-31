@@ -260,6 +260,12 @@ export const PAGE_SEO: Record<string, SeoEntry> = {
     keywords: ["merge PDF", "split PDF", "extract PDF pages", "OpenVals"],
     priority: 0.5,
   },
+  "/tools/medical-images": {
+    title: "Free medical images",
+    description: "Search free medical drawings from Servier Medical Art by name or topic, and download them as PNG or SVG for slides, papers and posters.",
+    keywords: ["free medical images", "medical illustrations", "Servier Medical Art", "anatomy drawings", "OpenVals"],
+    priority: 0.5,
+  },
   "/tools/photopea": {
     title: "Photopea image editor",
     description: "Edit photos and PSD files in the browser with Photopea, inside OpenVals.",

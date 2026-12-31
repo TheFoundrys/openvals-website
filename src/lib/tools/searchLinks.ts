@@ -2,7 +2,7 @@ import { TOOLS, type CategoryId, type Tool } from "./catalog";
 import { readQuery, type QueryKind } from "./query";
 
 /* Tools that open with the search already filled in. Each address was opened and
-   checked on 21 December 2026 (Servier on 31 December), except TinEye, which showed a bot check. */
+   checked on 21 December 2026, except TinEye, which showed a bot check. */
 
 const LINKS: Record<string, { kind: QueryKind; url: (query: string) => string }> = {
   "semantic-scholar": { kind: "words", url: (q) => `https://www.semanticscholar.org/search?q=${q}` },
@@ -12,7 +12,6 @@ const LINKS: Record<string, { kind: QueryKind; url: (query: string) => string }>
   gutenberg: { kind: "words", url: (q) => `https://www.gutenberg.org/ebooks/search/?query=${q}` },
   "open-culture": { kind: "words", url: (q) => `https://www.openculture.com/search?q=${q}` },
   "wolfram-alpha": { kind: "words", url: (q) => `https://www.wolframalpha.com/input?i=${q}` },
-  "servier-medical-art": { kind: "words", url: (q) => `https://smart.servier.com/?s=${q}` },
   alternativeto: { kind: "words", url: (q) => `https://alternativeto.net/browse/search/?q=${q}` },
   justwatch: { kind: "words", url: (q) => `https://www.justwatch.com/us/search?q=${q}` },
   "radio-garden": { kind: "words", url: (q) => `https://radio.garden/search?q=${q}` },

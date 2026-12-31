@@ -1,4 +1,5 @@
 import type { CategoryId } from "./catalog";
+import { searchMedicalImages } from "./medicalImages";
 import { readQuery, type QueryKind } from "./query";
 
 /* Live results from the tools that offer an official API that works without a paid account */
@@ -212,6 +213,25 @@ export const SOURCES: Source[] = [
         `https://openstax.org/apps/cms/api/v2/pages/?type=books.Book&fields=title&locale=en&limit=${limit}&search=${encodeURIComponent(query)}`,
       );
       return (data.items ?? []).map((book) => ({ title: book.title, url: book.meta.html_url, detail: "Free textbook" }));
+    },
+  },
+  {
+    // Our own list of the images, so nothing is requested from Servier
+    id: "servier-medical-art",
+    name: "Servier Medical Art",
+    category: "learning",
+    paid: false,
+    kinds: ["words"],
+    async search(query) {
+      const count = searchMedicalImages(query).length;
+      if (count === 0) return [];
+      return [
+        {
+          title: `Medical images of “${query}”`,
+          url: `/tools/medical-images?q=${encodeURIComponent(query)}`,
+          detail: `${count.toLocaleString("en")} ${count === 1 ? "drawing" : "drawings"}, free with credit`,
+        },
+      ];
     },
   },
   {
