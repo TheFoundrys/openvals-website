@@ -3,7 +3,7 @@ import Form from "next/form";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
-import { IMAGE_COUNT, IMAGE_CREDIT, searchMedicalImages, TOPICS } from "@/lib/tools/medicalImages";
+import { creditFor, IMAGE_COUNT, searchMedicalImages, TOPICS } from "@/lib/tools/medicalImages";
 import CopyButton from "../CopyButton";
 import ToolFrame from "../ToolFrame";
 import tools from "../tools.module.css";
@@ -42,7 +42,7 @@ export default async function MedicalImagesPage({ searchParams }: Props) {
   return (
     <ToolFrame
       title="Medical images"
-      lead={`${IMAGE_COUNT.toLocaleString("en-US")} free drawings from Servier Medical Art for your slides, papers and posters.`}
+      lead={`${IMAGE_COUNT.toLocaleString("en-US")} free medical and biology drawings for your slides, papers and posters.`}
     >
       <Form action={PATH} className={tools.search} role="search">
         <Search size={20} aria-hidden="true" />
@@ -73,9 +73,9 @@ export default async function MedicalImagesPage({ searchParams }: Props) {
 
       <div className={styles.credit}>
         <p>
-          <strong>Free to use, also commercially, if you add this credit.</strong> {IMAGE_CREDIT} If you change an image, say so.
+          <strong>Free to use, also commercially, if you credit the artist.</strong> Use “Copy credit” under each image. If you change an
+          image, say so.
         </p>
-        <CopyButton text={IMAGE_CREDIT} />
       </div>
 
       <section className={styles.results} aria-label="Images">
@@ -92,7 +92,22 @@ export default async function MedicalImagesPage({ searchParams }: Props) {
                 <img src={image.url} alt="" loading="lazy" />
               </a>
               <h2>{image.name}</h2>
-              <DownloadButtons image={image} />
+              <p className={styles.artist}>
+                {image.artist.url ? (
+                  <a href={image.artist.url} {...NEW_TAB}>
+                    {image.artist.name}
+                  </a>
+                ) : (
+                  image.artist.name
+                )}
+                {" · "}
+                <a href={image.license.url} {...NEW_TAB}>
+                  {image.license.name}
+                </a>
+              </p>
+              <DownloadButtons image={image}>
+                <CopyButton text={creditFor(image)} label="Copy credit" describedAs={`Copy the credit for ${image.name}`} />
+              </DownloadButtons>
             </li>
           ))}
         </ul>
@@ -108,19 +123,15 @@ export default async function MedicalImagesPage({ searchParams }: Props) {
       </section>
 
       <p className={tools.terms}>
-        Images from{" "}
+        Images by{" "}
         <a href="https://smart.servier.com" {...NEW_TAB}>
           Servier Medical Art
         </a>
-        , in the versions published by{" "}
+        , DBCLS TogoTV and other artists, published by{" "}
         <a href="https://bioicons.com" {...NEW_TAB}>
           Bioicons
         </a>
-        , under{" "}
-        <a href="https://creativecommons.org/licenses/by/3.0/" {...NEW_TAB}>
-          CC BY 3.0
-        </a>
-        . Servier and Bioicons don&apos;t endorse OpenVals. For illustration only, not medical advice.
+        . The artists and Bioicons don&apos;t endorse OpenVals. For illustration only, not medical advice.
       </p>
     </ToolFrame>
   );

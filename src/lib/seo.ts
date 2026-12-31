@@ -262,7 +262,7 @@ export const PAGE_SEO: Record<string, SeoEntry> = {
   },
   "/tools/medical-images": {
     title: "Free medical images",
-    description: "Search free medical drawings from Servier Medical Art by name or topic, and download them as PNG or SVG for slides, papers and posters.",
+    description: "Search over 2,600 free medical and biology drawings from Servier Medical Art and other artists, and download them as PNG or SVG for slides, papers and posters.",
     keywords: ["free medical images", "medical illustrations", "Servier Medical Art", "anatomy drawings", "OpenVals"],
     priority: 0.5,
   },

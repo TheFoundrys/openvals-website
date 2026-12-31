@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { MedicalImage } from "@/lib/tools/medicalImages";
 import styles from "./medicalImages.module.css";
 
@@ -42,7 +42,7 @@ function save(blob: Blob, name: string) {
   setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
 }
 
-export default function DownloadButtons({ image }: { image: MedicalImage }) {
+export default function DownloadButtons({ image, children }: { image: MedicalImage; children?: ReactNode }) {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -69,6 +69,7 @@ export default function DownloadButtons({ image }: { image: MedicalImage }) {
           {type.toUpperCase()}
         </button>
       ))}
+      {children}
       {failed && <span role="alert">Couldn&apos;t download. Try again.</span>}
     </div>
   );

@@ -216,9 +216,9 @@ export const SOURCES: Source[] = [
     },
   },
   {
-    // Our own list of the images, so nothing is requested from Servier
+    // Our own list of the images, so nothing is requested from another site
     id: "servier-medical-art",
-    name: "Servier Medical Art",
+    name: "Medical images",
     category: "learning",
     paid: false,
     kinds: ["words"],
@@ -227,9 +227,9 @@ export const SOURCES: Source[] = [
       if (count === 0) return [];
       return [
         {
-          title: `Medical images of “${query}”`,
+          title: `Drawings of “${query}”`,
           url: `/tools/medical-images?q=${encodeURIComponent(query)}`,
-          detail: `${count.toLocaleString("en")} ${count === 1 ? "drawing" : "drawings"}, free with credit`,
+          detail: `${count.toLocaleString("en")} ${count === 1 ? "image" : "images"}, free with credit`,
         },
       ];
     },

@@ -1,15 +1,47 @@
 import data from "./medicalImages.json";
 
-/* Servier Medical Art drawings, served from Bioicons. scripts/updateMedicalImages.mjs writes the list. */
+/* Drawings by Servier Medical Art and other artists, served from Bioicons. scripts/updateMedicalImages.mjs writes the list. */
 
-export type MedicalImage = { name: string; topic: string; url: string; file: string };
+export type MedicalImage = {
+  name: string;
+  topic: string;
+  url: string;
+  file: string;
+  artist: { name: string; url?: string };
+  license: { name: string; url: string };
+};
 
-export const IMAGE_CREDIT =
-  "Images by Servier Medical Art (https://smart.servier.com), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), via Bioicons.";
+const FOLDER = `https://cdn.jsdelivr.net/gh/duerrsimon/bioicons@${data.commit}/static/icons`;
 
-const FOLDER = `https://cdn.jsdelivr.net/gh/duerrsimon/bioicons@${data.commit}/static/icons/cc-by-3.0`;
+const LICENSES: Record<string, MedicalImage["license"]> = {
+  "cc-0": { name: "CC0", url: "https://creativecommons.org/publicdomain/zero/1.0/" },
+  "cc-by-3.0": { name: "CC BY 3.0", url: "https://creativecommons.org/licenses/by/3.0/" },
+  "cc-by-4.0": { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" },
+};
+
+const ARTIST_NAMES: Record<string, string> = {
+  "David-Eccles--gringer-": "David Eccles (gringer)",
+  DBCLS: "DBCLS TogoTV",
+  Helicase_11: "Helicase_11",
+  ModifiedFrom_Servier: "Bioicons, changed from Servier Medical Art",
+  Servier: "Servier Medical Art",
+};
+
+const AUTHORS: Record<string, string> = data.authors;
+
+const artistOf = (id: string) => ({
+  name: ARTIST_NAMES[id] ?? id.replace(/[-_]+/g, " ").trim(),
+  url: AUTHORS[id] || undefined,
+});
+
+/** The line to put under the image or in the acknowledgments */
+export function creditFor({ name, artist, license }: MedicalImage) {
+  const by = artist.url ? `${artist.name} (${artist.url})` : artist.name;
+  return `“${name}” by ${by}, ${license.name} (${license.url}), via Bioicons (https://bioicons.com).`;
+}
 
 const TOPIC_NAMES: Record<string, string> = {
+  "Amino-Acids": "Amino acids",
   Blood_Immunology: "Blood and immunity",
   "People-Other": "People",
   Plants_Algae: "Plants and algae",
@@ -34,14 +66,21 @@ export const TOPICS = Object.keys(data.topics)
 /** "kidneys" should find "kidney" */
 const words = (text: string) => (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).map((word) => (word.length > 3 ? word.replace(/s$/, "") : word));
 
-const IMAGES = Object.entries(data.topics).flatMap(([topic, files]) =>
-  files.map((file) => {
-    const name = readableName(file);
-    return {
-      image: { name, topic, file, url: `${FOLDER}/${topic}/Servier/${encodeURIComponent(file)}.svg` } satisfies MedicalImage,
-      words: words(name),
-      topicWords: words(TOPICS.find(({ id }) => id === topic)!.name),
-    };
+const TOPIC_GROUPS: Record<string, Record<string, string[]>> = data.topics;
+
+/** Human anatomy opens the page; the other topics follow by name */
+const byInterest = [...TOPICS].sort((a, b) => Number(b.id === "Human_physiology") - Number(a.id === "Human_physiology"));
+
+const IMAGES = byInterest.flatMap(({ id: topic, name: topicName }) =>
+  Object.entries(TOPIC_GROUPS[topic]).flatMap(([group, files]) => {
+    const [license, author] = group.split("/");
+    const artist = artistOf(author);
+    return files.map((file) => {
+      const name = readableName(file);
+      const path = [license, topic, author, `${file}.svg`].map(encodeURIComponent).join("/");
+      const image: MedicalImage = { name, topic, file, url: `${FOLDER}/${path}`, artist, license: LICENSES[license] };
+      return { image, words: words(name), topicWords: words(topicName) };
+    });
   }),
 );
 
