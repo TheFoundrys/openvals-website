@@ -341,9 +341,9 @@ export default async function BlogPost({
             </Link>
           </div>
 
-          {/* INTERNAL PERFORMANCE DASHBOARD (Hidden by default, show with ?stats=true) */}
+          {/* INTERNAL PERFORMANCE DASHBOARD (only with ?stats=<STATS_SECRET>) */}
           {post.analytics && (
-            <BlogPerformanceDashboard slug={post.slug.current} analytics={post.analytics} />
+            <BlogPerformanceDashboard slug={post.slug.current} />
           )}
         </div>
         <BlogAnalytics slug={post.slug.current} ctaId="blog-cta-discuss" />

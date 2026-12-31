@@ -1,10 +1,24 @@
 import { NextResponse } from "next/server";
+import { logPostToSheet } from "@/lib/blogSheet";
 import { client } from "@/sanity/lib/client";
+
+const EVENTS = new Set(["page_view", "scroll_depth", "cta_click", "time_update"]);
+
+/** A number a real visit could give; anyone can call this address */
+const within = (value: unknown, max: number): value is number => typeof value === "number" && value >= 0 && value <= max;
 
 // This route handles real-time tracking of blog metrics
 export async function POST(request: Request) {
   try {
-    const { event, slug, data } = await request.json();
+    const { event, slug, data } = (await request.json().catch(() => null)) ?? {};
+    if (
+      !EVENTS.has(event) ||
+      typeof slug !== "string" ||
+      (event === "scroll_depth" && !within(data?.depth, 100)) ||
+      (event === "time_update" && !within(data?.seconds, 86_400))
+    ) {
+      return NextResponse.json({ error: "Invalid event" }, { status: 400 });
+    }
     const writeToken = process.env.SANITY_WRITE_TOKEN;
 
     if (!writeToken) {
@@ -81,13 +95,7 @@ export async function POST(request: Request) {
     await patch.commit();
 
     // 4. AUTO-SYNC TO GOOGLE SHEETS
-    // We trigger the sync API internally so the spreadsheet stays updated automatically
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
-    fetch(`${baseUrl}/api/blog/sync`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug }),
-    }).catch(err => console.error("Auto-sync failed:", err));
+    logPostToSheet(slug).catch((err) => console.error("Auto-sync failed:", err));
 
     return NextResponse.json({ success: true });
   } catch (error) {

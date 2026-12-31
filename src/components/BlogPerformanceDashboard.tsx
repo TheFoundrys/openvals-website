@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface BlogAnalytics {
   pageViews?: number;
@@ -10,19 +10,34 @@ interface BlogAnalytics {
   nextAction?: string;
 }
 
-interface Props {
-  slug: string;
-  analytics: BlogAnalytics;
-}
-
-export default function BlogPerformanceDashboard({ slug, analytics }: Props) {
+/**
+ * The team's statistics for one post, opened with ?stats=<STATS_SECRET>. The
+ * server checks the secret and only then sends the numbers, so neither is ever
+ * in the page itself.
+ */
+export default function BlogPerformanceDashboard({ slug }: { slug: string }) {
   const [isSyncing, setIsSyncing] = useState(false);
+  const [secret, setSecret] = useState("");
+  const [analytics, setAnalytics] = useState<BlogAnalytics | null>(null);
+
+  useEffect(() => {
+    const given = new URLSearchParams(window.location.search).get("stats");
+    if (!given) return;
+    fetch(`/api/blog/stats?slug=${encodeURIComponent(slug)}`, { headers: { Authorization: `Bearer ${given}` } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: BlogAnalytics | null) => {
+        setSecret(given);
+        setAnalytics(data);
+      })
+      .catch(() => {});
+  }, [slug]);
 
   const handleSync = async () => {
     setIsSyncing(true);
     try {
       const res = await fetch('/api/blog/sync', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${secret}` },
         body: JSON.stringify({ slug }),
       });
       const data = await res.json();
@@ -38,8 +53,10 @@ export default function BlogPerformanceDashboard({ slug, analytics }: Props) {
     }
   };
 
+  if (!analytics) return null;
+
   return (
-    <div id="performance-dashboard" style={{ marginTop: "80px", padding: "32px", background: "rgba(0,0,0,0.03)", borderRadius: "24px", border: "1px solid var(--border)", display: "none" }}>
+    <div id="performance-dashboard" style={{ marginTop: "80px", padding: "32px", background: "rgba(0,0,0,0.03)", borderRadius: "24px", border: "1px solid var(--border)" }}>
       <h2 style={{ font: "var(--font-heading-medium)", marginBottom: "20px", color: "var(--accent)" }}>Post Performance (Internal)</h2>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: "20px" }}>
         <div>
@@ -82,17 +99,6 @@ export default function BlogPerformanceDashboard({ slug, analytics }: Props) {
           {isSyncing ? 'Syncing...' : 'Log to Google Sheet'}
         </button>
       </div>
-      <script dangerouslySetInnerHTML={{ __html: `
-        (function() {
-          const params = new URLSearchParams(window.location.search);
-          const statsParam = params.get('stats');
-          const secret = "${process.env.STATS_SECRET || 'true'}";
-          
-          if (statsParam === secret) {
-            document.getElementById('performance-dashboard').style.display = 'block';
-          }
-        })();
-      `}} />
     </div>
   );
 }

@@ -16,7 +16,7 @@
  *   POST /auth/signup      { name, email, password, organization } → the same as a login
  *   GET  /auth/me          (Bearer or cookie)  → the user and their organization
  *   POST /auth/refresh     (cookie)            → new cookies
- *   POST /auth/logout      (cookie)            → clears the cookies
+ *   POST /auth/logout      (cookie or Bearer)  → ends the session, clears the cookies
  *   GET  {APP_URL}/api/auth/token  (cookie)    → { accessToken }
  * each wrapped as { data, error: { message } }.
  */
@@ -244,6 +244,13 @@ export async function readSharedSession(): Promise<SharedSession> {
   } catch {
     return { kind: "unknown" };
   }
+}
+
+/** Ends this app's own login on the server too, so its token stops working. Logging out here never waits for it */
+export function endOwnSession() {
+  const token = held?.token;
+  clearAccessToken();
+  if (token) void request("/auth/logout", { body: {}, token }).catch(() => {});
 }
 
 /** Ends the shared login everywhere. False if it is still running */

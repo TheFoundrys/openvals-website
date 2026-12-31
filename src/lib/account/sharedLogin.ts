@@ -3,7 +3,7 @@
  * log in or out in the workspace, and the header here follows.
  */
 
-import { clearAccessToken, endSharedSession, readSharedSession, usesSharedLogin } from "./appAuth";
+import { clearAccessToken, endOwnSession, endSharedSession, readSharedSession, usesSharedLogin } from "./appAuth";
 import { getAccount, setProfile, signOut } from "./accountStore";
 import { syncSubscriptions } from "./subscriptions";
 
@@ -41,7 +41,7 @@ export async function syncSharedLogin(): Promise<void> {
  */
 export async function logOut(): Promise<boolean> {
   if (getAccount()?.loggedIn && usesSharedLogin() && !(await endSharedSession())) return false;
-  clearAccessToken();
+  endOwnSession();
   signOut();
   return true;
 }

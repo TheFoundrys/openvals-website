@@ -38,7 +38,8 @@ export default function JsonLdScript({ data }: { data: JsonLd }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(payload) }}
+      // "<" is written as \u003c, so text such as </script> can't end this script and run as code
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(payload).replace(/</g, "\\u003c") }}
     />
   );
 }

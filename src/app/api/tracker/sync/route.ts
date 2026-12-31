@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import * as xlsx from "xlsx";
 import fs from "fs";
 import path from "path";
+import { bearer, isSecret } from "@/lib/secret";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -13,6 +14,9 @@ const LOCAL_BACKUP_PATH = path.join(process.cwd(), "scratch", "tracker.xlsx");
 const GITHUB_REPO_OWNER = process.env.GITHUB_REPO_OWNER || "TheFoundrys";
 const GITHUB_REPO_NAME = process.env.GITHUB_REPO_NAME || "openvals-website";
 const GITHUB_DEFAULT_BRANCH = process.env.GITHUB_SYNC_BRANCH || "main";
+/** The only branches the file may be saved to */
+const BRANCHES = new Set([GITHUB_DEFAULT_BRANCH, "main", "Dev-testing"]);
+const MAX_FILE_BYTES = 10_000_000;
 const DEFAULT_SHAREPOINT_URL =
   "https://techoptima1-my.sharepoint.com/:x:/g/personal/krishna_avula_techoptima_ai/IQBjWJjpczJyR7-ReQj5TzqtAc2o0S7BFX68DN2pQ8qOvMU?download=1";
 
@@ -86,19 +90,13 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    // 1. Verify Secret
-    const expectedSecret = process.env.TRACKER_SYNC_SECRET;
-    if (expectedSecret) {
-      const authHeader = req.headers.get("authorization");
-      const customHeader = req.headers.get("x-sync-secret");
-      const token = authHeader?.replace(/^Bearer\s+/i, "").trim() || customHeader?.trim();
-
-      if (!token || token !== expectedSecret) {
-        return NextResponse.json(
-          { error: "Unauthorized: Invalid or missing sync secret" },
-          { status: 401, headers: CORS_HEADERS }
-        );
-      }
+    // 1. Verify Secret. Closed to everyone until TRACKER_SYNC_SECRET is set
+    const token = bearer(req) || req.headers.get("x-sync-secret")?.trim();
+    if (!isSecret(token, process.env.TRACKER_SYNC_SECRET)) {
+      return NextResponse.json(
+        { error: "Unauthorized: Invalid or missing sync secret" },
+        { status: 401, headers: CORS_HEADERS }
+      );
     }
 
     const contentType = req.headers.get("content-type") || "";
@@ -107,8 +105,8 @@ export async function POST(req: NextRequest) {
 
     // 2. Extract Excel Buffer from various request formats
     if (contentType.includes("application/json")) {
-      const body = await req.json();
-      if (!body.content) {
+      const body = await req.json().catch(() => null);
+      if (typeof body?.content !== "string" || !body.content) {
         return NextResponse.json(
           { error: "Missing 'content' field in JSON. Expected base64 encoded Excel content." },
           { status: 400, headers: CORS_HEADERS }
@@ -134,6 +132,13 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    if (!BRANCHES.has(targetBranch)) {
+      return NextResponse.json({ error: "Unknown branch" }, { status: 400, headers: CORS_HEADERS });
+    }
+    if (fileBuffer && fileBuffer.length > MAX_FILE_BYTES) {
+      return NextResponse.json({ error: "The file is too large" }, { status: 413, headers: CORS_HEADERS });
+    }
+
     if (!fileBuffer || fileBuffer.length < 500) {
       console.log("[API Tracker Sync] No file in payload or empty body, fetching directly from SharePoint...");
       fileBuffer = await fetchFromSharePoint();
@@ -151,8 +156,9 @@ export async function POST(req: NextRequest) {
     try {
       wb = xlsx.read(fileBuffer, { type: "buffer" });
     } catch (parseErr) {
+      console.error("[API Tracker Sync] Could not read the workbook:", parseErr);
       return NextResponse.json(
-        { error: `Failed to parse Excel workbook: ${parseErr instanceof Error ? parseErr.message : "Invalid format"}` },
+        { error: "The file is not a valid Excel workbook" },
         { status: 400, headers: CORS_HEADERS }
       );
     }
@@ -239,11 +245,11 @@ export async function POST(req: NextRequest) {
           });
         } else {
           const errText = await putRes.text();
-          githubPushStatus = `failed to commit to GitHub: ${errText}`;
+          githubPushStatus = "failed to commit to GitHub";
           console.error(`[API Tracker Sync] GitHub commit failed:`, errText);
         }
       } catch (ghErr) {
-        githubPushStatus = `GitHub API error: ${ghErr instanceof Error ? ghErr.message : "Unknown"}`;
+        githubPushStatus = "GitHub API error";
         console.error(`[API Tracker Sync] Error calling GitHub API:`, ghErr);
       }
     }
@@ -266,7 +272,7 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     console.error("[API Tracker Sync Error]:", error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Internal Server Error" },
+      { error: "Internal Server Error" },
       { status: 500, headers: CORS_HEADERS }
     );
   }

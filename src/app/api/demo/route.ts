@@ -2,7 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body !== "object") {
+      return NextResponse.json({ error: "Please fill in the form again." }, { status: 400 });
+    }
     const { firstName, lastName, workEmail, company, role, useCase, stage, message } = body;
 
     // Basic validation
