@@ -1,6 +1,6 @@
 # Tools search
 
-`/tools` is a free page anyone can open: 50 websites in eight groups, one search
+`/tools` is a free page anyone can open: 53 websites in eight groups, one search
 box, and live results from the sites that offer an open API. `/api/v1/search` is
 the paid version for developers, described for them at `/tools/api`.
 

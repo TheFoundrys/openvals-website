@@ -220,7 +220,7 @@ export const PAGE_SEO: Record<string, SeoEntry> = {
   "/tools": {
     title: "Tools",
     description:
-      "Search 50 useful websites in one place: research papers, free books, image editing, developer tools, privacy checks and PDFs.",
+      "Search 53 useful websites in one place: research papers, free books, image editing, developer tools, privacy checks and PDFs.",
     keywords: ["free online tools", "research papers", "free books", "developer tools", "PDF tools", "OpenVals"],
     priority: 0.7,
     changeFrequency: "weekly",
@@ -233,7 +233,7 @@ export const PAGE_SEO: Record<string, SeoEntry> = {
   },
   "/tools/api": {
     title: "Search API",
-    description: "Add the OpenVals Tools search to your own app: 50 tools and live results for papers, books and data breaches in one request.",
+    description: "Add the OpenVals Tools search to your own app: 53 tools and live results for papers, books and data breaches in one request.",
     priority: 0.5,
   },
   "/tools/json-formatter": {

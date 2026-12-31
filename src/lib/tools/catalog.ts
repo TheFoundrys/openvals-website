@@ -1,10 +1,11 @@
 import { readQuery } from "./query";
 
-/* The tools on /tools and in /api/v1/search. Sites checked on 19 December 2026. */
+/* The tools on /tools and in /api/v1/search. Sites checked on 19 December 2026,
+   and the last three learning tools on 31 December 2026. */
 
 export const CATEGORIES = [
   { id: "research", name: "Research and papers" },
-  { id: "learning", name: "Books and learning" },
+  { id: "learning", name: "Learning tools" },
   { id: "web", name: "Web and everyday" },
   { id: "media", name: "Music, radio and video" },
   { id: "design", name: "Images and design" },
@@ -41,9 +42,12 @@ export const TOOLS: Tool[] = [
   { id: "scispace", name: "SciSpace", domain: "scispace.com", category: "research", text: "Understand research papers in plain language", keywords: "ai explain pdf summary" },
   { id: "open-library", name: "Open Library", domain: "openlibrary.org", category: "learning", text: "Borrow and read books online", keywords: "ebook reading library" },
   { id: "gutenberg", name: "Project Gutenberg", domain: "gutenberg.org", category: "learning", text: "More than 70,000 free ebooks", keywords: "classic literature public domain download" },
-  { id: "openstax", name: "OpenStax", domain: "openstax.org", category: "learning", text: "Free, peer-reviewed textbooks", keywords: "school college course student" },
-  { id: "open-culture", name: "Open Culture", domain: "openculture.com", category: "learning", text: "Free courses, films and audiobooks", keywords: "class lecture movie education" },
+  { id: "openstax", name: "OpenStax", domain: "openstax.org", category: "learning", text: "Free, peer-reviewed textbooks", keywords: "books school college course student" },
+  { id: "open-culture", name: "Open Culture", domain: "openculture.com", category: "learning", text: "Free courses, films and audiobooks", keywords: "books class lecture movie education" },
   { id: "wolfram-alpha", name: "WolframAlpha", domain: "wolframalpha.com", category: "learning", text: "Solve maths, science and data problems", keywords: "calculator equation math compute" },
+  { id: "learn-anything", name: "Learn Anything", domain: "learn-anything.xyz", category: "learning", text: "Find learning resources for almost any topic", keywords: "study course guide tutorial map curated education" },
+  { id: "quickref", name: "QuickRef.ME", domain: "quickref.me", category: "learning", text: "Cheat sheets for developers", keywords: "programming code commands shortcuts reference syntax python git" },
+  { id: "servier-medical-art", name: "Servier Medical Art", domain: "smart.servier.com", category: "learning", text: "Free medical images for slides and papers, with credit", keywords: "medicine biology anatomy health illustration picture drawing presentation science" },
   { id: "internet-archive", name: "Internet Archive", domain: "archive.org", category: "web", text: "Old web pages, books, films and software", keywords: "wayback machine history library" },
   { id: "archive-today", name: "archive.today", domain: "archive.ph", category: "web", text: "Save a lasting copy of a web page", keywords: "snapshot screenshot backup" },
   { id: "similarsites", name: "SimilarSites", domain: "similarsites.com", category: "web", text: "Find websites like one you know", keywords: "alternative discover" },
