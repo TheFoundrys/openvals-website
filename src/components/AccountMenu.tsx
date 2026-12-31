@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ExternalLink, LogOut } from "lucide-react";
 import { authorHref } from "@/app/papers/papersLinks";
 import { type Account } from "@/lib/account/accountStore";
-import { SIGNUP_URL, WORKSPACE_URL } from "@/lib/account/appAuth";
+import { WORKSPACE_URL } from "@/lib/account/appAuth";
 import { logOut } from "@/lib/account/sharedLogin";
 import { useAccount } from "@/lib/account/useAccount";
 import { initials } from "@/lib/initials";
@@ -22,20 +22,23 @@ function useLoggedIn(): Account | null {
   return account?.loggedIn ? account : null;
 }
 
-/** This app's own login, which comes back to the page it was opened from */
-const useLoginHref = () => `/auth/login?next=${encodeURIComponent(usePathname() || "/")}`;
+/** This app's own login and sign-up, which come back to the page they were opened from */
+function useAuthHrefs() {
+  const next = `?next=${encodeURIComponent(usePathname() || "/")}`;
+  return { loginHref: `/auth/login${next}`, signupHref: `/auth/signup${next}` };
+}
 
 /** Header: Log In and Sign Up, or the person's picture with their menu */
 export default function AccountMenu() {
   const account = useLoggedIn();
-  const loginHref = useLoginHref();
+  const { loginHref, signupHref } = useAuthHrefs();
   if (account) return <ProfileButton account={account} />;
   return (
     <>
       <Link href={loginHref} className={ui.headerLoginTextBtn}>
         Log In
       </Link>
-      <Link href={SIGNUP_URL} target="_blank" rel="noopener noreferrer" className={ui.headerSignUpPillBtn}>
+      <Link href={signupHref} className={ui.headerSignUpPillBtn}>
         Sign Up
       </Link>
     </>
@@ -45,18 +48,12 @@ export default function AccountMenu() {
 /** The same, inside the mobile menu */
 export function MobileAccount({ onNavigate }: { onNavigate: () => void }) {
   const account = useLoggedIn();
-  const loginHref = useLoginHref();
+  const { loginHref, signupHref } = useAuthHrefs();
   // On a phone the picture stays in the header bar, so nothing is needed here
   if (account) return null;
   return (
     <>
-      <Link
-        href={SIGNUP_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={ui.mobileCtaButton}
-        onClick={onNavigate}
-      >
+      <Link href={signupHref} className={ui.mobileCtaButton} onClick={onNavigate}>
         Sign Up
       </Link>
       <Link href={loginHref} className={ui.mobileLoginBtn} onClick={onNavigate}>

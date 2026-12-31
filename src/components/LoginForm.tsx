@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import { APP_URL, loginUrl, logIn, verifyCode, type LoginResult } from "@/lib/account/appAuth";
 import { setProfile, type Profile } from "@/lib/account/accountStore";
+import { useAuthHref } from "@/lib/account/authLinks";
 import { syncSubscriptions } from "@/lib/account/subscriptions";
 import { useSharedLogin } from "@/lib/account/useSharedLogin";
 import styles from "./LoginForm.module.css";
@@ -27,6 +29,7 @@ export default function LoginForm({
   onLoggedIn?: (profile: Profile) => void;
 }) {
   const atWorkspace = useSharedLogin();
+  const signupHref = useAuthHref("/auth/signup");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [mfa, setMfa] = useState<{ token: string; email: string } | null>(null);
@@ -108,9 +111,7 @@ export default function LoginForm({
         <a href={`${APP_URL}/auth/forgot-password`} target="_blank" rel="noopener noreferrer">
           Forgot password?
         </a>
-        <a href={`${APP_URL}/auth/signup`} target="_blank" rel="noopener noreferrer">
-          Create an account
-        </a>
+        <Link href={signupHref}>Create an account</Link>
       </p>
     </form>
   );

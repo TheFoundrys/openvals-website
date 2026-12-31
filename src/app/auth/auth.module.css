@@ -114,6 +114,25 @@
   color: var(--accent);
 }
 
+.workspaceLink {
+  font-size: var(--font-size-body-medium);
+  text-align: center;
+  color: var(--accent-light);
+  text-decoration: none;
+}
+
+.workspaceLink:hover {
+  text-decoration: underline;
+}
+
+.authNote {
+  margin: -10px 0 0;
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body);
+  text-align: center;
+  color: var(--text-muted);
+}
+
 .submitBtn {
   margin-top: 4px;
   width: 100%;

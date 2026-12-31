@@ -13,6 +13,7 @@
  *   POST /auth/login       { email, password } → { accessToken, refreshToken }
  *                          or { mfaRequired, mfaToken }
  *   POST /auth/mfa/verify  { mfaToken, code }  → { accessToken, refreshToken }
+ *   POST /auth/signup      { name, email, password, organization } → the same as a login
  *   GET  /auth/me          (Bearer or cookie)  → the user and their organization
  *   POST /auth/refresh     (cookie)            → new cookies
  *   POST /auth/logout      (cookie)            → clears the cookies
@@ -32,7 +33,11 @@ const SHARED_DOMAIN = (process.env.NEXT_PUBLIC_SHARED_LOGIN_DOMAIN || "").trim()
 /** The workspace: where accounts live */
 export const APP_URL = (process.env.NEXT_PUBLIC_OPENVALS_APP_URL || "https://prod.openvalidations.com").replace(/\/+$/, "");
 
+/** The workspace's own sign-up, which also offers Google and GitHub */
 export const SIGNUP_URL = `${APP_URL}/auth/signup`;
+
+/** The shortest password the workspace's sign-up takes */
+export const MIN_PASSWORD = 8;
 
 /** Opens the workspace; with shared login there is nothing to log in to again */
 export const WORKSPACE_URL = SHARED_DOMAIN ? `${APP_URL}/dashboard` : `${APP_URL}/auth/login`;
@@ -99,7 +104,8 @@ const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 /** An error whose message was written for the person */
 class LoginError extends Error {}
 
-type Init = { body?: Json; token?: string };
+/** `failed`: what to say when the API gives no reason of its own */
+type Init = { body?: Json; token?: string; failed?: string };
 
 function request(path: string, init: Init): Promise<Response> {
   return fetch(`${API_URL}${path}`, {
@@ -116,7 +122,26 @@ function request(path: string, init: Init): Promise<Response> {
   });
 }
 
+/** Which field the API refused, in words; its own message only says that something was wrong */
+function invalidField(json: unknown): string {
+  const details = isJson(json) && isJson(json.error) && Array.isArray(json.error.details) ? json.error.details : [];
+  const loc: unknown = isJson(details[0]) ? details[0].loc : null;
+  switch (Array.isArray(loc) ? loc[loc.length - 1] : "") {
+    case "email":
+      return "Please enter a valid email address.";
+    case "password":
+      return "Please choose a different password.";
+    case "name":
+      return "Please check your name.";
+    case "organization":
+      return "Please check your organization name.";
+    default:
+      return "";
+  }
+}
+
 async function call(path: string, init: Init): Promise<Json> {
+  const failed = init.failed ?? "Login failed. Please try again.";
   let res: Response;
   try {
     res = await request(path, init);
@@ -125,10 +150,11 @@ async function call(path: string, init: Init): Promise<Json> {
   }
   const json: unknown = await res.json().catch(() => null);
   const error = isJson(json) && isJson(json.error) ? str(json.error.message) : "";
+  if (res.status === 422) throw new LoginError(invalidField(json) || failed);
   if (res.status === 429) throw new LoginError("Too many attempts. Please try again in a minute.");
-  if (!res.ok) throw new LoginError((res.status < 500 && error) || "Login failed. Please try again.");
+  if (!res.ok) throw new LoginError((res.status < 500 && error) || failed);
   const data = isJson(json) ? json.data : null;
-  if (!isJson(data)) throw new LoginError("Login failed. Please try again.");
+  if (!isJson(data)) throw new LoginError(failed);
   return data;
 }
 
@@ -181,6 +207,23 @@ export const logIn = (email: string, password: string) =>
 
 export const verifyCode = (mfaToken: string, code: string, email: string) =>
   attempt(async () => finish(await call("/auth/mfa/verify", { body: { mfaToken, code } }), email));
+
+export type SignupDetails = { name: string; email: string; password: string; organization: string };
+
+/** Creates the account and its workspace, and logs in to it */
+export async function signUp(details: SignupDetails): Promise<Exclude<LoginResult, { kind: "mfa" }>> {
+  const failed = "Sign-up failed. Please try again.";
+  try {
+    const data = await call("/auth/signup", { body: details, failed });
+    // The account exists from here on, so nothing after this may read as a failed sign-up
+    const login = await attempt(() => finish(data, details.email));
+    if (login.kind === "ok") return login;
+    const { email, name, organization } = details;
+    return { kind: "ok", profile: { email, name, company: organization, role: "" } };
+  } catch (e) {
+    return { kind: "error", message: e instanceof LoginError ? e.message : failed };
+  }
+}
 
 export type SharedSession = { kind: "in"; profile: Profile } | { kind: "out" } | { kind: "unknown" };
 

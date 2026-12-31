@@ -8,21 +8,10 @@ import LoginForm from "@/components/LoginForm";
 import SubscribeButton from "@/components/SubscribeDialog";
 import ThemeToggle from "@/components/ThemeToggle";
 import { WORKSPACE_URL } from "@/lib/account/appAuth";
+import { nextPage } from "@/lib/account/authLinks";
 import { logOut } from "@/lib/account/sharedLogin";
 import { useAccount } from "@/lib/account/useAccount";
 import styles from "../auth.module.css";
-
-/** ?next=: the page Log In was clicked on. Only pages of this site, never the login itself */
-function nextPage(): string {
-  const fallback = "/papers";
-  try {
-    const url = new URL(new URLSearchParams(window.location.search).get("next") || fallback, window.location.origin);
-    if (url.origin !== window.location.origin || url.pathname.startsWith("/auth")) return fallback;
-    return url.pathname + url.search;
-  } catch {
-    return fallback;
-  }
-}
 
 /**
  * Log in here, for one-click subscribing and following. With shared login on
